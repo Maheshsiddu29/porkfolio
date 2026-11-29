@@ -1,0 +1,214 @@
+{
+ "evidence": "inspected P2-5B val3 worlds (one per cell), frozen 2778d87; measurement for P3A AD-5",
+ "runs": 96,
+ "exits_and_locks": 23856,
+ "per_asset_pays_less": 128,
+ "paid_usd": 8692658034.88071,
+ "per_asset_withholds_usd": 369691997.13911587,
+ "by_owner_class": {
+  "cohort": {
+   "ops": 4116,
+   "short": 0,
+   "short_v": 0.0
+  },
+  "tape": {
+   "ops": 18900,
+   "short": 0,
+   "short_v": 0.0
+  },
+  "jit": {
+   "ops": 840,
+   "short": 128,
+   "short_v": 369691997.13911587
+  }
+ },
+ "worlds_with_difference": [
+  {
+   "cell": [
+    "SEQ",
+    2.0,
+    120
+   ],
+   "seed": 3,
+   "arm": "M30",
+   "short": 2,
+   "short_usd": 1816431.3608579875
+  },
+  {
+   "cell": [
+    "SEQ",
+    2.0,
+    600
+   ],
+   "seed": 0,
+   "arm": "M30",
+   "short": 8,
+   "short_usd": 24083054.225693997
+  },
+  {
+   "cell": [
+    "SEQ",
+    4.0,
+    12
+   ],
+   "seed": 1,
+   "arm": "M30",
+   "short": 1,
+   "short_usd": 277854.559704613
+  },
+  {
+   "cell": [
+    "SEQ",
+    4.0,
+    120
+   ],
+   "seed": 2,
+   "arm": "M30",
+   "short": 11,
+   "short_usd": 40617924.301409796
+  },
+  {
+   "cell": [
+    "SEQ",
+    4.0,
+    600
+   ],
+   "seed": 3,
+   "arm": "M30",
+   "short": 9,
+   "short_usd": 33582890.886514015
+  },
+  {
+   "cell": [
+    "OVL50",
+    1.0,
+    600
+   ],
+   "seed": 1,
+   "arm": "M30",
+   "short": 3,
+   "short_usd": 4596296.093922071
+  },
+  {
+   "cell": [
+    "OVL50",
+    2.0,
+    120
+   ],
+   "seed": 3,
+   "arm": "M30",
+   "short": 6,
+   "short_usd": 7883866.610996053
+  },
+  {
+   "cell": [
+    "OVL50",
+    2.0,
+    600
+   ],
+   "seed": 0,
+   "arm": "M30",
+   "short": 12,
+   "short_usd": 33395193.17794746
+  },
+  {
+   "cell": [
+    "OVL50",
+    4.0,
+    12
+   ],
+   "seed": 1,
+   "arm": "M30",
+   "short": 1,
+   "short_usd": 306867.0403524323
+  },
+  {
+   "cell": [
+    "OVL50",
+    4.0,
+    120
+   ],
+   "seed": 2,
+   "arm": "M30",
+   "short": 17,
+   "short_usd": 40471745.94569831
+  },
+  {
+   "cell": [
+    "OVL50",
+    4.0,
+    600
+   ],
+   "seed": 3,
+   "arm": "M30",
+   "short": 16,
+   "short_usd": 68834764.6632834
+  },
+  {
+   "cell": [
+    "IND",
+    2.0,
+    600
+   ],
+   "seed": 0,
+   "arm": "M30",
+   "short": 9,
+   "short_usd": 17433919.772154097
+  },
+  {
+   "cell": [
+    "IND",
+    4.0,
+    120
+   ],
+   "seed": 2,
+   "arm": "M30",
+   "short": 14,
+   "short_usd": 35164642.63333957
+  },
+  {
+   "cell": [
+    "IND",
+    4.0,
+    600
+   ],
+   "seed": 3,
+   "arm": "M30",
+   "short": 15,
+   "short_usd": 49375906.048183575
+  },
+  {
+   "cell": [
+    "CORR",
+    1.0,
+    600
+   ],
+   "seed": 1,
+   "arm": "M30",
+   "short": 1,
+   "short_usd": 2272726.807341843
+  },
+  {
+   "cell": [
+    "CORR",
+    2.0,
+    600
+   ],
+   "seed": 0,
+   "arm": "M30",
+   "short": 1,
+   "short_usd": 1992426.0069624316
+  },
+  {
+   "cell": [
+    "CORR",
+    4.0,
+    600
+   ],
+   "seed": 3,
+   "arm": "M30",
+   "short": 2,
+   "short_usd": 7585487.004754231
+  }
+ ]
+}
