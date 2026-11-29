@@ -18,8 +18,10 @@ bytecode_hash = "none"
 ffi = false
 # Tests may read build artifacts so that test/bench/ can deploy the production artifact files by path, independent of
 # the optimizer profile the test file itself is compiled under, and the integer conformance vectors the Python model
-# writes (test/pricing/ checks the Solidity against them). Read-only; nothing else.
-fs_permissions = [{ access = "read", path = "./out" }, { access = "read", path = "./simulations/mm/vectors" }]
+# writes (test/pricing/ checks the Solidity against them), and the P3A claims-book fixtures (test/model/ClaimsBookDifferential.t.sol;
+# the committed prefix and, on demand, the full log in cache/p3a/). Read-only; nothing else.
+fs_permissions = [{ access = "read", path = "./out" }, { access = "read", path = "./simulations/mm/vectors" },
+                  { access = "read", path = "./test/fixtures/p3a" }, { access = "read", path = "./cache/p3a" }]
 
 # The vault alone is compiled with optimizer_runs = 200. With the market-risk boundary its runtime is 22,249 bytes
 # at 200 runs, 2,327 bytes under the EIP-170 limit (24,576); at 2,000 runs the same source is over the limit. The cost
