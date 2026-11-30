@@ -675,6 +675,14 @@ contract P3B0cEpochLedger {
                     m[im].alive = false;
                 }
             }
+            // compact dead entries (matured cohorts) so that memory stays proportional to live positions
+            {
+                uint256 w;
+                for (uint256 r; r < n; ++r) {
+                    if (m[r].alive) m[w++] = m[r];
+                }
+                n = w;
+            }
             e0 = en;
             if (lp.status == St.Member || lp.status == St.Detached || (lp.status == St.Joining && lp.joinAt <= en)) {
                 int256 un = own0 + sU - int256(lp.lock[0]) * T - int256(_pendingAfter(lp, en)) * T;
@@ -954,7 +962,9 @@ contract P3B0cEpochLedger {
             if (ep[lp.pos[i].g].open.length > 0) return true;
         }
         for (uint256 i; i < lp.rng.length; ++i) {
-            if (ep[lp.rng[i].g].open.length > 0) return true;
+            Rng storage r = lp.rng[i];
+            // only open quotes inside the range count (index < j), not later quotes of the same cohort
+            if (r.j > 0 && ep[r.g].sOPN + _fwSum(r.g, OPN, r.j) > 0) return true;
         }
         return false;
     }

@@ -1,15 +1,225 @@
 {
  "epoch_s": 100,
  "random": {
-  "bad": 5737,
-  "max_abs_diff_no_discrete_divergence_usd": 1.2513533525854716e-05,
-  "max_abs_diff_vs_ideal_usd": 1.2513533525854716e-05,
-  "max_overcontribution": 1.864083509368909e-15,
-  "max_rel_width": 3.667432468307246e-15,
-  "ops": 37342,
-  "outcome_mismatch": 0,
-  "refused": 1487,
-  "seeds": 300,
+  "bad": 37883,
+  "divergence_classes": {
+   "continuous": 1,
+   "payout-threshold": 11
+  },
+  "examples": [
+   {
+    "diff_usd": 0.0029927492890898127,
+    "first_divergence": null,
+    "outcome": [],
+    "seed": 357,
+    "status": []
+   },
+   {
+    "diff_usd": 0.029950005322675534,
+    "first_divergence": {
+     "class": "payout-threshold",
+     "ideal": "ok",
+     "index": 39,
+     "lazy": "ok",
+     "op": "exit"
+    },
+    "outcome": [],
+    "seed": 364,
+    "status": []
+   },
+   {
+    "diff_usd": 627.3171582802335,
+    "first_divergence": {
+     "class": "payout-threshold",
+     "ideal": "ok",
+     "index": 17,
+     "lazy": "ok",
+     "op": "exit"
+    },
+    "outcome": [],
+    "seed": 368,
+    "status": []
+   },
+   {
+    "diff_usd": 272.70008600000136,
+    "first_divergence": {
+     "class": "payout-threshold",
+     "ideal": "ok",
+     "index": 24,
+     "lazy": "ok",
+     "op": "lock"
+    },
+    "outcome": [],
+    "seed": 829,
+    "status": []
+   },
+   {
+    "diff_usd": 6480.190275302407,
+    "first_divergence": {
+     "class": "payout-threshold",
+     "ideal": "ok",
+     "index": 68,
+     "lazy": "ok",
+     "op": "lock"
+    },
+    "outcome": [],
+    "seed": 849,
+    "status": []
+   },
+   {
+    "diff_usd": 0.8114834065895675,
+    "first_divergence": {
+     "class": "payout-threshold",
+     "ideal": "ok",
+     "index": 47,
+     "lazy": "ok",
+     "op": "lock"
+    },
+    "outcome": [],
+    "seed": 931,
+    "status": []
+   },
+   {
+    "diff_usd": 19.999923214228403,
+    "first_divergence": {
+     "class": "payout-threshold",
+     "ideal": "ok",
+     "index": 18,
+     "lazy": "ok",
+     "op": "lock"
+    },
+    "outcome": [
+     [
+      116,
+      "complete",
+      "bad",
+      "ok"
+     ]
+    ],
+    "seed": 934,
+    "status": []
+   },
+   {
+    "diff_usd": 2.913532230518934e-08,
+    "first_divergence": {
+     "class": "payout-threshold",
+     "ideal": "ok",
+     "index": 48,
+     "lazy": "ok",
+     "op": "lock"
+    },
+    "outcome": [
+     [
+      114,
+      "complete",
+      "ok",
+      "bad"
+     ]
+    ],
+    "seed": 965,
+    "status": []
+   },
+   {
+    "diff_usd": 1.8837020410567234e-06,
+    "first_divergence": {
+     "class": "payout-threshold",
+     "ideal": "ok",
+     "index": 34,
+     "lazy": "ok",
+     "op": "exit"
+    },
+    "outcome": [
+     [
+      45,
+      "claim",
+      "bad",
+      "ok"
+     ]
+    ],
+    "seed": 1225,
+    "status": []
+   },
+   {
+    "diff_usd": 5400.007683267691,
+    "first_divergence": {
+     "class": "payout-threshold",
+     "ideal": "ok",
+     "index": 20,
+     "lazy": "ok",
+     "op": "lock"
+    },
+    "outcome": [
+     [
+      52,
+      "complete",
+      "bad",
+      "ok"
+     ],
+     [
+      89,
+      "complete",
+      "ok",
+      "bad"
+     ]
+    ],
+    "seed": 1334,
+    "status": []
+   },
+   {
+    "diff_usd": 7.072302017545689e-06,
+    "first_divergence": {
+     "class": "payout-threshold",
+     "ideal": "ok",
+     "index": 28,
+     "lazy": "ok",
+     "op": "lock"
+    },
+    "outcome": [
+     [
+      62,
+      "complete",
+      "bad",
+      "ok"
+     ],
+     [
+      93,
+      "complete",
+      "ok",
+      "bad"
+     ]
+    ],
+    "seed": 1340,
+    "status": []
+   },
+   {
+    "diff_usd": 1.6867625958117274e-06,
+    "first_divergence": {
+     "class": "payout-threshold",
+     "ideal": "ok",
+     "index": 43,
+     "lazy": "ok",
+     "op": "lock"
+    },
+    "outcome": [
+     [
+      109,
+      "complete",
+      "ok",
+      "bad"
+     ]
+    ],
+    "seed": 1358,
+    "status": []
+   }
+  ],
+  "max_abs_diff_no_discrete_divergence_usd": 0.0004183207053373495,
+  "max_abs_diff_vs_ideal_usd": 6480.190275302407,
+  "max_overcontribution": 2.1976442760983714e-08,
+  "max_rel_width": 3.8092607353934516e-08,
+  "ops": 248982,
+  "outcome_mismatch": 8,
+  "refused": 10155,
+  "seeds": 2000,
   "status_mismatch": 0
  },
  "scenarios": {

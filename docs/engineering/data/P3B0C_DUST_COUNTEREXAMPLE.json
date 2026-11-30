@@ -1,0 +1,12 @@
+{
+ "global_state_identical": true,
+ "sigma": 999888888888888888888888895,
+ "sum_bases_A_fp": 9000000000000000000000000000,
+ "sum_bases_B_fp": 8999999999999999999999999991,
+ "sum_bases_difference_fp": 9,
+ "residual_A_fp": 1000000000000000060,
+ "residual_B_fp": 1000000000000000051,
+ "residual_difference_fp": 9,
+ "known_part_fp": 5,
+ "conclusion": "identical global state and quote, different unattributed residual"
+}

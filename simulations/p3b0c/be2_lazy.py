@@ -443,7 +443,10 @@ class BE2:
         self.nDet += 1
 
     def _has_credit_state(self, lp):
-        return any(self.ep[g].open for g in lp.pos) or any(self.ep[g].open for g in lp.rng)
+        """Anything that can still change o's capacity: a position in a cohort with open quotes, or a range with an
+        open quote among its first j (a range's cohort may have later open quotes that are not o's)."""
+        return any(self.ep[g].open for g in lp.pos) or any(
+            self.quotes[k].state != "done" for g, (b, j) in lp.rng.items() for k in self.ep[g].quotes[:j])
 
     def _prune_lots(self, lp, t):
         lp.lots = [x for x in lp.lots if x[0] > t]

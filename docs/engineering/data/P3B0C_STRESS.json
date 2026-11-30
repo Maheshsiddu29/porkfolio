@@ -1,0 +1,132 @@
+{
+ "sybil": [
+  {
+   "sybils": 0,
+   "lps": 1,
+   "epochs": 20,
+   "refused": 0,
+   "rel_width": 4.765395894428153e-25,
+   "overcontribution": 2.2434017595307916e-25,
+   "slack_fp": 325,
+   "dust_fp": [
+    955,
+    0
+   ],
+   "dust_raw_usdc": 9.55e-16,
+   "honest_minus_exact_raw": -9.55e-16,
+   "max_quote_raw": 681999999,
+   "exact_capacity_raw": 682000000.0,
+   "quote_size_loss_raw": 0.9999999999999992
+  },
+  {
+   "sybils": 10,
+   "lps": 11,
+   "epochs": 20,
+   "refused": 0,
+   "rel_width": 4.5865101428780316e-24,
+   "overcontribution": 2.230205219730654e-24,
+   "slack_fp": 3128,
+   "dust_fp": [
+    9024,
+    0
+   ],
+   "dust_raw_usdc": 9.024e-15,
+   "honest_minus_exact_raw": -8.914e-15,
+   "max_quote_raw": 682000017,
+   "exact_capacity_raw": 682000018.0,
+   "quote_size_loss_raw": 0.9999999999999923
+  },
+  {
+   "sybils": 200,
+   "lps": 201,
+   "epochs": 20,
+   "refused": 0,
+   "rel_width": 8.27125663100823e-23,
+   "overcontribution": 4.018766207102882e-23,
+   "slack_fp": 56410,
+   "dust_fp": [
+    162418,
+    0
+   ],
+   "dust_raw_usdc": 1.62418e-13,
+   "honest_minus_exact_raw": -1.60218e-13,
+   "max_quote_raw": 682000359,
+   "exact_capacity_raw": 682000360.0,
+   "quote_size_loss_raw": 0.9999999999998612
+  },
+  {
+   "sybils": 2000,
+   "lps": 2001,
+   "epochs": 20,
+   "refused": 0,
+   "rel_width": 8.228988820586871e-22,
+   "overcontribution": 3.9728236038636746e-22,
+   "slack_fp": 561220,
+   "dust_fp": [
+    1615675,
+    0
+   ],
+   "dust_raw_usdc": 1.615675e-12,
+   "honest_minus_exact_raw": -1.593675e-12,
+   "max_quote_raw": 682003599,
+   "exact_capacity_raw": 682003600.0,
+   "quote_size_loss_raw": 0.9999999999986173
+  },
+  {
+   "sybils": 10000,
+   "lps": 10001,
+   "epochs": 20,
+   "refused": 0,
+   "rel_width": 4.112567410244305e-21,
+   "overcontribution": 1.9999237556780025e-21,
+   "slack_fp": 2804845,
+   "dust_fp": [
+    8084351,
+    0
+   ],
+   "dust_raw_usdc": 8.084351e-12,
+   "honest_minus_exact_raw": -7.964351e-12,
+   "max_quote_raw": 682017999,
+   "exact_capacity_raw": 682018000.0,
+   "quote_size_loss_raw": 0.9999999999931
+  }
+ ],
+ "tiny_only": [
+  {
+   "sybils": 10,
+   "lps": 11,
+   "epochs": 20,
+   "refused": 0,
+   "rel_width": 1.1545454545454545e-16,
+   "overcontribution": 5.5151515151515157e-17,
+   "slack_fp": 2286,
+   "dust_fp": [
+    1320,
+    0
+   ],
+   "dust_raw_usdc": 1.32e-15,
+   "honest_minus_exact_raw": -1.2e-16,
+   "max_quote_raw": 19,
+   "exact_capacity_raw": 19.799999999999997,
+   "quote_size_loss_raw": 0.7999999999999988
+  },
+  {
+   "sybils": 1000,
+   "lps": 1001,
+   "epochs": 20,
+   "refused": 0,
+   "rel_width": 1.1445498945498947e-16,
+   "overcontribution": 4.8902763902763905e-17,
+   "slack_fp": 206225,
+   "dust_fp": [
+    20020,
+    0
+   ],
+   "dust_raw_usdc": 2.002e-14,
+   "honest_minus_exact_raw": -2e-17,
+   "max_quote_raw": 1801,
+   "exact_capacity_raw": 1801.8,
+   "quote_size_loss_raw": 0.7999999999999818
+  }
+ ]
+}
