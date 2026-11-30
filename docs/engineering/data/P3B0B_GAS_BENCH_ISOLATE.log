@@ -1,0 +1,144 @@
+Missing dependencies found. Installing now...
+Compiling 1 files with Solc 0.8.26
+Solc 0.8.26 finished in 3.89s
+Compiler run successful!
+Ran 6 tests for test/model/P3B0bGasBench.t.sol:P3B0bGasBenchTest
+[PASS] test_fragmentedDeposits() (gas: 2551419)
+Logs:
+  rollover with sybils joining | 0 219999 57 23
+  fund | 0 347726 35 15
+  settle | 0 119079 52 17
+  cohort bound width (fp) 4
+  rollover with sybils joining | 100 219999 57 23
+  fund | 100 347726 35 15
+  settle | 100 119079 52 17
+  sybil exit | 100 281856 181 43
+  cohort bound width (fp) 404
+  rollover with sybils joining | 1000 219999 57 23
+  fund | 1000 347726 35 15
+  settle | 1000 119079 52 17
+  sybil exit | 1000 281856 181 43
+  cohort bound width (fp) 4004
+[PASS] test_inactivityRealization() (gas: 123734710)
+Logs:
+  realize 10 boundaries (chunk) | 1 253516 123 41
+  realize the rest | 1 31733 3 0
+  exit after realization | 1 310381 160 29
+  realize 10 boundaries (chunk) | 10 916331 659 217
+  realize the rest | 10 96405 70 22
+  exit after realization | 10 310362 160 29
+  realize 10 boundaries (chunk) | 100 916331 659 217
+  realize the rest | 100 3460572 6100 2002
+  exit after realization | 100 310557 160 29
+  realize 10 boundaries (chunk) | 1000 916441 659 217
+  realize the rest | 1000 37092724 66400 21802
+  exit after realization | 1000 311992 160 29
+[PASS] test_lotCount() (gas: 4102489)
+Logs:
+  exit 50% with lots | 1 307808 160 29
+  deposit with lots | 1 367058 43 20
+  exit 50% with lots | 10 329471 178 29
+  deposit with lots | 10 367058 43 20
+  exit 50% with lots | 100 546101 358 29
+  deposit with lots | 100 367058 43 20
+  exit 50% with lots | 400 1268201 958 29
+  deposit with lots | 400 367058 43 20
+[PASS] test_lpCountScaling() (gas: 18472767)
+Logs:
+  operation | LPs, gas, storage reads, storage writes
+  rollover: LPs join | 1 219999 57 23
+  fund | 1 347726 35 15
+  fill | 1 84040 11 5
+  settle same-epoch (recycle) | 1 143674 59 21
+  rollover: members roll | 1 239177 33 14
+  settle cross-epoch (lapse) | 1 228265 61 21
+  realize one LP (1 boundary) | 1 283224 110 33
+  exit 50% (member detaches) | 1 368741 222 29
+  deposit (new LP) | 1 533420 106 33
+  prototype runtime bytes 21340
+  rollover: LPs join | 10 219999 57 23
+  fund | 10 347726 35 15
+  fill | 10 84028 11 5
+  settle same-epoch (recycle) | 10 143665 59 21
+  rollover: members roll | 10 239177 33 14
+  settle cross-epoch (lapse) | 10 228281 61 21
+  realize one LP (1 boundary) | 10 283231 110 33
+  exit 50% (member detaches) | 10 373558 222 29
+  lock 50% | 10 553285 328 63
+  complete | 10 72588 24 12
+  exit 100% (leaver) | 10 419402 310 67
+  claim (leaver) | 10 55525 25 6
+  deposit (member tops up) | 10 486575 150 53
+  deposit (new LP) | 10 434643 100 30
+  rollover: LPs join | 100 219999 57 23
+  fund | 100 347738 35 15
+  fill | 100 84040 11 5
+  settle same-epoch (recycle) | 100 143674 59 21
+  rollover: members roll | 100 239177 33 14
+  settle cross-epoch (lapse) | 100 228315 61 21
+  realize one LP (1 boundary) | 100 283248 110 33
+  exit 50% (member detaches) | 100 373591 222 29
+  lock 50% | 100 553336 328 63
+  complete | 100 72621 24 12
+  exit 100% (leaver) | 100 419436 310 67
+  claim (leaver) | 100 55559 25 6
+  deposit (member tops up) | 100 486575 150 53
+  deposit (new LP) | 100 434643 100 30
+  rollover: LPs join | 400 219999 57 23
+  fund | 400 347738 35 15
+  fill | 400 84040 11 5
+  settle same-epoch (recycle) | 400 143674 59 21
+  rollover: members roll | 400 239177 33 14
+  settle cross-epoch (lapse) | 400 228348 61 21
+  realize one LP (1 boundary) | 400 283265 110 33
+  exit 50% (member detaches) | 400 373625 222 29
+  lock 50% | 400 553386 328 63
+  complete | 400 72655 24 12
+  exit 100% (leaver) | 400 419469 310 67
+  claim (leaver) | 400 55593 25 6
+  deposit (member tops up) | 400 486575 150 53
+  deposit (new LP) | 400 451755 100 30
+  rollover: LPs join | 1000 219999 57 23
+  fund | 1000 347738 35 15
+  fill | 1000 84040 11 5
+  settle same-epoch (recycle) | 1000 143674 59 21
+  rollover: members roll | 1000 239177 33 14
+  settle cross-epoch (lapse) | 1000 228382 61 21
+  realize one LP (1 boundary) | 1000 283282 110 33
+  exit 50% (member detaches) | 1000 373658 222 29
+  lock 50% | 1000 553436 328 63
+  complete | 1000 72688 24 12
+  exit 100% (leaver) | 1000 419503 310 67
+  claim (leaver) | 1000 55626 25 6
+  deposit (member tops up) | 1000 486575 150 53
+  deposit (new LP) | 1000 451755 100 30
+[PASS] test_openQuotes() (gas: 15862293)
+Logs:
+  fund (open quotes before + 1) | 1 345226 35 15
+  settle last-funded quote (full scan) | 1 119079 52 17
+  member exit: detach conversion | 1 374969 213 48
+  fund (open quotes before + 1) | 10 220453 33 14
+  settle last-funded quote (full scan) | 10 153765 76 16
+  settle first-funded quote | 10 136119 49 16
+  member exit: detach conversion | 10 992137 365 80
+  fund (open quotes before + 1) | 50 220453 33 14
+  settle last-funded quote (full scan) | 50 253525 196 16
+  settle first-funded quote | 50 136119 49 16
+  member exit: detach conversion | 50 4027432 1125 240
+  fund (open quotes before + 1) | 100 220453 33 14
+  settle last-funded quote (full scan) | 100 378225 346 16
+  settle first-funded quote | 100 136179 49 16
+  member exit: detach conversion | 100 7821577 2075 440
+[PASS] test_positionsWindow() (gas: 118015503)
+Logs:
+  realize 100 boundaries, quotes open for W epochs | 1 11032526 10009 3003
+  positions held after realization 2
+  exit with W open cohorts | 1 349167 222 29
+  realize 100 boundaries, quotes open for W epochs | 5 14533343 18781 4109
+  positions held after realization 6
+  exit with W open cohorts | 5 484525 470 29
+  realize 100 boundaries, quotes open for W epochs | 20 26337559 48256 7829
+  positions held after realization 21
+  exit with W open cohorts | 20 991633 1400 29
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 809.44ms (2.04s CPU time)
+Ran 1 test suite in 809.93ms (809.44ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
