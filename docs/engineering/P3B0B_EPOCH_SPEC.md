@@ -314,3 +314,23 @@ Both are consequences of change 5 and of lazy accounting.
 
 Model and adversarial tests of every invariant in section 12, over the scenarios in the brief. If any invariant fails
 in a way that cannot be repaired within this specification, P3B-0b stops and reports it.
+
+## Amendments
+
+### Amendment 1 (2026-11-30, during P3B-0b Phase 2): the clip test counts deposits that activate by the next boundary
+
+**Problem.** Section 4.1 makes an LP clipped "if its accounted formula F (section 5) is <= 0" after an exit or lock.
+Section 5 computes un "with pending = not activated by the boundary in question", but section 4.1 does not say which
+boundary that is.
+
+Both P3B-0b models read it as the current epoch. Under that reading, an LP whose free USDC is all freshly deposited
+(pending) is clipped by any exit, however small, although it rejoins the next boundary with that deposit active. It
+then waits for a poke. Rule X never clips such an LP: its capacity counts pending USDC for the 90% headroom.
+
+Randomized seed 279 showed the effect: a 1-ppm exit, plus a 2-fp rounding difference between the indexed model and the
+exact reference, flipped detached versus clipped for one LP.
+
+**Amendment.** The clip test after an exit or lock uses F with pending deposits that activate by the next boundary
+(cur + 1) counted in un. This is the same evaluation point as the rejoin test of section 4.1. Nothing else changes:
+- a detached LP's PR entry still excludes pending deposits;
+- its pending deposits still enter through J.
