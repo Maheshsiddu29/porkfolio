@@ -196,3 +196,31 @@ Each non-zero deposit stores one lot and, if it contains USDC, one pending entry
 | DORMANT LP WITHDRAWAL LIVENESS | The section 6 criterion |
 | DUST OWNERSHIP AND SAFETY | Backing (dust >= 0) **and** section 7's ownership obligation met |
 | READY FOR ECONOMIC PREREGISTRATION | Only if every gate passes |
+
+## Amendments
+
+### Amendment 1 (2026-11-30, during P3B-0c model checks): a member's exit adjustments are restored when it changes state
+
+**Problem.** Section 2 lowers the next-boundary aggregates by Delta when a member stays after an exit. If the same
+member later changes state in the same epoch (detach, clip, leave), v1 section 9.3 removes its member contribution and
+adds its new one: a detached LP's PR entry is its formula after every exit so far. The earlier Delta adjustments then
+count twice, and Bhi falls below the members' base sum. Randomized seed 22 failed I-3 by exactly one such Delta
+(1,771.2 raw units).
+
+**Amendment.** Each member keeps the sum of the Delta it removed in the current epoch. When it leaves membership
+mid-epoch, that sum is added back to `NLo` and `NHi` before its new contribution is added. Nothing else changes.
+
+**Same amendment, second case** (randomized seed 23). A member that detaches turns its current-epoch position into a
+range. Settlements of quotes in that range earlier in the epoch credited the member through the per-unit capacity I,
+not through the next-boundary accumulator N. The LP's credit baseline (v1 section 9.3) is therefore reset to the new
+range's credits at the detach, so a later state change does not remove credits that N never received.
+
+### Amendment 2 (2026-11-30, during the P3B-0c arithmetic proof): bound on a recycle's per-unit result
+
+**Problem.** Section 1 states that per-unit values are below 2^219. The result per unit of a recycle is
+`floor(back x T x P / Bk)` with `Bk = Bhi_k - rel(k)`. When nearly every funder of a quote has been released, Bk can
+be tiny while `back` (bounded only by A1) is not. In-kind recovery is always bounded: the remaining counter asset
+shrinks with Bk.
+
+**Amendment (A5).** A recycle whose result per unit would reach 2^200 is rejected before any state change. The quote
+stays filled and can be settled by terminal recovery in kind, which A5 never blocks. No other operation changes.

@@ -1,0 +1,3845 @@
+{
+ "epoch_s": 100,
+ "random": {
+  "bad": 5737,
+  "max_abs_diff_no_discrete_divergence_usd": 1.2513533525854716e-05,
+  "max_abs_diff_vs_ideal_usd": 1.2513533525854716e-05,
+  "max_overcontribution": 1.864083509368909e-15,
+  "max_rel_width": 3.667432468307246e-15,
+  "ops": 37342,
+  "outcome_mismatch": 0,
+  "refused": 1487,
+  "seeds": 300,
+  "status_mismatch": 0
+ },
+ "scenarios": {
+  "A1_amendment_boundary": {
+   "bad": 0,
+   "dust_fp_end": [
+    30,
+    0
+   ],
+   "epochs": 4,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 3,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 42633333.63333333,
+     "paid": [
+      6333333,
+      0
+     ],
+     "status": "member",
+     "usdc": 143666667.0,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 42633333.63333333,
+     "paid": [
+      6333333,
+      0
+     ],
+     "status": "member",
+     "usdc": 143666667.0,
+     "weth": 0.0
+    },
+    "3": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      6333333,
+      0
+     ],
+     "status": "clipped",
+     "usdc": 143666667.0,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 1.2e-23,
+   "max_overcontribution": 4.222048445661896e-25,
+   "max_rel_width": 7.3885847799083165e-25,
+   "min_dust_fp": 0,
+   "ops": 16,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "B1_bounds": {
+   "bad": 2,
+   "dust_fp_end": [
+    43727688134100488763,
+    0
+   ],
+   "epochs": 3,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 0,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      118842243771396506389815925458,
+      0
+     ],
+     "status": "leaver",
+     "usdc": 0.2723118659058221,
+     "weth": 0.0
+    },
+    "3": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      1499999999,
+      79228162514264337593543950335
+     ],
+     "status": "leaver",
+     "usdc": 0.9999999999936892,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 4.427231186589951e-05,
+   "max_overcontribution": 1.0563755113494832e-08,
+   "max_rel_width": 5.2818775009509555e-08,
+   "min_dust_fp": 0,
+   "ops": 9,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "C1_counter_asset_exit": {
+   "bad": 0,
+   "dust_fp_end": [
+    10,
+    0
+   ],
+   "epochs": 2,
+   "f2": {
+    "f2_counter_only": 2,
+    "f2_detach": 0,
+    "f2_stay": 2
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 900000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1000000000.0,
+     "weth": 0.0
+    },
+    "3": {
+     "E": 0.0,
+     "base": 450.0,
+     "paid": [
+      0,
+      1000000000000000
+     ],
+     "status": "member",
+     "usdc": 500.0,
+     "weth": 9.99e+17
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 9e-24,
+   "max_overcontribution": 1.1111105555558334e-26,
+   "max_rel_width": 1.333332666667e-26,
+   "min_dust_fp": 0,
+   "ops": 8,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "C2_exit_within_slack": {
+   "bad": 0,
+   "dust_fp_end": [
+    29,
+    0
+   ],
+   "epochs": 3,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 1
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      1036199999,
+      0
+     ],
+     "status": "detached",
+     "usdc": 213800001.0,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 400000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1250000000.0,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2e-06,
+   "max_overcontribution": 5.25e-26,
+   "max_rel_width": 8.5e-26,
+   "min_dust_fp": 0,
+   "ops": 13,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "C3_exits_without_slack": {
+   "bad": 1,
+   "dust_fp_end": [
+    8,
+    0
+   ],
+   "epochs": 3,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 2,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 899999325.9,
+     "paid": [
+      749,
+      0
+     ],
+     "status": "member",
+     "usdc": 999999251.0,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 899999325.9,
+     "paid": [
+      749,
+      0
+     ],
+     "status": "member",
+     "usdc": 999999251.0,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2e-06,
+   "max_overcontribution": 1.1111111111111111e-26,
+   "max_rel_width": 1.611112317834237e-26,
+   "min_dust_fp": 0,
+   "ops": 10,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 1,
+   "status_mismatch_vs_ideal": []
+  },
+  "L1_lot_cap": {
+   "bad": 0,
+   "dust_fp_end": [
+    3,
+    0
+   ],
+   "epochs": 5,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 3100775.19379845,
+     "base": 0.0,
+     "paid": [
+      29899224,
+      0
+     ],
+     "status": "clipped",
+     "usdc": 0.8062015503875969,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 96899224.80620155,
+     "base": 803100775.1937984,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 903100775.1937984,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 5.550387596899225e-24,
+   "max_overcontribution": 6.101351351351351e-26,
+   "max_rel_width": 1.0583976833976835e-25,
+   "min_dust_fp": 0,
+   "ops": 47,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 8,
+   "status_mismatch_vs_ideal": []
+  },
+  "M1_many_quotes_10": {
+   "bad": 1,
+   "dust_fp_end": [
+    21900,
+    2000
+   ],
+   "epochs": 8,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      999999105180,
+      833333333333
+     ],
+     "status": "leaver",
+     "usdc": 0.8333333333333248,
+     "weth": 0.3333333333333325
+    },
+    "2": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      999999641611,
+      333333333333
+     ],
+     "status": "leaver",
+     "usdc": 0.3333333333333285,
+     "weth": 0.333333333333333
+    },
+    "3": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      999999105180,
+      833333333333
+     ],
+     "status": "leaver",
+     "usdc": 0.8333333333333248,
+     "weth": 0.3333333333333325
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 8.533333335833333e-21,
+   "max_overcontribution": 2.8148133685715248e-28,
+   "max_rel_width": 5.29629357507537e-28,
+   "min_dust_fp": 0,
+   "ops": 36,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "M1_many_quotes_100": {
+   "bad": 1,
+   "dust_fp_end": [
+    227800,
+    14000
+   ],
+   "epochs": 7,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      999994171134,
+      5833333333333
+     ],
+     "status": "leaver",
+     "usdc": 0.1666666666665763,
+     "weth": 0.3333333333333275
+    },
+    "2": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      999997714203,
+      2333333333333
+     ],
+     "status": "leaver",
+     "usdc": 0.6666666666666196,
+     "weth": 0.333333333333331
+    },
+    "3": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      999994171134,
+      5833333333333
+     ],
+     "status": "leaver",
+     "usdc": 0.1666666666665763,
+     "weth": 0.3333333333333275
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 9.036666668416666e-20,
+   "max_overcontribution": 4.148117860868384e-28,
+   "max_rel_width": 7.9629048222027015e-28,
+   "min_dust_fp": 0,
+   "ops": 276,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "M1_many_quotes_400": {
+   "bad": 1,
+   "dust_fp_end": [
+    891700,
+    54000
+   ],
+   "epochs": 7,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      999977657767,
+      22499999999999
+     ],
+     "status": "leaver",
+     "usdc": 0.4999999999996461,
+     "weth": 0.9999999999999775
+    },
+    "2": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      999991325064,
+      8999999999999
+     ],
+     "status": "leaver",
+     "usdc": 0.9999999999998161,
+     "weth": 0.999999999999991
+    },
+    "3": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      999977657767,
+      22499999999999
+     ],
+     "status": "leaver",
+     "usdc": 0.4999999999996461,
+     "weth": 0.9999999999999775
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2.000000005999816e-06,
+   "max_overcontribution": 9.70341273503468e-28,
+   "max_rel_width": 1.9073502131842977e-27,
+   "min_dust_fp": 0,
+   "ops": 1076,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "R1_release_with_reservation": {
+   "bad": 2,
+   "dust_fp_end": [
+    7,
+    1000000000000000000
+   ],
+   "epochs": 4,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 0,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 700000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1180000000.0,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      799999999,
+      66666666666666666
+     ],
+     "status": "leaver",
+     "usdc": 1.0,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2.0000000015e-06,
+   "max_overcontribution": 3.7142857142857144e-26,
+   "max_rel_width": 6.142857142857143e-26,
+   "min_dust_fp": 0,
+   "ops": 12,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S10_double_use_attempts": {
+   "bad": 7,
+   "dust_fp_end": [
+    6,
+    0
+   ],
+   "epochs": 3,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 582500000.9,
+     "paid": [
+      74999999,
+      0
+     ],
+     "status": "member",
+     "usdc": 950000001.0,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      749999999,
+      0
+     ],
+     "status": "leaver",
+     "usdc": 275000001.0,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2e-06,
+   "max_overcontribution": 2.918454931113117e-26,
+   "max_rel_width": 3.776824028499328e-26,
+   "min_dust_fp": 0,
+   "ops": 15,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S11_leaver_release_and_rejoin": {
+   "bad": 2,
+   "dust_fp_end": [
+    29,
+    1000000000000000000
+   ],
+   "epochs": 6,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 725104712.1570133,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1210104712.1570132,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      869895287,
+      60034904052337746
+     ],
+     "status": "leaver",
+     "usdc": 0.84298676029163,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2.3025684725810827e-07,
+   "max_overcontribution": 1e-25,
+   "max_rel_width": 1.6e-25,
+   "min_dust_fp": 0,
+   "ops": 16,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 1,
+   "status_mismatch_vs_ideal": []
+  },
+  "S12_activation_window": {
+   "bad": 0,
+   "dust_fp_end": [
+    71,
+    0
+   ],
+   "epochs": 4,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 0,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 900000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1000000000.0,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 900000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1000000000.0,
+     "weth": 0.0
+    },
+    "3": {
+     "E": 0.0,
+     "base": 900000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1000000000.0,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2.7e-23,
+   "max_overcontribution": 1.1111111111111111e-26,
+   "max_rel_width": 1.8518518518518517e-26,
+   "min_dust_fp": 0,
+   "ops": 7,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S1_late_entry_gain": {
+   "bad": 0,
+   "dust_fp_end": [
+    34,
+    0
+   ],
+   "epochs": 4,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 0,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 945000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1050000000.0,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 2835000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 3150000000.0,
+     "weth": 0.0
+    },
+    "3": {
+     "E": 0.0,
+     "base": 1800000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2000000000.0,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 1.7e-23,
+   "max_overcontribution": 9.49820788530466e-27,
+   "max_rel_width": 1.7921146953405019e-26,
+   "min_dust_fp": 0,
+   "ops": 9,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S1_late_entry_loss": {
+   "bad": 0,
+   "dust_fp_end": [
+    33,
+    0
+   ],
+   "epochs": 4,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 0,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 855000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 950000000.0,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 2565000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2850000000.0,
+     "weth": 0.0
+    },
+    "3": {
+     "E": 0.0,
+     "base": 1800000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2000000000.0,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 1.6e-23,
+   "max_overcontribution": 1.0153256704980843e-26,
+   "max_rel_width": 1.896551724137931e-26,
+   "min_dust_fp": 0,
+   "ops": 9,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S2_order_0_12345": {
+   "bad": 0,
+   "dust_fp_end": [
+    41,
+    412698415
+   ],
+   "epochs": 5,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 22377622.377622377,
+     "base": 0.0,
+     "paid": [
+      937622377,
+      19047619047619047
+     ],
+     "status": "leaver",
+     "usdc": 0.6223776223776224,
+     "weth": 0.6190476189357521
+    },
+    "2": {
+     "E": 44755244.755244754,
+     "base": 1728000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1875244755.2447553,
+     "weth": 3.80952380952381e+16
+    },
+    "3": {
+     "E": 32867132.86713287,
+     "base": 0.0,
+     "paid": [
+      35277830,
+      1097865754645514
+     ],
+     "status": "detached",
+     "usdc": 1341855037.132867,
+     "weth": 4.175927710249734e+16
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2.0065474211224774e-23,
+   "max_overcontribution": 4.513888888888889e-26,
+   "max_rel_width": 8.738425925925925e-26,
+   "min_dust_fp": 0,
+   "ops": 20,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S2_order_1_54321": {
+   "bad": 0,
+   "dust_fp_end": [
+    41,
+    412698415
+   ],
+   "epochs": 5,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 22377622.377622377,
+     "base": 0.0,
+     "paid": [
+      937622377,
+      19047619047619047
+     ],
+     "status": "leaver",
+     "usdc": 0.6223776223776224,
+     "weth": 0.6190476189357521
+    },
+    "2": {
+     "E": 44755244.755244754,
+     "base": 1728000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1875244755.2447553,
+     "weth": 3.80952380952381e+16
+    },
+    "3": {
+     "E": 32867132.86713287,
+     "base": 0.0,
+     "paid": [
+      35277830,
+      1097865754645514
+     ],
+     "status": "detached",
+     "usdc": 1341855037.132867,
+     "weth": 4.175927710249734e+16
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2.0065474211224774e-23,
+   "max_overcontribution": 5.324074074074074e-26,
+   "max_rel_width": 1.0243055555555556e-25,
+   "min_dust_fp": 0,
+   "ops": 20,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S2_order_2_31524": {
+   "bad": 0,
+   "dust_fp_end": [
+    41,
+    412698415
+   ],
+   "epochs": 5,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 22377622.377622377,
+     "base": 0.0,
+     "paid": [
+      937622377,
+      19047619047619047
+     ],
+     "status": "leaver",
+     "usdc": 0.6223776223776224,
+     "weth": 0.6190476189357521
+    },
+    "2": {
+     "E": 44755244.755244754,
+     "base": 1728000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1875244755.2447553,
+     "weth": 3.80952380952381e+16
+    },
+    "3": {
+     "E": 32867132.86713287,
+     "base": 0.0,
+     "paid": [
+      35277830,
+      1097865754645514
+     ],
+     "status": "detached",
+     "usdc": 1341855037.132867,
+     "weth": 4.175927710249734e+16
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2.0065474211224774e-23,
+   "max_overcontribution": 5.324074074074074e-26,
+   "max_rel_width": 1.0243055555555556e-25,
+   "min_dust_fp": 0,
+   "ops": 20,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S2_order_3_45213": {
+   "bad": 0,
+   "dust_fp_end": [
+    41,
+    412698415
+   ],
+   "epochs": 5,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 22377622.377622377,
+     "base": 0.0,
+     "paid": [
+      937622377,
+      19047619047619047
+     ],
+     "status": "leaver",
+     "usdc": 0.6223776223776224,
+     "weth": 0.6190476189357521
+    },
+    "2": {
+     "E": 44755244.755244754,
+     "base": 1728000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1875244755.2447553,
+     "weth": 3.80952380952381e+16
+    },
+    "3": {
+     "E": 32867132.86713287,
+     "base": 0.0,
+     "paid": [
+      35277830,
+      1097865754645514
+     ],
+     "status": "detached",
+     "usdc": 1341855037.132867,
+     "weth": 4.175927710249734e+16
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2.0065474211224774e-23,
+   "max_overcontribution": 5.324074074074074e-26,
+   "max_rel_width": 1.0243055555555556e-25,
+   "min_dust_fp": 0,
+   "ops": 20,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S2_order_4_54312": {
+   "bad": 0,
+   "dust_fp_end": [
+    41,
+    412698415
+   ],
+   "epochs": 5,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 22377622.377622377,
+     "base": 0.0,
+     "paid": [
+      937622377,
+      19047619047619047
+     ],
+     "status": "leaver",
+     "usdc": 0.6223776223776224,
+     "weth": 0.6190476189357521
+    },
+    "2": {
+     "E": 44755244.755244754,
+     "base": 1728000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1875244755.2447553,
+     "weth": 3.80952380952381e+16
+    },
+    "3": {
+     "E": 32867132.86713287,
+     "base": 0.0,
+     "paid": [
+      35277830,
+      1097865754645514
+     ],
+     "status": "detached",
+     "usdc": 1341855037.132867,
+     "weth": 4.175927710249734e+16
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2.0065474211224774e-23,
+   "max_overcontribution": 5.324074074074074e-26,
+   "max_rel_width": 1.0243055555555556e-25,
+   "min_dust_fp": 0,
+   "ops": 20,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S2_order_5_43152": {
+   "bad": 0,
+   "dust_fp_end": [
+    41,
+    412698415
+   ],
+   "epochs": 5,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 22377622.377622377,
+     "base": 0.0,
+     "paid": [
+      937622377,
+      19047619047619047
+     ],
+     "status": "leaver",
+     "usdc": 0.6223776223776224,
+     "weth": 0.6190476189357521
+    },
+    "2": {
+     "E": 44755244.755244754,
+     "base": 1728000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1875244755.2447553,
+     "weth": 3.80952380952381e+16
+    },
+    "3": {
+     "E": 32867132.86713287,
+     "base": 0.0,
+     "paid": [
+      35277830,
+      1097865754645514
+     ],
+     "status": "detached",
+     "usdc": 1341855037.132867,
+     "weth": 4.175927710249734e+16
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2.0065474211224774e-23,
+   "max_overcontribution": 5.208333333333334e-26,
+   "max_rel_width": 1.0185185185185185e-25,
+   "min_dust_fp": 0,
+   "ops": 20,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S3_exits_across_boundaries": {
+   "bad": 0,
+   "dust_fp_end": [
+    37,
+    0
+   ],
+   "epochs": 4,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 2,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      1049999999,
+      0
+     ],
+     "status": "leaver",
+     "usdc": 1.0,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      1049999999,
+      0
+     ],
+     "status": "leaver",
+     "usdc": 1.0,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2e-06,
+   "max_overcontribution": 4.6594982028750917e-26,
+   "max_rel_width": 8.243727589702084e-26,
+   "min_dust_fp": 0,
+   "ops": 14,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S4_loss_then_deposit": {
+   "bad": 0,
+   "dust_fp_end": [
+    37,
+    0
+   ],
+   "epochs": 3,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 0,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 540000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 633750000.0,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 900000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1056250000.0,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 1.9e-23,
+   "max_overcontribution": 1.1111111111111111e-26,
+   "max_rel_width": 2.0833333333333335e-26,
+   "min_dust_fp": 0,
+   "ops": 11,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S5_risk_cap_exhaustion": {
+   "bad": 0,
+   "dust_fp_end": [
+    20,
+    0
+   ],
+   "epochs": 2,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 899500000.5,
+     "base": 0.0,
+     "paid": [
+      100499999,
+      0
+     ],
+     "status": "leaver",
+     "usdc": 0.5,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 899500000.5,
+     "base": 0.0,
+     "paid": [
+      50249999,
+      0
+     ],
+     "status": "clipped",
+     "usdc": 50250000.5,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 0.999999,
+   "max_overcontribution": 1.1111111111111111e-26,
+   "max_rel_width": 1.3333333333333333e-26,
+   "min_dust_fp": 0,
+   "ops": 11,
+   "outcome_mismatch_vs_ideal": [
+    [
+     5,
+     "fund",
+     "refused",
+     "ok"
+    ],
+    [
+     6,
+     "fund",
+     "ok",
+     "refused"
+    ]
+   ],
+   "refused": 2,
+   "status_mismatch_vs_ideal": []
+  },
+  "S6_sybil_10": {
+   "bad": 0,
+   "dust_fp_end": [
+    124,
+    0
+   ],
+   "epochs": 3,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 0,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      1029999999,
+      0
+     ],
+     "status": "leaver",
+     "usdc": 0.4000000119999997,
+     "weth": 0.0
+    },
+    "100": {
+     "E": 0.0,
+     "base": 1.85399999892,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999988,
+     "weth": 0.0
+    },
+    "101": {
+     "E": 0.0,
+     "base": 1.85399999892,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999988,
+     "weth": 0.0
+    },
+    "102": {
+     "E": 0.0,
+     "base": 1.85399999892,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999988,
+     "weth": 0.0
+    },
+    "103": {
+     "E": 0.0,
+     "base": 1.85399999892,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999988,
+     "weth": 0.0
+    },
+    "104": {
+     "E": 0.0,
+     "base": 1.85399999892,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999988,
+     "weth": 0.0
+    },
+    "105": {
+     "E": 0.0,
+     "base": 1.85399999892,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999988,
+     "weth": 0.0
+    },
+    "106": {
+     "E": 0.0,
+     "base": 1.85399999892,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999988,
+     "weth": 0.0
+    },
+    "107": {
+     "E": 0.0,
+     "base": 1.85399999892,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999988,
+     "weth": 0.0
+    },
+    "108": {
+     "E": 0.0,
+     "base": 1.85399999892,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999988,
+     "weth": 0.0
+    },
+    "109": {
+     "E": 0.0,
+     "base": 1.85399999892,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999988,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 1.040000047999999e-22,
+   "max_overcontribution": 5.177993530524398e-18,
+   "max_rel_width": 9.708737869733245e-18,
+   "min_dust_fp": 0,
+   "ops": 21,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S6_sybil_200": {
+   "bad": 0,
+   "dust_fp_end": [
+    2217,
+    0
+   ],
+   "epochs": 3,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 0,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      1029999988,
+      0
+     ],
+     "status": "leaver",
+     "usdc": 4.799998078183e-06,
+     "weth": 0.0
+    },
+    "100": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "101": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "102": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "103": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "104": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "105": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "106": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "107": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "108": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "109": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "110": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "111": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "112": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "113": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "114": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "115": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "116": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "117": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "118": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "119": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "120": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "121": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "122": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "123": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "124": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "125": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "126": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "127": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "128": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "129": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "130": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "131": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "132": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "133": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "134": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "135": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "136": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "137": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "138": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "139": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "140": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "141": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "142": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "143": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "144": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "145": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "146": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "147": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "148": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "149": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "150": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "151": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "152": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "153": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "154": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "155": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "156": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "157": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "158": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "159": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "160": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "161": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "162": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "163": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "164": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "165": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "166": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "167": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "168": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "169": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "170": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "171": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "172": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "173": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "174": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "175": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "176": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "177": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "178": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "179": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "180": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "181": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "182": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "183": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "184": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "185": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "186": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "187": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "188": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "189": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "190": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "191": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "192": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "193": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "194": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "195": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "196": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "197": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "198": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "199": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "200": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "201": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "202": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "203": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "204": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "205": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "206": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "207": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "208": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "209": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "210": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "211": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "212": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "213": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "214": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "215": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "216": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "217": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "218": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "219": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "220": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "221": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "222": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "223": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "224": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "225": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "226": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "227": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "228": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "229": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "230": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "231": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "232": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "233": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "234": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "235": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "236": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "237": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "238": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "239": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "240": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "241": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "242": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "243": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "244": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "245": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "246": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "247": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "248": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "249": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "250": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "251": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "252": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "253": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "254": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "255": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "256": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "257": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "258": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "259": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "260": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "261": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "262": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "263": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "264": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "265": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "266": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "267": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "268": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "269": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "270": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "271": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "272": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "273": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "274": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "275": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "276": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "277": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "278": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "279": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "280": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "281": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "282": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "283": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "284": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "285": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "286": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "287": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "288": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "289": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "290": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "291": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "292": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "293": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "294": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "295": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "296": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "297": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "298": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    },
+    "299": {
+     "E": 0.0,
+     "base": 1.8539999784000087,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 2.0599999760000096,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 1.8177679996928003e-21,
+   "max_overcontribution": 4.964940726668111e-18,
+   "max_rel_width": 8.775620382714846e-18,
+   "min_dust_fp": 0,
+   "ops": 211,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S7_one_unit_precision": {
+   "bad": 0,
+   "dust_fp_end": [
+    17,
+    0
+   ],
+   "epochs": 2,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 0,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 3.8461538461538463,
+     "base": 0.0,
+     "paid": [
+      1,
+      0
+     ],
+     "status": "leaver",
+     "usdc": 0.5384615384615384,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 3.076923076923077,
+     "base": 0.0,
+     "paid": [
+      1,
+      0
+     ],
+     "status": "leaver",
+     "usdc": 0.23076923076923075,
+     "weth": 0.0
+    },
+    "3": {
+     "E": 3.076923076923077,
+     "base": 0.0,
+     "paid": [
+      1,
+      0
+     ],
+     "status": "leaver",
+     "usdc": 0.23076923076923075,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 1.1692307692307693e-23,
+   "max_overcontribution": 4.166666666666667e-18,
+   "max_rel_width": 5e-18,
+   "min_dust_fp": 0,
+   "ops": 13,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S8_rollover_pending_commitments": {
+   "bad": 0,
+   "dust_fp_end": [
+    178,
+    185185188
+   ],
+   "epochs": 5,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 0,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 693000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 770000000.0,
+     "weth": 8.333333333333333e+16
+    },
+    "2": {
+     "E": 0.0,
+     "base": 693000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 770000000.0,
+     "weth": 8.333333333333333e+16
+    },
+    "3": {
+     "E": 0.0,
+     "base": 432000000.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 480000000.0,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 6.9277777782e-23,
+   "max_overcontribution": 4.7304730473047305e-26,
+   "max_rel_width": 9.460946094609461e-26,
+   "min_dust_fp": 0,
+   "ops": 16,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "S9_withdrawal_maturity_during_settlement": {
+   "bad": 0,
+   "dust_fp_end": [
+    29,
+    0
+   ],
+   "epochs": 4,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 665000000.9,
+     "paid": [
+      249999999,
+      0
+     ],
+     "status": "member",
+     "usdc": 850000001.0,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      1099999999,
+      0
+     ],
+     "status": "leaver",
+     "usdc": 1.0,
+     "weth": 0.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 2e-06,
+   "max_overcontribution": 1.257142850677551e-25,
+   "max_rel_width": 1.8285714191673469e-25,
+   "min_dust_fp": 0,
+   "ops": 11,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 0,
+   "status_mismatch_vs_ideal": []
+  },
+  "Z1_small_deposits": {
+   "bad": 0,
+   "dust_fp_end": [
+    15,
+    0
+   ],
+   "epochs": 3,
+   "f2": {
+    "f2_counter_only": 0,
+    "f2_detach": 1,
+    "f2_stay": 0
+   },
+   "final": {
+    "1": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      99000000,
+      0
+     ],
+     "status": "detached",
+     "usdc": 901000001.0,
+     "weth": 0.0
+    },
+    "2": {
+     "E": 0.0,
+     "base": 8.99999999e-10,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "member",
+     "usdc": 1.0,
+     "weth": 0.0
+    },
+    "3": {
+     "E": 0.0,
+     "base": 0.0,
+     "paid": [
+      0,
+      0
+     ],
+     "status": "idle",
+     "usdc": 0.0,
+     "weth": 1.0
+    }
+   },
+   "max_abs_diff_vs_ideal_usd": 1.4e-23,
+   "max_overcontribution": 1.0000000111111112e-08,
+   "max_rel_width": 1.6666666685185186e-08,
+   "min_dust_fp": 0,
+   "ops": 11,
+   "outcome_mismatch_vs_ideal": [],
+   "refused": 1,
+   "status_mismatch_vs_ideal": []
+  }
+ },
+ "spec_sha256": "1b6162f45f2e3f282cfe240ffc8aba3ec9d9989e53e12598b86dce561555fb90"
+}
