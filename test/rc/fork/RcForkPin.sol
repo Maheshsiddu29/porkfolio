@@ -3,9 +3,9 @@ pragma solidity 0.8.26;
 
 import {Test} from "forge-std/Test.sol";
 
-/// @notice The repository's pinned Unichain fork (the same block and parent hash as test/fork/UnichainFork.sol, read
-///         from https://mainnet.unichain.org with `cast block finalized` on 2026-11-17), kept here so that the RC1 suite
-///         builds without the rest of test/fork. The fork checks chain id 130, the block number and the parent hash, so a
+/// @notice The repository's pinned Unichain fork: the same block and parent hash as test/fork/UnichainFork.sol on branch
+///         phase-3-c05-security-validation (read from https://mainnet.unichain.org with `cast block finalized` on
+///         2026-11-17). That file is not on this branch's lineage, so the pin is kept here. The fork checks chain id 130, the block number and the parent hash, so a
 ///         wrong RPC or a reorganised history fails closed. UNICHAIN_FORK_BLOCK overrides the pin (the parent hash is
 ///         then not checked). Skipped when UNICHAIN_RPC_URL is unset. Nothing is ever broadcast.
 abstract contract RcForkPin is Test {
