@@ -33,7 +33,7 @@ contract Deployer {
 ///         swap -> hook -> shards -> settlement of the router's deltas with ERC-20 transfers). Ledger-only rows call the
 ///         test harness and are labelled as research-ledger gas. Rows are printed as
 ///         P3BV1|section|label|x|gas|shardReads|shardWrites and turned into JSON by simulations/p3bv1/bench_report.py.
-///         Run: FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1GasBench --isolate -vv
+///         Run: P3BV1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1GasBench --isolate -vv
 contract P3BV1GasBenchTest is P3BV1Base {
     struct G {
         uint256 gas;
@@ -104,6 +104,7 @@ contract P3BV1GasBenchTest is P3BV1Base {
 
     // ------------------------------------------------------------------ 0. calibration and sizes
     function test_0_calibrationAndSizes() public {
+        _benchOnly();
         _setUpNetwork();
         Noop n = new Noop();
         _row(
@@ -144,6 +145,7 @@ contract P3BV1GasBenchTest is P3BV1Base {
 
     // ------------------------------------------------------------------ 1. hookless comparator
     function test_1_hooklessComparator() public {
+        _benchOnly();
         _setUpNetwork();
         (Currency c0, Currency c1) = uIs0 ? (cU, cW) : (cW, cU);
         PoolKey memory k = PoolKey(c0, c1, 3000, 60, IHooks(address(0)));
@@ -249,6 +251,7 @@ contract P3BV1GasBenchTest is P3BV1Base {
     }
 
     function test_2_singleShard_typical() public {
+        _benchOnly();
         uint256[8] memory ns = [uint256(1), 8, 16, 32, 48, 64, 96, 128];
         for (uint256 i; i < ns.length; ++i) {
             _singleShard(ns[i], 0);
@@ -256,6 +259,7 @@ contract P3BV1GasBenchTest is P3BV1Base {
     }
 
     function test_2_singleShard_worstDeclared() public {
+        _benchOnly();
         uint256[8] memory ns = [uint256(1), 8, 16, 32, 48, 64, 96, 128];
         for (uint256 i; i < ns.length; ++i) {
             _singleShard(ns[i], 1);
@@ -263,6 +267,7 @@ contract P3BV1GasBenchTest is P3BV1Base {
     }
 
     function test_2_singleShard_adversarialPending() public {
+        _benchOnly();
         uint256[5] memory ns = [uint256(1), 8, 16, 32, 64];
         for (uint256 i; i < ns.length; ++i) {
             _singleShard(ns[i], 2);
@@ -271,6 +276,7 @@ contract P3BV1GasBenchTest is P3BV1Base {
 
     /// Research-ledger gas only (no tokens, no PoolManager): RuleXLedgerHarness.fund and recover with n accounts.
     function test_2_ledgerOnly() public {
+        _benchOnly();
         uint256[8] memory ns = [uint256(1), 8, 16, 32, 48, 64, 96, 128];
         for (uint256 z; z < ns.length; ++z) {
             uint256 n = ns[z];
@@ -352,29 +358,34 @@ contract P3BV1GasBenchTest is P3BV1Base {
     }
 
     function test_3_population_p64() public {
+        _benchOnly();
         _population(100, 64, false);
         _population(1000, 64, false);
         _population(10_000, 64, false);
     }
 
     function test_3_population_p16() public {
+        _benchOnly();
         _population(100, 16, false);
         _population(1000, 16, false);
         _population(10_000, 16, false);
     }
 
     function test_3_population_p128() public {
+        _benchOnly();
         _population(1000, 128, false);
         _population(10_000, 128, false);
     }
 
     function test_3_population_emptyShards() public {
+        _benchOnly();
         _population(100, 64, false);
         _population(100, 64, true);
     }
 
     /// 2, 4, 8 and 16 shards of 32 LPs; single-leg sell on shard 0.
     function test_3_shardCount() public {
+        _benchOnly();
         uint256[4] memory cs = [uint256(2), 4, 8, 16];
         for (uint256 z; z < cs.length; ++z) {
             _population(cs[z] * 32, 32, false);
@@ -383,6 +394,7 @@ contract P3BV1GasBenchTest is P3BV1Base {
 
     // ------------------------------------------------------------------ 4. hook count
     function test_4_hookCount() public {
+        _benchOnly();
         uint256[3] memory hs = [uint256(2), 8, 32];
         for (uint256 z; z < hs.length; ++z) {
             _setUpNetwork();
@@ -418,6 +430,7 @@ contract P3BV1GasBenchTest is P3BV1Base {
 
     // ------------------------------------------------------------------ 5. legs per quote
     function test_5_legs() public {
+        _benchOnly();
         uint256[3] memory ps = [uint256(16), 32, 64];
         uint256[3] memory ls = [uint256(1), 2, 4];
         for (uint256 a; a < ps.length; ++a) {
@@ -458,6 +471,7 @@ contract P3BV1GasBenchTest is P3BV1Base {
     /// Adversarial pending tranches at the 128-LP cap (single leg), 4 legs of 128 LPs (typical), and 4 legs of 16 LPs
     /// in the adversarial pending state.
     function test_7_worstCells() public {
+        _benchOnly();
         _singleShard(128, 2);
         for (uint256 v; v < 5; ++v) {
             // v: 0 = 4 legs x 128 LPs, typical; 1..4 = 4 legs x 16, 32, 64, 128 LPs, 32 pending tranches per LP
@@ -498,6 +512,7 @@ contract P3BV1GasBenchTest is P3BV1Base {
 
     // ------------------------------------------------------------------ 6. contention and withdrawal activity
     function test_6_activity() public {
+        _benchOnly();
         for (uint256 v; v < 4; ++v) {
             _setUpNetwork();
             _addHook();

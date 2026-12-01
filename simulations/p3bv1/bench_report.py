@@ -1,8 +1,8 @@
 """Turns the P3B-V1 Foundry logs into the machine-readable benchmark artifact and the scaling curves.
 
 Inputs (written by the commands in docs/engineering/P3BV1_GAS_FEASIBILITY.md section 1):
-  <bench log>    FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1GasBench --isolate -vv
-  <capital log>  FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1CapitalEfficiency --isolate -vv
+  <bench log>    P3BV1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1GasBench --isolate -vv
+  <capital log>  P3BV1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1CapitalEfficiency --isolate -vv
 Outputs:
   docs/engineering/data/P3BV1_BENCHMARK.json
   docs/engineering/data/p3bv1_*.svg (scaling curves)
@@ -179,8 +179,8 @@ def main():
                        "operations on the measured shard (vm.accesses, repeats counted); 'ledger-only' rows are research-"
                        "ledger calls without tokens or PoolManager and are not transaction costs of the protocol",
         "commands": {
-            "bench": "FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1GasBench --isolate -vv",
-            "capital": "FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1CapitalEfficiency --isolate -vv",
+            "bench": "P3BV1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1GasBench --isolate -vv",
+            "capital": "P3BV1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1CapitalEfficiency --isolate -vv",
             "report": "python3 -I -B simulations/p3bv1/bench_report.py <bench log> <capital log> <commit>",
         },
         "tests": tests,

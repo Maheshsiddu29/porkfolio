@@ -18,7 +18,7 @@ import {ShardHook} from "./ShardHook.sol";
 ///           enough.
 ///         Every quote is a complete swap through PoolSwapTest; each is recycled by a complete reverse swap after its
 ///         holding time. Gas is measured per transaction under --isolate.
-///         Run: FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1CapitalEfficiency --isolate -vv
+///         Run: P3BV1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1CapitalEfficiency --isolate -vv
 contract P3BV1CapitalEfficiencyTest is P3BV1Base {
     uint256 internal constant NQ = 240;
     uint256 internal constant LPS = 64;
@@ -239,28 +239,34 @@ contract P3BV1CapitalEfficiencyTest is P3BV1Base {
     }
 
     function test_balanced() public {
+        _benchOnly();
         _pattern(0);
     }
 
     function test_concentrated() public {
+        _benchOnly();
         _pattern(1);
     }
 
     function test_rotating() public {
+        _benchOnly();
         _pattern(2);
     }
 
     function test_heavy_balanced() public {
+        _benchOnly();
         sizeMax = 15_000e6;
         _pattern(0);
     }
 
     function test_heavy_concentrated() public {
+        _benchOnly();
         sizeMax = 15_000e6;
         _pattern(1);
     }
 
     function test_heavy_rotating() public {
+        _benchOnly();
         sizeMax = 15_000e6;
         _pattern(2);
     }

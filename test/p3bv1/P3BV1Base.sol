@@ -36,6 +36,12 @@ abstract contract P3BV1Base is Deployers {
     uint256 internal lpNonce;
     uint256 internal hookSalt;
 
+    /// @dev The gas matrix and the capital study need far more than the default 2^30 test gas limit; they run only with
+    ///      P3BV1_BENCH=true and a raised FOUNDRY_GAS_LIMIT, and are reported as skipped otherwise.
+    function _benchOnly() internal {
+        if (!vm.envOr("P3BV1_BENCH", false)) vm.skip(true);
+    }
+
     function _setUpNetwork() internal {
         deployFreshManagerAndRouters();
         tU = new MockERC20("U", "U", 6);
