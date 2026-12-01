@@ -1,6 +1,6 @@
 {
  "benchmark": {
-  "command": "RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/rc/t.sh --match-contract RcGasBench --isolate -vv",
+  "command": "RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh script/rc/test_rc.sh --match-contract RcGasBench --isolate -vv",
   "method": "gasleft difference around one top-level call under --isolate (cold storage); excludes the 21,000 intrinsic gas and calldata cost of a real transaction",
   "build": "foundry.toml default profile: solc 0.8.26, cancun, via-IR, optimizer_runs 44,444,444; src/rc/RuleXShard.sol at 200 runs (compilation restriction)",
   "rows": [
@@ -62,73 +62,73 @@
     "section": "lend",
     "label": "lend 25% of idle USDC, first lend",
     "x": 3,
-    "callGas": 653760
+    "callGas": 653985
    },
    {
     "section": "recall",
     "label": "pro-rata recall of half the shares",
     "x": 3,
-    "callGas": 329671
+    "callGas": 329887
    },
    {
     "section": "exit",
     "label": "one LP exits its own shares (pending credit)",
     "x": 3,
-    "callGas": 221520
+    "callGas": 221692
    },
    {
     "section": "recall",
     "label": "pro-rata recall of all remaining shares",
     "x": 3,
-    "callGas": 225658
+    "callGas": 225839
    },
    {
     "section": "lend",
     "label": "lend 25% of idle USDC, first lend",
     "x": 16,
-    "callGas": 2114776
+    "callGas": 2114741
    },
    {
     "section": "recall",
     "label": "pro-rata recall of half the shares",
     "x": 16,
-    "callGas": 1068712
+    "callGas": 1069162
    },
    {
     "section": "exit",
     "label": "one LP exits its own shares (pending credit)",
     "x": 16,
-    "callGas": 221530
+    "callGas": 221702
    },
    {
     "section": "recall",
     "label": "pro-rata recall of all remaining shares",
     "x": 16,
-    "callGas": 702592
+    "callGas": 703106
    },
    {
     "section": "lend",
     "label": "lend 25% of idle USDC, first lend",
     "x": 32,
-    "callGas": 3913370
+    "callGas": 3913015
    },
    {
     "section": "recall",
     "label": "pro-rata recall of half the shares",
     "x": 32,
-    "callGas": 2044741
+    "callGas": 2045479
    },
    {
     "section": "exit",
     "label": "one LP exits its own shares (pending credit)",
     "x": 32,
-    "callGas": 221544
+    "callGas": 221716
    },
    {
     "section": "recall",
     "label": "pro-rata recall of all remaining shares",
     "x": 32,
-    "callGas": 1290260
+    "callGas": 1291184
    }
   ]
  },
@@ -154,7 +154,7 @@
  },
  "demoReceipts": {
   "note": "Complete-transaction gasUsed from anvil receipts of the recorded local demo (3 LPs; first quotes)",
-  "gitCommit": "6c5b2a49f1fc704f399544eaf58f97224e6a2e13",
+  "gitCommit": "8fdbc18c4df08b034879521316a78fe968423315",
   "rows": [
    {
     "stage": "00-deploy",
@@ -165,7 +165,7 @@
    {
     "stage": "00-deploy",
     "function": "createShardWithLending(uint256,bool,uint256,address,address,uint256)",
-    "gasUsed": 434568,
+    "gasUsed": 434590,
     "status": 1
    },
    {
@@ -321,7 +321,7 @@
    {
     "stage": "04-lend",
     "function": "lend(uint256,uint256)",
-    "gasUsed": 635779,
+    "gasUsed": 636004,
     "status": 1
    },
    {
@@ -369,7 +369,7 @@
    {
     "stage": "09-recall",
     "function": "recall(uint256,uint256)",
-    "gasUsed": 301753,
+    "gasUsed": 301960,
     "status": 1
    },
    {

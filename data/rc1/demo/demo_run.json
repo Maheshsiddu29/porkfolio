@@ -34,12 +34,12 @@
   "weth": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
  },
  "build": {
-  "gitCommit": "6c5b2a49f1fc704f399544eaf58f97224e6a2e13",
+  "gitCommit": "8fdbc18c4df08b034879521316a78fe968423315",
   "srcOrScriptModified": false,
   "runtimeCodeKeccak": {
    "factory": "0xb0efd13b70773c11aa07f5fb4ebb886a3e48ca288071e8d110db7049e92187fd",
    "router": "0x697d7f44aeb9647885dd46f03355e66d5d37d4eeb35252f6abf9f5e73ee26738",
-   "vault": "0xb88d73f29a882dcabdba14338a9bc5dc16d5076f8c7fbd1096631bcf07498f37",
+   "vault": "0x2eaadb6ab867868218f156a6661a135acb485422352752ef3b3d97ba06179851",
    "hookA": "0x04c6ff98eb9155827be694cdb951ea427d1389a695a5ca027c0a8e962a6f7ad0",
    "hookB": "0x04c6ff98eb9155827be694cdb951ea427d1389a695a5ca027c0a8e962a6f7ad0",
    "shard": "0x2545d3864448c1cfa03d423e5fc83b36c1cbae5cb32d946f1ff0b6a69d22342e",
@@ -70,8 +70,8 @@
    "stage": "deploy",
    "label": "Deploy the RC1 system: factory, router, two hooks and pools, lending shard and sleeve",
    "block": 23,
-   "blockHash": "0x6251cb1256ffdc14db25d34e178e63d78665f1e5cb4192564ef60689ae013cf9",
-   "timestamp": 1796112002,
+   "blockHash": "0xba945a9211b888b48de60a232fe15fecc83a61bcc6001d820a3feb7b3346a7ee",
+   "timestamp": 1796112023,
    "transactions": [
     {
      "hash": "0x706746531dcef2ddbc474eb412d1046983c58bf404f716eda78937a49cbe2862",
@@ -161,7 +161,7 @@
      "block": 6
     },
     {
-     "hash": "0x711568c9cd6d68acd75bd8cf80f5f5056b579433fc697c3377952107ee73ca51",
+     "hash": "0x861c5bd60fb40b09b88cc1cb1ea438e0f7df7ca265990e2199cb15f476e94cd0",
      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
      "to": "0x0165878a594ca255338adfa4d48449f69242eb8f",
      "function": "CREATE LendingSleeve.vault",
@@ -172,18 +172,18 @@
       "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
      ],
      "status": 1,
-     "gasUsed": 2468622,
+     "gasUsed": 2538017,
      "block": 7
     },
     {
-     "hash": "0x3efd7640b4a96c02a3216e3e2231eda76ffd67f520d952e942b04145a5132198",
+     "hash": "0x20c91f47166de7bafefc6e7d2372e8ba52d47702336846483971491e1f3dfff4",
      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
      "to": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
      "function": "CREATE ",
      "contractName": "",
      "arguments": null,
      "status": 1,
-     "gasUsed": 894684,
+     "gasUsed": 894728,
      "block": 8
     },
     {
@@ -198,16 +198,17 @@
      "block": 9
     },
     {
-     "hash": "0xe28bacab7c27b2fa5ae68ee417619ec646c459df90129ae36126b7297e3730d5",
+     "hash": "0x3ee22300359474fb2a621be247b1ef961b4f9442e577740f0a7057b8bad55d81",
      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
      "to": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
      "function": "CREATE MockLendingVault",
      "contractName": "MockLendingVault",
      "arguments": [
-      "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+      "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "6"
      ],
      "status": 1,
-     "gasUsed": 1496788,
+     "gasUsed": 1539328,
      "block": 10
     },
     {
@@ -225,7 +226,7 @@
      "block": 11
     },
     {
-     "hash": "0xffa020637a1731fe76817b3d7063049b6fc7ec2e56f853bcab39ab7ebf4f6ae7",
+     "hash": "0xd677d9230d8f57ce2d04869d17cacf220d769b0f546c79305f587b3243deed36",
      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
      "to": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
      "function": "createShardWithLending(uint256,bool,uint256,address,address,uint256)",
@@ -239,7 +240,7 @@
       "500000"
      ],
      "status": 1,
-     "gasUsed": 434568,
+     "gasUsed": 434590,
      "block": 12
     },
     {
@@ -579,11 +580,11 @@
    "stage": "deposits",
    "label": "LPs A, B and C deposit 50,000 / 30,000 / 20,000 TEST USDC",
    "block": 36,
-   "blockHash": "0x483a557f15aefe6126dd07ccb2ba1d760bcca09d618ec4a648688485c95bcedf",
-   "timestamp": 1796112005,
+   "blockHash": "0x4fffa71e73bbe5282f8f617537a1fb55ec0ebe224119952436f866cf2a644c98",
+   "timestamp": 1796112036,
    "transactions": [
     {
-     "hash": "0x73a12bb971fea2c6cb5e1fbbac72d5582103b118d9b92469f5ae93652f5de4c1",
+     "hash": "0x773568566fba78ec929b5cf4007a8e889ea018606a95e8f9c4eb9888bf069673",
      "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
      "function": "approve(address,uint256)",
@@ -597,7 +598,7 @@
      "block": 24
     },
     {
-     "hash": "0x7909c85f034f96557500b6ae1f8a01a80bbbebd8e47d354d4d5896ca70fd03d2",
+     "hash": "0xf1e632cd8c0201e7ea156e786a2119f5273edd42491b285772b5ed5420694bcb",
      "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
      "to": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
      "function": "deposit(address,address,uint256)",
@@ -612,7 +613,7 @@
      "block": 25
     },
     {
-     "hash": "0x70f8d6208c15162e69c6099a0e9d626e07da6585a1d6a28473ba5f964eabe047",
+     "hash": "0x0d4581530249eb00defd8a3371c5c8bc01d33cb81309d86eb4f0b9cfe8dc71e5",
      "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
      "function": "approve(address,uint256,uint256)",
@@ -627,7 +628,7 @@
      "block": 26
     },
     {
-     "hash": "0x0241ca9faf587a75a9df7700cbdface019572ed5630e4b088cf4fee3b107d883",
+     "hash": "0xa328dd0a2e5c038f7ba6e9ced9284a9bffd58a3c448770531361880fe31ed856",
      "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
      "to": "0xa3b0afe4e35bb78c4b3969b08a5725d86f4f395a",
      "function": "deposit(uint256,uint256)",
@@ -641,7 +642,7 @@
      "block": 27
     },
     {
-     "hash": "0x42111ce4357bc1b4cbe8f0ed84d604b3973bb01e547fbad818f4f40a2ec46c86",
+     "hash": "0xe0de630efff08f1368ce3b529e747e9a1510eee4accf92c794daefc1b9780d5d",
      "from": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
      "function": "approve(address,uint256)",
@@ -655,7 +656,7 @@
      "block": 28
     },
     {
-     "hash": "0x254ad8cad7f3367c6ff72cde7dbf8816ea0449e33351c5c360c681ed05c41673",
+     "hash": "0x73ee96ad66697bb9c270f8b2be4bce097caca87eb47cfb46c9f954b3863c3912",
      "from": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
      "to": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
      "function": "deposit(address,address,uint256)",
@@ -670,7 +671,7 @@
      "block": 29
     },
     {
-     "hash": "0x5c47fc9f6dad583e7583eee2285b48c4e081f8a594a3d2ee10deb58bb4215ea1",
+     "hash": "0xf6e477810e79c08a51d975acbceb554dd73f4bde8b0fefd8512ce052d4b8dd72",
      "from": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
      "function": "approve(address,uint256,uint256)",
@@ -685,7 +686,7 @@
      "block": 30
     },
     {
-     "hash": "0x24557983f3f4d1f7c0b30bd82823dace4ef9f01986ed77fe4aaa2e8acd0258aa",
+     "hash": "0x3132b82173785e58124cd80a3dab38d5d339d211fdd54544906d844ba00237a8",
      "from": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
      "to": "0xa3b0afe4e35bb78c4b3969b08a5725d86f4f395a",
      "function": "deposit(uint256,uint256)",
@@ -699,7 +700,7 @@
      "block": 31
     },
     {
-     "hash": "0xcbf23a9c3e771dadad129b6a72017c7d3bcb6273a184d05911f90479b83802e5",
+     "hash": "0x5c45fd3fd0f78ea8fe0e5af251d8e74a96b53b567b03591137001efc0755134a",
      "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
      "function": "approve(address,uint256)",
@@ -713,7 +714,7 @@
      "block": 32
     },
     {
-     "hash": "0xbdca3c15d02a6500a1c67d6ff65dbc6ea246fc7b26005d686d9885bbc9319ba0",
+     "hash": "0xcccec1835d5ded344c30265b8ace2389b238303fdc150d8d9b13282e9d12abc0",
      "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
      "to": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
      "function": "deposit(address,address,uint256)",
@@ -728,7 +729,7 @@
      "block": 33
     },
     {
-     "hash": "0xb4902949489ad0aba8df911dd5c6a08906b8eae7586d32c46031731ff1b52a82",
+     "hash": "0x7cb498e01ee913aab1a6446d7ba3e6cac15398990c121fa48d2f525cef5328e1",
      "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
      "to": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
      "function": "approve(address,uint256,uint256)",
@@ -743,7 +744,7 @@
      "block": 34
     },
     {
-     "hash": "0xf433efb712005997a8114e75ffbac1f581daebf8d64f9a92c457853cdc74df6b",
+     "hash": "0xb4bb299b27aa5dda3867b97a70d674ece86806d1a8f00feb367919973bcafbfd",
      "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
      "to": "0xa3b0afe4e35bb78c4b3969b08a5725d86f4f395a",
      "function": "deposit(uint256,uint256)",
@@ -757,7 +758,7 @@
      "block": 35
     },
     {
-     "hash": "0x45b90e0e79a4fa78076ecf666a052c191b3655dad53109a5a00012bf0fd63c06",
+     "hash": "0x7af439a0bbf60ee09e37f187c8f4125fc979ad8684020ad73cf5f3151dba10f8",
      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
      "to": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
      "function": "join(address)",
@@ -938,10 +939,10 @@
   {
    "id": "02-clock",
    "stage": "clock",
-   "label": "Clock advanced 13 s (anvil evm_increaseTime: local simulation)",
+   "label": "Clock advanced 13 s (anvil evm_setNextBlockTimestamp: local simulation)",
    "block": 37,
-   "blockHash": "0x1462e95f6de4549653e61cbffd6a65b23f3be3cff78efc344d97442c7e9663f4",
-   "timestamp": 1796112019,
+   "blockHash": "0xe716c6e8941ea00033537e2b5982f18f9e1e51c2bfeabcde5e83e46228707cf0",
+   "timestamp": 1796112049,
    "transactions": [],
    "state": {
     "shard": {
@@ -1113,11 +1114,11 @@
    "stage": "trades",
    "label": "Hook A sells 12,000 and hook B sells 9,000 TEST USDC from the shared shard",
    "block": 40,
-   "blockHash": "0x549a5ad611c32b5e5e9a8f28818e410c31621357394a86eb222dc437ad20ef00",
-   "timestamp": 1796112022,
+   "blockHash": "0xbe30f9c5225b39e5ff07ec96f3a3053c7c5a3be6c93cea22cee97158845d23f4",
+   "timestamp": 1796112052,
    "transactions": [
     {
-     "hash": "0x2801b2bed7d8040fbf2b2684389a57a0fa135ce5c027007a30d701f726b54898",
+     "hash": "0x2480924a901537ae6ba10a05bd7f51560ce1d992b0ea04667f2e0cd184b01522",
      "from": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
      "to": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
      "function": "approve(address,uint256)",
@@ -1131,7 +1132,7 @@
      "block": 38
     },
     {
-     "hash": "0x72b6368af89752f113d343975ce87aa800ea759deba16f808470055deafc9c2f",
+     "hash": "0xd7eb782d0005a6cb4a5ab8e53eb6d8a81077e8bc2afe9598a76b0aeacd8fdbbc",
      "from": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
      "to": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
      "function": "swap((address,address,uint24,int24,address),(bool,int256,uint160),(bool,bool),bytes)",
@@ -1147,7 +1148,7 @@
      "block": 39
     },
     {
-     "hash": "0x4d38d3da1d722b86f728488b5f7a543cb02e8924a08b6b752eae1240b6288815",
+     "hash": "0x7c2e300d909742e2b89f0631f6a37800edd83484158f0ecfb9dd364da9bffc68",
      "from": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
      "to": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
      "function": "swap((address,address,uint24,int24,address),(bool,int256,uint160),(bool,bool),bytes)",
@@ -1325,7 +1326,7 @@
       "poolUsdc": 0,
       "poolWeth": 4000000000000000000,
       "funders": 3,
-      "deadline": 1796112622,
+      "deadline": 1796112651,
       "partsUsdc": {
        "A": 6000000000,
        "B": 3600000000,
@@ -1340,7 +1341,7 @@
       "poolUsdc": 0,
       "poolWeth": 3000000000000000000,
       "funders": 3,
-      "deadline": 1796112622,
+      "deadline": 1796112652,
       "partsUsdc": {
        "A": 4500000000,
        "B": 2700000000,
@@ -1364,11 +1365,11 @@
    "stage": "lend",
    "label": "Controller lends 39,500 TEST USDC of idle capital to the ERC-4626 sleeve",
    "block": 42,
-   "blockHash": "0x2aeaa92ec6ebef753278cf856a6e582498eef4ee0dbe16fb63c70402e4c356a1",
-   "timestamp": 1796112025,
+   "blockHash": "0xa5b79ac4952cdbf07eae8466cc3947d2263891bf23f958b682f4480f6eedb6ad",
+   "timestamp": 1796112054,
    "transactions": [
     {
-     "hash": "0x3b1e6d06f2a9cc46950d48b445ff8544c4afb4b441baf921f8167991e43acce7",
+     "hash": "0xc6165ca7d1b692596302ca8699be16d0a47e3af8267a7ecba8beb20ee5306450",
      "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
      "to": "0x88e0111ab32d99d402e95e4035982982cd424ace",
      "function": "lend(uint256,uint256)",
@@ -1378,11 +1379,11 @@
       "39500000000000000"
      ],
      "status": 1,
-     "gasUsed": 635779,
+     "gasUsed": 636004,
      "block": 41
     },
     {
-     "hash": "0x4ba2885f8456bb4bfec54414cea84d1852af8d3d697e6682c52b07a43b1a5051",
+     "hash": "0x771c5dbee4d138bfe7ebb1d4b3d35cbc1d06283b3d2c4245910a08c53bfb94fd",
      "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
      "to": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
      "function": "sync(address)",
@@ -1557,7 +1558,7 @@
       "poolUsdc": 0,
       "poolWeth": 4000000000000000000,
       "funders": 3,
-      "deadline": 1796112622,
+      "deadline": 1796112651,
       "partsUsdc": {
        "A": 6000000000,
        "B": 3600000000,
@@ -1572,7 +1573,7 @@
       "poolUsdc": 0,
       "poolWeth": 3000000000000000000,
       "funders": 3,
-      "deadline": 1796112622,
+      "deadline": 1796112652,
       "partsUsdc": {
        "A": 4500000000,
        "B": 2700000000,
@@ -1594,10 +1595,10 @@
   {
    "id": "05-clock",
    "stage": "clock",
-   "label": "Clock advanced 86400 s (anvil evm_increaseTime: local simulation)",
+   "label": "Clock advanced 86400 s (anvil evm_setNextBlockTimestamp: local simulation)",
    "block": 43,
-   "blockHash": "0x8c369d30feff8ee3fc7c78dc9c098087957f33b4daa163efae3d2449db950efa",
-   "timestamp": 1796198427,
+   "blockHash": "0x0e0305863f675ca913ada9af3a1f57788b9bf7fb4b390f015cfb7c044da491b2",
+   "timestamp": 1796198454,
    "transactions": [],
    "state": {
     "shard": {
@@ -1761,7 +1762,7 @@
       "poolUsdc": 0,
       "poolWeth": 4000000000000000000,
       "funders": 3,
-      "deadline": 1796112622,
+      "deadline": 1796112651,
       "partsUsdc": {
        "A": 6000000000,
        "B": 3600000000,
@@ -1776,7 +1777,7 @@
       "poolUsdc": 0,
       "poolWeth": 3000000000000000000,
       "funders": 3,
-      "deadline": 1796112622,
+      "deadline": 1796112652,
       "partsUsdc": {
        "A": 4500000000,
        "B": 2700000000,
@@ -1800,11 +1801,11 @@
    "stage": "accrue",
    "label": "SIMULATED vault income: 395 TEST USDC minted into the mock vault",
    "block": 44,
-   "blockHash": "0xc98f7b264457ddb6599d9ec81624837d15711b2963386679e20b0a3c946e9617",
-   "timestamp": 1796198429,
+   "blockHash": "0x6630cc0e9a50fef61adbc7da4da06744e221e6aeae69d1bafa71b0c2974da2bd",
+   "timestamp": 1796198455,
    "transactions": [
     {
-     "hash": "0xe2e7355b3714fcb787c2533314e25d00ff8236e5eec4b8434f3bf69b33a98871",
+     "hash": "0x96fe9e077dc74eb20385c8a79eafcba3926f7ba0c14f20c699cffec7514c61bf",
      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
      "to": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
      "function": "accrue(uint256)",
@@ -1979,7 +1980,7 @@
       "poolUsdc": 0,
       "poolWeth": 4000000000000000000,
       "funders": 3,
-      "deadline": 1796112622,
+      "deadline": 1796112651,
       "partsUsdc": {
        "A": 6000000000,
        "B": 3600000000,
@@ -1994,7 +1995,7 @@
       "poolUsdc": 0,
       "poolWeth": 3000000000000000000,
       "funders": 3,
-      "deadline": 1796112622,
+      "deadline": 1796112652,
       "partsUsdc": {
        "A": 4500000000,
        "B": 2700000000,
@@ -2018,11 +2019,11 @@
    "stage": "reprice",
    "label": "Scripted price input: hook price 3,000 -> 3,100 TEST USDC per TEST WETH",
    "block": 46,
-   "blockHash": "0x7c3789110b5f1093bd390cf8bb6a8aecb1f3d2782b1e124887500d59592fb270",
-   "timestamp": 1796198433,
+   "blockHash": "0xaa3e5ec873683bbfa3d760a9db6d1c2b6404d260048d40da0cd67eeb175c88eb",
+   "timestamp": 1796198457,
    "transactions": [
     {
-     "hash": "0x22b04f515c4543133cd186aa1ad1d31874c7cb7b17b52c56af821af837080762",
+     "hash": "0x7eefa0d1b7d8cbe6e925a33439cd3f53b541764c40c0aa974087ce1a26aca210",
      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
      "to": "0xa02a2aac97ef753573a33398f26d870768210888",
      "function": "setPrice(uint256,uint256)",
@@ -2036,7 +2037,7 @@
      "block": 45
     },
     {
-     "hash": "0x54805926f9a5457390a03cef4318f6d7e502c8bbc37071a2ce9ab716c76ecb6b",
+     "hash": "0x948985d73320d008b09e84cacf9686ec28d932955c1e87153f3a05d61fee7d15",
      "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
      "to": "0x580b78792b34e32de67f761118b4b47b9332c888",
      "function": "setPrice(uint256,uint256)",
@@ -2212,7 +2213,7 @@
       "poolUsdc": 0,
       "poolWeth": 4000000000000000000,
       "funders": 3,
-      "deadline": 1796112622,
+      "deadline": 1796112651,
       "partsUsdc": {
        "A": 6000000000,
        "B": 3600000000,
@@ -2227,7 +2228,7 @@
       "poolUsdc": 0,
       "poolWeth": 3000000000000000000,
       "funders": 3,
-      "deadline": 1796112622,
+      "deadline": 1796112652,
       "partsUsdc": {
        "A": 4500000000,
        "B": 2700000000,
@@ -2251,11 +2252,11 @@
    "stage": "settle",
    "label": "Buy-backs through both hooks settle both quotes to their funders",
    "block": 49,
-   "blockHash": "0x1104353045acfeb8be6d666959a3e32fb6ee65a1b0b6039a1bbf4af774cf2e70",
-   "timestamp": 1796198435,
+   "blockHash": "0x10e7b64cb709d2f112e9b638f2291ee00b279c1f3ab390bad7d9524916d0bec3",
+   "timestamp": 1796198460,
    "transactions": [
     {
-     "hash": "0x1d81971b0bf7f1fedffafdfb73837f9d12cea7902d157b559065fc394dea3d80",
+     "hash": "0x5cab5f320db3c7519d626d74697ba5cfbf7cf4e118243127d15989e7b086220d",
      "from": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
      "function": "approve(address,uint256)",
@@ -2269,7 +2270,7 @@
      "block": 47
     },
     {
-     "hash": "0x7188adb2b0e6642d21a06d1117fa19187607a54f0b17d5c97071e6e7119fd083",
+     "hash": "0x0c4ce8ef3d9042be48b1f68ae78e23641a6660e5da3fa5b191f31aed6c3295c9",
      "from": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
      "to": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
      "function": "swap((address,address,uint24,int24,address),(bool,int256,uint160),(bool,bool),bytes)",
@@ -2285,7 +2286,7 @@
      "block": 48
     },
     {
-     "hash": "0xb803a561bec2a3e84cc2b859e6ccf0e9affe14bbfcd14dda4ddbce45fa029175",
+     "hash": "0x4649f78f29dfe9efc84356a598cbaaa759af8dc2bebcb356483670aea223e660",
      "from": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
      "to": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
      "function": "swap((address,address,uint24,int24,address),(bool,int256,uint160),(bool,bool),bytes)",
@@ -2502,11 +2503,11 @@
    "stage": "recall",
    "label": "Controller recalls all lent USDC to the shard",
    "block": 51,
-   "blockHash": "0x1187407a07d12c54e05aca092cf4bf832468f74076bad8b4adae428c4f8ab1e9",
-   "timestamp": 1796198437,
+   "blockHash": "0xc5157ec812c1b799d4760e33981b4f5f809a60f94519a89bbf34e2b53a0a0d24",
+   "timestamp": 1796198462,
    "transactions": [
     {
-     "hash": "0x650c3cf6bbb5b74d83dc1ca9367d34510b727ec26b59a3473fd9facd603605bd",
+     "hash": "0xd81cb45345fa46d48989eb943aea0a42f7090e9109aa8687f53863576a25d2cc",
      "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
      "to": "0x88e0111ab32d99d402e95e4035982982cd424ace",
      "function": "recall(uint256,uint256)",
@@ -2516,11 +2517,11 @@
       "0"
      ],
      "status": 1,
-     "gasUsed": 301753,
+     "gasUsed": 301960,
      "block": 50
     },
     {
-     "hash": "0xd922bbc51432a26c6398f8dcbc1c2d2844d3d334e8dbfda0b56ee3af54dcbefd",
+     "hash": "0xa3af1e0311f8bdf79068b937496ab564d97756fad26dda52362d57ca539aaa6e",
      "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
      "to": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
      "function": "sync(address)",
@@ -2734,11 +2735,11 @@
    "stage": "exitC",
    "label": "LP C exits its whole position",
    "block": 53,
-   "blockHash": "0xf0ff295f091f206c90ce742d0ad4693bc031d136895db7ca446b2a53a068e93c",
-   "timestamp": 1796198440,
+   "blockHash": "0x155a1ec83d431e08fcaf34480b9898dcb66d1d0f54632cf742b7ba19c4d3ebe4",
+   "timestamp": 1796198464,
    "transactions": [
     {
-     "hash": "0x1ba66a948181ef05e55b9a463d8c6ab8d1b89bc43253e9b4af3442f601aa3234",
+     "hash": "0x50aae76675df97a384d5cc22bdc24ee0f49945e1a6cd7e3892e5f681439e973b",
      "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
      "to": "0xa3b0afe4e35bb78c4b3969b08a5725d86f4f395a",
      "function": "redeem(uint256)",
@@ -2751,7 +2752,7 @@
      "block": 52
     },
     {
-     "hash": "0x11cac781aff9ef3418f7e32ab5aef1f3634958bc0d9b247e36a58b21589cec84",
+     "hash": "0x404fc498594c187252c582c0a4588dddc25cc07389f440291c5c266060edf7f6",
      "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
      "to": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
      "function": "sync(address)",
@@ -2965,8 +2966,8 @@
    "stage": "finalize",
    "label": "Final reconciliation",
    "block": 53,
-   "blockHash": "0xf0ff295f091f206c90ce742d0ad4693bc031d136895db7ca446b2a53a068e93c",
-   "timestamp": 1796198440,
+   "blockHash": "0x155a1ec83d431e08fcaf34480b9898dcb66d1d0f54632cf742b7ba19c4d3ebe4",
+   "timestamp": 1796198464,
    "transactions": [],
    "state": {
     "shard": {
