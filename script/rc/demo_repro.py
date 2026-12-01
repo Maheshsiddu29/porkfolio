@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def digests(run):
     h = lambda o: hashlib.sha256(json.dumps(o, sort_keys=True).encode()).hexdigest()
-    return (h([s["state"] for s in run["stages"]]),
+    return (h([(s["id"], s["timestamp"], s["state"]) for s in run["stages"]]),
             h([(t["function"], t["status"], t["gasUsed"], t["hash"]) for s in run["stages"] for t in s["transactions"]]))
 
 

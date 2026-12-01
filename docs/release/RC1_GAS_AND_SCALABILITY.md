@@ -39,9 +39,9 @@ exactly through `reserveUpTo`). Hooks and the sleeve call the shard through inte
 | W1 at P = 32 | 1,440,344 (over the 1,000,000 single-quote budget B1, as in P3B-V1.1) |
 | Routed sell over 4 legs × 16 LPs (576,000 USDC) | 2,798,146 |
 | Independence: routed sell before and after adding 160 LPs in 10 lending shards (sleeves holding shares) and a hook | 695,584 and 695,584 (identical) |
-| Lend 25% of idle USDC, 3 / 16 / 32 LPs | 653,760 / 2,114,776 / 3,913,370 |
-| Pro-rata recall of half the shares, 3 / 16 / 32 holders | 329,671 / 1,068,712 / 2,044,741 |
-| One LP's own exit (pending credit), any shard size | 221,520 to 221,544 |
+| Lend 25% of idle USDC, 3 / 16 / 32 LPs | 653,985 / 2,114,741 / 3,913,015 |
+| Pro-rata recall of half the shares, 3 / 16 / 32 holders | 329,887 / 1,069,162 / 2,045,479 |
+| One LP's own exit (pending credit), any shard size | 221,692 to 221,716 |
 
 **Demo receipts (complete transactions, 3 LPs).**
 
@@ -49,10 +49,10 @@ exactly through `reserveUpTo`). Hooks and the sleeve call the shard through inte
 | --- | --- |
 | First routed swap | 597,073 |
 | Second hook's swap | 470,206 |
-| Lend | 635,779 (22 more than the first recording: the coarse-share check of spec amendment A-2) |
+| Lend | 636,004 |
 | Buy-back settling hook A's quote | 352,021 |
 | Buy-back settling hook B's quote | 310,921 |
-| Recall | 301,753 |
+| Recall | 301,960 |
 | LP C exit (`redeem`) | 97,129 |
 
 These are from the recorded run at the commit in `demoReceipts.gitCommit`.

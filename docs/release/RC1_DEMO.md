@@ -43,8 +43,11 @@ In fork mode the driver checks chain id 130 and the pinned parent hash, and refu
 | 9 | LP C exit | LP C redeems in full: 20,219 TEST USDC as PoolManager claims. Router weight re-synced |
 | — | Final | A 50,547.499999 and B 30,328.5 in the shard. Every reconciliation identity holds at every stage |
 
-**Reproducibility.** Two independent local runs produced identical state at every stage and identical hashes for all
-51 transactions. The fork-mode run (`data/rc1/demo/demo_run_fork.json`) gives the same per-LP outcomes.
+**Reproducibility.** Block timestamps are deterministic: anvil runs with a 1-second block interval, and clock advances
+set the next block's timestamp explicitly. Two independent local runs produced identical timestamps and state at every
+stage, and identical hashes for all 51 transactions. The release gate `demo_repro` compares a fresh run with the
+committed recording. An earlier check that ignored timestamps passed by luck of similar run speed; this was corrected
+in `8fdbc18`. The fork-mode run (`data/rc1/demo/demo_run_fork.json`) gives the same per-LP outcomes.
 
 **What the demo does not show.**
 - Any real-asset or public-chain execution.
