@@ -117,7 +117,7 @@ not credited to any LP. They are reported (`unattributedShares`, `unattributedAs
 | Partial liquidity | Only `min(requested, maxRedeem)` shares are redeemed; the rest stay owned as before |
 | Vault takes a different asset amount than `x`, or burns a different share amount than requested | Revert (`VaultMismatch`) |
 | Vault reenters the sleeve | Revert (transient reentrancy lock) |
-| Vault asset is not the shard's USDC, or its decimals differ from the asset's | Cannot be approved (factory check) or used (sleeve check) |
+| Vault `asset()` is not the shard's USDC token (including a look-alike token with other decimals) | Cannot be approved (factory check) or used (sleeve check, every lend). Share decimals are not checked: no computation uses them (amounts are measured balances and vault conversions) |
 | Freeze (admin) or disable (controller) | No new lend. Recall becomes callable by anyone. LP exits remain open |
 | A holder vacates or is displaced | Not possible while `shares_i > 0`: the shard refuses |
 
@@ -136,4 +136,7 @@ not credited to any LP. They are reported (`unattributedShares`, `unattributedAs
 
 ## 9. Changes after freezing
 
-None yet.
+- **A-1 (2026-12-01, before any code).** Section 7 required the vault's decimals to equal the asset's. Real ERC-4626
+  vaults often have share decimals larger than the asset's (for example 18-decimal shares over 6-decimal USDC, or the
+  OpenZeppelin decimals offset), and no computation in these rules uses share decimals. The rule now checks the
+  identity of `asset()` instead, which also rejects a look-alike asset with different decimals.
