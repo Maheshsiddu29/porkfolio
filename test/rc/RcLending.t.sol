@@ -361,6 +361,57 @@ contract RcLendingTest is RcBase {
         _reconcile();
     }
 
+    /// @dev Spec A-3: real vaults such as Euler's eUSDC have 6-decimal shares worth a little more than one raw unit, so
+    ///      a lender's part can round to zero shares when it is a few raw units. Sweeping share prices from 1.0 to 9.9
+    ///      raw per share with a lender holding only a few raw units of idle USDC: lends succeed, a zero-share lender is
+    ///      never a holder and carries exactly its x_i (< 10 raw) as a realized loss, and principal plus such dust equals
+    ///      the amount lent. The zero-share path must occur at least once across the sweep.
+    function test_sixDecimalShares_dustLenderAccounted() public {
+        uint256 dustCases;
+        for (uint256 k; k < 20; ++k) {
+            _setUpNetwork();
+            vault = new MockLendingVault(IERC20(address(tU)), 0); // 6-decimal shares, as eUSDC-1
+            factory.approveVault(IERC4626(address(vault)), EXPOSURE_CAP);
+            (RuleXShard s6, LendingSleeve l6) = _lendingShard(16, 500_000);
+            address[4] memory who =
+                [_addLp(s6, 50_000e6, 0), _addLp(s6, 30_000e6, 0), _addLp(s6, 20_000e6 + k * 7, 0), _newLp()];
+            _deposit(s6, who[3], 1000e6, 0);
+            // seed the vault with another depositor and income so that one share costs 1.0 + k * 0.45 raw
+            address seed = address(0x5EED);
+            MockERC20(address(tU)).mint(seed, 1000e6);
+            vm.startPrank(seed);
+            IERC20(address(tU)).approve(address(vault), 1000e6);
+            vault.deposit(1000e6, seed);
+            vm.stopPrank();
+            vault.accrue(k * 450e6);
+            vm.warp(vm.getBlockTimestamp() + 1 days);
+            vm.startPrank(who[3]);
+            s6.redeem(999_997); // leaves 3,000 raw
+            s6.redeem(999_000); // leaves 3 raw
+            vm.stopPrank();
+            uint256 x = 40_000e6 + k * 13;
+            vm.prank(controller);
+            l6.lend(x, 1);
+            _assertSleeve(l6, 0);
+            uint256 sumP;
+            int256 dust;
+            for (uint256 i; i < 4; ++i) {
+                sumP += l6.principalOf(who[i]);
+                if (l6.sharesOf(who[i]) == 0) {
+                    assertEq(l6.principalOf(who[i]), 0, "no principal without shares");
+                    int256 r = l6.realizedOf(who[i]);
+                    assertLe(r, 0);
+                    assertGt(r, -10, "dust below MAX_SHARE_VALUE");
+                    if (r < 0) ++dustCases;
+                    dust += r;
+                }
+            }
+            assertEq(int256(sumP) - dust, int256(x), "principal + dust == lent");
+            assertEq(factory.exposure(address(vault)), l6.totalPrincipal());
+        }
+        assertGt(dustCases, 0, "the zero-share path was exercised");
+    }
+
     /// @dev Conservative valuation: min(previewRedeem, convertToAssets); after a loss the reported value falls.
     function test_valuation_conservativeAfterLoss() public {
         uint256 sh = _lend(l, 40_000e6);
@@ -427,7 +478,7 @@ contract RcLendingTest is RcBase {
     /// @dev Vault asset identity, not decimals: a look-alike 18-decimal "USDC" vault cannot be approved.
     function test_wrongAssetVault_refused() public {
         MockERC20 fake = new MockERC20("USD Coin", "USDC", 18);
-        MockLendingVault bad = new MockLendingVault(IERC20(address(fake)));
+        MockLendingVault bad = new MockLendingVault(IERC20(address(fake)), 6);
         vm.expectRevert(ShardFactory.BadVault.selector);
         factory.approveVault(IERC4626(address(bad)), 1e12);
         vm.expectRevert(ShardFactory.BadVault.selector);

@@ -119,7 +119,7 @@ contract DemoRC1 is Script {
         factory = new ShardFactory(manager, address(tU), address(shardImpl), address(sleeveImpl));
         require(address(factory) == predicted, "factory address");
         router = new CapitalRouter(IRouterFactory(address(factory)), 12, 1000e6);
-        vault = new MockLendingVault(IERC20(address(tU)));
+        vault = new MockLendingVault(IERC20(address(tU)), 6);
         factory.approveVault(IERC4626(address(vault)), 1_000_000e6);
         (shardAddr, sleeveAddr) =
             factory.createShardWithLending(16, true, 0, IERC4626(address(vault)), _addr(4), 500_000);

@@ -9,8 +9,8 @@ interface IMintable {
     function mint(address to, uint256 amount) external;
 }
 
-/// @notice Test ERC-4626 vault (OpenZeppelin 5 implementation, decimals offset 6, so shares have 12 decimals over a
-///         6-decimal asset) with switches for every behaviour the lending matrix needs. Yield and loss are simulated by
+/// @notice Test ERC-4626 vault (OpenZeppelin 5 implementation; decimals offset chosen at construction: 6 gives 12-decimal
+///         shares over a 6-decimal asset, 0 gives 6-decimal shares like Euler's eUSDC vaults) with switches for every behaviour the lending matrix needs. Yield and loss are simulated by
 ///         minting asset tokens into the vault or moving them out: a deterministic stand-in for interest, not a market.
 contract MockLendingVault is ERC4626 {
     enum Mode {
@@ -33,10 +33,14 @@ contract MockLendingVault is ERC4626 {
     error DepositsPaused();
     error Suspended();
 
-    constructor(IERC20 asset_) ERC4626(asset_) ERC20("Mock Lending USDC", "mlUSDC") {}
+    uint8 internal immutable OFFSET;
 
-    function _decimalsOffset() internal pure override returns (uint8) {
-        return 6;
+    constructor(IERC20 asset_, uint8 offset_) ERC4626(asset_) ERC20("Mock Lending USDC", "mlUSDC") {
+        OFFSET = offset_;
+    }
+
+    function _decimalsOffset() internal view override returns (uint8) {
+        return OFFSET;
     }
 
     function setMode(Mode m) external {

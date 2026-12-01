@@ -147,4 +147,13 @@ not credited to any LP. They are reported (`unattributedShares`, `unattributedAs
   shares (`invariant_sleeveLedger`, "L2 zero-share holder"). New rule: a lend reverts `CoarseShares` unless the vault
   mints at least one share per raw unit lent. Then every lender receives at least x_i shares, and the split moves at
   most one share (at most 1 raw unit of value at the deposit price) between lenders.
+- **A-3 (2026-12-01; integration contradiction found before the real-vault test).** A-2 would refuse every lend into the
+  verified real vault, Euler EVK eUSDC-1 on Unichain: its shares have 6 decimals and one share was worth 1.108 raw USDC
+  at the pinned block. A-2 is replaced by two rules:
+  1. A lend reverts `CoarseShares` if one share costs more than `MAX_SHARE_VALUE` = 10 raw units at the deposit price,
+     so the split's rounding moves at most 10 raw units between lenders.
+  2. A lender whose part rounds to zero shares is not made a holder. That can only happen when x_i < 10 raw units,
+     because floor(shares · x_i / x) ≥ 1 once x_i ≥ x / shares. Its x_i stays in the vault as part of the other
+     lenders' shares and is recorded as its realized loss, so no principal is left without shares.
+  Sleeve principal and exposure exclude that dust; Σ principal + dust = x.
 

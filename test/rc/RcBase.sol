@@ -74,7 +74,7 @@ abstract contract RcBase is Deployers {
         claimsRouter.deposit(cW, address(this), _seedClaims(false));
         _deployFactory();
         router = new CapitalRouter(IRouterFactory(address(factory)), DEPTH, MIN_WEIGHT);
-        vault = new MockLendingVault(IERC20(address(tU)));
+        vault = new MockLendingVault(IERC20(address(tU)), 6);
         factory.approveVault(IERC4626(address(vault)), EXPOSURE_CAP);
         delete hookList;
         delete keys;

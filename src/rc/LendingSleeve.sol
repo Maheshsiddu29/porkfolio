@@ -100,8 +100,14 @@ contract LendingSleeve is IUnlockCallback {
     error Slippage();
     error VaultMismatch();
     error Reentrant();
-    /// @notice The vault minted fewer shares than raw units lent; the share split could not keep every lender's part.
+    /// @notice One vault share is worth more than `MAX_SHARE_VALUE` raw units at this deposit's price; the share split's
+    ///         rounding would no longer be negligible.
     error CoarseShares();
+
+    /// @notice Most raw USDC one vault share may be worth at a lend's deposit price (bounds the split's rounding).
+    uint256 public constant MAX_SHARE_VALUE = 10;
+
+    event DustLender(address indexed lp, uint256 x);
 
     /// @dev Transient reentrancy lock (EIP-1153 slot keccak256("porkfolio.sleeve.lock") - 1).
     bytes32 internal constant LOCK_SLOT = 0x5334a31ac63800a744ed632bca64b0b595bce86f855f26fde43496ad9d064ece;
@@ -170,7 +176,7 @@ contract LendingSleeve is IUnlockCallback {
     /// @dev Controller only; reverts `LendingClosed` if disabled or frozen, `VaultNotApproved` if the vault lost its
     ///      approval or its asset is not USDC, `OverLimit` above `maxLendPpm`, the vault-wide cap or `maxDeposit`,
     ///      `Slippage` below `minShares`, `VaultMismatch` if the vault took other than x assets or minted no shares,
-    ///      `CoarseShares` if it minted fewer shares than x (see the split note in the body).
+    ///      `CoarseShares` if one share costs more than `MAX_SHARE_VALUE` raw units (see the split note in the body).
     ///      The shard splits x over its LPs; the shares received are split over the same LPs in proportion.
     /// @param x Raw USDC to lend.
     /// @param minShares Fewest vault shares accepted (guards against share-price manipulation before the deposit).
@@ -201,20 +207,33 @@ contract LendingSleeve is IUnlockCallback {
         shares = v.balanceOf(address(this)) - s0;
         if (a0 - a1 != x || shares == 0) revert VaultMismatch();
         if (shares < minShares) revert Slippage();
-        // At least one share per raw unit lent: then every lender's part floor(shares * x_i / x) >= x_i >= 1, and the
-        // largest-remainder split moves at most one share, worth at most one raw unit at this deposit's price, between
-        // lenders. A coarser price (for example an emptied vault that still holds income or a donation) could give a
-        // small lender zero shares for its USDC, so it is refused.
-        if (shares < x) revert CoarseShares();
+        // Split rounding. One share costs x / shares raw units at this deposit; the largest-remainder split moves at
+        // most one share between lenders, so at most MAX_SHARE_VALUE raw units. A coarser price (for example an emptied
+        // vault that still holds income or a donation) is refused. Real vaults with 6-decimal shares price one share
+        // a little above one raw unit (interest accrued), so the bound is 10 rather than 1.
+        if (shares * MAX_SHARE_VALUE < x) revert CoarseShares();
 
+        // A lender whose part rounds to zero shares (possible only when x_i < MAX_SHARE_VALUE, since
+        // floor(shares * x_i / x) >= 1 once x_i >= x / shares) does not become a holder: its x_i stays in the vault as
+        // part of the other lenders' shares, and is recorded as its realized loss, so no principal is left without
+        // shares and the split is exact.
         uint256[] memory s = _split(shares, xs);
+        uint256 dust;
         for (uint256 i; i < lps.length; ++i) {
-            _addHolder(lps[i]);
-            sharesOf[lps[i]] += s[i];
-            principalOf[lps[i]] += xs[i];
+            address lp = lps[i];
+            if (s[i] == 0) {
+                dust += xs[i];
+                realizedOf[lp] -= int256(xs[i]);
+                emit DustLender(lp, xs[i]);
+                continue;
+            }
+            _addHolder(lp);
+            sharesOf[lp] += s[i];
+            principalOf[lp] += xs[i];
         }
         totalShares += shares;
-        totalPrincipal = P + x;
+        totalPrincipal = P + x - dust;
+        if (dust != 0) ISleeveFactory(factory).subExposure(address(v), dust);
         emit LentToVault(x, shares, lps.length);
     }
 

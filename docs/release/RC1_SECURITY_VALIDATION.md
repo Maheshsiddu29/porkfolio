@@ -22,6 +22,7 @@ forge test                                                           # whole pro
 | `RcIntegration` | 13 | Multi-hook, multi-shard and adversarial integration on a real PoolManager |
 | `RcInvariant` | 3 invariants | Random interleavings of deposits, exits, routed swaps through two hooks across two lending shards, buy-backs, recovery, lends, recalls, own exits, simulated income and loss, illiquidity and clock moves |
 | `RcUnichainFork` | 2 | The full lifecycle and multi-shard funding against the canonical Unichain PoolManager, with real USDC and WETH, at the repository pin |
+| `RcUnichainVaultFork` | 2 | The sleeve against a real ERC-4626 vault, Euler EVK eUSDC-1, on a fork pinned at block 65,368,411 (parent hash checked). Covers lend with measured shares, a warped month of the vault's own interest model, an own exit, a pro-rata recall, attribution, and recall bounded by `maxRedeem` |
 | `RcGasBench` | 4 (opt-in) | Gas and accessible capital (`RC1_GAS_AND_SCALABILITY.md`) |
 
 ## Invariants
@@ -43,7 +44,7 @@ except `request`: inside a 24-hour lot a queued exit is limited to zero by desig
 
 | Id | Finding | Status |
 | --- | --- | --- |
-| **F-RC1-1** | **Coarse vault shares could give a lender zero shares for its USDC.** After a full recall, income left in an emptied vault priced shares below one per raw unit. The largest-remainder split then gave a small lender 0 shares while debiting its USDC, leaving a holder with principal and no shares. Found by the deep invariant campaign | **Fixed** in `0a5d98e`: lend reverts `CoarseShares` unless shares ≥ raw units lent (spec amendment A-2). Regression test `test_coarseShares_refused` |
+| **F-RC1-1** | **Coarse vault shares could give a lender zero shares for its USDC.** After a full recall, income left in an emptied vault priced shares below one per raw unit. The largest-remainder split then gave a small lender 0 shares while debiting its USDC, leaving a holder with principal and no shares. Found by the deep invariant campaign | **Fixed.** First fix `0a5d98e` (spec A-2: shares ≥ raw units lent). It was too strict for the real Euler eUSDC-1 vault (6-decimal shares at 1.108 raw each), so it was replaced by spec A-3: refuse when one share costs > 10 raw units, and record a zero-share lender's < 10 raw as its realized loss, never leaving principal without shares. Tests `test_coarseShares_refused`, `test_sixDecimalShares_dustLenderAccounted` |
 | F-RC1-2 | Under via-IR, `vm.warp(block.timestamp + Δ)` in loops did not advance time in tests | Fixed in the RC1 tests (`vm.getBlockTimestamp()`). The same pattern is in P3B-V1.1's W1 helper; its 31-lot state is unverified there |
 | F-RC1-3 | Lending does not re-sync the router, so the shard's weight stays stale-high until a sync or a swap touching the shard | Documented. A stale-high weight cannot overfund: the drawn shard funds only its real capacity (`test_staleHighWeight_cannotOverfund`). The demo re-syncs after lend and recall |
 | F-RC1-4 | A pro-rata recall by the controller credits active USDC immediately, so a controller could time it | Accepted and documented (controller is a permissioned role). An LP's own exit is credited as a pending tranche |
@@ -85,6 +86,6 @@ except `request`: inside a 24-hour lot a queued exit is limited to zero by desig
 - No audit.
 - No formal verification.
 - No mutation campaign on `src/rc/`.
-- No real ERC-4626 vault exercised yet; see the release report.
+- The real vault is exercised only on a local fork. Its illiquidity is not forced; `maxRedeem` is read, and the mock covers illiquid behaviour.
 - No oracle or price source.
 - CE-5 (draw steering) and CE-4 (slot holding) from P3B-V1.1 are unresolved.
