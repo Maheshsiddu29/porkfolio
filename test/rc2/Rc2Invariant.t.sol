@@ -305,7 +305,7 @@ contract Rc2InvariantTest is Rc2Base {
         }
     }
 
-    /// @dev The tree is exact: every member's leaf key is pass << 24 | pos, no non-member holds a position, and the
+    /// @dev The tree is exact: every member's leaf key is pass << 16 | pos, no non-member holds a position, and the
     ///      root (peek) is the member with the smallest key.
     function invariant_treeConsistent() public view {
         uint256 best = type(uint256).max;
@@ -317,7 +317,7 @@ contract Rc2InvariantTest is Rc2Base {
             if (pos == 0) continue;
             ++n;
             assertEq(frouter.shardAt(pos), s, "position map");
-            uint256 key = (frouter.passOf(s) << 24) | pos;
+            uint256 key = (frouter.passOf(s) << 16) | pos;
             assertEq(frouter.leafKey(pos), key, "leaf key");
             if (key < best) (best, bestS) = (key, s);
         }
@@ -325,7 +325,7 @@ contract Rc2InvariantTest is Rc2Base {
         assertEq(frouter.peek(), bestS, "root is the minimum");
     }
 
-    /// @dev C-F: no fresh member's pass exceeds the minimum member pass by more than one full capacity (1e18).
+    /// @dev C-F: no fresh member's pass exceeds the minimum member pass by more than one full capacity (1e6).
     function invariant_passSpreadBound() public view {
         uint256 minP = type(uint256).max;
         uint256 maxFresh;
@@ -337,7 +337,7 @@ contract Rc2InvariantTest is Rc2Base {
             if (handler.fresh(s) && p > maxFresh) maxFresh = p;
         }
         if (minP == type(uint256).max) return;
-        assertLe(maxFresh, minP + 1e18, "C-F spread bound");
+        assertLe(maxFresh, minP + 1e6, "C-F spread bound");
     }
 
     function afterInvariant() external view {

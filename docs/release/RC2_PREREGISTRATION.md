@@ -328,3 +328,31 @@ from the economic model, which is class M and in-sample; the routing verdicts ar
 - Lcond's parameters (m = 1.25, 24 h, 72 h, factor 2, 50% cap).
 - Partitions.
 - The metric definitions.
+
+## Amendments
+
+### A-1 (2026-12-01, after the first RC2 gas measurement, before any fairness, useful-capital or economic comparison)
+
+**What was observed.** The first `FairRouter` (commit `70aa00b`) was a binary min-tree with pass unit 1e18. It
+excluded used members by persistent writes and kept a separate `passOf` slot. Its W1 measurements:
+- with the G04 adapter on mock feeds: **1,012,312, above B1** (`data/rc2/rc2_gas_first_implementation_70aa00b.log`);
+- at a fixed price: 958,416;
+- RC1-RH in the same harness: 947,735.
+
+Under the preregistered GAS rule that implementation **fails**. That result is kept and reported.
+
+**Change (implementation only).**
+- The tree is 4-ary with 64-bit keys `pass << 16 | pos`: 6 slot levels for 4,096 positions instead of 12.
+- The pass unit is 1e6 per full capacity (48-bit pass) instead of 1e18. A charge is `ceil(min(rem, w) * 1e6 / w)`.
+- Used members are hidden by transient overrides and the tree is written once per used member at `close`. A route
+  that is never closed therefore changes nothing persistent, and `restore` is removed.
+- A member's pass lives in its leaf key, so there is no separate slot.
+
+**What is unchanged.**
+- Selection semantics (minimum pass, ties to the lower position, exclusion within a route, parks, join at
+  max(stored, V)).
+- The charging rule, expressed in the new unit. C-F becomes "≤ 1e6", which is still one full capacity.
+- Every threshold, workload, design and verdict rule.
+
+**Rounding.** Charges round up by less than 1e-6 of a capacity per leg, against the charged shard. This is stated in
+the contract.

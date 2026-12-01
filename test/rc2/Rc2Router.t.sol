@@ -8,8 +8,8 @@ import {LendingSleeve} from "../../src/rc/LendingSleeve.sol";
 import {FairRouter} from "../../src/rc2/FairRouter.sol";
 import {FairShardHook} from "../../src/rc2/FairShardHook.sol";
 
-/// @dev A registered "hook" that opens a route and returns without closing it, to show what `restore` repairs. Only an
-///      admin-registered hook can do this; RC2's own hook always closes (or the whole swap reverts).
+/// @dev A registered "hook" that opens a route and returns without closing it, to show that this changes nothing
+///      persistent. Only an admin-registered hook can do this; RC2's own hook always closes (or the whole swap reverts).
 contract UnclosingHook {
     function run(FairRouter r) external returns (address s) {
         r.open(1, 1e6);
@@ -22,7 +22,7 @@ contract UnclosingHook {
 ///         preregistration (section 6.2). Each test states what it proves where that is not obvious.
 contract Rc2RouterTest is Rc2Base {
     uint256 internal constant L = 10_000e6;
-    uint256 internal constant UNIT = 1e18;
+    uint256 internal constant UNIT = 1e6;
 
     function setUp() public {
         _setUpRc2();
@@ -137,7 +137,7 @@ contract Rc2RouterTest is Rc2Base {
         for (uint256 i; i < 5; ++i) {
             assertEq(_snap(s[i], LendingSleeve(address(0))), before[i], "shard unchanged");
             assertEq(frouter.passOf(address(s[i])), 0, "pass unchanged");
-            assertEq(frouter.leafKey(frouter.posOf(address(s[i]))), (0 << 24) | frouter.posOf(address(s[i])));
+            assertEq(frouter.leafKey(frouter.posOf(address(s[i]))), frouter.posOf(address(s[i])), "key: pass 0");
         }
         // The same quote fits hook 0's 8 legs.
         (uint256 aIn0,) = _aInFor(0, 40_000e6);
@@ -313,8 +313,6 @@ contract Rc2RouterTest is Rc2Base {
         frouter.join(address(a));
         vm.expectRevert(FairRouter.StillEligible.selector);
         frouter.evict(address(a));
-        vm.expectRevert(FairRouter.NotExcluded.selector);
-        frouter.restore(address(a));
         // Routing functions: registered hooks only, in order.
         vm.expectRevert(FairRouter.NotHook.selector);
         frouter.open(1, 1);
@@ -326,34 +324,38 @@ contract Rc2RouterTest is Rc2Base {
 
     /// @notice A full router refuses joins (positions are bounded: no unbounded structure).
     function test_routerFull() public {
-        FairRouter small = new FairRouter(frouter.factory(), 1, MIN_WEIGHT);
-        RuleXShard a = _mk(1, L);
-        RuleXShard b = _mk(1, L);
-        RuleXShard c = _mk(1, L);
+        FairRouter small = new FairRouter(frouter.factory(), 2, MIN_WEIGHT);
+        RuleXShard[] memory sh = new RuleXShard[](5);
+        for (uint256 i; i < 5; ++i) {
+            sh[i] = _mk(1, L);
+        }
         _mature();
-        small.join(address(a));
-        small.join(address(b));
+        for (uint256 i; i < 4; ++i) {
+            small.join(address(sh[i]));
+        }
         vm.expectRevert(FairRouter.RouterFull.selector);
-        small.join(address(c));
+        small.join(address(sh[4]));
     }
 
-    /// @notice If a registered hook opened a route and returned without closing it, the touched member is outside the
-    ///         tree; anyone can `restore` it in a later transaction, at its unchanged pass.
-    function test_restoreAfterUnclosedRoute() public {
+    /// @notice If a registered hook opened a route and returned without closing it, nothing persistent changed: a
+    ///         route hides used members only in transient storage and writes the tree at `close`. Within the same
+    ///         transaction other routes and membership calls are refused (`RouteOpen`); in the next transaction (run
+    ///         with --isolate) everything is as before.
+    function test_unclosedRouteChangesNothingPersistent() public {
         RuleXShard a = _mk(2, L);
         _mature();
         frouter.join(address(a));
+        uint256 key = frouter.leafKey(frouter.posOf(address(a)));
         UnclosingHook u = new UnclosingHook();
         factory.registerHook(address(u));
         assertEq(u.run(frouter), address(a));
-        assertEq(frouter.leafKey(frouter.posOf(address(a))), 0, "leaf left empty");
-        assertEq(frouter.peek(), address(0));
-        // Without --isolate the whole test is one transaction, so the route is still open and membership calls are
-        // refused; with --isolate (the adversarial gate) the call below is a new transaction and restore succeeds.
-        try frouter.restore(address(a)) {
-            assertEq(frouter.peek(), address(a));
-            assertEq(frouter.passOf(address(a)), 0, "pass unchanged");
-            emit log("next transaction: restored");
+        assertEq(frouter.leafKey(frouter.posOf(address(a))), key, "tree unchanged");
+        assertEq(frouter.peek(), address(a));
+        assertEq(frouter.passOf(address(a)), 0, "no charge");
+        RuleXShard b = _mk(2, L);
+        _mature();
+        try frouter.join(address(b)) {
+            emit log("next transaction: route state gone, join succeeded");
         } catch (bytes memory r) {
             assertEq(bytes4(r), FairRouter.RouteOpen.selector);
             emit log("same transaction: route still open (run with --isolate for the next-transaction case)");
