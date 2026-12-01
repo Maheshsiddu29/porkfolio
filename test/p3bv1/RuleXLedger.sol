@@ -296,12 +296,14 @@ abstract contract RuleXLedger {
         uint256[] memory seqs = new uint256[](n);
         uint256[] memory un = new uint256[](n);
         Acct[] memory as_ = new Acct[](n);
+        uint16[] memory head0 = new uint16[](n);
         uint256 A;
         for (uint256 i; i < n; ++i) {
             uint256 idx = i + 1;
             Acct2 memory b = acct2[idx];
             if (!b.live) continue;
             Acct memory a = acct[idx];
+            head0[i] = a.trHead;
             _pruneTr(idx, a, t);
             (w[i],) = _caps(idx, a, b.lock0, t);
             A += w[i];
@@ -330,8 +332,12 @@ abstract contract RuleXLedger {
             ++m;
         }
         if (m & 1 == 1) parts[key][m >> 1] = word;
-        // Accounts that did not fund keep their stored tranche cursor: pending is computed with the age condition, so a
-        // stale cursor changes no result, and the next deposit or funding of that account advances it.
+        // Persist the advanced tranche cursor of accounts that did not fund (funders' words were written above). The
+        // cursor changes no result (pending is computed with the age condition), but leaving it behind would make every
+        // later funding re-read the same matured tranches: one write now instead of up to 32 reads per funding.
+        for (uint256 i; i < n; ++i) {
+            if (x[i] == 0 && as_[i].trHead != head0[i]) acct[i + 1].trHead = as_[i].trHead;
+        }
         com[key] = Com(1, uint64(deadline), uint96(q), uint16(m));
         pool[key] = Pool(uint96(q), 0);
         poolSum[0] += q;

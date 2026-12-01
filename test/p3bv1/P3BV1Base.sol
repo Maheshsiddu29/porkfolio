@@ -34,6 +34,7 @@ abstract contract P3BV1Base is Deployers {
     ShardHook[] internal hookList;
     PoolKey[] internal keys;
     uint256 internal lpNonce;
+    uint256 internal hookSalt;
 
     function _setUpNetwork() internal {
         deployFreshManagerAndRouters();
@@ -56,11 +57,13 @@ abstract contract P3BV1Base is Deployers {
         claimsRouter.deposit(cU, address(this), 2 ** 120);
         claimsRouter.deposit(cW, address(this), 2 ** 120);
         factory = new ShardFactory(manager, idU, idW);
+        delete hookList;
+        delete keys;
     }
 
     function _addHook() internal returns (ShardHook h, PoolKey memory k) {
-        uint256 i = hookList.length;
-        address addr = address(uint160(HOOK_FLAGS) | (uint160(i + 1) << 120));
+        // a fresh address for every hook ever deployed in this test contract, so no storage carries over
+        address addr = address(uint160(HOOK_FLAGS) | (uint160(++hookSalt) << 120));
         deployCodeTo(
             "test/p3bv1/ShardHook.sol:ShardHook",
             abi.encode(manager, address(factory), cU, cW, PRICE_NUM, PRICE_DEN),

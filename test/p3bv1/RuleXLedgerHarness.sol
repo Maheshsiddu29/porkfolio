@@ -17,6 +17,12 @@ contract RuleXLedgerHarness is RuleXLedger {
     }
 
     Part[] internal lastSettle;
+    /// @dev Off only in the ledger-only gas benchmark, where recording the split would add storage writes.
+    bool public recordSettle = true;
+
+    function setRecord(bool r) external {
+        recordSettle = r;
+    }
 
     constructor(uint256 cap) {
         lpCap = cap;
@@ -34,7 +40,7 @@ contract RuleXLedgerHarness is RuleXLedger {
     function _payLeaver(uint256, uint256, uint256) internal override {}
 
     function _settled(uint256 idx, uint256 p0, uint256 p1, bool paid) internal override {
-        lastSettle.push(Part(idOf[idx], p0, p1, paid));
+        if (recordSettle) lastSettle.push(Part(idOf[idx], p0, p1, paid));
     }
 
     function settledParts() external view returns (Part[] memory) {
