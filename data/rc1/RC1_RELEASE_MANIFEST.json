@@ -1,9 +1,9 @@
 {
  "schema": "porkfolio-rc1-release-manifest/1",
- "generatedAt": "2026-12-01T16:51:04+00:00",
+ "generatedAt": "2026-12-01T21:05:38+00:00",
  "git": {
   "branch": "",
-  "commit": "4ae17c69c0749660703848c57d74c17c92678465",
+  "commit": "b57bfbe7d620b0b66cb2ed2c37ab525705fb1ed0",
   "uncommittedChanges": "",
   "gatesRunAtCommit": "242815523d26a9a428b697b5f0b1b7b8ac32d74f",
   "gatesRunFrom": "a clean detached worktree (../Piggybank-rc1-gate) with the pinned libraries copied in"
@@ -239,7 +239,7 @@
   "dashboard": {
    "worktree": "../Piggybank-rc1-dash",
    "branch": "product/rc1-dashboard",
-   "head": "fb6ca1c356e0ec27aa5c1736036a585ad0994148",
+   "head": "fb0174bfabd65593f08500cb5bc7dbdeea2e230f",
    "uncommitted": false,
    "files": {
     "frontend/rc1-dashboard/index.html": "d11cdee3933652a5c81e131c6cce78f5290a124becc7ea21aa525eb4f731cb4d",
@@ -262,12 +262,12 @@
  "economic": {
   "worktree": "../Piggybank-rc1-econ",
   "branch": "research/rc1-econ-backtest",
-  "head": "7cac349cb8b6207178e86eca390a4eca6586d1d2",
+  "head": "e8480f263d7923607a976fd121ed156325c62598",
   "uncommitted": true,
   "files": {
-   "docs/research/rc1/RC1_ECON_PREREGISTRATION.md": "f96cbd1e2591dc56ccb1f91004a7cae56cbaacf0e37b422b013870ead6c2010a",
-   "docs/research/rc1/RC1_ECON_SUMMARY.json": null,
-   "docs/research/rc1/RC1_ECONOMIC_BACKTEST_REPORT.md": null
+   "docs/research/rc1/RC1_ECON_PREREGISTRATION.md": "433cb58889b6f1b146c356b3c6c378ea262177f9c21d1301f142d52e2927bee9",
+   "docs/research/rc1/results/RC1_ECON_SUMMARY.json": "1317ae5d3399504f83fdf15042a36f3de6ea1ad9b12f056a3f1c778287582eff",
+   "docs/research/rc1/RC1_ECONOMIC_BACKTEST_REPORT.md": "de9420144f107a50ba6806e902edd7443268e676fb1b619859f7322f1fcc6021"
   }
  },
  "evidence": {
