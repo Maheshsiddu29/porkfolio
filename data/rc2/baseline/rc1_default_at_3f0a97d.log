@@ -1,0 +1,344 @@
+Missing dependencies found. Installing now...
+
+Compiling 112 files with Solc 0.8.26
+Compiling 51 files with Solc 0.8.26
+Solc 0.8.26 finished in 8.15s
+Solc 0.8.26 finished in 64.03s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/rc/RcLedgerModelDifferential.t.sol:453:5:
+    |
+453 |     function _same(bool okH, bool okM, bytes memory rh, bytes memory rm, bool isRedeem) internal {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 2 tests for test/rc/fork/RcUnichainVaultFork.t.sol:RcUnichainVaultForkTest
+[SKIP] test_realVault_lendAccrueRecall() (gas: 0)
+[SKIP] test_realVault_recallBoundedByMaxRedeem() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 9.61ms (30.38µs CPU time)
+
+Ran 4 tests for test/rc/RcGasBench.t.sol:RcGasBenchTest
+[SKIP] test_W1_routedSell() (gas: 0)
+[SKIP] test_accessibleCapital() (gas: 0)
+[SKIP] test_independence() (gas: 0)
+[SKIP] test_lendingOps() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 4 skipped; finished in 9.80ms (9.48ms CPU time)
+
+Ran 2 tests for test/rc/fork/RcUnichainFork.t.sol:RcUnichainForkTest
+[SKIP] test_fork_fullLifecycle() (gas: 0)
+[SKIP] test_fork_multiShard() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 9.89ms (320.92µs CPU time)
+
+Ran 13 tests for test/rc/RcIntegration.t.sol:RcIntegrationTest
+[PASS] test_assetIdentityFixed() (gas: 27121)
+[PASS] test_competingRequest_refusedAtomically() (gas: 1299504)
+[PASS] test_crossShardContention() (gas: 1302640)
+[PASS] test_duplicateQuoteAndDoubleSettlement_refused() (gas: 390955)
+[PASS] test_lapseReturnsReservationToFunders() (gas: 264861)
+[PASS] test_leaverReleasesItsPart() (gas: 636766)
+[PASS] test_multiShard_routedAcrossLendingShards() (gas: 2123994)
+[PASS] test_partialWithdrawals() (gas: 168457)
+[PASS] test_permissionBoundaries() (gas: 806136)
+[PASS] test_recoverSettlesInKind() (gas: 526446)
+[PASS] test_staleHighWeight_cannotOverfund() (gas: 1112556)
+[PASS] test_staleWeightAfterLend_resyncedBySell() (gas: 1101976)
+[PASS] test_twoHooks_drawFromOneShard_exactParts() (gas: 851363)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 60.75ms (29.55ms CPU time)
+
+Ran 28 tests for test/rc/RcLending.t.sol:RcLendingTest
+[PASS] testFuzz_lendRecallConservation(uint256) (runs: 1000, μ: 2654636, ~: 2574948)
+[PASS] test_coarseShares_refused() (gas: 910284)
+[PASS] test_exit_ownSharesOnly_creditedAsPending() (gas: 781992)
+[PASS] test_exit_pendingCapDelaysAtMost12s() (gas: 984140)
+[PASS] test_freezeAndDisable() (gas: 1275039)
+[PASS] test_illiquid_revertsChangesNothing_tradingAndExitsContinue() (gas: 1371742)
+[PASS] test_leavingLpRetainsLendingEntitlement() (gas: 848398)
+[PASS] test_lend_splitsProRataAndLeavesBacking() (gas: 770987)
+[PASS] test_lentUsdcIsNotExecutionBacking() (gas: 1442634)
+[PASS] test_limits() (gas: 889270)
+[PASS] test_loss_fallsOnlyOnHolders() (gas: 1008647)
+[PASS] test_neverLendsCommittedOrLockedUsdc() (gas: 1339945)
+[PASS] test_newcomerCannotCaptureAccruedIncome() (gas: 1222084)
+[PASS] test_partialLiquidity_recallsOnlyAvailable() (gas: 848199)
+[PASS] test_positiveYield_attributedByShares() (gas: 793544)
+[PASS] test_reentrancy_blocked() (gas: 1183431)
+[PASS] test_roleBoundaries() (gas: 713842)
+[PASS] test_sharePriceManipulation() (gas: 898520)
+[PASS] test_simultaneousHookDemandAndExits() (gas: 2099910)
+[PASS] test_sixDecimalShares_dustLenderAccounted() (gas: 564556225)
+[PASS] test_suspendedRedeem_reverts_nothingChanges() (gas: 775805)
+[PASS] test_unexpectedReturnValues_ignored() (gas: 732227)
+[PASS] test_vacateBlockedWhileHoldingShares() (gas: 859753)
+[PASS] test_valuation_conservativeAfterLoss() (gas: 686661)
+[PASS] test_vaultBurnsMore_reverts() (gas: 808770)
+[PASS] test_vaultTakesLess_reverts() (gas: 376874)
+[PASS] test_wrongAssetVault_refused() (gas: 2308372)
+[PASS] test_zeroYield_noGainNoLossBeyondVaultRounding() (gas: 725103)
+Suite result: ok. 28 passed; 0 failed; 0 skipped; finished in 2.98s (799.80ms CPU time)
+
+Ran 3 tests for test/rc/RcInvariant.t.sol:RcInvariantTest
+[PASS] invariant_lentNotBacking() (runs: 64, calls: 4096, reverts: 0)
+
+╭-----------+--------------------+-------+---------+----------╮
+| Contract  | Selector           | Calls | Reverts | Discards |
++=============================================================+
+| RcHandler | buyBack            | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | deposit            | 300   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | exitOwn            | 288   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | lend               | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recall             | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recoverExpired     | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | redeem             | 287   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | requestAndComplete | 275   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | routedSell         | 615   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultIncome        | 245   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLiquidity     | 317   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLoss          | 291   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | warp               | 308   | 0       | 0        |
+╰-----------+--------------------+-------+---------+----------╯
+
+Logs:
+  Bound result 189278506
+  Bound result 77056
+  Bound result 53787597833
+  Bound result 10705546
+  Bound result 21537
+  Bound result 601
+  Bound result 3276264215
+  Bound result 59000007279
+  Bound result 20122
+  Bound result 2524995296
+  Bound result 450206
+  Bound result 44389
+  Bound result 76800
+  Bound result 59127801238
+  Bound result 49999000033
+  Bound result 900000
+  Bound result 2864786
+  Bound result 31904
+  Bound result 2779
+  Bound result 858917
+  Bound result 31294774779
+  Bound result 14106
+  Bound result 20000
+  Bound result 525055439
+  Bound result 6814
+  Bound result 1237750014
+  Bound result 59999
+  Bound result 15431
+  Bound result 476
+  Bound result 8990537
+  Bound result 21399
+  Bound result 4999999991
+  RCINV|deposit|3
+  RCINV|deposit-refused|0
+  RCINV|redeem|1
+  RCINV|request|2
+  RCINV|sell|6
+  RCINV|sell-refused|3
+  RCINV|buyBack|3
+  RCINV|recover|3
+  RCINV|lend|0
+  RCINV|lend-refused|1
+  RCINV|recall|0
+  RCINV|recall-refused|0
+  RCINV|exit|0
+  RCINV|exit-refused|0
+  RCINV|income|5
+  RCINV|loss|4
+
+[PASS] invariant_shardBackingAndAccountIdentity() (runs: 64, calls: 4096, reverts: 0)
+
+╭-----------+--------------------+-------+---------+----------╮
+| Contract  | Selector           | Calls | Reverts | Discards |
++=============================================================+
+| RcHandler | buyBack            | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | deposit            | 300   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | exitOwn            | 288   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | lend               | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recall             | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recoverExpired     | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | redeem             | 287   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | requestAndComplete | 275   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | routedSell         | 615   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultIncome        | 245   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLiquidity     | 317   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLoss          | 291   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | warp               | 308   | 0       | 0        |
+╰-----------+--------------------+-------+---------+----------╯
+
+Logs:
+  Bound result 189278506
+  Bound result 77056
+  Bound result 53787597833
+  Bound result 10705546
+  Bound result 21537
+  Bound result 601
+  Bound result 3276264215
+  Bound result 59000007218
+  Bound result 20122
+  Bound result 2524995296
+  Bound result 450206
+  Bound result 44389
+  Bound result 76800
+  Bound result 59127801238
+  Bound result 49999000033
+  Bound result 900000
+  Bound result 2864786
+  Bound result 7986
+  Bound result 2779
+  Bound result 858917
+  Bound result 31294774779
+  Bound result 14035
+  Bound result 20000
+  Bound result 525055439
+  Bound result 6816
+  Bound result 1237750014
+  Bound result 59999
+  Bound result 15132
+  Bound result 55064
+  Bound result 130178082
+  Bound result 21121
+  Bound result 4999999991
+  RCINV|deposit|3
+  RCINV|deposit-refused|0
+  RCINV|redeem|1
+  RCINV|request|2
+  RCINV|sell|5
+  RCINV|sell-refused|4
+  RCINV|buyBack|2
+  RCINV|recover|3
+  RCINV|lend|0
+  RCINV|lend-refused|1
+  RCINV|recall|0
+  RCINV|recall-refused|0
+  RCINV|exit|0
+  RCINV|exit-refused|0
+  RCINV|income|5
+  RCINV|loss|4
+
+[PASS] invariant_sleeveLedger() (runs: 64, calls: 4096, reverts: 0)
+
+╭-----------+--------------------+-------+---------+----------╮
+| Contract  | Selector           | Calls | Reverts | Discards |
++=============================================================+
+| RcHandler | buyBack            | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | deposit            | 300   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | exitOwn            | 288   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | lend               | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recall             | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recoverExpired     | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | redeem             | 287   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | requestAndComplete | 275   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | routedSell         | 615   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultIncome        | 245   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLiquidity     | 317   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLoss          | 291   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | warp               | 308   | 0       | 0        |
+╰-----------+--------------------+-------+---------+----------╯
+
+Logs:
+  Bound result 189278506
+  Bound result 77056
+  Bound result 53787597833
+  Bound result 10705546
+  Bound result 21537
+  Bound result 601
+  Bound result 3276264215
+  Bound result 59000007279
+  Bound result 20122
+  Bound result 2524995296
+  Bound result 450206
+  Bound result 44389
+  Bound result 76800
+  Bound result 59127801238
+  Bound result 49999000033
+  Bound result 900000
+  Bound result 2864786
+  Bound result 40070
+  Bound result 2779
+  Bound result 858917
+  Bound result 31294774779
+  Bound result 14524
+  Bound result 20000
+  Bound result 525055439
+  Bound result 7704
+  Bound result 1237750014
+  Bound result 59999
+  Bound result 15874
+  Bound result 55066
+  Bound result 70056077
+  Bound result 21410
+  Bound result 4999999991
+  RCINV|deposit|3
+  RCINV|deposit-refused|0
+  RCINV|redeem|1
+  RCINV|request|2
+  RCINV|sell|5
+  RCINV|sell-refused|4
+  RCINV|buyBack|2
+  RCINV|recover|3
+  RCINV|lend|0
+  RCINV|lend-refused|1
+  RCINV|recall|0
+  RCINV|recall-refused|0
+  RCINV|exit|0
+  RCINV|exit-refused|0
+  RCINV|income|5
+  RCINV|loss|4
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 2.98s (6.40s CPU time)
+
+Ran 3 tests for test/rc/RcLedgerModelDifferential.t.sol:RcLedgerModelDifferentialTest
+[PASS] test_randomizedDifferential() (gas: 3191)
+Logs:
+  operations, succeeded, lot-cap refusals, vacates 15000 15816 2239
+  vacated accounts 1
+  pending-cap refusals, fund-up-to calls 2024 1708
+
+[PASS] test_replayDetectsOneUnitChange() (gas: 170157408)
+[PASS] test_replayResearchFixture() (gas: 3455)
+Logs:
+  records 17635
+  fundings, settlements, full-state comparisons 5401 5396 53
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 7.46s (15.62s CPU time)
+
+Ran 7 test suites in 7.47s (13.50s CPU time): 47 tests passed, 0 failed, 8 skipped (55 total tests)
+sh script/rc/test_rc.sh -vv  95.93s user 1.92s system 131% cpu 1:14.51 total

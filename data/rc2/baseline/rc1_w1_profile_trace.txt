@@ -1,0 +1,93 @@
+    ├─ [944808] PoolSwapTest::swap(PoolKey({ currency0: 0x212224D2F2d262cd093eE13240ca4873fcCBbA3C, currency1: 0x2a07706473244BC757E10F2a9E86fB532828afe3, fee: 0, tickSpacing: 60, hooks: 0x00000000010
+    │   ├─ [988888] PoolManager::unlock(0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000007fa9385be102ac3eac297483dd6233d62b3e1496000000000000000000000000000000
+    │   │   ├─ [986611] PoolSwapTest::unlockCallback(0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000007fa9385be102ac3eac297483dd6233d62b3e149600000000000000000
+    │   │   │   ├─ [2552] MockERC20::balanceOf(Rc2ProfileW1Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [staticcall]
+    │   │   │   │   └─ ← [Return] 1329226728134315644674405563577139200 [1.329e36]
+    │   │   │   ├─ [2552] MockERC20::balanceOf(PoolManager: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   │   └─ ← [Return] 1267650600228229401496703205376 [1.267e30]
+    │   │   │   ├─ [862] PoolManager::exttload(0xec1690143798fa6d9be0e2ae9987311729015febf65e065811da6492f94dd07b) [staticcall]
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   ├─ [2552] MockERC20::balanceOf(Rc2ProfileW1Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [staticcall]
+    │   │   │   │   └─ ← [Return] 1329226728134315644674405563577139200 [1.329e36]
+    │   │   │   ├─ [2552] MockERC20::balanceOf(PoolManager: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   │   └─ ← [Return] 1267650600228229401496703205376 [1.267e30]
+    │   │   │   ├─ [862] PoolManager::exttload(0x10e143d4e19b26f18146d695ea98e08249192e595a44ce1e4b46eb27ca3a2c40) [staticcall]
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   ├─ [928082] PoolManager::swap(PoolKey({ currency0: 0x212224D2F2d262cd093eE13240ca4873fcCBbA3C, currency1: 0x2a07706473244BC757E10F2a9E86fB532828afe3, fee: 0, tickSpacing: 60, hooks: 0x
+    │   │   │   │   ├─ [909323] 0x0000000001000000000000000000000000000888::beforeSwap(PoolSwapTest: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], PoolKey({ currency0: 0x212224D2F2d262cd093eE13240ca48
+    │   │   │   │   │   ├─ [62456] CapitalRouter.vault::draw()
+    │   │   │   │   │   │   ├─ [2933] ShardFactory.vault::hookIdOf(0x0000000001000000000000000000000000000888) [staticcall]
+    │   │   │   │   │   │   │   └─ ← [Return] 1
+    │   │   │   │   │   │   ├─ emit Drawn(hook: 0x0000000001000000000000000000000000000888, nonce: 0, r: 56751920363 [5.675e10], shard: 0x22Bc662926663334cF947b6F2f17c8c807b4415B)
+    │   │   │   │   │   │   └─ ← [Return] 0x22Bc662926663334cF947b6F2f17c8c807b4415B
+    │   │   │   │   │   ├─ [600877] 0x22Bc662926663334cF947b6F2f17c8c807b4415B::reserveUpTo(1, 576000000000 [5.76e11], 979)
+    │   │   │   │   │   │   ├─ [598193] RuleXShard::reserveUpTo(1, 576000000000 [5.76e11], 979) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [933] ShardFactory.vault::hookIdOf(0x0000000001000000000000000000000000000888) [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 1
+    │   │   │   │   │   │   │   ├─ emit Reserved(hook: 0x0000000001000000000000000000000000000888, k: 1, q: 576000000000 [5.76e11])
+    │   │   │   │   │   │   │   └─ ← [Return] 576000000000 [5.76e11]
+    │   │   │   │   │   │   └─ ← [Return] 576000000000 [5.76e11]
+    │   │   │   │   │   ├─ [26215] PoolManager::mint(0x22Bc662926663334cF947b6F2f17c8c807b4415B, 239943508348301702797748030287632535760298094563 [2.399e47], 192000000000000000000 [1.92e20])
+    │   │   │   │   │   │   ├─ emit Transfer(caller: 0x0000000001000000000000000000000000000888, from: 0x0000000000000000000000000000000000000000, to: 0x22Bc662926663334cF947b6F2f17c8c807b4415B, id: 2
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   ├─ [113331] 0x22Bc662926663334cF947b6F2f17c8c807b4415B::fillReserved(1, 192000000000000000000 [1.92e20])
+    │   │   │   │   │   │   ├─ [113153] RuleXShard::fillReserved(1, 192000000000000000000 [1.92e20]) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [933] ShardFactory.vault::hookIdOf(0x0000000001000000000000000000000000000888) [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 1
+    │   │   │   │   │   │   │   ├─ [30304] PoolManager::transfer(0x0000000001000000000000000000000000000888, 189158128598292903493480378438929206074730592828 [1.891e47], 576000000000 [5.76e11])
+    │   │   │   │   │   │   │   │   ├─ emit Transfer(caller: 0x22Bc662926663334cF947b6F2f17c8c807b4415B, from: 0x22Bc662926663334cF947b6F2f17c8c807b4415B, to: 0x000000000100000000000000000000000000088
+    │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   ├─ [465] PoolManager::balanceOf(0x22Bc662926663334cF947b6F2f17c8c807b4415B, 189158128598292903493480378438929206074730592828 [1.891e47]) [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 64000000000 [6.4e10]
+    │   │   │   │   │   │   │   ├─ [465] PoolManager::balanceOf(0x22Bc662926663334cF947b6F2f17c8c807b4415B, 239943508348301702797748030287632535760298094563 [2.399e47]) [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 192000000000000000000 [1.92e20]
+    │   │   │   │   │   │   │   ├─ emit Funded(hook: 0x0000000001000000000000000000000000000888, k: 1, q: 576000000000 [5.76e11], a: 192000000000000000000 [1.92e20])
+    │   │   │   │   │   │   │   └─ ← [Return] 576000000000 [5.76e11]
+    │   │   │   │   │   │   └─ ← [Return] 576000000000 [5.76e11]
+    │   │   │   │   │   ├─ [4906] PoolManager::burn(0x0000000001000000000000000000000000000888, 189158128598292903493480378438929206074730592828 [1.891e47], 576000000000 [5.76e11])
+    │   │   │   │   │   │   ├─ emit Transfer(caller: 0x0000000001000000000000000000000000000888, from: 0x0000000001000000000000000000000000000888, to: 0x0000000000000000000000000000000000000000, id: 1
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   ├─ [58113] CapitalRouter.vault::sync(0x22Bc662926663334cF947b6F2f17c8c807b4415B)
+    │   │   │   │   │   │   ├─ [627] 0x22Bc662926663334cF947b6F2f17c8c807b4415B::routerWeight() [staticcall]
+    │   │   │   │   │   │   │   ├─ [461] RuleXShard::routerWeight() [delegatecall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0
+    │   │   │   │   │   │   │   └─ ← [Return] 0
+    │   │   │   │   │   │   ├─ emit Synced(shard: 0x22Bc662926663334cF947b6F2f17c8c807b4415B, weight: 0)
+    │   │   │   │   │   │   └─ ← [Return] 0
+    │   │   │   │   │   ├─ emit Routed(k: 1, q: 576000000000 [5.76e11], legs: 1, drawnQ: 576000000000 [5.76e11])
+    │   │   │   │   │   └─ ← [Return] 0x575e24b4, 65334214448820184985308206993820435063015374606855768211456 [6.533e58], 0
+    │   │   │   │   ├─ emit Swap(id: 0xf6a4c4b250666cc6d45c894690483c9cca38191b5be6b74da643710d63ac690a, sender: PoolSwapTest: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount0: 0, amount1: 0, sqr
+    │   │   │   │   └─ ← [Return] 196002643346800837321824712343969864406087768211456 [1.96e50]
+    │   │   │   ├─ [552] MockERC20::balanceOf(Rc2ProfileW1Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [staticcall]
+    │   │   │   │   └─ ← [Return] 1329226728134315644674405563577139200 [1.329e36]
+    │   │   │   ├─ [552] MockERC20::balanceOf(PoolManager: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   │   └─ ← [Return] 1267650600228229401496703205376 [1.267e30]
+    │   │   │   ├─ [862] PoolManager::exttload(0xec1690143798fa6d9be0e2ae9987311729015febf65e065811da6492f94dd07b) [staticcall]
+    │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000861c468000
+    │   │   │   ├─ [552] MockERC20::balanceOf(Rc2ProfileW1Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [staticcall]
+    │   │   │   │   └─ ← [Return] 1329226728134315644674405563577139200 [1.329e36]
+    │   │   │   ├─ [552] MockERC20::balanceOf(PoolManager: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   │   └─ ← [Return] 1267650600228229401496703205376 [1.267e30]
+    │   │   │   ├─ [862] PoolManager::exttload(0x10e143d4e19b26f18146d695ea98e08249192e595a44ce1e4b46eb27ca3a2c40) [staticcall]
+    │   │   │   │   └─ ← [Return] 0xfffffffffffffffffffffffffffffffffffffffffffffff59776f94275000000
+    │   │   │   ├─ [2017] PoolManager::sync(MockERC20: [0x2a07706473244BC757E10F2a9E86fB532828afe3])
+    │   │   │   │   ├─ [552] MockERC20::balanceOf(PoolManager: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 1267650600228229401496703205376 [1.267e30]
+    │   │   │   │   └─ ← [Stop]
+    │   │   │   ├─ [10707] MockERC20::transferFrom(Rc2ProfileW1Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], PoolManager: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 192000000000000000000 [1.9
+    │   │   │   │   ├─ emit Transfer(from: Rc2ProfileW1Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: PoolManager: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], amount: 192000000000000000000 
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   ├─ [2743] PoolManager::settle()
+    │   │   │   │   ├─ [552] MockERC20::balanceOf(PoolManager: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 1267650600420229401496703205376 [1.267e30]
+    │   │   │   │   └─ ← [Return] 192000000000000000000 [1.92e20]
+    │   │   │   ├─ [10243] PoolManager::take(MockERC20: [0x212224D2F2d262cd093eE13240ca4873fcCBbA3C], Rc2ProfileW1Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 576000000000 [5.76e11])
+    │   │   │   │   ├─ [8511] MockERC20::transfer(Rc2ProfileW1Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 576000000000 [5.76e11])
+    │   │   │   │   │   ├─ emit Transfer(from: PoolManager: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], to: Rc2ProfileW1Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 576000000000 [5.76
+    │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   └─ ← [Stop]
+    │   │   │   └─ ← [Return] 0x0000000000000000000000861c468000fffffffffffffff59776f94275000000
+    │   │   └─ ← [Return] 0x0000000000000000000000861c468000fffffffffffffff59776f94275000000
+    │   └─ ← [Return] 196002643346800837321824712343969864406087768211456 [1.96e50]
+    └─ ← [Stop]
+

@@ -1,0 +1,25 @@
+Missing dependencies found. Installing now...
+
+No files changed, compilation skipped
+
+Ran 2 tests for test/rc/fork/RcUnichainVaultFork.t.sol:RcUnichainVaultForkTest
+[PASS] test_realVault_lendAccrueRecall() (gas: 1553192)
+Logs:
+  eUSDC-1 value of the sleeve's shares after a warped 30 days (raw USDC): 39504663789
+  vault maxRedeem for the sleeve (shares): 35645772567
+  recalled shares: 24952040797
+  recalled USDC (raw): 27653264653
+
+[PASS] test_realVault_recallBoundedByMaxRedeem() (gas: 831456)
+Logs:
+  maxRedeem (shares): 35645772567
+  sleeve shares: 35645772567
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 743.29ms (6.20ms CPU time)
+
+Ran 2 tests for test/rc/fork/RcUnichainFork.t.sol:RcUnichainForkTest
+[PASS] test_fork_fullLifecycle() (gas: 2715435)
+[PASS] test_fork_multiShard() (gas: 871208)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 835.11ms (9.73ms CPU time)
+
+Ran 2 test suites in 846.42ms (1.58s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
