@@ -238,6 +238,7 @@ contract DemoRC1 is Script {
     function exitC() external {
         vm.startBroadcast(_key(3));
         RuleXShard(_a("shard")).redeem(1_000_000);
+        CapitalRouter(_a("router")).sync(_a("shard")); // anyone may re-sync the router weight after an exit
         vm.stopBroadcast();
     }
 

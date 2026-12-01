@@ -74,6 +74,8 @@ def snapshot(a):
             "totalSupply": one(a["vault"], "totalSupply()(uint256)"),
         },
         "router": {"total": one(a["router"], "total()(uint256)"), "members": one(a["router"], "members()(uint256)")},
+        "hookPrices": {h: {"usdcRawPerWethWei_num": one(a[h], "priceNum()(uint256)"),
+                           "den": one(a[h], "priceDen()(uint256)")} for h in ("hookA", "hookB")},
         "factoryExposure": one(a["factory"], "exposure(address)(uint256)", a["vault"]),
         "lps": {},
         "commitments": [],
@@ -87,7 +89,7 @@ def snapshot(a):
             "locked": {"usdc": ints(s[2])[0], "weth": ints(s[3])[0]},
             "committedUsdc": ints(s[4])[0],
             "leaving": s[5] == "true",
-            "lotFloorValue": one(shard, "lotFloor(address)(uint256)", lp),
+            "lotFloorValue": one(shard, "lotFloor(address)(uint256)", lp),  # value units: 1e-24 USD at reference prices
             "lending": {"shares": ints(p[0])[0], "principal": ints(p[1])[0], "conservativeValue": ints(p[2])[0],
                         "realized": ints(p[3])[0]},
             "wallet": {"usdc": one(a["usdc"], "balanceOf(address)(uint256)", lp),
@@ -119,6 +121,19 @@ def snapshot(a):
     return snap
 
 
+def build_info(a):
+    """Git commit of the recording and keccak256 of each deployed runtime bytecode (read from the chain)."""
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    dirty = bool(subprocess.run(["git", "status", "--porcelain", "src", "script"], capture_output=True, text=True,
+                                cwd=ROOT).stdout.strip())
+    hashes = {}
+    for k in ("factory", "router", "vault", "hookA", "hookB", "shard", "sleeve"):
+        code = cast("code", a[k])
+        hashes[k] = subprocess.run(["cast", "keccak", code], capture_output=True, text=True, check=True).stdout.strip()
+    return {"gitCommit": commit, "srcOrScriptModified": dirty, "runtimeCodeKeccak": hashes,
+            "note": "shard and sleeve are EIP-1167 clones; their runtime is the 45-byte proxy"}
+
+
 def txs(stage, chain_id):
     f = ROOT / f"broadcast/DemoRC1.s.sol/{chain_id}/{stage}-latest.json"
     if not f.exists():
@@ -132,7 +147,8 @@ def txs(stage, chain_id):
             "from": tx["transaction"]["from"],
             "to": tx.get("contractAddress") or tx["transaction"].get("to"),
             "function": tx.get("function") or ("CREATE " + (tx.get("contractName") or "")),
-            "contractName": tx.get("contractName"),
+            "contractName": tx.get("contractName") or "",
+            "arguments": tx.get("arguments"),
             "status": int(r["status"], 16),
             "gasUsed": int(r["gasUsed"], 16),
             "block": int(r["blockNumber"], 16),
@@ -175,9 +191,18 @@ def main():
             "notAudited": True,
         },
         "addresses": a,
+        "build": build_info(a),
+        "parameters": {
+            "source": "constants of src/rc/RuleXLedger.sol and the demo deployment arguments",
+            "exposureLimitPpm_u": 900_000, "activationDelaySeconds": 12, "lotTenureSeconds": 86_400,
+            "queuedExitMaturitySeconds": 3600, "pendingTrancheCap": 2, "minDepositValueUsd": 1000,
+            "maxLendPpm": 500_000, "routerDepth": 12, "routerMinWeightUsdcRaw": 1_000_000_000,
+            "commitmentStateCodes": {"0": "none or settled", "1": "reserved", "2": "filled"},
+        },
         "stages": [],
     }
     entry = {
+        "id": f"{len(run['stages']):02d}-{stage}",
         "stage": stage,
         "label": label,
         "block": int(blk["number"], 16),
@@ -186,15 +211,18 @@ def main():
         "transactions": [] if no_tx else txs(stage, chain_id),
         "state": snapshot(a),
     }
-    for tag in ("after_trades", "after_accrue"):
+    # Refusal checks are stored top-level, tagged with the stage whose resulting state they were run against.
+    tested = {"after_trades": "trades", "after_accrue": "accrue"}
+    for tag, after in tested.items():
         v = OUT / f"verify_{tag}.json"
-        if v.exists() and not any(s.get("verifyTag") == tag for s in run["stages"]):
+        if v.exists() and tag not in run.setdefault("verification", {}):
             ver = json.loads(v.read_text())
             for k in [k for k in ver if k.endswith("RevertData")]:
                 ver[k.replace("RevertData", "Errors")] = decode(ver[k])
-            ver["method"] = "eth_call simulation against the anvil state at this block (forge script without --broadcast); no transaction was sent"
-            entry.setdefault("verification", {})[tag] = ver
-            entry["verifyTag"] = tag
+            ver["afterStage"] = after
+            ver["method"] = ("eth_call simulation against the anvil state at this block (forge script without "
+                             "--broadcast); no transaction was sent")
+            run["verification"][tag] = ver
     run["stages"].append(entry)
     path.write_text(json.dumps(run, indent=1))
     rec = entry["state"]["reconciliation"]
