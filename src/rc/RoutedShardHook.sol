@@ -80,9 +80,10 @@ contract RoutedShardHook is BaseTestHooks {
         Currency u,
         Currency w,
         uint256 num,
-        uint256 den
+        uint256 den,
+        address admin_
     ) {
-        require(draws_ <= MAX_LEGS);
+        require(draws_ <= MAX_LEGS && admin_ != address(0));
         manager = manager_;
         registry = registry_;
         router = router_;
@@ -91,7 +92,7 @@ contract RoutedShardHook is BaseTestHooks {
         W = w;
         idU = u.toId();
         idW = w.toId();
-        admin = msg.sender;
+        admin = admin_;
         priceNum = num;
         priceDen = den;
     }

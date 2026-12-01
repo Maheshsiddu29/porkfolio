@@ -100,7 +100,7 @@ abstract contract RcBase is Deployers {
         address addr = address(uint160(HOOK_FLAGS) | (uint160(++hookSalt) << 120));
         deployCodeTo(
             "src/rc/RoutedShardHook.sol:RoutedShardHook",
-            abi.encode(manager, address(factory), router, draws, cU, cW, PRICE_NUM, PRICE_DEN),
+            abi.encode(manager, address(factory), router, draws, cU, cW, PRICE_NUM, PRICE_DEN, address(this)),
             addr
         );
         h = RoutedShardHook(addr);
