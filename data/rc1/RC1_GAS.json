@@ -1,0 +1,400 @@
+{
+ "benchmark": {
+  "command": "RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/rc/t.sh --match-contract RcGasBench --isolate -vv",
+  "method": "gasleft difference around one top-level call under --isolate (cold storage); excludes the 21,000 intrinsic gas and calldata cost of a real transaction",
+  "build": "foundry.toml default profile: solc 0.8.26, cancun, via-IR, optimizer_runs 44,444,444; src/rc/RuleXShard.sol at 200 runs (compilation restriction)",
+  "rows": [
+   {
+    "section": "W1",
+    "label": "routed sell, 1 leg, P=16, plain shard",
+    "x": 16,
+    "callGas": 947733
+   },
+   {
+    "section": "W1",
+    "label": "routed sell, 1 leg, P=16, lending shard",
+    "x": 16,
+    "callGas": 947756
+   },
+   {
+    "section": "W1",
+    "label": "routed sell, 1 leg, P=32, plain shard",
+    "x": 32,
+    "callGas": 1440344
+   },
+   {
+    "section": "W1",
+    "label": "routed sell, 1 leg, P=32, lending shard",
+    "x": 32,
+    "callGas": 1440358
+   },
+   {
+    "section": "reach",
+    "label": "routed sell over 4 legs of 16 LPs, lent ppm 0",
+    "x": 576000000000,
+    "callGas": 2798146
+   },
+   {
+    "section": "reach",
+    "label": "routed sell over 4 legs of 16 LPs, lent ppm 200000",
+    "x": 460800000000,
+    "callGas": 2645250
+   },
+   {
+    "section": "reach",
+    "label": "routed sell over 4 legs of 16 LPs, lent ppm 400000",
+    "x": 345600000000,
+    "callGas": 2645250
+   },
+   {
+    "section": "independence",
+    "label": "routed sell, 8 LPs, before",
+    "x": 0,
+    "callGas": 695584
+   },
+   {
+    "section": "independence",
+    "label": "same, after +160 LPs in 10 lending shards (sleeves holding shares) and +1 hook",
+    "x": 0,
+    "callGas": 695584
+   },
+   {
+    "section": "lend",
+    "label": "lend 25% of idle USDC, first lend",
+    "x": 3,
+    "callGas": 653760
+   },
+   {
+    "section": "recall",
+    "label": "pro-rata recall of half the shares",
+    "x": 3,
+    "callGas": 329671
+   },
+   {
+    "section": "exit",
+    "label": "one LP exits its own shares (pending credit)",
+    "x": 3,
+    "callGas": 221520
+   },
+   {
+    "section": "recall",
+    "label": "pro-rata recall of all remaining shares",
+    "x": 3,
+    "callGas": 225658
+   },
+   {
+    "section": "lend",
+    "label": "lend 25% of idle USDC, first lend",
+    "x": 16,
+    "callGas": 2114776
+   },
+   {
+    "section": "recall",
+    "label": "pro-rata recall of half the shares",
+    "x": 16,
+    "callGas": 1068712
+   },
+   {
+    "section": "exit",
+    "label": "one LP exits its own shares (pending credit)",
+    "x": 16,
+    "callGas": 221530
+   },
+   {
+    "section": "recall",
+    "label": "pro-rata recall of all remaining shares",
+    "x": 16,
+    "callGas": 702592
+   },
+   {
+    "section": "lend",
+    "label": "lend 25% of idle USDC, first lend",
+    "x": 32,
+    "callGas": 3913370
+   },
+   {
+    "section": "recall",
+    "label": "pro-rata recall of half the shares",
+    "x": 32,
+    "callGas": 2044741
+   },
+   {
+    "section": "exit",
+    "label": "one LP exits its own shares (pending credit)",
+    "x": 32,
+    "callGas": 221544
+   },
+   {
+    "section": "recall",
+    "label": "pro-rata recall of all remaining shares",
+    "x": 32,
+    "callGas": 1290260
+   }
+  ]
+ },
+ "accessibleCapital": {
+  "note": "Independent of gas. One quote reaches at most 4 funded legs, so at most the 4 largest shards' active capacity; lent USDC is excluded from capacity.",
+  "rows": [
+   {
+    "setup": "4 shards x 16 LPs x 10,000 USDC",
+    "lent": "lent ppm 0",
+    "reachUsdcRaw": 576000000000
+   },
+   {
+    "setup": "4 shards x 16 LPs x 10,000 USDC",
+    "lent": "lent ppm 200000",
+    "reachUsdcRaw": 460800000000
+   },
+   {
+    "setup": "4 shards x 16 LPs x 10,000 USDC",
+    "lent": "lent ppm 400000",
+    "reachUsdcRaw": 345600000000
+   }
+  ]
+ },
+ "demoReceipts": {
+  "note": "Complete-transaction gasUsed from anvil receipts of the recorded local demo (3 LPs; first quotes)",
+  "gitCommit": "6c5b2a49f1fc704f399544eaf58f97224e6a2e13",
+  "rows": [
+   {
+    "stage": "00-deploy",
+    "function": "approveVault(address,uint256)",
+    "gasUsed": 51342,
+    "status": 1
+   },
+   {
+    "stage": "00-deploy",
+    "function": "createShardWithLending(uint256,bool,uint256,address,address,uint256)",
+    "gasUsed": 434568,
+    "status": 1
+   },
+   {
+    "stage": "00-deploy",
+    "function": "registerHook(address)",
+    "gasUsed": 92572,
+    "status": 1
+   },
+   {
+    "stage": "00-deploy",
+    "function": "registerHook(address)",
+    "gasUsed": 75472,
+    "status": 1
+   },
+   {
+    "stage": "00-deploy",
+    "function": "initialize((address,address,uint24,int24,address),uint160)",
+    "gasUsed": 52061,
+    "status": 1
+   },
+   {
+    "stage": "00-deploy",
+    "function": "initialize((address,address,uint24,int24,address),uint160)",
+    "gasUsed": 52061,
+    "status": 1
+   },
+   {
+    "stage": "00-deploy",
+    "function": "mint(address,uint256)",
+    "gasUsed": 68106,
+    "status": 1
+   },
+   {
+    "stage": "00-deploy",
+    "function": "mint(address,uint256)",
+    "gasUsed": 50994,
+    "status": 1
+   },
+   {
+    "stage": "00-deploy",
+    "function": "mint(address,uint256)",
+    "gasUsed": 51006,
+    "status": 1
+   },
+   {
+    "stage": "00-deploy",
+    "function": "mint(address,uint256)",
+    "gasUsed": 68130,
+    "status": 1
+   },
+   {
+    "stage": "00-deploy",
+    "function": "mint(address,uint256)",
+    "gasUsed": 51006,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "approve(address,uint256)",
+    "gasUsed": 45901,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "deposit(address,address,uint256)",
+    "gasUsed": 90378,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "approve(address,uint256,uint256)",
+    "gasUsed": 46959,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "deposit(uint256,uint256)",
+    "gasUsed": 324348,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "approve(address,uint256)",
+    "gasUsed": 45901,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "deposit(address,address,uint256)",
+    "gasUsed": 73266,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "approve(address,uint256,uint256)",
+    "gasUsed": 46959,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "deposit(uint256,uint256)",
+    "gasUsed": 221748,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "approve(address,uint256)",
+    "gasUsed": 45901,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "deposit(address,address,uint256)",
+    "gasUsed": 73278,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "approve(address,uint256,uint256)",
+    "gasUsed": 46959,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "deposit(uint256,uint256)",
+    "gasUsed": 221748,
+    "status": 1
+   },
+   {
+    "stage": "01-deposits",
+    "function": "join(address)",
+    "gasUsed": 465571,
+    "status": 1
+   },
+   {
+    "stage": "03-trades",
+    "function": "approve(address,uint256)",
+    "gasUsed": 46249,
+    "status": 1
+   },
+   {
+    "stage": "03-trades",
+    "function": "swap((address,address,uint24,int24,address),(bool,int256,uint160),(bool,bool),bytes)",
+    "gasUsed": 597073,
+    "status": 1
+   },
+   {
+    "stage": "03-trades",
+    "function": "swap((address,address,uint24,int24,address),(bool,int256,uint160),(bool,bool),bytes)",
+    "gasUsed": 470206,
+    "status": 1
+   },
+   {
+    "stage": "04-lend",
+    "function": "lend(uint256,uint256)",
+    "gasUsed": 635779,
+    "status": 1
+   },
+   {
+    "stage": "04-lend",
+    "function": "sync(address)",
+    "gasUsed": 114545,
+    "status": 1
+   },
+   {
+    "stage": "06-accrue",
+    "function": "accrue(uint256)",
+    "gasUsed": 37093,
+    "status": 1
+   },
+   {
+    "stage": "07-reprice",
+    "function": "setPrice(uint256,uint256)",
+    "gasUsed": 31420,
+    "status": 1
+   },
+   {
+    "stage": "07-reprice",
+    "function": "setPrice(uint256,uint256)",
+    "gasUsed": 31420,
+    "status": 1
+   },
+   {
+    "stage": "08-settle",
+    "function": "approve(address,uint256)",
+    "gasUsed": 46249,
+    "status": 1
+   },
+   {
+    "stage": "08-settle",
+    "function": "swap((address,address,uint24,int24,address),(bool,int256,uint160),(bool,bool),bytes)",
+    "gasUsed": 352021,
+    "status": 1
+   },
+   {
+    "stage": "08-settle",
+    "function": "swap((address,address,uint24,int24,address),(bool,int256,uint160),(bool,bool),bytes)",
+    "gasUsed": 310921,
+    "status": 1
+   },
+   {
+    "stage": "09-recall",
+    "function": "recall(uint256,uint256)",
+    "gasUsed": 301753,
+    "status": 1
+   },
+   {
+    "stage": "09-recall",
+    "function": "sync(address)",
+    "gasUsed": 114547,
+    "status": 1
+   },
+   {
+    "stage": "10-exitC",
+    "function": "redeem(uint256)",
+    "gasUsed": 97129,
+    "status": 1
+   },
+   {
+    "stage": "10-exitC",
+    "function": "sync(address)",
+    "gasUsed": 114545,
+    "status": 1
+   }
+  ]
+ },
+ "p3bv11Reference": {
+  "W1_P16": 921760,
+  "build": "P3B-V1.1 shard at 2,000 runs",
+  "caveat": "P3B-V1.1's W1 helper used vm.warp(block.timestamp + 13) in a loop, which via-IR may hoist; whether its 31-lot state was reached is unverified. The RC1 W1 asserts 31 unexpired lots and 2 pending tranches per LP."
+ }
+}
