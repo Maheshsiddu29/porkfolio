@@ -41,6 +41,9 @@ if [ "$MODE" = fork ]; then # fail closed on a wrong chain or a reorganised hist
     [ "$(cast block $((PIN_BLOCK - 1)) -f hash --rpc-url "$RPC")" = "$PIN_PARENT" ] || { echo "parent hash differs from the pin"; exit 1; }
   fi
 fi
+# Deterministic block times: each new block is exactly 1 s after the previous one (plus any evm_increaseTime), whatever
+# the wall clock does, so timestamps and every timestamp-derived value (quote deadlines, lot expiry) reproduce.
+cast rpc --rpc-url "$RPC" anvil_setBlockTimestampInterval 1 >/dev/null
 export DEMO_RPC=$RPC DEMO_MODE=$MODE
 
 stage() { # $1 = function name, $2 = label
@@ -48,10 +51,11 @@ stage() { # $1 = function name, $2 = label
     || { echo "stage $1 failed"; tail -30 "cache/rc/demo/$1.log"; exit 1; }
   python3 -I script/rc/demo_collect.py "$1" "$2"
 }
-advance() { # $1 = seconds
-  cast rpc --rpc-url "$RPC" evm_increaseTime "$1" >/dev/null
+advance() { # $1 = seconds; the next block is stamped exactly $1 s after the latest one
+  now=$(cast block latest -f timestamp --rpc-url "$RPC")
+  cast rpc --rpc-url "$RPC" evm_setNextBlockTimestamp $((now + $1)) >/dev/null
   cast rpc --rpc-url "$RPC" evm_mine >/dev/null
-  python3 -I script/rc/demo_collect.py "clock" "Clock advanced $1 s (anvil evm_increaseTime: local simulation)" --no-tx
+  python3 -I script/rc/demo_collect.py "clock" "Clock advanced $1 s (anvil evm_setNextBlockTimestamp: local simulation)" --no-tx
 }
 verify() { # $1 = tag
   VERIFY_TAG=$1 forge script script/rc/DemoRC1.s.sol:DemoRC1 --sig "verifyRefusals()" --rpc-url "$RPC" -q > "cache/rc/demo/verify_$1.log" 2>&1 \
