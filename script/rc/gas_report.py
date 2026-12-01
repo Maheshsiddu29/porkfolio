@@ -29,7 +29,7 @@ def main():
     ]
     out = {
         "benchmark": {
-            "command": "RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/rc/t.sh --match-contract RcGasBench --isolate -vv",
+            "command": "RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh script/rc/test_rc.sh --match-contract RcGasBench --isolate -vv",
             "method": "gasleft difference around one top-level call under --isolate (cold storage); excludes the 21,000 "
                       "intrinsic gas and calldata cost of a real transaction",
             "build": "foundry.toml default profile: solc 0.8.26, cancun, via-IR, optimizer_runs 44,444,444; "

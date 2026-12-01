@@ -3,11 +3,11 @@
 Data: `data/rc1/RC1_GAS.json`. Benchmark: `test/rc/RcGasBench.t.sol`, run with
 
 ```sh
-RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/rc/t.sh --match-contract RcGasBench --isolate -vv
+RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh script/rc/test_rc.sh --match-contract RcGasBench --isolate -vv
 python3 -I script/rc/gas_report.py cache/rc/gas.log
 ```
 
-`cache/rc/t.sh` runs `forge test` on `test/rc/` with the default compiler profile and skips the rest of the project.
+`script/rc/test_rc.sh` runs `forge test` on `test/rc/` with the default compiler profile and skips the rest of the project.
 
 **Gas and accessible capital are measured separately.** Neither is inferred from the other.
 

@@ -8,7 +8,7 @@ import {LendingSleeve} from "../../src/rc/LendingSleeve.sol";
 
 /// @notice RC1 gas and accessible-capital benchmark. Opt-in (RC1_BENCH=true); run with `--isolate` so that every
 ///         measured call is its own transaction with cold storage:
-///           RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/rc/t.sh --match-contract RcGasBench --isolate -vv
+///           RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh script/rc/test_rc.sh --match-contract RcGasBench --isolate -vv
 ///         Rows `RC1GAS|section|label|x|gas` are the caller-side gas of one top-level call (gasleft difference), which
 ///         excludes the 21,000 intrinsic gas and calldata cost of a real transaction; the demo receipts
 ///         (data/rc1/demo/demo_run.json) give complete-transaction gasUsed for comparison. Swap rows are

@@ -3,13 +3,13 @@
 This is test evidence for code that is **not audited**. A passing suite shows the listed properties hold on the
 tested sequences. It is not a proof, and it is no reason to call the code secure.
 
-Run commands (`cache/rc/t.sh` runs `forge test` on `test/rc/` with the default compiler profile):
+Run commands (`script/rc/test_rc.sh` runs `forge test` on `test/rc/` with the default compiler profile):
 
 ```sh
-sh cache/rc/t.sh                                                     # RC1 default suite
-FOUNDRY_PROFILE=deep sh cache/rc/t.sh --match-contract RcInvariantTest   # 1,000 runs x 256 calls
-UNICHAIN_RPC_URL=https://mainnet.unichain.org sh cache/rc/t.sh --match-contract RcUnichainForkTest
-RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/rc/t.sh --match-contract RcGasBench --isolate
+sh script/rc/test_rc.sh                                                     # RC1 default suite
+FOUNDRY_PROFILE=deep sh script/rc/test_rc.sh --match-contract RcInvariantTest   # 1,000 runs x 256 calls
+UNICHAIN_RPC_URL=https://mainnet.unichain.org sh script/rc/test_rc.sh --match-contract RcUnichainForkTest
+RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh script/rc/test_rc.sh --match-contract RcGasBench --isolate
 forge test                                                           # whole project, default profile
 ```
 
