@@ -35,7 +35,7 @@ contract RcLendingTest is RcBase {
         lps.push(B);
         lps.push(C);
         router.join(address(s));
-        vm.warp(block.timestamp + 13);
+        vm.warp(vm.getBlockTimestamp() + 13);
     }
 
     /// @dev Shard-side reconciliation: sum of free USDC plus unfilled pool USDC equals accounted backing (every raw
@@ -82,7 +82,7 @@ contract RcLendingTest is RcBase {
 
     /// @dev Committed (E) and locked (queued-exit) USDC are never lent; the queued exit still completes in full.
     function test_neverLendsCommittedOrLockedUsdc() public {
-        vm.warp(block.timestamp + 1 days); // deposit lots expire; otherwise a queued exit is limited to zero
+        vm.warp(vm.getBlockTimestamp() + 1 days); // deposit lots expire; otherwise a queued exit is limited to zero
         _mustCall(_routedCall(0, _none(), 9000e6)); // E = 9,000 over A, B, C
         vm.prank(A);
         (uint256 rid, uint256 q0,) = s.request(100_000); // 10% of A's unlocked USDC
@@ -99,7 +99,7 @@ contract RcLendingTest is RcBase {
         (,, uint256 lockA2,, uint256 eA2,) = s.lpState(A);
         assertEq(lockA2, lockA, "lock untouched");
         assertEq(eA2, eA, "commitment untouched");
-        vm.warp(block.timestamp + 3600);
+        vm.warp(vm.getBlockTimestamp() + 3600);
         uint256 before = manager.balanceOf(A, idU);
         s.complete(rid);
         assertEq(manager.balanceOf(A, idU) - before, q0, "queued exit paid in full");
@@ -156,7 +156,7 @@ contract RcLendingTest is RcBase {
         vault.accrue(4000e6);
         address D = _addLp(s, 50_000e6, 0);
         lps.push(D);
-        vm.warp(block.timestamp + 13);
+        vm.warp(vm.getBlockTimestamp() + 13);
         // U = 60,000 + 50,000 = 110,000, P = 40,000: x <= 0.5 * 150,000 - 40,000 = 35,000
         _lend(l, 35_000e6);
         assertApproxEqAbs(l.principalOf(D), uint256(35_000e6) * 50_000 / 110_000, 1);
@@ -172,7 +172,7 @@ contract RcLendingTest is RcBase {
     /// @dev An LP that left the shard entirely keeps its lending shares and the income they accrued.
     function test_leavingLpRetainsLendingEntitlement() public {
         _lend(l, 40_000e6);
-        vm.warp(block.timestamp + 1 days); // A's deposit lot expires
+        vm.warp(vm.getBlockTimestamp() + 1 days); // A's deposit lot expires
         uint256 w0 = manager.balanceOf(A, idU);
         vm.prank(A);
         s.redeem(1_000_000);
@@ -183,7 +183,7 @@ contract RcLendingTest is RcBase {
         (, uint256 got) = l.exit(sh, 0);
         assertApproxEqAbs(got, 22_000e6, 2);
         assertEq(_free0(s, A), got, "credited back to A's shard account");
-        vm.warp(block.timestamp + 13);
+        vm.warp(vm.getBlockTimestamp() + 13);
         vm.prank(A);
         s.redeem(1_000_000);
         assertApproxEqAbs(manager.balanceOf(A, idU) - w0, 52_000e6, 2, "principal + accrued income");
@@ -206,7 +206,7 @@ contract RcLendingTest is RcBase {
         assertEq(l.sharesOf(A), shA);
         assertEq(l.sharesOf(C), shC);
         assertEq(s.fundable(), fundable0 - 16_200e6 + 18_000e6, "pending: B capped at its pre-exit unlocked USDC");
-        vm.warp(block.timestamp + 12);
+        vm.warp(vm.getBlockTimestamp() + 12);
         assertEq(s.fundable(), fundable0 - 16_200e6 + (18_000e6 + got) * 9 / 10, "active after 12 s");
         _reconcile();
     }
@@ -215,13 +215,13 @@ contract RcLendingTest is RcBase {
     function test_exit_pendingCapDelaysAtMost12s() public {
         _lend(l, 40_000e6);
         _deposit(s, B, 1000e6, 0);
-        vm.warp(block.timestamp + 1);
+        vm.warp(vm.getBlockTimestamp() + 1);
         _deposit(s, B, 1000e6, 0);
-        vm.warp(block.timestamp + 1); // a new second: a third pending tranche (same-second credits would merge)
+        vm.warp(vm.getBlockTimestamp() + 1); // a new second: a third pending tranche (same-second credits would merge)
         vm.prank(B);
         vm.expectRevert(RuleXLedger.PendingCap.selector);
         l.exit(type(uint256).max, 0);
-        vm.warp(block.timestamp + 10); // the first tranche is now 12 s old and active
+        vm.warp(vm.getBlockTimestamp() + 10); // the first tranche is now 12 s old and active
         vm.prank(B);
         l.exit(type(uint256).max, 0);
         assertEq(l.sharesOf(B), 0);
@@ -254,7 +254,7 @@ contract RcLendingTest is RcBase {
         l.exit(type(uint256).max, 0);
         assertEq(_snap(s, l), snap);
         _mustCall(_routedCall(1, _none(), 30_000e6));
-        vm.warp(block.timestamp + 1 days);
+        vm.warp(vm.getBlockTimestamp() + 1 days);
         uint256 w0 = manager.balanceOf(C, idU);
         vm.prank(C);
         s.redeem(1_000_000);
@@ -327,13 +327,13 @@ contract RcLendingTest is RcBase {
     /// @dev Donating USDC to the vault right before a lend raises the share price; the controller's minShares stops the
     ///      lend. Vault shares donated to the sleeve are reported as unattributed and never split.
     function test_sharePriceManipulation() public {
-        uint256 expect = vault.previewDeposit(40_000e6);
-        vault.accrue(1_000_000e6); // a donation that inflates the price
+        _lend(l, 20_000e6); // a live vault (non-zero supply)
+        uint256 expect = vault.previewDeposit(20_000e6);
+        vault.accrue(1_000_000e6); // a donation that inflates the share price ~51x
         vm.prank(controller);
         vm.expectRevert(LendingSleeve.Slippage.selector);
-        l.lend(40_000e6, expect);
+        l.lend(20_000e6, expect);
 
-        _lend(l, 40_000e6);
         address donor = address(0xD0);
         MockERC20(address(tU)).mint(donor, 1000e6);
         vm.startPrank(donor);
@@ -346,6 +346,19 @@ contract RcLendingTest is RcBase {
         _recall(l, type(uint256).max);
         assertEq(vault.balanceOf(address(l)), donated, "donation never redeemed for anyone");
         _assertSleeve(l, 0);
+    }
+
+    /// @dev Spec A-2 regression (found by the deep invariant campaign): an emptied vault that still holds assets prices
+    ///      shares so coarsely that a small lender would get zero shares for its USDC. Such a lend is refused.
+    function test_coarseShares_refused() public {
+        _lend(l, 40_000e6);
+        _recall(l, type(uint256).max);
+        assertEq(vault.totalSupply(), 0);
+        vault.accrue(5000e6); // assets left in an empty vault: 1 raw of USDC now buys 1e6 / 5e9 shares
+        vm.prank(controller);
+        vm.expectRevert(LendingSleeve.CoarseShares.selector);
+        l.lend(1000e6, 1);
+        _reconcile();
     }
 
     /// @dev Conservative valuation: min(previewRedeem, convertToAssets); after a loss the reported value falls.
@@ -463,14 +476,14 @@ contract RcLendingTest is RcBase {
     ///      record of the LP) cannot disappear while the sleeve still owes it.
     function test_vacateBlockedWhileHoldingShares() public {
         _lend(l, 40_000e6);
-        vm.warp(block.timestamp + 1 days);
+        vm.warp(vm.getBlockTimestamp() + 1 days);
         vm.prank(C);
         s.redeem(1_000_000);
         vm.expectRevert(RuleXShard.HasLending.selector);
         s.vacate(C);
         vm.prank(C);
         l.exit(type(uint256).max, 0);
-        vm.warp(block.timestamp + 13);
+        vm.warp(vm.getBlockTimestamp() + 13);
         vm.prank(C);
         s.redeem(1_000_000);
         s.vacate(C);
@@ -502,7 +515,7 @@ contract RcLendingTest is RcBase {
         vm.prank(A);
         l.exit(type(uint256).max, 0);
         _reconcile();
-        vm.warp(block.timestamp + 3600);
+        vm.warp(vm.getBlockTimestamp() + 3600);
         _recall(l, type(uint256).max);
         _reconcile();
         assertEq(l.totalShares(), 0);
@@ -519,7 +532,7 @@ contract RcLendingTest is RcBase {
             lps.push(_addLp(s, amt, 0));
             deposits += amt;
         }
-        vm.warp(block.timestamp + 13);
+        vm.warp(vm.getBlockTimestamp() + 13);
         uint256 ops;
         for (uint256 k; k < 8; ++k) {
             uint256 r = uint256(keccak256(abi.encode(seed, "op", k)));
@@ -541,13 +554,13 @@ contract RcLendingTest is RcBase {
                 address who = lps[(r >> 8) % lps.length];
                 uint256 own = l.sharesOf(who);
                 if (own > 0) {
-                    vm.warp(block.timestamp + 13); // clear the caller's pending tranches
+                    vm.warp(vm.getBlockTimestamp() + 13); // clear the caller's pending tranches
                     vm.prank(who);
                     l.exit(1 + (r >> 16) % own, 0);
                     ++ops;
                 }
             } else {
-                vm.warp(block.timestamp + 1 + (r >> 8) % 100);
+                vm.warp(vm.getBlockTimestamp() + 1 + (r >> 8) % 100);
             }
             _reconcile();
         }

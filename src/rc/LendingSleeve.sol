@@ -100,7 +100,8 @@ contract LendingSleeve is IUnlockCallback {
     error Slippage();
     error VaultMismatch();
     error Reentrant();
-    error NothingToDo();
+    /// @notice The vault minted fewer shares than raw units lent; the share split could not keep every lender's part.
+    error CoarseShares();
 
     /// @dev Transient reentrancy lock (EIP-1153 slot keccak256("porkfolio.sleeve.lock") - 1).
     bytes32 internal constant LOCK_SLOT = 0x5334a31ac63800a744ed632bca64b0b595bce86f855f26fde43496ad9d064ece;
@@ -168,7 +169,8 @@ contract LendingSleeve is IUnlockCallback {
     /// @notice Lends x raw USDC of the shard's idle LP capital to the vault.
     /// @dev Controller only; reverts `LendingClosed` if disabled or frozen, `VaultNotApproved` if the vault lost its
     ///      approval or its asset is not USDC, `OverLimit` above `maxLendPpm`, the vault-wide cap or `maxDeposit`,
-    ///      `Slippage` below `minShares`, `VaultMismatch` if the vault took other than x assets or minted no shares.
+    ///      `Slippage` below `minShares`, `VaultMismatch` if the vault took other than x assets or minted no shares,
+    ///      `CoarseShares` if it minted fewer shares than x (see the split note in the body).
     ///      The shard splits x over its LPs; the shares received are split over the same LPs in proportion.
     /// @param x Raw USDC to lend.
     /// @param minShares Fewest vault shares accepted (guards against share-price manipulation before the deposit).
@@ -199,6 +201,11 @@ contract LendingSleeve is IUnlockCallback {
         shares = v.balanceOf(address(this)) - s0;
         if (a0 - a1 != x || shares == 0) revert VaultMismatch();
         if (shares < minShares) revert Slippage();
+        // At least one share per raw unit lent: then every lender's part floor(shares * x_i / x) >= x_i >= 1, and the
+        // largest-remainder split moves at most one share, worth at most one raw unit at this deposit's price, between
+        // lenders. A coarser price (for example an emptied vault that still holds income or a donation) could give a
+        // small lender zero shares for its USDC, so it is refused.
+        if (shares < x) revert CoarseShares();
 
         uint256[] memory s = _split(shares, xs);
         for (uint256 i; i < lps.length; ++i) {

@@ -140,3 +140,11 @@ not credited to any LP. They are reported (`unattributedShares`, `unattributedAs
   vaults often have share decimals larger than the asset's (for example 18-decimal shares over 6-decimal USDC, or the
   OpenZeppelin decimals offset), and no computation in these rules uses share decimals. The rule now checks the
   identity of `asset()` instead, which also rejects a look-alike asset with different decimals.
+- **A-2 (2026-12-01, after implementation; found by the deep invariant campaign).** Section 5 claimed rounding moves at most
+  1 raw unit between holders. That holds only if one vault share is worth at most 1 raw unit. Counterexample: after
+  everything was recalled, simulated income stayed in the emptied mock vault, so the next deposit minted fewer shares
+  than raw units lent. The split gave a small lender 0 shares for its USDC, leaving it a holder with principal but no
+  shares (`invariant_sleeveLedger`, "L2 zero-share holder"). New rule: a lend reverts `CoarseShares` unless the vault
+  mints at least one share per raw unit lent. Then every lender receives at least x_i shares, and the split moves at
+  most one share (at most 1 raw unit of value at the deposit price) between lenders.
+
