@@ -218,8 +218,9 @@ contract Rc2Handler is Test {
         ++callsOf[keccak256("pause")];
     }
 
-    /// @dev Anyone may join an eligible non-member or evict an ineligible member. `fresh` records whether a joiner's
-    ///      pass was set to the current minimum V.
+    /// @dev Anyone may join an eligible non-member, poke a dormant member back, or evict an ineligible member.
+    ///      `fresh` records whether a joiner's pass was set to the current minimum V (a woken member's pass is
+    ///      max(its pass, V), within one unit of V by the bound, so waking keeps the flag).
     function joinOrEvict(uint256 si) external {
         RuleXShard s = shards[si % shards.length];
         if (frouter.posOf(address(s)) == 0) {
@@ -232,6 +233,8 @@ contract Rc2Handler is Test {
             frouter.evict(address(s));
             fresh[address(s)] = false;
             ++callsOf[keccak256("evict")];
+        } else if (!frouter.isActive(address(s))) {
+            if (frouter.poke(address(s))) ++callsOf[keccak256("poke")];
         }
     }
 
@@ -305,8 +308,8 @@ contract Rc2InvariantTest is Rc2Base {
         }
     }
 
-    /// @dev The tree is exact: every member's leaf key is pass << 16 | pos, no non-member holds a position, and the
-    ///      root (peek) is the member with the smallest key.
+    /// @dev The tree is exact: an active member's leaf key is pass << 16 | pos, a dormant member's leaf is empty, no
+    ///      non-member holds a position, and the root (peek) is the active member with the smallest key.
     function invariant_treeConsistent() public view {
         uint256 best = type(uint256).max;
         address bestS;
@@ -317,6 +320,10 @@ contract Rc2InvariantTest is Rc2Base {
             if (pos == 0) continue;
             ++n;
             assertEq(frouter.shardAt(pos), s, "position map");
+            if (!frouter.isActive(s)) {
+                assertEq(frouter.leafKey(pos), 0, "dormant leaf empty");
+                continue;
+            }
             uint256 key = (frouter.passOf(s) << 16) | pos;
             assertEq(frouter.leafKey(pos), key, "leaf key");
             if (key < best) (best, bestS) = (key, s);
@@ -325,13 +332,13 @@ contract Rc2InvariantTest is Rc2Base {
         assertEq(frouter.peek(), bestS, "root is the minimum");
     }
 
-    /// @dev C-F: no fresh member's pass exceeds the minimum member pass by more than one full capacity (1e6).
+    /// @dev C-F: no fresh active member's pass exceeds the minimum active pass by more than one full capacity (1e6).
     function invariant_passSpreadBound() public view {
         uint256 minP = type(uint256).max;
         uint256 maxFresh;
         for (uint256 i; i < handler.shardCount(); ++i) {
             address s = address(handler.shards(i));
-            if (frouter.posOf(s) == 0) continue;
+            if (!frouter.isActive(s)) continue;
             uint256 p = frouter.passOf(s);
             if (p < minP) minP = p;
             if (handler.fresh(s) && p > maxFresh) maxFresh = p;
@@ -341,7 +348,7 @@ contract Rc2InvariantTest is Rc2Base {
     }
 
     function afterInvariant() external view {
-        string[11] memory k = [
+        string[12] memory k = [
             "deposit",
             "deposit-refused",
             "redeem",
@@ -352,7 +359,8 @@ contract Rc2InvariantTest is Rc2Base {
             "recover",
             "pause",
             "join",
-            "evict"
+            "evict",
+            "poke"
         ];
         for (uint256 i; i < k.length; ++i) {
             console2.log(string.concat("RC2INV|", k[i], "|", vm.toString(handler.calls(keccak256(bytes(k[i]))))));

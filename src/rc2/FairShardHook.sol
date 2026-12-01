@@ -29,7 +29,8 @@ interface IShardRegistry2 {
 ///        A quote not fully funded reverts `Fragmented`; EVM atomicity leaves every shard and the router unchanged.
 ///      - 1, recycle quote k, exact output W: `abi.encode(uint256(1), k, shards)`. Each named shard's leg of quote k
 ///        is bought back at the current price; the leg's funders are settled in the shard. Naming shards here selects
-///        nothing: a quote's legs were fixed when it was sold, and a shard that holds no leg of k reverts.
+///        nothing: a quote's legs were fixed when it was sold, and a shard that holds no leg of k reverts. Each recycled
+///        shard is then `poke`d, so a shard the router holds dormant re-enters selection once its weight recovers.
 ///      Pricing. `adapter.currentReference()` gives a mid M (raw currency1 per raw currency0, Q64.96) and a
 ///      multiplicative uncertainty u: every live source allows a price in [M / (1 + u), M (1 + u)]. The hook trades at
 ///      the edge of that range that is worse for the trader, widened by a fixed edge e:
@@ -279,6 +280,10 @@ contract FairShardHook is BaseTestHooks {
             bIn += back;
         }
         manager.burn(address(this), idW, aOut);
+        // Recycled capital is free again: re-activate any shard the router holds dormant (no-op otherwise).
+        for (uint256 i; i < n; ++i) {
+            router.poke(shards[i]);
+        }
         emit Recycled(k, aOut, bIn);
     }
 

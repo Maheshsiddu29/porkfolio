@@ -1,0 +1,25 @@
+  RC2FAIR|RC1-RO|large|probeCapTime=1992604,2103618,2372028,2512743,1974786,2185634,2352114,2495496
+  RC2FAIR|RC1-RO|large|served=236|refused=64|refusedIdle=10|meanLegsMilli=1618
+  RC2FAIR|RC1-RO|large|newcomerProbeCapTime=1171834|newcomerVolume=262232|newcomerMeanWeightPpm=72690|volumeAfterJoin=3593058
+  RC2FAIR|RC1-RH|large|probeCapTime=2377016,2263113,2470956,2426133,2126529,2228195,2430654,2436302
+  RC2FAIR|RC1-RH|large|served=239|refused=61|refusedIdle=3|meanLegsMilli=1736
+  RC2FAIR|RC1-RH|large|newcomerProbeCapTime=1134876|newcomerVolume=224812|newcomerMeanWeightPpm=105136|volumeAfterJoin=3574175
+  RC2FAIR|RC2-FP4|large|probeCapTime=333000,265444,196802,2325339,270000,286128,286722,346699
+  RC2FAIR|RC2-FP4|large|served=111|refused=189|refusedIdle=185|meanLegsMilli=1108
+  RC2FAIR|RC2-FP4|large|newcomerProbeCapTime=304699|newcomerVolume=58730|newcomerMeanWeightPpm=62705|volumeAfterJoin=940483
+  RC2FAIR|RC2-FP8|large|probeCapTime=333000,265444,196802,2325339,270000,286128,286722,346699
+  RC2FAIR|RC2-FP8|large|served=111|refused=189|refusedIdle=185|meanLegsMilli=1108
+  RC2FAIR|RC2-FP8|large|newcomerProbeCapTime=304699|newcomerVolume=58730|newcomerMeanWeightPpm=62705|volumeAfterJoin=940483
+  RC2FAIR|RC1-RO|small|probeCapTime=0,0,0,939573,0,0,0,940303
+  RC2FAIR|RC1-RO|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
+  RC2FAIR|RC1-RO|small|newcomerProbeCapTime=0|newcomerVolume=0|newcomerMeanWeightPpm=75637|volumeAfterJoin=677657
+  RC2FAIR|RC1-RH|small|probeCapTime=443002,423545,367661,557131,602049,484343,467595,476993
+  RC2FAIR|RC1-RH|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
+  RC2FAIR|RC1-RH|small|newcomerProbeCapTime=281181|newcomerVolume=53649|newcomerMeanWeightPpm=60645|volumeAfterJoin=677657
+  RC2FAIR|RC2-FP4|small|probeCapTime=573790,442866,425060,488980,548956,437247,523928,488491
+  RC2FAIR|RC2-FP4|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
+  RC2FAIR|RC2-FP4|small|newcomerProbeCapTime=269151|newcomerVolume=46757|newcomerMeanWeightPpm=61223|volumeAfterJoin=677657
+  RC2FAIR|RC2-FP8|small|probeCapTime=573790,442866,425060,488980,548956,437247,523928,488491
+  RC2FAIR|RC2-FP8|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
+  RC2FAIR|RC2-FP8|small|newcomerProbeCapTime=269151|newcomerVolume=46757|newcomerMeanWeightPpm=61223|volumeAfterJoin=677657
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.45s (2.75s CPU time)

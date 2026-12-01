@@ -26,9 +26,13 @@ interface IFairRoutable {
 ///        weight, so a shard that delivers less than it declared is charged as if it had delivered. A charge is at
 ///        most 1e6 (one full capacity) and at least 1. Rounding up over-charges by less than 1e-6 of a capacity per
 ///        leg, against the charged shard.
-///      - Legs go to members in increasing pass order (ties: lower position), skipping members already used by the
-///        same quote. A member joins at V, the current minimum pass, or at its own stored pass if that is higher, so
-///        neither joining, leaving nor re-joining moves a member ahead of the queue.
+///      - Legs go to active members in increasing pass order (ties: lower position), skipping members already used by
+///        the same quote. A member is active while its weight is at least `minWeight`; below it, it is dormant: it
+///        keeps its position and pass but is outside the selection tree. A member becomes dormant when a route finds
+///        it below `minWeight` (no charge) or leaves it there after funding (the charge stands), or by `evict`.
+///        Anyone can `poke` a dormant member back once its weight has recovered; the RC2 hook pokes every shard it
+///        recycles. A member joins or wakes at V, the current minimum active pass, or at its own pass if that is
+///        higher, so neither joining, sleeping nor waking moves a member ahead of the queue.
 ///      - Consequence: if every selected member delivers min(rem, w), then after every operation the pass of every
 ///        member that joined at V exceeds the minimum pass by at most 1e6. Hence the normalised routed volume (sum of
 ///        funded USDC / weight at service) of two continuously eligible members differs by at most one full capacity
@@ -51,12 +55,14 @@ interface IFairRoutable {
 ///      Trust model:
 ///      - Eligibility comes only from the shard: `routerWeight()` (capacity if the shard accepts every registered hook
 ///        and is not paused, else 0). Only factory clones may join. Weights are never stored, so stale capacity
-///        cannot steer selection; a member found below `minWeight` when selected is parked (removed, pass kept).
+///        cannot steer selection: a member found below `minWeight` when selected becomes dormant, without a charge.
 ///      - Funded amounts come only from the shard (`commitmentOf(hook, k)`), never from the hook's arguments.
 ///      - Only registered hooks may route, one routed quote at a time per transaction: `open(k, q)`, `next()` per
 ///        leg, `close()`. A hook that does not close loses the route's charges (shards it used are not charged) and
 ///        blocks other routes until its transaction ends; it cannot corrupt the tree.
-///      - `join` and `evict` are open to anyone and refuse while a route is open.
+///      - `join`, `poke` and `evict` are open to anyone and refuse (or, for `poke`, do nothing) while a route is open.
+///        `evict` removes a member below `minWeight` entirely (its position is freed, its pass kept), so positions
+///        cannot be held by empty shards.
 contract FairRouter {
     uint256 internal constant UNIT = 1e6;
     uint256 internal constant POS_BITS = 16;
@@ -65,8 +71,8 @@ contract FairRouter {
     /// @dev Largest pass: key = pass << 16 | pos must fit in 64 bits. 2^48 / 1e6 is about 2.8e8 full charges.
     uint256 internal constant MAX_PASS = (1 << 48) - 1;
     uint256 internal constant FLAG = 1 << 255;
-    /// @notice Most members a single routed quote may park (find below `minWeight`) before `next` gives up.
-    uint256 public constant MAX_PARKS = 4;
+    /// @notice Most members a single routed quote may find below `minWeight` (and make dormant) before `next` gives up.
+    uint256 public constant MAX_PARKS = 8;
     /// @notice Most members a single routed quote may touch (legs plus parks).
     uint256 public constant MAX_TOUCH = 24;
 
@@ -79,7 +85,8 @@ contract FairRouter {
     uint256 internal constant T_PARKS = 0x46a6;
     uint256 internal constant T_Q = 0x46a7;
     uint256 internal constant T_HID = 0x46a8;
-    /// @dev T_ENT + i: pos << 192 | parked << 191 | w (w < 2^128). T_PASS + i: the member's pass after its charge.
+    /// @dev T_ENT + i: pos << 192 | found-below-minimum << 191 | w (w < 2^128). T_PASS + i: the member's pass after
+    ///      its charge.
     uint256 internal constant T_ENT = 0x46b0;
     uint256 internal constant T_PASS = 0x4700;
     /// @dev T_TREE + slot id: transient override of a tree slot (value | FLAG).
@@ -98,9 +105,9 @@ contract FairRouter {
     /// @dev Tree slots by id = level << 32 | index.
     mapping(uint256 => uint256) internal grp;
     mapping(uint256 => address) public shardAt;
-    mapping(address => uint256) public posOf;
-    /// @dev Pass of a shard that is not a member (kept from its last membership).
-    mapping(address => uint256) internal storedPass;
+    /// @dev pass << 16 | pos per shard: pos 0 = not a member. The pass is authoritative here for dormant members and
+    ///      non-members; for an active member its leaf key holds the same pass (written together).
+    mapping(address => uint256) internal info;
     uint256 public members;
     uint256 internal hiPos;
     uint256[] internal freePos;
@@ -109,7 +116,10 @@ contract FairRouter {
 
     event Joined(address indexed shard, uint256 pos, uint256 pass);
     event Evicted(address indexed shard, uint256 pass);
-    event Parked(address indexed shard, uint256 pass, uint256 weight);
+    /// @notice `shard` left the selection tree with `pass`; its weight was `weight` (below `minWeight`).
+    event Dormant(address indexed shard, uint256 pass, uint256 weight);
+    /// @notice A dormant `shard` re-entered the selection tree at `pass`.
+    event Woken(address indexed shard, uint256 pass);
     /// @notice One leg of hook `hook`'s quote `k`: `shard` funded `got` raw USDC with weight `w` and was charged `charge`.
     event Leg(address indexed hook, uint256 indexed k, address indexed shard, uint256 got, uint256 w, uint256 charge);
 
@@ -136,16 +146,17 @@ contract FairRouter {
     }
 
     // ------------------------------------------------------------------ membership (anyone)
-    /// @notice Adds a factory shard whose weight is at least `minWeight`.
-    /// @dev Its pass becomes max(its stored pass, V), V = the current minimum member pass (or `vFloor` if there is no
-    ///      member), so joining never places a shard ahead of a member that has received less per capacity. Reuses
-    ///      a freed position first. Reverts while a route is open.
+    /// @notice Adds a factory shard whose weight is at least `minWeight`, active.
+    /// @dev Its pass becomes max(its own pass, V), V = the current minimum active pass (or `vFloor` if there is no
+    ///      active member), so joining never places a shard ahead of a member that has received less per capacity.
+    ///      Reuses a freed position first. Reverts while a route is open.
     /// @param shard The shard.
     /// @return pos Its position.
     function join(address shard) external returns (uint256 pos) {
         _noRoute();
         if (!factory.isShard(shard)) revert NotShard();
-        if (posOf[shard] != 0) revert AlreadyMember();
+        uint256 inf = info[shard];
+        if (inf & POS_MASK != 0) revert AlreadyMember();
         if (IFairRoutable(shard).routerWeight() < minWeight) revert BelowMinWeight();
         uint256 f = freePos.length;
         if (f > 0) {
@@ -155,26 +166,48 @@ contract FairRouter {
             pos = ++hiPos;
             if (pos > size) revert RouterFull();
         }
-        uint256 v = _minPass();
-        uint256 p = storedPass[shard];
-        if (p < v) p = v;
-        posOf[shard] = pos;
+        uint256 p = _atLeastV(inf >> POS_BITS);
+        info[shard] = _key(p, pos);
         shardAt[pos] = shard;
         ++members;
         _put(pos, _key(p, pos));
         emit Joined(shard, pos, p);
     }
 
-    /// @notice Removes a member whose weight is below `minWeight`. Its pass is kept for a later `join`.
+    /// @notice Re-activates a dormant member whose weight is again at least `minWeight`, at max(its pass, V). Does
+    ///         nothing (returns false) otherwise, or while a route is open. Anyone may call; the RC2 hook calls it for
+    ///         every shard it recycles.
+    /// @param shard The shard.
+    /// @return woken Whether it was re-activated.
+    function poke(address shard) external returns (bool woken) {
+        if (_tload(T_HOOK) != 0) return false;
+        uint256 inf = info[shard];
+        uint256 pos = inf & POS_MASK;
+        if (pos == 0 || _leaf(pos) != 0 || IFairRoutable(shard).routerWeight() < minWeight) return false;
+        uint256 p = _atLeastV(inf >> POS_BITS);
+        info[shard] = _key(p, pos);
+        _put(pos, _key(p, pos));
+        emit Woken(shard, p);
+        return true;
+    }
+
+    /// @notice Removes a member (active or dormant) whose weight is below `minWeight`, freeing its position. Its pass
+    ///         is kept for a later `join`.
     /// @param shard The member.
     function evict(address shard) external {
         _noRoute();
-        uint256 pos = posOf[shard];
+        uint256 inf = info[shard];
+        uint256 pos = inf & POS_MASK;
         if (pos == 0) revert NotShard();
         if (IFairRoutable(shard).routerWeight() >= minWeight) revert StillEligible();
-        uint256 p = _leaf(pos) >> POS_BITS;
-        _put(pos, 0);
-        _remove(shard, pos, p);
+        uint256 leaf = _leaf(pos);
+        uint256 p = leaf != 0 ? leaf >> POS_BITS : inf >> POS_BITS;
+        if (leaf != 0) _put(pos, 0);
+        info[shard] = p << POS_BITS;
+        delete shardAt[pos];
+        freePos.push(pos);
+        --members;
+        _emptied(p);
         emit Evicted(shard, p);
     }
 
@@ -197,10 +230,10 @@ contract FairRouter {
     }
 
     /// @notice Records the previous leg and returns the next shard to fund the remainder, or address(0) if nothing
-    ///         remains, no member is left, or the park limit is reached.
+    ///         remains, no active member is left, or the limit on members found below `minWeight` is reached.
     /// @dev Members already used by this route are hidden first (transient overrides of their tree paths), so a quote
-    ///      never uses a shard twice. A selected member whose current weight is below `minWeight` is parked: hidden
-    ///      now and removed when the route closes (pass kept); the next minimum is taken; at most `MAX_PARKS` per route.
+    ///      never uses a shard twice. A selected member whose current weight is below `minWeight` is hidden without a
+    ///      charge and becomes dormant when the route closes; the next minimum is taken; at most `MAX_PARKS` per route.
     /// @return shard The shard the hook must now call `reserveUpTo(k, remaining, deadline)` on, or address(0).
     function next() external returns (address shard) {
         _onlyRouteHook();
@@ -217,6 +250,7 @@ contract FairRouter {
             uint256 pos = key & POS_MASK;
             shard = shardAt[pos];
             uint256 w = IFairRoutable(shard).routerWeight();
+            _tstore(T_PASS + n, key >> POS_BITS);
             if (w < minWeight) {
                 _tstore(T_ENT + n, (pos << 192) | (1 << 191) | w);
                 _tstore(T_N, ++n);
@@ -226,35 +260,39 @@ contract FairRouter {
                 continue;
             }
             _tstore(T_ENT + n, (pos << 192) | w);
-            _tstore(T_PASS + n, key >> POS_BITS);
             _tstore(T_N, ++n);
             _tstore(T_PENDING, 1);
             return shard;
         }
     }
 
-    /// @notice Records the last leg, writes every used member's new pass into the tree and removes parked members.
-    ///         Ends the route.
+    /// @notice Records the last leg and writes every used member back: active with its new pass if its weight is still
+    ///         at least `minWeight`, else dormant (its pass, charge included, kept in `info`). Members found below
+    ///         `minWeight` become dormant without a charge. Ends the route.
     /// @return funded Raw USDC funded over the route's legs.
     function close() external returns (uint256 funded) {
         _onlyRouteHook();
         _record();
         uint256 n = _tload(T_N);
         uint256 hid = _tload(T_HID);
+        uint256 minDormant = type(uint256).max;
         for (uint256 i; i < n; ++i) {
             uint256 e = _tload(T_ENT + i);
             uint256 pos = e >> 192;
             if (i < hid) _unhide(pos);
-            if ((e >> 191) & 1 == 1) {
-                address s = shardAt[pos];
-                uint256 p = _leaf(pos) >> POS_BITS;
+            address s = shardAt[pos];
+            uint256 p = _tload(T_PASS + i);
+            uint256 w = (e >> 191) & 1 == 1 ? e & type(uint128).max : IFairRoutable(s).routerWeight();
+            if (w < minWeight) {
                 _put(pos, 0);
-                _remove(s, pos, p);
-                emit Parked(s, p, e & type(uint128).max);
+                info[s] = _key(p, pos);
+                if (p < minDormant) minDormant = p;
+                emit Dormant(s, p, w);
             } else {
-                _put(pos, _key(_tload(T_PASS + i), pos));
+                _put(pos, _key(p, pos));
             }
         }
+        if (minDormant != type(uint256).max) _emptied(minDormant);
         funded = _tload(T_Q) - _tload(T_REM);
         _tstore(T_HOOK, 0);
         _tstore(T_N, 0);
@@ -268,18 +306,31 @@ contract FairRouter {
         return key == 0 ? address(0) : shardAt[key & POS_MASK];
     }
 
-    /// @notice Current minimum member pass, or `vFloor` if there is no member.
+    /// @notice Current minimum active pass, or `vFloor` if there is no active member.
     function minPass() external view returns (uint256) {
         return _minPass();
     }
 
-    /// @notice A shard's pass: its tree key's pass while a member, else its stored pass (1e6 per full capacity).
-    function passOf(address shard) external view returns (uint256) {
-        uint256 pos = posOf[shard];
-        return pos == 0 ? storedPass[shard] : _leaf(pos) >> POS_BITS;
+    /// @notice A shard's position (0 if not a member).
+    function posOf(address shard) external view returns (uint256) {
+        return info[shard] & POS_MASK;
     }
 
-    /// @notice Persistent tree key of a position (0 if empty): pass << 16 | pos.
+    /// @notice Whether a member is active (in the selection tree); false for dormant members and non-members.
+    function isActive(address shard) external view returns (bool) {
+        uint256 pos = info[shard] & POS_MASK;
+        return pos != 0 && _leaf(pos) != 0;
+    }
+
+    /// @notice A shard's pass (1e6 per full capacity): its tree key's pass while active, else the pass it keeps.
+    function passOf(address shard) external view returns (uint256) {
+        uint256 inf = info[shard];
+        uint256 pos = inf & POS_MASK;
+        uint256 leaf = pos == 0 ? 0 : _leaf(pos);
+        return leaf != 0 ? leaf >> POS_BITS : inf >> POS_BITS;
+    }
+
+    /// @notice Persistent tree key of a position (0 if empty or dormant): pass << 16 | pos.
     function leafKey(uint256 pos) external view returns (uint256) {
         return _leaf(pos);
     }
@@ -310,13 +361,16 @@ contract FairRouter {
         emit Leg(hook, k, s, got, w, charge);
     }
 
-    /// @dev Frees a member's position and keeps its pass; an emptied tree remembers it as V.
-    function _remove(address shard, uint256 pos, uint256 pass) internal {
-        delete posOf[shard];
-        delete shardAt[pos];
-        freePos.push(pos);
-        storedPass[shard] = pass;
-        if (--members == 0 && pass > vFloor) vFloor = pass;
+    /// @dev max(pass, V): the pass a shard joins or wakes at.
+    function _atLeastV(uint256 pass) internal view returns (uint256) {
+        uint256 v = _minPass();
+        return pass < v ? v : pass;
+    }
+
+    /// @dev When the selection tree becomes empty, V is remembered as the pass of the member that left it last (the
+    ///      minimum at that moment; the minimum active pass never decreases).
+    function _emptied(uint256 pass) internal {
+        if (_min4(grp[0]) == 0 && pass > vFloor) vFloor = pass;
     }
 
     function _key(uint256 pass, uint256 pos) internal pure returns (uint256) {

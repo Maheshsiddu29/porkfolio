@@ -212,9 +212,10 @@ contract Rc2RouterTest is Rc2Base {
     }
 
     // ------------------------------------------------------------------ eligibility and staleness
-    /// @notice Stale capacity cannot steer: there is no stored weight. A member paused after joining is parked when it
-    ///         is reached (pass kept, no charge) and the quote is funded by the next member in the same transaction. A
-    ///         member whose capacity grew without any router call is charged with its current weight.
+    /// @notice Stale capacity cannot steer: there is no stored weight. A member paused after joining becomes dormant
+    ///         when it is reached (pass kept, no charge) and the quote is funded by the next member in the same
+    ///         transaction; `poke` re-activates it at max(its pass, V) once eligible. A member whose capacity grew
+    ///         without any router call is charged with its current weight.
     function test_staleCapacityPausedParkedGrowthChargedFresh() public {
         RuleXShard a = _mk(2, L);
         RuleXShard b = _mk(2, L);
@@ -224,8 +225,10 @@ contract Rc2RouterTest is Rc2Base {
         vm.prank(address(this)); // the curator of every test shard
         a.setPaused(true);
         (uint256 k, uint256 q) = _sell(0, 3000e6);
-        assertEq(frouter.posOf(address(a)), 0, "a parked");
-        assertEq(frouter.passOf(address(a)), 0, "parked without charge");
+        assertFalse(frouter.isActive(address(a)), "a dormant");
+        assertGt(frouter.posOf(address(a)), 0, "still a member");
+        assertEq(frouter.passOf(address(a)), 0, "dormant without charge");
+        assertFalse(frouter.poke(address(a)), "paused: stays dormant");
         (, uint256 qb,,,,) = b.commitmentOf(address(fhooks[0]), k);
         assertEq(qb, q, "b funded the quote in the same transaction");
         // b grows by 8 LPs without any router call; its next charge uses the new weight.
@@ -235,11 +238,11 @@ contract Rc2RouterTest is Rc2Base {
         _mature();
         a.setPaused(false);
         uint256 v = frouter.minPass();
-        frouter.join(address(a)); // rejoins at max(stored 0, V)
-        assertEq(frouter.passOf(address(a)), v, "rejoined at V");
+        assertTrue(frouter.poke(address(a)), "woken");
+        assertEq(frouter.passOf(address(a)), v, "woken at V");
         uint256 pb;
         uint256 wb = b.routerWeight();
-        // Make b the minimum: route to a first.
+        // Make b the minimum: route to a first (a woke at V = b's pass with the lower position).
         while (frouter.peek() != address(b)) {
             _sell(0, 300e6);
         }
@@ -260,6 +263,8 @@ contract Rc2RouterTest is Rc2Base {
         // Drain a's active capacity with one quote, then give a fresh (pending) deposit so its weight is back > 0.
         _sell(0, 18_000e6 - 3); // a (capacity 18,000) is the minimum and takes it all, if exact
         _addLp(a, 5 * L, 0); // pending for 12 s: weight +45,000, active +0
+        assertFalse(frouter.isActive(address(a)), "drained: dormant");
+        assertTrue(frouter.poke(address(a)), "anyone wakes it once its weight (pending included) is back");
         uint256 pa = frouter.passOf(address(a));
         // Force a to be the minimum again by routing to b until b's pass exceeds a's.
         while (frouter.peek() != address(a)) {
@@ -363,14 +368,17 @@ contract Rc2RouterTest is Rc2Base {
     }
 
     // ------------------------------------------------------------------ recycle
-    /// @notice A routed quote's legs are recycled to their recorded funders; recycles touch no router state.
-    function test_recycleSettlesFundersNoRouterWrite() public {
+    /// @notice A routed quote's legs are recycled to their recorded funders. Recycles never change a pass; their only
+    ///         router effect is to wake a shard that the quote drained (dormant) once its capacity is back.
+    function test_recycleSettlesFundersAndWakesDrainedShard() public {
         RuleXShard a = _mk(1, L);
         RuleXShard b = _mk(2, L);
         _mature();
         frouter.join(address(a));
         frouter.join(address(b));
-        (uint256 k,) = _sell(0, 12_000e6);
+        (uint256 k,) = _sell(0, 12_000e6); // a (9,000) drained, b funds 3,000
+        assertFalse(frouter.isActive(address(a)), "a drained: dormant");
+        assertTrue(frouter.isActive(address(b)));
         address[] memory sh = _list2(address(a), address(b));
         uint256 pa = frouter.passOf(address(a));
         uint256 pb = frouter.passOf(address(b));
@@ -378,9 +386,12 @@ contract Rc2RouterTest is Rc2Base {
         _mustCall(_fairRecycleCall(0, k, sh, _aOutOf(0, k, sh)));
         Vm.Log[] memory logs = vm.getRecordedLogs();
         for (uint256 i; i < logs.length; ++i) {
-            assertTrue(logs[i].emitter != address(frouter), "no router event");
+            if (logs[i].emitter == address(frouter)) {
+                assertEq(logs[i].topics[0], FairRouter.Woken.selector, "only a wake");
+            }
         }
-        assertEq(frouter.passOf(address(a)), pa);
+        assertTrue(frouter.isActive(address(a)), "a woken by the recycle");
+        assertEq(frouter.passOf(address(a)), pa, "a's pass >= V already: unchanged");
         assertEq(frouter.passOf(address(b)), pb);
         (,,, uint256 open,) = a.totals();
         assertEq(open, 0);

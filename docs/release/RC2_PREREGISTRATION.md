@@ -356,3 +356,41 @@ Under the preregistered GAS rule that implementation **fails**. That result is k
 
 **Rounding.** Charges round up by less than 1e-6 of a capacity per leg, against the charged shard. This is stated in
 the contract.
+
+### A-2 (2026-12-01, after the first fairness run, before any useful-capital or economic result was examined)
+
+**What was observed.** The first fairness run of RC2-FP (router at `a9c56e4`;
+`data/rc2/rc2_fairness_a1_router_a9c56e4.log`) refused 189 of 300 large quotes, 185 of them while idle capacity
+covered the quote. FP4 and FP8 gave identical results.
+- **Cause:** a member found below `minWeight`, typically fully committed by earlier quotes, was parked, that is
+  removed from the router. Nothing re-joined it when its capacity came back.
+- RC1 keeps such members, with stale weights.
+- Under rule 5 this router version would have failed ROUTING liveness in that experiment. The result is kept and
+  reported.
+
+**Change (implementation only).** A member below `minWeight` becomes **dormant** instead of removed:
+- it keeps its position and pass, but leaves the selection tree;
+- this happens when a route finds it below the minimum (no charge), when a route leaves it there after funding (the
+  charge stands), or by `evict`, which now removes a member entirely and frees its position;
+- `poke` (anyone) re-activates a dormant member at max(its pass, V) once its weight is back, and the RC2 hook pokes
+  every shard it recycles;
+- the park limit per route is 8 (`MAX_PARKS`);
+- position and pass share one storage slot.
+
+**What is unchanged.**
+- Selection order, charges and the C-F bound. A woken member's pass is within one unit of V, by the bound at the time
+  it went dormant.
+- All thresholds, workloads, designs and verdict rules.
+
+**The economic model** (`research/rc2`, committed `a39f6ad` before its run) already treats a shard below the minimum as
+a non-member that re-joins at max(stored pass, V) as soon as it is eligible (M-FP-1). It is therefore the dormant
+design with an immediate keeper, and needs no change.
+
+**Re-run results.**
+
+| Design | Probe capital-time CV (small / large) | Newcomer volume share ÷ weight share (small / large) | Large: served, refused-while-idle |
+| --- | --- | --- | --- |
+| RC2-FP8 | 0.104 / 0.035 | 1.13 / 1.01 | 237, 2 |
+| RC1-RH | 0.145 / 0.049 | 1.31 / 0.60 | 239, 3 |
+
+See `data/rc2/RC2_FAIRNESS.json`. The RC1-RH rows equal P3B-V1.1's published values.
