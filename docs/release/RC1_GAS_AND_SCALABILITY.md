@@ -23,7 +23,15 @@ python3 -I script/rc/gas_report.py cache/rc/gas.log
 
 The P3B-V1.1 shard was 27,689 bytes at the default setting and could not be deployed (finding F-1). The RC1 shard is
 deployable in the default build: it is compiled at 200 runs, and `fundFill` and `reserve` were removed (hooks reserve
-exactly through `reserveUpTo`). Hooks and the sleeve call the shard through interfaces, so they keep the default setting.
+exactly through `reserveUpTo`).
+
+**Which build was measured.** The sizes above are the `src/` artifacts: hooks, router, factory and sleeve call the
+shard through interfaces, so they are built at the default setting. But solc compiles a file together with its
+imports, and every RC1 test and the demo script import the shard. So the contracts deployed in tests, the gas
+benchmark and the demo are the **200-run builds of every contract** (Foundry profile "vault", visible in the broadcast
+records as `LendingSleeve.vault` and `RoutedShardHook.vault`). All gas figures below are therefore for 200-run
+hooks, sleeve, router and factory as well as the shard. Separately deployed default-setting builds would probably use
+somewhat less gas; that is not measured.
 
 ## Method
 

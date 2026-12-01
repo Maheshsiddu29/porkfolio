@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parents[2]
 def digests(run):
     h = lambda o: hashlib.sha256(json.dumps(o, sort_keys=True).encode()).hexdigest()
     return (h([(s["id"], s["timestamp"], s["state"]) for s in run["stages"]]),
-            h([(t["function"], t["status"], t["gasUsed"], t["hash"]) for s in run["stages"] for t in s["transactions"]]))
+            # The hash commits to sender, nonce and calldata (including creation bytecode). The function label is not
+            # compared: for CREATE it is Foundry's artifact name, which depends on build-cache state ("X.vault" or "").
+            h([(t["status"], t["gasUsed"], t["hash"]) for s in run["stages"] for t in s["transactions"]]))
 
 
 committed = json.loads(subprocess.run(["git", "show", "HEAD:data/rc1/demo/demo_run.json"], capture_output=True,
