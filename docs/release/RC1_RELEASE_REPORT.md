@@ -7,7 +7,8 @@ Machine-readable evidence: `data/rc1/RC1_RELEASE_MANIFEST.json` (built by `scrip
 - The integrated local release candidate, the lending sleeve, the demo, and the mainnet-fork and real-vault tests are
   complete and verified locally.
 - Two property groups carried over from P3B-V1.1 still fail: router fairness (CE-5) and useful capital.
-- The economic and historical workstreams report their own status (sections 6 and 7).
+- The economic backtest (section 6) finds the sleeve lowers modelled LP outcomes in every scenario, so it should not
+  be enabled by default. The historical workstream (section 7) passes H1 to H4.
 - Nothing is production-ready, nothing is audited, and nothing was deployed or broadcast.
 
 ## 1. What was built
@@ -41,8 +42,8 @@ Machine-readable evidence: `data/rc1/RC1_RELEASE_MANIFEST.json` (built by `scrip
 | Lending yield attribution proofs (brief §2) | PASS on the tested sequences | `RC1_SECURITY_VALIDATION.md`, lending matrix |
 | Real eligible ERC-4626 vault on a pinned fork | PASS: Euler EVK eUSDC-1, verified by the historical workstream; lend, accrue, exit and recall on a fork | `RcUnichainVaultFork`; `../Piggybank-rc1-hist` |
 | Unichain mainnet-fork verification (brief §3) | PASS for the listed flows on a local fork | `RcUnichainFork`, `RcUnichainVaultFork`, fork-mode demo |
-| Historical dataset and replay (brief §4) | See section 7 | `../Piggybank-rc1-hist` |
-| Economic backtests (brief §5) | See section 6 | `../Piggybank-rc1-econ` |
+| Historical dataset and replay (brief §4) | PASS (H1 to H4) | Section 7; `../Piggybank-rc1-hist` |
+| Economic backtests (brief §5) | Accounting PASS; preregistered; class M, in-sample. Lending lower in every scenario; 16-shard R-H keeps 0.57 of the shared advantage at 2 gwei | Section 6; `../Piggybank-rc1-econ` |
 | Demo (brief §6, presentation directive) | PASS | `RC1_DEMO.md`, dashboard |
 | Smoke and security gates (brief §7) | See section 4 and the manifest | `RC1_SECURITY_VALIDATION.md` |
 
@@ -104,13 +105,61 @@ Gates ran at `2428155` in a clean detached worktree with the pinned libraries co
 
 ## 6. Economic backtest
 
-**Pending.**
-- Workstream: `../Piggybank-rc1-econ`, branch `research/rc1-econ-backtest`, from the frozen V4SIM `37f8c40`.
-- The preregistration was committed before any comparison run (`7cac349`,
-  `docs/research/rc1/RC1_ECON_PREREGISTRATION.md`).
-- Comparison runs were still in progress when this report was written. Their results, with the confirmation that the
-  frozen and holdout files are byte-identical, will be added here when the workstream reports.
-- No economic result is claimed in this report.
+Workstream `../Piggybank-rc1-econ`, branch `research/rc1-econ-backtest`, from the frozen V4SIM `37f8c40`. Report:
+`docs/research/rc1/RC1_ECONOMIC_BACKTEST_REPORT.md`; summary: `docs/research/rc1/results/RC1_ECON_SUMMARY.json`.
+
+**Status: accounting PASS.** Results are labelled class M (constructed demand), in-sample on val3. This is not a
+production approval, and nothing here is realised profit.
+
+**Process.**
+- The preregistration (`7cac349`) was committed before any comparison run. Amendment A-1 was recorded during the run
+  and A-2 to A-4 (`978736e`) before the summary; none changes a parameter after results were seen.
+- Results are in `7f9f490` and the report in `e8480f2`.
+- Data: 192 val3 worlds × 30 designs plus an observed-price lending stage, 6,144 runs with 0 failures. Development
+  and pilot work used dev2 only.
+- Eval, adversarial, valid and sealed holdout worlds were never opened. All 227 frozen files are byte-identical at
+  start and end.
+- With the RC1 options off, the model is bit-identical to the frozen engine on all 192 worlds. It reproduces the
+  published P2-5B means (D3 882,470; D1* 710,986).
+- The V4SIM suite passes 340 before and 340 after; the workstream's own tests pass 10.
+
+**Headline results.** Mean per world-week in USD with 95% bootstrap intervals. "After" deducts the frozen 10%
+protocol fee, the 20% operator high-water-mark fee, the measured P3B-V1.1 fill gas, and RC1 lending gas from
+`RC1_GAS.json`.
+
+| Contrast | Gross, before fees and gas | After, at 2 gwei (reference) |
+| --- | --- | --- |
+| Shared reserve − isolated | +250.5k [215k, 287k] | +160.6k [138k, 184k] |
+| 16 shards (R-H) − isolated | +192.5k [159k, 227k] | +92.3k [71k, 114k] |
+| 16 shards (R-H) − shared | −58.1k [−66k, −51k] | −68.3k [−77k, −60k] |
+| 64 shards (R-H) − isolated | +16.7k [−14k, 47k], not distinguishable | −64.8k |
+| Lend 20% at 4% (hypothetical) − no lending | −70.8k | −48.8k [−53.9k, −43.9k] |
+| Lend 40% at 4% (hypothetical) − no lending | −173.1k | −116.0k [−127.7k, −105.0k] |
+
+**Findings.**
+- **Sharding.** 16 shards with R-H keep 0.77 [0.73, 0.80] of the shared reserve's advantage over isolated vaults
+  gross, and 0.57 [0.50, 0.64] at 2 gwei. 64 shards keep none.
+- **Refused while idle.** 3.6% of requested USDC for 16 shards R-H, against 15.3% for isolated vaults.
+- **Lending is lower in every scenario.** This holds for every hypothetical rate (0 to 6%), the −2% loss, both recall
+  failure scenarios, and the replay of the observed Euler eUSDC-1 share price (about 0.92% a year over its last 7
+  days); with and without gas; shared and sharded.
+  - The cause is that in-model trading earns about 1% a day on idle capital. Lent capital forgoes it: 17.9% and 30.3%
+    of requested volume would have passed with the lent capital restored.
+  - The descriptive break-even lending rates are 305% and 489% a year.
+- **Recall failures** (24-hour windows, hypothetical): up to 76 h waits for LP sleeve exits.
+- **Attribution.** Losses fall only on holders, and a newcomer earns at its own share price, consistent with the spec.
+
+**Limitations.**
+- In-model returns of about 1% a day dominate both conclusions.
+- The D3 parameters were reused for shards without recalibration.
+- The population is 10 tape LPs plus 25 cohorts, not 10,000 LPs.
+- The router is modelled as honest, so **CE-5 steering is not reflected in any number**. R-S gas is a lower bound.
+- L1 data fees and LP transaction gas are excluded.
+
+**Reading for the product.** The study gives no evidence that unused-capital lending improves LP outcomes under this
+model; it lowers them in every tested scenario. The sleeve is implemented and verified as mechanism, but these
+results do not support enabling it by default. Sharding at 16 LPs keeps most of the shared reserve's modelled
+advantage; at 64 LPs it keeps none.
 
 ## 7. Historical dataset
 

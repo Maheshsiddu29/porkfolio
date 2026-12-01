@@ -149,7 +149,7 @@ def main():
                                                     "data/rc1/historical/deployment_verification.json",
                                                     "docs/release/RC1_HISTORICAL_DATASET.md"]),
         "economic": sibling("Piggybank-rc1-econ", ["docs/research/rc1/RC1_ECON_PREREGISTRATION.md",
-                                                  "docs/research/rc1/RC1_ECON_SUMMARY.json",
+                                                  "docs/research/rc1/results/RC1_ECON_SUMMARY.json",
                                                   "docs/research/rc1/RC1_ECONOMIC_BACKTEST_REPORT.md"]),
         "evidence": {
             "verified": [
