@@ -15,7 +15,8 @@ MODE=${MODE:-local}
 PORT=${DEMO_PORT:-8547}
 RPC=http://127.0.0.1:$PORT
 OUT=data/rc1/demo
-PIN_BLOCK=${UNICHAIN_DEMO_BLOCK:-65367881}
+PIN_BLOCK=${UNICHAIN_DEMO_BLOCK:-64201758}  # the repository pin (test/rc/fork/RcForkPin.sol)
+PIN_PARENT=0x41d76ec5991bbee468de35992f0949f1c94ead8f517003efb14f78ed90926e08
 UNICHAIN_POOL_MANAGER=0x1F98400000000000000000000000000000000004
 T0=1796112000
 export FOUNDRY_OUT=cache/rc/out FOUNDRY_CACHE_PATH=cache/rc/fcache
@@ -34,6 +35,12 @@ ANVIL_PID=$!
 trap 'kill $ANVIL_PID 2>/dev/null || true' EXIT INT TERM
 i=0
 until cast chain-id --rpc-url "$RPC" >/dev/null 2>&1; do i=$((i+1)); [ $i -gt 120 ] && { echo "anvil did not start"; exit 1; }; sleep 0.5; done
+if [ "$MODE" = fork ]; then # fail closed on a wrong chain or a reorganised history
+  [ "$(cast chain-id --rpc-url "$RPC")" = 130 ] || { echo "fork is not chain 130"; exit 1; }
+  if [ "$PIN_BLOCK" = 64201758 ]; then
+    [ "$(cast block $((PIN_BLOCK - 1)) -f hash --rpc-url "$RPC")" = "$PIN_PARENT" ] || { echo "parent hash differs from the pin"; exit 1; }
+  fi
+fi
 export DEMO_RPC=$RPC DEMO_MODE=$MODE
 
 stage() { # $1 = function name, $2 = label
