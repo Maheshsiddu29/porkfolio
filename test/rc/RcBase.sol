@@ -70,14 +70,20 @@ abstract contract RcBase is Deployers {
         IERC20(address(tW)).approve(address(swapRouter), type(uint256).max);
         IERC20(address(tU)).approve(address(claimsRouter), type(uint256).max);
         IERC20(address(tW)).approve(address(claimsRouter), type(uint256).max);
-        claimsRouter.deposit(cU, address(this), 2 ** 100);
-        claimsRouter.deposit(cW, address(this), 2 ** 100);
+        claimsRouter.deposit(cU, address(this), _seedClaims(true));
+        claimsRouter.deposit(cW, address(this), _seedClaims(false));
         _deployFactory();
         router = new CapitalRouter(IRouterFactory(address(factory)), DEPTH, MIN_WEIGHT);
         vault = new MockLendingVault(IERC20(address(tU)));
         factory.approveVault(IERC4626(address(vault)), EXPOSURE_CAP);
         delete hookList;
         delete keys;
+    }
+
+    /// @dev PoolManager claims this contract holds to fund LPs and hooks (U if `u`, else W).
+    function _seedClaims(bool u) internal view virtual returns (uint256) {
+        u;
+        return 2 ** 100;
     }
 
     /// @dev Test tokens are minted; the fork suite overrides this with `deal`.

@@ -32,7 +32,7 @@ contract RcIntegrationTest is RcBase {
         _addLp(s2, 20_000e6, 0);
         router.join(address(s1));
         router.join(address(s2));
-        vm.warp(block.timestamp + 13);
+        vm.warp(vm.getBlockTimestamp() + 13);
     }
 
     function _q(RuleXShard s, uint256 hookIdx, uint256 k) internal view returns (uint256 q) {
@@ -95,7 +95,7 @@ contract RcIntegrationTest is RcBase {
         uint256 cap = s1.fundable();
         vm.expectRevert(RuleXShard.Deadline.selector);
         s1.lapse(address(hookList[0]), k);
-        vm.warp(block.timestamp + 601);
+        vm.warp(vm.getBlockTimestamp() + 601);
         s1.lapse(address(hookList[0]), k); // anyone
         assertEq(s1.fundable(), cap + 9000e6);
         _assertBacked(s1);
@@ -104,7 +104,7 @@ contract RcIntegrationTest is RcBase {
     /// @dev After the deadline anyone settles a filled pool in kind: funders receive the counter asset by part.
     function test_recoverSettlesInKind() public {
         _mustCall(_sellCall(0, _legs1(address(s1), 12_000e6), 12_000e6));
-        vm.warp(block.timestamp + 601);
+        vm.warp(vm.getBlockTimestamp() + 601);
         s1.recover(address(hookList[0]), 1);
         (, uint256 w1,,,,) = s1.lpState(s1.lpOf(1));
         assertEq(w1, 2e18, "LP 1 holds its 50% of the 4 WETH");
@@ -114,7 +114,7 @@ contract RcIntegrationTest is RcBase {
     /// @dev An LP that leaves entirely while its pool is filled can take its part of the pool at once.
     function test_leaverReleasesItsPart() public {
         _mustCall(_sellCall(0, _legs1(address(s1), 12_000e6), 12_000e6));
-        vm.warp(block.timestamp + 1 days);
+        vm.warp(vm.getBlockTimestamp() + 1 days);
         address lp3 = s1.lpOf(3);
         vm.prank(lp3);
         s1.redeem(1_000_000);
@@ -129,7 +129,7 @@ contract RcIntegrationTest is RcBase {
 
     /// @dev Partial instant and queued exits after the lot expires pay exactly the requested fraction.
     function test_partialWithdrawals() public {
-        vm.warp(block.timestamp + 1 days);
+        vm.warp(vm.getBlockTimestamp() + 1 days);
         address lp1 = s1.lpOf(1);
         vm.startPrank(lp1);
         (uint256 p0,) = s1.redeem(300_000);
@@ -137,7 +137,7 @@ contract RcIntegrationTest is RcBase {
         (uint256 rid, uint256 q0,) = s1.request(500_000);
         assertEq(q0, 17_500e6);
         vm.stopPrank();
-        vm.warp(block.timestamp + 3600);
+        vm.warp(vm.getBlockTimestamp() + 3600);
         s1.complete(rid);
         assertEq(manager.balanceOf(lp1, idU), 32_500e6);
         _assertBacked(s1);
@@ -232,7 +232,7 @@ contract RcIntegrationTest is RcBase {
         s1.setPaused(true);
         (bool ok,) = _call(_sellCall(0, _legs1(address(s1), 3000e6), 3000e6));
         assertFalse(ok);
-        vm.warp(block.timestamp + 1 days);
+        vm.warp(vm.getBlockTimestamp() + 1 days);
         address lp2 = s1.lpOf(2);
         vm.prank(lp2);
         s1.redeem(1_000_000);
