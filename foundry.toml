@@ -25,7 +25,8 @@ ffi = false
 fs_permissions = [{ access = "read", path = "./out" }, { access = "read", path = "./simulations/mm/vectors" },
                   { access = "read", path = "./test/fixtures/p3a" }, { access = "read", path = "./cache/p3a" },
                   { access = "read", path = "./test/fixtures/p3b0" }, { access = "read", path = "./test/fixtures/p3b0b" },
-                  { access = "read", path = "./test/fixtures/p3b0c" }]
+                  { access = "read", path = "./test/fixtures/p3b0c" },
+                  { access = "read-write", path = "./data/rc1" }]
 
 # The vault alone is compiled with optimizer_runs = 200. With the market-risk boundary its runtime is 22,249 bytes
 # at 200 runs, 2,327 bytes under the EIP-170 limit (24,576); at 2,000 runs the same source is over the limit. The cost
@@ -36,7 +37,11 @@ fs_permissions = [{ access = "read", path = "./out" }, { access = "read", path =
 # PoolManager, hooks and routers that file imports) is also built with 200 runs. Behaviour is the same; gas
 # measured in those files is not the production gas. test/bench/ deploys the production builds instead.
 additional_compiler_profiles = [{ name = "vault", optimizer_runs = 200 }]
-compilation_restrictions = [{ paths = "src/SharedCommitmentVault.sol", optimizer_runs = 200 }]
+compilation_restrictions = [{ paths = "src/SharedCommitmentVault.sol", optimizer_runs = 200 },
+                            { paths = "src/rc/RuleXShard.sol", optimizer_runs = 200 }]
+# The release-candidate shard (src/rc/RuleXShard.sol) is likewise built with 200 runs: 22.5 kB at 200 runs, over the
+# EIP-170 limit at 2,000 runs and above. Hooks, router, factory and sleeve call it through interfaces, so they keep the
+# default setting; test files that import the shard are built with 200 runs (see docs/release/RC1_GAS_AND_SCALABILITY.md).
 
 gas_reports = ["SharedCommitmentVault", "HookA_DynamicFee", "HookB_BoundedImpact", "PoolManager"]
 
