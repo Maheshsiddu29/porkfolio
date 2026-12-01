@@ -1,0 +1,3080 @@
+{
+ "artifact": "P3B-V1 benchmark matrix",
+ "commit": "f1afd24",
+ "toolchain": "forge 1.7.1; solc 0.8.26, evm cancun, via-IR, optimizer_runs 44,444,444, bytecode_hash none (foundry.toml default profile = production settings)",
+ "measurement": "each row is one transaction under forge --isolate (cold access lists, 21,000 intrinsic gas included; calibration row: an empty call costs 21,341); shard_reads/shard_writes = SLOAD/SSTORE operations on the measured shard (vm.accesses, repeats counted); 'ledger-only' rows are research-ledger calls without tokens or PoolManager and are not transaction costs of the protocol",
+ "commands": {
+  "bench": "P3BV1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1GasBench --isolate -vv",
+  "capital": "P3BV1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh cache/p3bv1/t.sh --match-contract P3BV1CapitalEfficiency --isolate -vv",
+  "report": "python3 -I -B simulations/p3bv1/bench_report.py <bench log> <capital log> <commit>"
+ },
+ "tests": {
+  "test_0_calibrationAndSizes": "PASS",
+  "test_1_hooklessComparator": "PASS",
+  "test_2_ledgerOnly": "PASS",
+  "test_2_singleShard_adversarialPending": "PASS",
+  "test_2_singleShard_typical": "PASS",
+  "test_2_singleShard_worstDeclared": "PASS",
+  "test_3_population_emptyShards": "PASS",
+  "test_3_population_p128": "PASS",
+  "test_3_population_p16": "PASS",
+  "test_3_population_p64": "PASS",
+  "test_3_shardCount": "PASS",
+  "test_4_hookCount": "PASS",
+  "test_5_legs": "PASS",
+  "test_6_activity": "PASS",
+  "test_7_worstCells": "PASS"
+ },
+ "bytecode_sizes": {
+  "shard implementation runtime bytes": 22403,
+  "shard clone runtime bytes": 45,
+  "hook runtime bytes": 9340,
+  "factory runtime bytes": 2493
+ },
+ "meta": {
+  "population-p64-total100": 2,
+  "population-p64-total100-plus1000empty": 1002,
+  "population-p128-total1000": 8,
+  "population-p128-total10000": 79,
+  "population-p16-total100": 7,
+  "population-p16-total1000": 63,
+  "population-p16-total10000": 625,
+  "population-p64-total1000": 16,
+  "population-p64-total10000": 157,
+  "population-p32-total64": 2,
+  "population-p32-total128": 4,
+  "population-p32-total256": 8,
+  "population-p32-total512": 16
+ },
+ "rows": [
+  {
+   "section": "calibration",
+   "label": "empty external call (intrinsic included under --isolate?)",
+   "x": 0,
+   "gas": 21341,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "deploy",
+   "label": "factory + shard implementation",
+   "x": 0,
+   "gas": 5131515,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "deploy",
+   "label": "hook (constructor, non-flag address)",
+   "x": 0,
+   "gas": 1997813,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "deploy",
+   "label": "createShard (EIP-1167 clone + initialize + registry)",
+   "x": 0,
+   "gas": 207429,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "deploy",
+   "label": "createShard (second, same creator)",
+   "x": 0,
+   "gas": 173229,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "deploy",
+   "label": "registerHook",
+   "x": 0,
+   "gas": 95241,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "hookless",
+   "label": "complete swap, W in, exact input, full-range pool, no tick crossed",
+   "x": 3000,
+   "gas": 173416,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "hookless",
+   "label": "complete swap, W in, exact input, full-range pool, no tick crossed",
+   "x": 30000,
+   "gas": 136616,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "hookless",
+   "label": "complete swap, W in, exact input, full-range pool, no tick crossed",
+   "x": 300000,
+   "gas": 137134,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger fund (no tokens)",
+   "x": 1,
+   "gas": 153161,
+   "shard_reads": 19,
+   "shard_writes": 8
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger recover (no tokens)",
+   "x": 1,
+   "gas": 54563,
+   "shard_reads": 25,
+   "shard_writes": 9
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger fund (no tokens)",
+   "x": 8,
+   "gas": 322028,
+   "shard_reads": 50,
+   "shard_writes": 18
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger recover (no tokens)",
+   "x": 8,
+   "gas": 154889,
+   "shard_reads": 88,
+   "shard_writes": 23
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger fund (no tokens)",
+   "x": 16,
+   "gas": 527853,
+   "shard_reads": 86,
+   "shard_writes": 30
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger recover (no tokens)",
+   "x": 16,
+   "gas": 277130,
+   "shard_reads": 160,
+   "shard_writes": 39
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger fund (no tokens)",
+   "x": 32,
+   "gas": 939934,
+   "shard_reads": 158,
+   "shard_writes": 54
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger recover (no tokens)",
+   "x": 32,
+   "gas": 521721,
+   "shard_reads": 304,
+   "shard_writes": 71
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger fund (no tokens)",
+   "x": 48,
+   "gas": 1352592,
+   "shard_reads": 230,
+   "shard_writes": 78
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger recover (no tokens)",
+   "x": 48,
+   "gas": 766456,
+   "shard_reads": 448,
+   "shard_writes": 103
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger fund (no tokens)",
+   "x": 64,
+   "gas": 1765825,
+   "shard_reads": 302,
+   "shard_writes": 102
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger recover (no tokens)",
+   "x": 64,
+   "gas": 1011335,
+   "shard_reads": 592,
+   "shard_writes": 135
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger fund (no tokens)",
+   "x": 96,
+   "gas": 2594020,
+   "shard_reads": 446,
+   "shard_writes": 150
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger recover (no tokens)",
+   "x": 96,
+   "gas": 1501525,
+   "shard_reads": 880,
+   "shard_writes": 199
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger fund (no tokens)",
+   "x": 128,
+   "gas": 3424507,
+   "shard_reads": 590,
+   "shard_writes": 198
+  },
+  {
+   "section": "ledger-only",
+   "label": "research ledger recover (no tokens)",
+   "x": 128,
+   "gas": 1992291,
+   "shard_reads": 1168,
+   "shard_writes": 263
+  },
+  {
+   "section": "single-shard-adversarial-32-pending",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 1,
+   "gas": 442799,
+   "shard_reads": 72,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-adversarial-32-pending",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 1,
+   "gas": 359808,
+   "shard_reads": 72,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-adversarial-32-pending",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 8,
+   "gas": 1108714,
+   "shard_reads": 320,
+   "shard_writes": 25
+  },
+  {
+   "section": "single-shard-adversarial-32-pending",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 8,
+   "gas": 1025717,
+   "shard_reads": 320,
+   "shard_writes": 25
+  },
+  {
+   "section": "single-shard-adversarial-32-pending",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 16,
+   "gas": 1882977,
+   "shard_reads": 604,
+   "shard_writes": 37
+  },
+  {
+   "section": "single-shard-adversarial-32-pending",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 16,
+   "gas": 1799983,
+   "shard_reads": 604,
+   "shard_writes": 37
+  },
+  {
+   "section": "single-shard-adversarial-32-pending",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 32,
+   "gas": 3431372,
+   "shard_reads": 1172,
+   "shard_writes": 61
+  },
+  {
+   "section": "single-shard-adversarial-32-pending",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 32,
+   "gas": 3348382,
+   "shard_reads": 1172,
+   "shard_writes": 61
+  },
+  {
+   "section": "single-shard-adversarial-32-pending",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 64,
+   "gas": 6530454,
+   "shard_reads": 2308,
+   "shard_writes": 109
+  },
+  {
+   "section": "single-shard-adversarial-32-pending",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 64,
+   "gas": 6447472,
+   "shard_reads": 2308,
+   "shard_writes": 109
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 1,
+   "gas": 371701,
+   "shard_reads": 41,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 1,
+   "gas": 286312,
+   "shard_reads": 40,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 1,
+   "gas": 208727,
+   "shard_reads": 39,
+   "shard_writes": 13
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 1,
+   "gas": 56415,
+   "shard_reads": 23,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "reserve (hook admin tx)",
+   "x": 1,
+   "gas": 180273,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete fill-reserved swap",
+   "x": 1,
+   "gas": 216542,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "lapse after deadline (all funders)",
+   "x": 1,
+   "gas": 54074,
+   "shard_reads": 20,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 1,
+   "gas": 126320,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP queued exit request 50%",
+   "x": 1,
+   "gas": 131307,
+   "shard_reads": 22,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete queued exit",
+   "x": 1,
+   "gas": 81715,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by a new LP (admission)",
+   "x": 1,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by an existing LP",
+   "x": 1,
+   "gas": 120616,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 8,
+   "gas": 540095,
+   "shard_reads": 72,
+   "shard_writes": 25
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 8,
+   "gas": 438004,
+   "shard_reads": 64,
+   "shard_writes": 25
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 8,
+   "gas": 289363,
+   "shard_reads": 74,
+   "shard_writes": 20
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 8,
+   "gas": 155327,
+   "shard_reads": 79,
+   "shard_writes": 22
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "reserve (hook admin tx)",
+   "x": 8,
+   "gas": 331951,
+   "shard_reads": 44,
+   "shard_writes": 18
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete fill-reserved swap",
+   "x": 8,
+   "gas": 216567,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "lapse after deadline (all funders)",
+   "x": 8,
+   "gas": 133142,
+   "shard_reads": 55,
+   "shard_writes": 14
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 8,
+   "gas": 126346,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP queued exit request 50%",
+   "x": 8,
+   "gas": 136839,
+   "shard_reads": 25,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete queued exit",
+   "x": 8,
+   "gas": 115942,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by a new LP (admission)",
+   "x": 8,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by an existing LP",
+   "x": 8,
+   "gas": 120616,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 16,
+   "gas": 745377,
+   "shard_reads": 108,
+   "shard_writes": 37
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 16,
+   "gas": 624187,
+   "shard_reads": 92,
+   "shard_writes": 37
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 16,
+   "gas": 382695,
+   "shard_reads": 114,
+   "shard_writes": 28
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 16,
+   "gas": 276138,
+   "shard_reads": 143,
+   "shard_writes": 38
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "reserve (hook admin tx)",
+   "x": 16,
+   "gas": 518130,
+   "shard_reads": 72,
+   "shard_writes": 30
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete fill-reserved swap",
+   "x": 16,
+   "gas": 216583,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "lapse after deadline (all funders)",
+   "x": 16,
+   "gas": 226457,
+   "shard_reads": 95,
+   "shard_writes": 22
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 16,
+   "gas": 126378,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP queued exit request 50%",
+   "x": 16,
+   "gas": 136886,
+   "shard_reads": 25,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete queued exit",
+   "x": 16,
+   "gas": 115974,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by a new LP (admission)",
+   "x": 16,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by an existing LP",
+   "x": 16,
+   "gas": 120616,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 32,
+   "gas": 1156192,
+   "shard_reads": 180,
+   "shard_writes": 61
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 32,
+   "gas": 996795,
+   "shard_reads": 148,
+   "shard_writes": 61
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 32,
+   "gas": 569671,
+   "shard_reads": 194,
+   "shard_writes": 44
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 32,
+   "gas": 517867,
+   "shard_reads": 271,
+   "shard_writes": 70
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "reserve (hook admin tx)",
+   "x": 32,
+   "gas": 890908,
+   "shard_reads": 128,
+   "shard_writes": 54
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete fill-reserved swap",
+   "x": 32,
+   "gas": 216450,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "lapse after deadline (all funders)",
+   "x": 32,
+   "gas": 413194,
+   "shard_reads": 175,
+   "shard_writes": 38
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 32,
+   "gas": 126420,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP queued exit request 50%",
+   "x": 32,
+   "gas": 136949,
+   "shard_reads": 25,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete queued exit",
+   "x": 32,
+   "gas": 116015,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by a new LP (admission)",
+   "x": 32,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by an existing LP",
+   "x": 32,
+   "gas": 120616,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 48,
+   "gas": 1567947,
+   "shard_reads": 252,
+   "shard_writes": 85
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 48,
+   "gas": 1370349,
+   "shard_reads": 204,
+   "shard_writes": 85
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 48,
+   "gas": 756376,
+   "shard_reads": 274,
+   "shard_writes": 60
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 48,
+   "gas": 759740,
+   "shard_reads": 399,
+   "shard_writes": 102
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "reserve (hook admin tx)",
+   "x": 48,
+   "gas": 1264269,
+   "shard_reads": 184,
+   "shard_writes": 78
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete fill-reserved swap",
+   "x": 48,
+   "gas": 216629,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "lapse after deadline (all funders)",
+   "x": 48,
+   "gas": 600075,
+   "shard_reads": 255,
+   "shard_writes": 54
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 48,
+   "gas": 126471,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP queued exit request 50%",
+   "x": 48,
+   "gas": 137027,
+   "shard_reads": 25,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete queued exit",
+   "x": 48,
+   "gas": 116067,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by a new LP (admission)",
+   "x": 48,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by an existing LP",
+   "x": 48,
+   "gas": 120616,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 64,
+   "gas": 1980180,
+   "shard_reads": 324,
+   "shard_writes": 109
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 64,
+   "gas": 1744288,
+   "shard_reads": 260,
+   "shard_writes": 109
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 64,
+   "gas": 943423,
+   "shard_reads": 354,
+   "shard_writes": 76
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 64,
+   "gas": 1001758,
+   "shard_reads": 527,
+   "shard_writes": 134
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "reserve (hook admin tx)",
+   "x": 64,
+   "gas": 1638209,
+   "shard_reads": 240,
+   "shard_writes": 102
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete fill-reserved swap",
+   "x": 64,
+   "gas": 216658,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "lapse after deadline (all funders)",
+   "x": 64,
+   "gas": 787101,
+   "shard_reads": 335,
+   "shard_writes": 70
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 64,
+   "gas": 126533,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP queued exit request 50%",
+   "x": 64,
+   "gas": 137119,
+   "shard_reads": 25,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete queued exit",
+   "x": 64,
+   "gas": 116128,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by a new LP (admission)",
+   "x": 64,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by an existing LP",
+   "x": 64,
+   "gas": 120616,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 96,
+   "gas": 2806068,
+   "shard_reads": 468,
+   "shard_writes": 157
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 96,
+   "gas": 2493729,
+   "shard_reads": 372,
+   "shard_writes": 157
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 96,
+   "gas": 1318168,
+   "shard_reads": 514,
+   "shard_writes": 108
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 96,
+   "gas": 1486224,
+   "shard_reads": 783,
+   "shard_writes": 198
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "reserve (hook admin tx)",
+   "x": 96,
+   "gas": 2387799,
+   "shard_reads": 352,
+   "shard_writes": 150
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete fill-reserved swap",
+   "x": 96,
+   "gas": 216544,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "lapse after deadline (all funders)",
+   "x": 96,
+   "gas": 1161583,
+   "shard_reads": 495,
+   "shard_writes": 102
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 96,
+   "gas": 126615,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP queued exit request 50%",
+   "x": 96,
+   "gas": 137242,
+   "shard_reads": 25,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete queued exit",
+   "x": 96,
+   "gas": 116211,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by a new LP (admission)",
+   "x": 96,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by an existing LP",
+   "x": 96,
+   "gas": 120616,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 128,
+   "gas": 3634598,
+   "shard_reads": 612,
+   "shard_writes": 205
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 128,
+   "gas": 3245812,
+   "shard_reads": 484,
+   "shard_writes": 205
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 128,
+   "gas": 1693067,
+   "shard_reads": 674,
+   "shard_writes": 140
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 128,
+   "gas": 1971267,
+   "shard_reads": 1039,
+   "shard_writes": 262
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "reserve (hook admin tx)",
+   "x": 128,
+   "gas": 3139690,
+   "shard_reads": 464,
+   "shard_writes": 198
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete fill-reserved swap",
+   "x": 128,
+   "gas": 216735,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "lapse after deadline (all funders)",
+   "x": 128,
+   "gas": 1536642,
+   "shard_reads": 655,
+   "shard_writes": 134
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 128,
+   "gas": 126716,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "LP queued exit request 50%",
+   "x": 128,
+   "gas": 137395,
+   "shard_reads": 25,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "complete queued exit",
+   "x": 128,
+   "gas": 116313,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-typical",
+   "label": "deposit by an existing LP",
+   "x": 128,
+   "gas": 120616,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 1,
+   "gas": 371939,
+   "shard_reads": 42,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 1,
+   "gas": 288949,
+   "shard_reads": 42,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 1,
+   "gas": 208726,
+   "shard_reads": 39,
+   "shard_writes": 13
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 1,
+   "gas": 56415,
+   "shard_reads": 23,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "reserve (hook admin tx)",
+   "x": 1,
+   "gas": 182662,
+   "shard_reads": 21,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete fill-reserved swap",
+   "x": 1,
+   "gas": 216542,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "lapse after deadline (all funders)",
+   "x": 1,
+   "gas": 54074,
+   "shard_reads": 20,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 1,
+   "gas": 200192,
+   "shard_reads": 57,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP queued exit request 50%",
+   "x": 1,
+   "gas": 131309,
+   "shard_reads": 22,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete queued exit",
+   "x": 1,
+   "gas": 81715,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by a new LP (admission)",
+   "x": 1,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by an existing LP",
+   "x": 1,
+   "gas": 86416,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 8,
+   "gas": 542020,
+   "shard_reads": 80,
+   "shard_writes": 25
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 8,
+   "gas": 459022,
+   "shard_reads": 80,
+   "shard_writes": 25
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 8,
+   "gas": 289365,
+   "shard_reads": 74,
+   "shard_writes": 20
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 8,
+   "gas": 155327,
+   "shard_reads": 79,
+   "shard_writes": 22
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "reserve (hook admin tx)",
+   "x": 8,
+   "gas": 351066,
+   "shard_reads": 52,
+   "shard_writes": 18
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete fill-reserved swap",
+   "x": 8,
+   "gas": 216570,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "lapse after deadline (all funders)",
+   "x": 8,
+   "gas": 133142,
+   "shard_reads": 55,
+   "shard_writes": 14
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 8,
+   "gas": 200224,
+   "shard_reads": 57,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP queued exit request 50%",
+   "x": 8,
+   "gas": 210720,
+   "shard_reads": 56,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete queued exit",
+   "x": 8,
+   "gas": 115948,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by a new LP (admission)",
+   "x": 8,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by an existing LP",
+   "x": 8,
+   "gas": 86416,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 16,
+   "gas": 749225,
+   "shard_reads": 124,
+   "shard_writes": 37
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 16,
+   "gas": 666227,
+   "shard_reads": 124,
+   "shard_writes": 37
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 16,
+   "gas": 382702,
+   "shard_reads": 114,
+   "shard_writes": 28
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 16,
+   "gas": 276138,
+   "shard_reads": 143,
+   "shard_writes": 38
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "reserve (hook admin tx)",
+   "x": 16,
+   "gas": 556361,
+   "shard_reads": 88,
+   "shard_writes": 30
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete fill-reserved swap",
+   "x": 16,
+   "gas": 216590,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "lapse after deadline (all funders)",
+   "x": 16,
+   "gas": 226457,
+   "shard_reads": 95,
+   "shard_writes": 22
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 16,
+   "gas": 200266,
+   "shard_reads": 57,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP queued exit request 50%",
+   "x": 16,
+   "gas": 210782,
+   "shard_reads": 56,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete queued exit",
+   "x": 16,
+   "gas": 115989,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by a new LP (admission)",
+   "x": 16,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by an existing LP",
+   "x": 16,
+   "gas": 86416,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 32,
+   "gas": 1163872,
+   "shard_reads": 212,
+   "shard_writes": 61
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 32,
+   "gas": 1080875,
+   "shard_reads": 212,
+   "shard_writes": 61
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 32,
+   "gas": 569687,
+   "shard_reads": 194,
+   "shard_writes": 44
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 32,
+   "gas": 517867,
+   "shard_reads": 271,
+   "shard_writes": 70
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "reserve (hook admin tx)",
+   "x": 32,
+   "gas": 967373,
+   "shard_reads": 160,
+   "shard_writes": 54
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete fill-reserved swap",
+   "x": 32,
+   "gas": 216467,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "lapse after deadline (all funders)",
+   "x": 32,
+   "gas": 413194,
+   "shard_reads": 175,
+   "shard_writes": 38
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 32,
+   "gas": 200326,
+   "shard_reads": 57,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP queued exit request 50%",
+   "x": 32,
+   "gas": 210873,
+   "shard_reads": 56,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete queued exit",
+   "x": 32,
+   "gas": 116050,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by a new LP (admission)",
+   "x": 32,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by an existing LP",
+   "x": 32,
+   "gas": 86416,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 48,
+   "gas": 1579276,
+   "shard_reads": 300,
+   "shard_writes": 85
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 48,
+   "gas": 1496280,
+   "shard_reads": 300,
+   "shard_writes": 85
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 48,
+   "gas": 756598,
+   "shard_reads": 274,
+   "shard_writes": 60
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 48,
+   "gas": 759740,
+   "shard_reads": 399,
+   "shard_writes": 102
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "reserve (hook admin tx)",
+   "x": 48,
+   "gas": 1378958,
+   "shard_reads": 232,
+   "shard_writes": 78
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete fill-reserved swap",
+   "x": 48,
+   "gas": 216493,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "lapse after deadline (all funders)",
+   "x": 48,
+   "gas": 600075,
+   "shard_reads": 255,
+   "shard_writes": 54
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 48,
+   "gas": 200404,
+   "shard_reads": 57,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP queued exit request 50%",
+   "x": 48,
+   "gas": 210991,
+   "shard_reads": 56,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete queued exit",
+   "x": 48,
+   "gas": 116129,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by a new LP (admission)",
+   "x": 48,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by an existing LP",
+   "x": 48,
+   "gas": 86416,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 64,
+   "gas": 1995276,
+   "shard_reads": 388,
+   "shard_writes": 109
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 64,
+   "gas": 1912280,
+   "shard_reads": 388,
+   "shard_writes": 109
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 64,
+   "gas": 943674,
+   "shard_reads": 354,
+   "shard_writes": 76
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 64,
+   "gas": 1001758,
+   "shard_reads": 527,
+   "shard_writes": 134
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "reserve (hook admin tx)",
+   "x": 64,
+   "gas": 1791153,
+   "shard_reads": 304,
+   "shard_writes": 102
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete fill-reserved swap",
+   "x": 64,
+   "gas": 216553,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "lapse after deadline (all funders)",
+   "x": 64,
+   "gas": 787101,
+   "shard_reads": 335,
+   "shard_writes": 70
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 64,
+   "gas": 200502,
+   "shard_reads": 57,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP queued exit request 50%",
+   "x": 64,
+   "gas": 211137,
+   "shard_reads": 56,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete queued exit",
+   "x": 64,
+   "gas": 116225,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by a new LP (admission)",
+   "x": 64,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by an existing LP",
+   "x": 64,
+   "gas": 86416,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 96,
+   "gas": 2828987,
+   "shard_reads": 564,
+   "shard_writes": 157
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 96,
+   "gas": 2745993,
+   "shard_reads": 564,
+   "shard_writes": 157
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 96,
+   "gas": 1318241,
+   "shard_reads": 514,
+   "shard_writes": 108
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 96,
+   "gas": 1486224,
+   "shard_reads": 783,
+   "shard_writes": 198
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "reserve (hook admin tx)",
+   "x": 96,
+   "gas": 2617216,
+   "shard_reads": 448,
+   "shard_writes": 150
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete fill-reserved swap",
+   "x": 96,
+   "gas": 216618,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "lapse after deadline (all funders)",
+   "x": 96,
+   "gas": 1161583,
+   "shard_reads": 495,
+   "shard_writes": 102
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 96,
+   "gas": 200637,
+   "shard_reads": 57,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP queued exit request 50%",
+   "x": 96,
+   "gas": 211339,
+   "shard_reads": 56,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete queued exit",
+   "x": 96,
+   "gas": 116360,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by a new LP (admission)",
+   "x": 96,
+   "gas": 215644,
+   "shard_reads": 34,
+   "shard_writes": 15
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by an existing LP",
+   "x": 96,
+   "gas": 86416,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 128,
+   "gas": 3665167,
+   "shard_reads": 740,
+   "shard_writes": 205
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 128,
+   "gas": 3582174,
+   "shard_reads": 740,
+   "shard_writes": 205
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete recycle swap (settles all funders)",
+   "x": 128,
+   "gas": 1693175,
+   "shard_reads": 674,
+   "shard_writes": 140
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "recover after deadline (in kind, all funders)",
+   "x": 128,
+   "gas": 1971267,
+   "shard_reads": 1039,
+   "shard_writes": 262
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "reserve (hook admin tx)",
+   "x": 128,
+   "gas": 3445589,
+   "shard_reads": 592,
+   "shard_writes": 198
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete fill-reserved swap",
+   "x": 128,
+   "gas": 216845,
+   "shard_reads": 25,
+   "shard_writes": 7
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "lapse after deadline (all funders)",
+   "x": 128,
+   "gas": 1536642,
+   "shard_reads": 655,
+   "shard_writes": 134
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP instant exit 50% (lots expired)",
+   "x": 128,
+   "gas": 200808,
+   "shard_reads": 57,
+   "shard_writes": 5
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "LP queued exit request 50%",
+   "x": 128,
+   "gas": 211596,
+   "shard_reads": 56,
+   "shard_writes": 6
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "complete queued exit",
+   "x": 128,
+   "gas": 116532,
+   "shard_reads": 20,
+   "shard_writes": 8
+  },
+  {
+   "section": "single-shard-worst-declared",
+   "label": "deposit by an existing LP",
+   "x": 128,
+   "gas": 86416,
+   "shard_reads": 18,
+   "shard_writes": 7
+  },
+  {
+   "section": "population-p64-total100",
+   "label": "complete sell swap on the measured shard",
+   "x": 100,
+   "gas": 1982593,
+   "shard_reads": 324,
+   "shard_writes": 109
+  },
+  {
+   "section": "population-p64-total100",
+   "label": "complete recycle swap on the measured shard",
+   "x": 100,
+   "gas": 924133,
+   "shard_reads": 354,
+   "shard_writes": 76
+  },
+  {
+   "section": "population-p64-total100",
+   "label": "LP instant exit 50%",
+   "x": 100,
+   "gas": 90011,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p64-total100",
+   "label": "createShard (with this many shards existing)",
+   "x": 100,
+   "gas": 173245,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p64-total100-plus1000empty",
+   "label": "complete sell swap on the measured shard",
+   "x": 100,
+   "gas": 1982611,
+   "shard_reads": 324,
+   "shard_writes": 109
+  },
+  {
+   "section": "population-p64-total100-plus1000empty",
+   "label": "complete recycle swap on the measured shard",
+   "x": 100,
+   "gas": 924151,
+   "shard_reads": 354,
+   "shard_writes": 76
+  },
+  {
+   "section": "population-p64-total100-plus1000empty",
+   "label": "LP instant exit 50%",
+   "x": 100,
+   "gas": 90047,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p64-total100-plus1000empty",
+   "label": "createShard (with this many shards existing)",
+   "x": 100,
+   "gas": 173264,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p128-total1000",
+   "label": "complete sell swap on the measured shard",
+   "x": 1000,
+   "gas": 3636944,
+   "shard_reads": 612,
+   "shard_writes": 205
+  },
+  {
+   "section": "population-p128-total1000",
+   "label": "complete recycle swap on the measured shard",
+   "x": 1000,
+   "gas": 1673708,
+   "shard_reads": 674,
+   "shard_writes": 140
+  },
+  {
+   "section": "population-p128-total1000",
+   "label": "LP instant exit 50%",
+   "x": 1000,
+   "gas": 90037,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p128-total1000",
+   "label": "createShard (with this many shards existing)",
+   "x": 1000,
+   "gas": 173259,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p128-total10000",
+   "label": "complete sell swap on the measured shard",
+   "x": 10000,
+   "gas": 3637042,
+   "shard_reads": 612,
+   "shard_writes": 205
+  },
+  {
+   "section": "population-p128-total10000",
+   "label": "complete recycle swap on the measured shard",
+   "x": 10000,
+   "gas": 1673806,
+   "shard_reads": 674,
+   "shard_writes": 140
+  },
+  {
+   "section": "population-p128-total10000",
+   "label": "LP instant exit 50%",
+   "x": 10000,
+   "gas": 90233,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p128-total10000",
+   "label": "createShard (with this many shards existing)",
+   "x": 10000,
+   "gas": 173357,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p16-total100",
+   "label": "complete sell swap on the measured shard",
+   "x": 100,
+   "gas": 747886,
+   "shard_reads": 108,
+   "shard_writes": 37
+  },
+  {
+   "section": "population-p16-total100",
+   "label": "complete recycle swap on the measured shard",
+   "x": 100,
+   "gas": 363470,
+   "shard_reads": 114,
+   "shard_writes": 28
+  },
+  {
+   "section": "population-p16-total100",
+   "label": "LP instant exit 50%",
+   "x": 100,
+   "gas": 90001,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p16-total100",
+   "label": "createShard (with this many shards existing)",
+   "x": 100,
+   "gas": 173241,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p16-total1000",
+   "label": "complete sell swap on the measured shard",
+   "x": 1000,
+   "gas": 747720,
+   "shard_reads": 108,
+   "shard_writes": 37
+  },
+  {
+   "section": "population-p16-total1000",
+   "label": "complete recycle swap on the measured shard",
+   "x": 1000,
+   "gas": 363689,
+   "shard_reads": 114,
+   "shard_writes": 28
+  },
+  {
+   "section": "population-p16-total1000",
+   "label": "LP instant exit 50%",
+   "x": 1000,
+   "gas": 90034,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p16-total1000",
+   "label": "createShard (with this many shards existing)",
+   "x": 1000,
+   "gas": 173258,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p16-total10000",
+   "label": "complete sell swap on the measured shard",
+   "x": 10000,
+   "gas": 747810,
+   "shard_reads": 108,
+   "shard_writes": 37
+  },
+  {
+   "section": "population-p16-total10000",
+   "label": "complete recycle swap on the measured shard",
+   "x": 10000,
+   "gas": 363779,
+   "shard_reads": 114,
+   "shard_writes": 28
+  },
+  {
+   "section": "population-p16-total10000",
+   "label": "LP instant exit 50%",
+   "x": 10000,
+   "gas": 90213,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p16-total10000",
+   "label": "createShard (with this many shards existing)",
+   "x": 10000,
+   "gas": 173347,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p64-total100",
+   "label": "complete sell swap on the measured shard",
+   "x": 100,
+   "gas": 1982593,
+   "shard_reads": 324,
+   "shard_writes": 109
+  },
+  {
+   "section": "population-p64-total100",
+   "label": "complete recycle swap on the measured shard",
+   "x": 100,
+   "gas": 924133,
+   "shard_reads": 354,
+   "shard_writes": 76
+  },
+  {
+   "section": "population-p64-total100",
+   "label": "LP instant exit 50%",
+   "x": 100,
+   "gas": 90011,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p64-total100",
+   "label": "createShard (with this many shards existing)",
+   "x": 100,
+   "gas": 173245,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p64-total1000",
+   "label": "complete sell swap on the measured shard",
+   "x": 1000,
+   "gas": 1982614,
+   "shard_reads": 324,
+   "shard_writes": 109
+  },
+  {
+   "section": "population-p64-total1000",
+   "label": "complete recycle swap on the measured shard",
+   "x": 1000,
+   "gas": 924154,
+   "shard_reads": 354,
+   "shard_writes": 76
+  },
+  {
+   "section": "population-p64-total1000",
+   "label": "LP instant exit 50%",
+   "x": 1000,
+   "gas": 90053,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p64-total1000",
+   "label": "createShard (with this many shards existing)",
+   "x": 1000,
+   "gas": 173267,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p64-total10000",
+   "label": "complete sell swap on the measured shard",
+   "x": 10000,
+   "gas": 1982706,
+   "shard_reads": 324,
+   "shard_writes": 109
+  },
+  {
+   "section": "population-p64-total10000",
+   "label": "complete recycle swap on the measured shard",
+   "x": 10000,
+   "gas": 924246,
+   "shard_reads": 354,
+   "shard_writes": 76
+  },
+  {
+   "section": "population-p64-total10000",
+   "label": "LP instant exit 50%",
+   "x": 10000,
+   "gas": 90237,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p64-total10000",
+   "label": "createShard (with this many shards existing)",
+   "x": 10000,
+   "gas": 173359,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p32-total64",
+   "label": "complete sell swap on the measured shard",
+   "x": 64,
+   "gas": 1158874,
+   "shard_reads": 180,
+   "shard_writes": 61
+  },
+  {
+   "section": "population-p32-total64",
+   "label": "complete recycle swap on the measured shard",
+   "x": 64,
+   "gas": 550225,
+   "shard_reads": 194,
+   "shard_writes": 44
+  },
+  {
+   "section": "population-p32-total64",
+   "label": "LP instant exit 50%",
+   "x": 64,
+   "gas": 90004,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p32-total64",
+   "label": "createShard (with this many shards existing)",
+   "x": 64,
+   "gas": 173242,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p32-total128",
+   "label": "complete sell swap on the measured shard",
+   "x": 128,
+   "gas": 1158881,
+   "shard_reads": 180,
+   "shard_writes": 61
+  },
+  {
+   "section": "population-p32-total128",
+   "label": "complete recycle swap on the measured shard",
+   "x": 128,
+   "gas": 550224,
+   "shard_reads": 194,
+   "shard_writes": 44
+  },
+  {
+   "section": "population-p32-total128",
+   "label": "LP instant exit 50%",
+   "x": 128,
+   "gas": 90027,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p32-total128",
+   "label": "createShard (with this many shards existing)",
+   "x": 128,
+   "gas": 173253,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p32-total256",
+   "label": "complete sell swap on the measured shard",
+   "x": 256,
+   "gas": 1158906,
+   "shard_reads": 180,
+   "shard_writes": 61
+  },
+  {
+   "section": "population-p32-total256",
+   "label": "complete recycle swap on the measured shard",
+   "x": 256,
+   "gas": 550248,
+   "shard_reads": 194,
+   "shard_writes": 44
+  },
+  {
+   "section": "population-p32-total256",
+   "label": "LP instant exit 50%",
+   "x": 256,
+   "gas": 90050,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p32-total256",
+   "label": "createShard (with this many shards existing)",
+   "x": 256,
+   "gas": 173266,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "population-p32-total512",
+   "label": "complete sell swap on the measured shard",
+   "x": 512,
+   "gas": 1158738,
+   "shard_reads": 180,
+   "shard_writes": 61
+  },
+  {
+   "section": "population-p32-total512",
+   "label": "complete recycle swap on the measured shard",
+   "x": 512,
+   "gas": 550466,
+   "shard_reads": 194,
+   "shard_writes": 44
+  },
+  {
+   "section": "population-p32-total512",
+   "label": "LP instant exit 50%",
+   "x": 512,
+   "gas": 90079,
+   "shard_reads": 26,
+   "shard_writes": 5
+  },
+  {
+   "section": "population-p32-total512",
+   "label": "createShard (with this many shards existing)",
+   "x": 512,
+   "gas": 173280,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "hooks",
+   "label": "complete sell swap via hook #1",
+   "x": 2,
+   "gas": 1156374,
+   "shard_reads": 180,
+   "shard_writes": 61
+  },
+  {
+   "section": "hooks",
+   "label": "complete sell swap via the last-registered hook",
+   "x": 2,
+   "gas": 1014041,
+   "shard_reads": 148,
+   "shard_writes": 61
+  },
+  {
+   "section": "hooks",
+   "label": "complete recycle swap via hook #1",
+   "x": 2,
+   "gas": 569419,
+   "shard_reads": 194,
+   "shard_writes": 44
+  },
+  {
+   "section": "hooks",
+   "label": "complete sell swap via hook #1",
+   "x": 8,
+   "gas": 1156374,
+   "shard_reads": 180,
+   "shard_writes": 61
+  },
+  {
+   "section": "hooks",
+   "label": "complete sell swap via the last-registered hook",
+   "x": 8,
+   "gas": 1014087,
+   "shard_reads": 148,
+   "shard_writes": 61
+  },
+  {
+   "section": "hooks",
+   "label": "complete recycle swap via hook #1",
+   "x": 8,
+   "gas": 569465,
+   "shard_reads": 194,
+   "shard_writes": 44
+  },
+  {
+   "section": "hooks",
+   "label": "complete sell swap via hook #1",
+   "x": 32,
+   "gas": 1156374,
+   "shard_reads": 180,
+   "shard_writes": 61
+  },
+  {
+   "section": "hooks",
+   "label": "complete sell swap via the last-registered hook",
+   "x": 32,
+   "gas": 1014249,
+   "shard_reads": 148,
+   "shard_writes": 61
+  },
+  {
+   "section": "hooks",
+   "label": "complete recycle swap via hook #1",
+   "x": 32,
+   "gas": 569626,
+   "shard_reads": 194,
+   "shard_writes": 44
+  },
+  {
+   "section": "legs-p16",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 1,
+   "gas": 745374,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p16",
+   "label": "complete recycle swap of every leg",
+   "x": 1,
+   "gas": 363456,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p16",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 2,
+   "gas": 1338186,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p16",
+   "label": "complete recycle swap of every leg",
+   "x": 2,
+   "gas": 597244,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p16",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 4,
+   "gas": 2524551,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p16",
+   "label": "complete recycle swap of every leg",
+   "x": 4,
+   "gas": 1064833,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p32",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 1,
+   "gas": 1156371,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p32",
+   "label": "complete recycle swap of every leg",
+   "x": 1,
+   "gas": 550211,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p32",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 2,
+   "gas": 2160168,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p32",
+   "label": "complete recycle swap of every leg",
+   "x": 2,
+   "gas": 970751,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p32",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 4,
+   "gas": 4168591,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p32",
+   "label": "complete recycle swap of every leg",
+   "x": 4,
+   "gas": 1811836,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p64",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 1,
+   "gas": 1979887,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p64",
+   "label": "complete recycle swap of every leg",
+   "x": 1,
+   "gas": 924355,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p64",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 2,
+   "gas": 3807666,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p64",
+   "label": "complete recycle swap of every leg",
+   "x": 2,
+   "gas": 1718608,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p64",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 4,
+   "gas": 7463319,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "legs-p64",
+   "label": "complete recycle swap of every leg",
+   "x": 4,
+   "gas": 3307733,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "activity",
+   "label": "complete sell swap; baseline: idle shard",
+   "x": 32,
+   "gas": 1156374,
+   "shard_reads": 180,
+   "shard_writes": 61
+  },
+  {
+   "section": "activity",
+   "label": "complete sell swap; 20 open quotes from another hook",
+   "x": 32,
+   "gas": 1011373,
+   "shard_reads": 148,
+   "shard_writes": 61
+  },
+  {
+   "section": "activity",
+   "label": "complete sell swap; 16 of 32 LPs with queued exits",
+   "x": 32,
+   "gas": 1200488,
+   "shard_reads": 164,
+   "shard_writes": 61
+  },
+  {
+   "section": "activity",
+   "label": "complete sell swap; 16 of 32 LPs exited 50% in the same block",
+   "x": 32,
+   "gas": 1117968,
+   "shard_reads": 164,
+   "shard_writes": 61
+  },
+  {
+   "section": "single-shard-adversarial-32-pending",
+   "label": "complete sell swap (fund + fill), first quote",
+   "x": 128,
+   "gas": 12735013,
+   "shard_reads": 4580,
+   "shard_writes": 205
+  },
+  {
+   "section": "single-shard-adversarial-32-pending",
+   "label": "complete sell swap (fund + fill), second quote",
+   "x": 128,
+   "gas": 12652051,
+   "shard_reads": 4580,
+   "shard_writes": 205
+  },
+  {
+   "section": "worst-cells-4legs-p128-typical",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 4,
+   "gas": 14080749,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "worst-cells-4legs-p16-adversarial-32-pending",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 4,
+   "gas": 7074802,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "worst-cells-4legs-p32-adversarial-32-pending",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 4,
+   "gas": 13269088,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "worst-cells-4legs-p64-adversarial-32-pending",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 4,
+   "gas": 25664748,
+   "shard_reads": 0,
+   "shard_writes": 0
+  },
+  {
+   "section": "worst-cells-4legs-p128-adversarial-32-pending",
+   "label": "complete sell swap, all LPs of every leg fund",
+   "x": 4,
+   "gas": 50483372,
+   "shard_reads": 0,
+   "shard_writes": 0
+  }
+ ],
+ "capital_efficiency": [
+  {
+   "config": "single",
+   "pattern": "pattern0",
+   "filledN": 240,
+   "filledUSDC": 1941797,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 473198116,
+   "recycleGas": 198909195,
+   "legs": 240,
+   "meanUtilPpm": 371764
+  },
+  {
+   "config": "isolated",
+   "pattern": "pattern0",
+   "filledN": 240,
+   "filledUSDC": 1941797,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 165153287,
+   "recycleGas": 83816177,
+   "legs": 240,
+   "meanUtilPpm": 371764
+  },
+  {
+   "config": "k4-A",
+   "pattern": "pattern0",
+   "filledN": 240,
+   "filledUSDC": 1941797,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 166076848,
+   "recycleGas": 84585771,
+   "legs": 240,
+   "meanUtilPpm": 371764
+  },
+  {
+   "config": "k4-B",
+   "pattern": "pattern0",
+   "filledN": 240,
+   "filledUSDC": 1941797,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 167550407,
+   "recycleGas": 85956981,
+   "legs": 240,
+   "meanUtilPpm": 371764
+  },
+  {
+   "config": "k16-A",
+   "pattern": "pattern0",
+   "filledN": 240,
+   "filledUSDC": 1941797,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 98649707,
+   "recycleGas": 58616865,
+   "legs": 240,
+   "meanUtilPpm": 371764
+  },
+  {
+   "config": "k16-B",
+   "pattern": "pattern0",
+   "filledN": 240,
+   "filledUSDC": 1941797,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 101865564,
+   "recycleGas": 61420320,
+   "legs": 240,
+   "meanUtilPpm": 371764
+  },
+  {
+   "config": "single",
+   "pattern": "pattern1",
+   "filledN": 240,
+   "filledUSDC": 1802642,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 473943194,
+   "recycleGas": 202630310,
+   "legs": 240,
+   "meanUtilPpm": 357298
+  },
+  {
+   "config": "isolated",
+   "pattern": "pattern1",
+   "filledN": 211,
+   "filledUSDC": 1520088,
+   "refusedN": 29,
+   "refusedUSDC": 282554,
+   "strandedUSDC": 282554,
+   "sellGas": 145421734,
+   "recycleGas": 74450573,
+   "legs": 211,
+   "meanUtilPpm": 298892
+  },
+  {
+   "config": "k4-A",
+   "pattern": "pattern1",
+   "filledN": 240,
+   "filledUSDC": 1802642,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 166182593,
+   "recycleGas": 86056079,
+   "legs": 240,
+   "meanUtilPpm": 357298
+  },
+  {
+   "config": "k4-B",
+   "pattern": "pattern1",
+   "filledN": 240,
+   "filledUSDC": 1802642,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 167712822,
+   "recycleGas": 87418266,
+   "legs": 240,
+   "meanUtilPpm": 357298
+  },
+  {
+   "config": "k16-A",
+   "pattern": "pattern1",
+   "filledN": 240,
+   "filledUSDC": 1802642,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 98137929,
+   "recycleGas": 59657541,
+   "legs": 240,
+   "meanUtilPpm": 357298
+  },
+  {
+   "config": "k16-B",
+   "pattern": "pattern1",
+   "filledN": 240,
+   "filledUSDC": 1802642,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 101357840,
+   "recycleGas": 62519888,
+   "legs": 240,
+   "meanUtilPpm": 357298
+  },
+  {
+   "config": "single",
+   "pattern": "heavy-pattern0",
+   "filledN": 197,
+   "filledUSDC": 4404320,
+   "refusedN": 43,
+   "refusedUSDC": 1332477,
+   "strandedUSDC": 0,
+   "sellGas": 387570116,
+   "recycleGas": 164550026,
+   "legs": 197,
+   "meanUtilPpm": 782668
+  },
+  {
+   "config": "isolated",
+   "pattern": "heavy-pattern0",
+   "filledN": 166,
+   "filledUSDC": 3467904,
+   "refusedN": 74,
+   "refusedUSDC": 2268893,
+   "strandedUSDC": 2268893,
+   "sellGas": 113976590,
+   "recycleGas": 57592789,
+   "legs": 166,
+   "meanUtilPpm": 614992
+  },
+  {
+   "config": "k4-A",
+   "pattern": "heavy-pattern0",
+   "filledN": 191,
+   "filledUSDC": 4022437,
+   "refusedN": 49,
+   "refusedUSDC": 1714360,
+   "strandedUSDC": 1555977,
+   "sellGas": 131706343,
+   "recycleGas": 67652782,
+   "legs": 191,
+   "meanUtilPpm": 721755
+  },
+  {
+   "config": "k4-B",
+   "pattern": "heavy-pattern0",
+   "filledN": 197,
+   "filledUSDC": 4404320,
+   "refusedN": 43,
+   "refusedUSDC": 1332477,
+   "strandedUSDC": 0,
+   "sellGas": 168495456,
+   "recycleGas": 84850881,
+   "legs": 262,
+   "meanUtilPpm": 782668
+  },
+  {
+   "config": "k16-A",
+   "pattern": "heavy-pattern0",
+   "filledN": 164,
+   "filledUSDC": 2849999,
+   "refusedN": 76,
+   "refusedUSDC": 2886798,
+   "strandedUSDC": 2886798,
+   "sellGas": 70637223,
+   "recycleGas": 39197759,
+   "legs": 164,
+   "meanUtilPpm": 519437
+  },
+  {
+   "config": "k16-B",
+   "pattern": "heavy-pattern0",
+   "filledN": 197,
+   "filledUSDC": 4326792,
+   "refusedN": 43,
+   "refusedUSDC": 1410005,
+   "strandedUSDC": 323275,
+   "sellGas": 116527330,
+   "recycleGas": 65971965,
+   "legs": 365,
+   "meanUtilPpm": 775909
+  },
+  {
+   "config": "single",
+   "pattern": "heavy-pattern1",
+   "filledN": 199,
+   "filledUSDC": 3984093,
+   "refusedN": 41,
+   "refusedUSDC": 1298549,
+   "strandedUSDC": 0,
+   "sellGas": 392211759,
+   "recycleGas": 169239216,
+   "legs": 199,
+   "meanUtilPpm": 772032
+  },
+  {
+   "config": "isolated",
+   "pattern": "heavy-pattern1",
+   "filledN": 134,
+   "filledUSDC": 2492526,
+   "refusedN": 106,
+   "refusedUSDC": 2790116,
+   "strandedUSDC": 2790116,
+   "sellGas": 92454452,
+   "recycleGas": 47890375,
+   "legs": 134,
+   "meanUtilPpm": 446035
+  },
+  {
+   "config": "k4-A",
+   "pattern": "heavy-pattern1",
+   "filledN": 196,
+   "filledUSDC": 3676049,
+   "refusedN": 44,
+   "refusedUSDC": 1606593,
+   "strandedUSDC": 1508095,
+   "sellGas": 135049973,
+   "recycleGas": 70347822,
+   "legs": 196,
+   "meanUtilPpm": 732305
+  },
+  {
+   "config": "k4-B",
+   "pattern": "heavy-pattern1",
+   "filledN": 199,
+   "filledUSDC": 3984093,
+   "refusedN": 41,
+   "refusedUSDC": 1298549,
+   "strandedUSDC": 0,
+   "sellGas": 161709371,
+   "recycleGas": 82646974,
+   "legs": 247,
+   "meanUtilPpm": 772032
+  },
+  {
+   "config": "k16-A",
+   "pattern": "heavy-pattern1",
+   "filledN": 167,
+   "filledUSDC": 2578274,
+   "refusedN": 73,
+   "refusedUSDC": 2704368,
+   "strandedUSDC": 2704368,
+   "sellGas": 70672283,
+   "recycleGas": 40991511,
+   "legs": 167,
+   "meanUtilPpm": 518755
+  },
+  {
+   "config": "k16-B",
+   "pattern": "heavy-pattern1",
+   "filledN": 198,
+   "filledUSDC": 3864565,
+   "refusedN": 42,
+   "refusedUSDC": 1418077,
+   "strandedUSDC": 442459,
+   "sellGas": 110353325,
+   "recycleGas": 64539073,
+   "legs": 336,
+   "meanUtilPpm": 772037
+  },
+  {
+   "config": "single",
+   "pattern": "heavy-pattern2",
+   "filledN": 187,
+   "filledUSDC": 3774255,
+   "refusedN": 53,
+   "refusedUSDC": 1592178,
+   "strandedUSDC": 0,
+   "sellGas": 367943782,
+   "recycleGas": 153116405,
+   "legs": 187,
+   "meanUtilPpm": 775548
+  },
+  {
+   "config": "isolated",
+   "pattern": "heavy-pattern2",
+   "filledN": 136,
+   "filledUSDC": 2535038,
+   "refusedN": 104,
+   "refusedUSDC": 2831395,
+   "strandedUSDC": 2831395,
+   "sellGas": 93277172,
+   "recycleGas": 48323320,
+   "legs": 136,
+   "meanUtilPpm": 472487
+  },
+  {
+   "config": "k4-A",
+   "pattern": "heavy-pattern2",
+   "filledN": 186,
+   "filledUSDC": 3497012,
+   "refusedN": 54,
+   "refusedUSDC": 1869421,
+   "strandedUSDC": 1676805,
+   "sellGas": 128033706,
+   "recycleGas": 65199676,
+   "legs": 186,
+   "meanUtilPpm": 729083
+  },
+  {
+   "config": "k4-B",
+   "pattern": "heavy-pattern2",
+   "filledN": 187,
+   "filledUSDC": 3774255,
+   "refusedN": 53,
+   "refusedUSDC": 1592178,
+   "strandedUSDC": 0,
+   "sellGas": 150503092,
+   "recycleGas": 75016884,
+   "legs": 230,
+   "meanUtilPpm": 775548
+  },
+  {
+   "config": "k16-A",
+   "pattern": "heavy-pattern2",
+   "filledN": 167,
+   "filledUSDC": 2717640,
+   "refusedN": 73,
+   "refusedUSDC": 2648793,
+   "strandedUSDC": 2648793,
+   "sellGas": 70584092,
+   "recycleGas": 39302342,
+   "legs": 167,
+   "meanUtilPpm": 526248
+  },
+  {
+   "config": "k16-B",
+   "pattern": "heavy-pattern2",
+   "filledN": 191,
+   "filledUSDC": 3861653,
+   "refusedN": 49,
+   "refusedUSDC": 1504780,
+   "strandedUSDC": 518526,
+   "sellGas": 108871640,
+   "recycleGas": 62177618,
+   "legs": 333,
+   "meanUtilPpm": 766252
+  },
+  {
+   "config": "single",
+   "pattern": "pattern2",
+   "filledN": 240,
+   "filledUSDC": 1811434,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 473576189,
+   "recycleGas": 198997804,
+   "legs": 240,
+   "meanUtilPpm": 368522
+  },
+  {
+   "config": "isolated",
+   "pattern": "pattern2",
+   "filledN": 213,
+   "filledUSDC": 1527584,
+   "refusedN": 27,
+   "refusedUSDC": 283849,
+   "strandedUSDC": 283849,
+   "sellGas": 146265068,
+   "recycleGas": 74616847,
+   "legs": 213,
+   "meanUtilPpm": 306680
+  },
+  {
+   "config": "k4-A",
+   "pattern": "pattern2",
+   "filledN": 240,
+   "filledUSDC": 1811434,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 165852550,
+   "recycleGas": 84576683,
+   "legs": 240,
+   "meanUtilPpm": 368522
+  },
+  {
+   "config": "k4-B",
+   "pattern": "pattern2",
+   "filledN": 240,
+   "filledUSDC": 1811434,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 167330200,
+   "recycleGas": 85952208,
+   "legs": 240,
+   "meanUtilPpm": 368522
+  },
+  {
+   "config": "k16-A",
+   "pattern": "pattern2",
+   "filledN": 240,
+   "filledUSDC": 1811434,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 98221908,
+   "recycleGas": 58678199,
+   "legs": 240,
+   "meanUtilPpm": 368522
+  },
+  {
+   "config": "k16-B",
+   "pattern": "pattern2",
+   "filledN": 240,
+   "filledUSDC": 1811434,
+   "refusedN": 0,
+   "refusedUSDC": 0,
+   "strandedUSDC": 0,
+   "sellGas": 101488035,
+   "recycleGas": 61442412,
+   "legs": 240,
+   "meanUtilPpm": 368522
+  }
+ ],
+ "curves": [
+  "p3bv1_single_shard.svg",
+  "p3bv1_total_lps.svg",
+  "p3bv1_legs.svg",
+  "p3bv1_hooks.svg",
+  "p3bv1_capital.svg"
+ ]
+}
