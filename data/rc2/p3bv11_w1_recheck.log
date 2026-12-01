@@ -1,0 +1,9 @@
+[PASS] test_0_sizes() (gas: 31034134)
+[PASS] test_1_pendingMatrix() (gas: 17562392004)
+[PASS] test_2_W1() (gas: 1023800880)
+[PASS] test_3_concurrent() (gas: 1094076543)
+[PASS] test_3_worstRouted() (gas: 2161112330)
+[PASS] test_4_onboarding() (gas: 115842286)
+[PASS] test_recheckW1State() (gas: 385600755)
+  P3BV11W1|original helper|unexpiredLotsMin=31|unexpiredLotsMax=31|distinctExpiriesMin=31|W1gas=916514
+  P3BV11W1|corrected helper|unexpiredLotsMin=31|unexpiredLotsMax=31|distinctExpiriesMin=31|W1gas=916352
