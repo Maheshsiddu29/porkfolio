@@ -35,10 +35,22 @@ contract ShardFactory11 {
     /// @param id1 ERC-6909 id of the counter asset.
     /// @param pendCap Pending tranches per LP, 1 to 32.
     /// @param minValue Minimum deposit and displacement threshold, value units (1e27 = 1,000 USD).
-    constructor(IPoolManager manager_, uint256 id0, uint256 id1, uint256 pendCap, uint256 minValue) {
+    /// @param impl A pre-deployed implementation whose `factory` is this factory's address, or address(0) to deploy one
+    ///        here. A separately compiled implementation lets the shard be built with different optimizer settings
+    ///        (the EIP-170 size limit) without changing anything else.
+    constructor(IPoolManager manager_, uint256 id0, uint256 id1, uint256 pendCap, uint256 minValue, address impl) {
         manager = manager_;
         admin = msg.sender;
-        implementation = address(new RuleXShard11(manager_, address(this), id0, id1, pendCap, minValue));
+        if (impl == address(0)) {
+            impl = address(new RuleXShard11(manager_, address(this), id0, id1, pendCap, minValue));
+        } else {
+            RuleXShard11 r = RuleXShard11(impl);
+            require(
+                r.factory() == address(this) && address(r.manager()) == address(manager_) && r.id0() == id0
+                    && r.id1() == id1 && r.minValue() == minValue
+            );
+        }
+        implementation = impl;
     }
 
     /// @notice Creates a shard curated by the caller.

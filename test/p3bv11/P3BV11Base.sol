@@ -71,7 +71,15 @@ abstract contract P3BV11Base is Deployers {
         tW.approve(address(claimsRouter), type(uint256).max);
         claimsRouter.deposit(cU, address(this), 2 ** 120);
         claimsRouter.deposit(cW, address(this), 2 ** 120);
-        factory = new ShardFactory11(manager, idU, idW, pendCap, minValue);
+        address impl;
+        string memory art = vm.envOr("P3BV11_SHARD_ARTIFACT", string(""));
+        if (bytes(art).length != 0) {
+            // a separately compiled shard implementation (see the gas report): deployed first, with the factory's
+            // address (the next CREATE address of this contract) as its immutable `factory`
+            address predicted = vm.computeCreateAddress(address(this), vm.getNonce(address(this)) + 1);
+            impl = vm.deployCode(art, abi.encode(manager, predicted, idU, idW, pendCap, minValue));
+        }
+        factory = new ShardFactory11(manager, idU, idW, pendCap, minValue, impl);
         router = new CapitalRouter(IRouterFactory(address(factory)), depth, minWeight);
         delete hookList;
         delete keys;
