@@ -1,0 +1,17 @@
+[PASS] test_fork_W1_fixedPrice() (gas: 173821017)
+  RC2GAS|W1|RC2-FP fixed price (fork)|16|1|930970
+[PASS] test_fork_W1_liveAdapter() (gas: 179817812)
+  RC2GAS|W1|RC2-FP live G04 adapter (fork)|16|1|1015419
+[PASS] test_fork_W1_rc1() (gas: 173011456)
+  RC2GAS|W1|RC1-RH (fork)|16|1|959835
+[PASS] test_fork_liveReferenceAndQuotes() (gas: 712237)
+  FORK|block 64201758
+  FORK|uncertaintyPips 8082
+  FORK|validUntil - now (s) 4487
+  FORK|USD per ETH at mid 1800
+  FORK|sell USDC raw per 1 WETH 1786008568
+  FORK|recycle USDC raw per 1 WETH 1814994273
+[PASS] test_fork_routedSellAndRecycle() (gas: 10484127)
+  FORK|routed sell 2 legs, call gas 850363
+  FORK|recycle 2 legs, call gas 467582
+Suite result: ok. 5 passed; 0 failed; 5 skipped; finished in 653.79ms (583.93ms CPU time)

@@ -57,7 +57,10 @@ contract UnichainOraclesForkTest is Test {
     function setUp() public {
         string memory rpc = vm.envOr("UNICHAIN_RPC_URL", string(""));
         if (bytes(rpc).length == 0) return;
-        vm.createSelectFork(rpc);
+        // UNICHAIN_FORK_BLOCK pins the fork (the release gates pin it so that the result does not depend on the day).
+        uint256 forkBlock = vm.envOr("UNICHAIN_FORK_BLOCK", uint256(0));
+        if (forkBlock == 0) vm.createSelectFork(rpc);
+        else vm.createSelectFork(rpc, forkBlock);
         live = true;
     }
 

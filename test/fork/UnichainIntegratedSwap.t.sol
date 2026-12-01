@@ -160,14 +160,16 @@ contract UnichainIntegratedSwapForkTest is Test {
         return _allocate(key, zeroForOne, 1);
     }
 
-    /// @dev Reserves a tenth of the output asset's backing for `key` at curator floor `floor`.
+    /// @dev Reserves a hundredth of the output asset's backing for `key` at curator floor `floor`. Since `d24fa24` the vault
+    ///      admits a reservation only within its inventory room (here kappa = 2% of backing); the earlier tenth exceeded
+    ///      it at every block (`InsufficientBacking(backing / 10, backing / 50)`). 1% covers every swap below.
     function _allocate(PoolKey memory key, bool zeroForOne, uint160 floor) internal returns (uint256 id) {
         Currency out = zeroForOne ? Currency.wrap(WETH) : Currency.wrap(USDC);
         ISharedCommitmentVault.AllocationRequest memory req = ISharedCommitmentVault.AllocationRequest({
             consumer: address(key.hooks),
             key: key,
             currencyOut: out,
-            maxOut: uint128(vault.backing(out) / 10),
+            maxOut: uint128(vault.backing(out) / 100),
             minInPerOutX96: floor,
             expiry: uint64((block.timestamp + 1 days) / 1 hours * 1 hours), // hour boundary, as the vault requires
             nonce: nonce++,

@@ -45,7 +45,7 @@ abstract contract Rc2Base is RcBase {
         _deployAdapters();
     }
 
-    function _deployAdapters() internal {
+    function _deployAdapters() internal virtual {
         (address c0, address c1) = uIs0 ? (address(tU), address(tW)) : (address(tW), address(tU));
         (uint8 d0, uint8 d1) = uIs0 ? (uint8(6), uint8(18)) : (uint8(18), uint8(6));
         for (uint256 i; i < 4; ++i) {
@@ -80,7 +80,7 @@ abstract contract Rc2Base is RcBase {
 
     /// @dev Sets every price leg (USD per W `wUsd8`, 8 decimals; USD per U 1.00000000) as updated now, and the
     ///      sequencer as up since two hours ago.
-    function _setFeeds(int256 wUsd8) internal {
+    function _setFeeds(int256 wUsd8) internal virtual {
         uint256 t = vm.getBlockTimestamp();
         legs[0].set(1e8, t);
         legs[1].set(wUsd8, t);
