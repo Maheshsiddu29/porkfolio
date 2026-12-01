@@ -1,0 +1,6 @@
+[PASS] test_fork_quotesBeyondBand() (gas: 246043)
+[FAIL: InsufficientBacking(59327851937145619196 [5.932e19], 11865570387429123839 [1.186e19])] test_fork_sharedCoreSwapGas() (gas: 135543)
+[FAIL: InsufficientBacking(59327851937145619196 [5.932e19], 11865570387429123839 [1.186e19])] test_fork_staticModeSwapGas() (gas: 273991)
+Suite result: FAILED. 1 passed; 2 failed; 0 skipped; finished in 8.79s (372.91ms CPU time)
+[FAIL: InsufficientBacking(59327851937145619196 [5.932e19], 11865570387429123839 [1.186e19])] test_fork_sharedCoreSwapGas() (gas: 135543)
+[FAIL: InsufficientBacking(59327851937145619196 [5.932e19], 11865570387429123839 [1.186e19])] test_fork_staticModeSwapGas() (gas: 273991)

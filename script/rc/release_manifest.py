@@ -46,7 +46,22 @@ def parse_gate(name):
     fails = re.findall(r"\[FAIL[^\]]*\] (\S+)", text)
     if fails:
         out["failingTests"] = sorted(set(fails))
+        pre = sorted(set(fails) & set(PREEXISTING))
+        if pre:
+            out["preExistingFailures"] = {t: PREEXISTING[t] for t in pre}
+        if set(fails) <= set(PREEXISTING):
+            out["status"] = "FAIL (pre-existing only)"
     return out
+
+
+# Failures reproduced identically on the untouched baseline (P3B-V1.1 a9665fb) with the same command and RPC; evidence
+# in data/rc1/gates/. They are reported, never counted as passes.
+PREEXISTING = {
+    "test_fork_sharedCoreSwapGas()": "test/fork/UnichainIntegratedSwap.t.sol forks the live latest block on this "
+    "lineage (unpinned) and reverts InsufficientBacking; identical on a9665fb "
+    "(data/rc1/gates/baseline_a9665fb_UnichainIntegratedSwap.log). Older share-vault generation, outside RC1 scope",
+    "test_fork_staticModeSwapGas()": "same as test_fork_sharedCoreSwapGas()",
+}
 
 
 def artifacts():
