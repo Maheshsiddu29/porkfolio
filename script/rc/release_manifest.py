@@ -98,6 +98,9 @@ def main():
         "contracts": artifacts(),
         "chains": {
             "localDemo": {"chainId": 31337, "kind": "private anvil chain", "poolManager": "deployed by the demo"},
+            "vaultForkTests": {"chainId": 130, "kind": "local fork", "block": 65_368_411,
+                               "parentHash": "0x3a36e471d61565114bd6ac0e4d3f5b2b171190675d85222af4f2cdffa4dfbdc9",
+                               "vault": "0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba (Euler EVK eUSDC-1)"},
             "forkTests": {"chainId": 130, "kind": "local fork (not a live mainnet transaction)", "block": 64_201_758,
                           "parentHash": "0x41d76ec5991bbee468de35992f0949f1c94ead8f517003efb14f78ed90926e08",
                           "poolManager": "0x1F98400000000000000000000000000000000004",
@@ -110,7 +113,7 @@ def main():
         "commands": {
             "rcDefault": "sh script/rc/test_rc.sh",
             "invariantDeep": "FOUNDRY_PROFILE=deep sh script/rc/test_rc.sh --match-contract RcInvariantTest",
-            "fork": "UNICHAIN_RPC_URL=... sh script/rc/test_rc.sh --match-contract RcUnichainForkTest",
+            "fork": "UNICHAIN_RPC_URL=... sh script/rc/test_rc.sh --match-contract \"RcUnichainForkTest|RcUnichainVaultForkTest\" -vv",
             "gas": "RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh script/rc/test_rc.sh --match-contract RcGasBench --isolate -vv",
             "demo": "MODE=local sh script/rc/demo.sh",
             "all": "UNICHAIN_RPC_URL=... sh script/rc/release_gates.sh",
@@ -135,6 +138,7 @@ def main():
                 "RC ledger equals the frozen Rule-X model on 15,000 randomized operations and the 17,635-record fixture",
                 "Lending matrix, integration, invariant (1,000 x 256) suites on a real PoolManager (local)",
                 "Lifecycle and multi-shard funding against the canonical Unichain PoolManager, Circle USDC and WETH9 on a pinned LOCAL fork",
+                "Lend, interest accrual under the vault's own model, exit and recall against the real Euler EVK eUSDC-1 ERC-4626 vault on a pinned LOCAL fork (block 65,368,411)",
                 "Recorded demo: 51 local transactions, reconciled every stage, reproduced with identical state and hashes",
                 "Complete-call gas under --isolate and complete-transaction receipts on anvil",
             ],
@@ -162,7 +166,7 @@ def main():
             "W1 at P = 32 exceeds the 1,000,000 single-quote budget",
         ],
         "unproven": [
-            "Real ERC-4626 vault integration (see historical.erc4626 verification; RcUnichainVaultFork if present)",
+            "Real ERC-4626 vault behaviour under real illiquidity (Euler eUSDC-1 is exercised on a local fork only; maxRedeem is read, illiquidity is not forced)",
             "Permissionless onboarding (P3B-V1.1 UNPROVEN)",
             "Economic advantage of sharding or lending (see economic workstream; no significance claim)",
             "Production readiness",

@@ -22,7 +22,7 @@ gate rc_default sh script/rc/test_rc.sh
 gate rc_invariant_deep env FOUNDRY_PROFILE=deep sh script/rc/test_rc.sh --match-contract RcInvariantTest
 gate rc_gas_bench env RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh script/rc/test_rc.sh --match-contract RcGasBench --isolate -vv
 if [ -n "${UNICHAIN_RPC_URL:-}" ]; then
-  gate rc_fork sh script/rc/test_rc.sh --match-contract RcUnichainForkTest -vv
+  gate rc_fork sh script/rc/test_rc.sh --match-contract "RcUnichainForkTest|RcUnichainVaultForkTest" -vv
 fi
 gate demo_local env MODE=local sh script/rc/demo.sh
 gate demo_repro python3 -I script/rc/demo_repro.py
