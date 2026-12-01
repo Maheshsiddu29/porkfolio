@@ -43,7 +43,8 @@ def parse_gate(name):
     out = {"status": status, "exitCode": code, "passed": p, "failed": fl, "skipped": sk, "log": str(f.relative_to(ROOT))}
     if sk:
         out["note"] = "skipped tests are not passes; see the log for which suites skipped (opt-in bench, fork, fixture)"
-    fails = re.findall(r"\[FAIL[^\]]*\] (\S+)", text)
+    # a FAIL line may contain nested brackets ("[5.932e19]"), so take the test name at the end of the line
+    fails = re.findall(r"^\[FAIL.*\] (\w+\([^)]*\))", text, re.M)
     if fails:
         out["failingTests"] = sorted(set(fails))
         pre = sorted(set(fails) & set(PREEXISTING))
@@ -101,7 +102,9 @@ def main():
         "schema": "porkfolio-rc1-release-manifest/1",
         "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "git": {"branch": sh("git", "branch", "--show-current"), "commit": sh("git", "rev-parse", "HEAD"),
-                "uncommittedChanges": sh("git", "status", "--porcelain")},
+                "uncommittedChanges": sh("git", "status", "--porcelain"),
+                "gatesRunAtCommit": (GATES / "commit.txt").read_text().strip() if (GATES / "commit.txt").exists() else None,
+                "gatesRunFrom": "a clean detached worktree (../Piggybank-rc1-gate) with the pinned libraries copied in"},
         "build": {
             "forge": sh("forge", "--version").splitlines()[0] if sh("forge", "--version") else None,
             "solc": "0.8.26", "evm": "cancun", "viaIR": True, "optimizerRunsDefault": 44_444_444,

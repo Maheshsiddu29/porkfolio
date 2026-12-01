@@ -9,6 +9,8 @@ cd "$(dirname "$0")/../.."
 G=cache/rc/gates
 mkdir -p "$G"
 rm -f "$G"/*.log
+git rev-parse HEAD > "$G/commit.txt"
+[ -z "$(git status --porcelain)" ] || echo "WARNING: uncommitted changes; the manifest records them" >&2
 gate() { # $1 name, rest: command
   name=$1; shift
   echo "== $name: $*"
