@@ -1,0 +1,30 @@
+frame RuleXShard 0x6f82aa2e: 234239 gas in 5 segments (child calls 4)
+refund counter delta 19200
+
+-- by opcode class --
+SSTORE                66,700 gas      23 ops
+SLOAD                 59,100 gas      31 ops
+control flow          36,018 gas   6,316 ops
+PUSH                  19,586 gas   6,609 ops
+DUP                   14,226 gas   4,742 ops
+SWAP                  12,789 gas   4,263 ops
+compare/bitwise       11,190 gas   3,730 ops
+arithmetic             7,102 gas   2,172 ops
+memory                 4,174 gas   1,366 ops
+SHA3                   1,680 gas      40 ops
+POP                      894 gas     447 ops
+calldata                 734 gas      10 ops
+other                     46 gas      23 ops
+RETURN                     0 gas       1 ops
+
+SLOAD {'cold': 28, 'warm': 3} 
+SSTORE {'2900 warm x->y': 23}
+
+-- by function --
+RuleXShard.sol:(top)                       182,434  16,595 {'SLOAD cold': 28, 'SHA3': 39, 'SLOAD warm': 3, 'SSTORE 2900 warm x->y': 21}
+RuleXLedger.sol:_settle                     16,046   4,698 {}
+RuleXLedger.sol:(top)                       10,290   1,141 {'SSTORE 2900 warm x->y': 2}
+RuleXLedger.sol:_lr                         10,072   2,869 {}
+RuleXLedger.sol:_sift                        7,040   2,006 {}
+RuleXLedger.sol:_ecap                        1,856     480 {}
+(compiler)                                   1,568     555 {}

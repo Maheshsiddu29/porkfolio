@@ -30,3 +30,37 @@ contract Gas01ProfileTest is Rc2GasBenchTest {
         _row("GAS01", "RC2-FP G04 adapter", vm.envOr("GAS01_P", uint256(16)), sh.length, g);
     }
 }
+
+/// @notice GAS-01 opcode profiling of a buy-back (settlement of every funder) on a plain shard of P LPs (opt-in,
+///         GAS01_PROFILE=true): setUp sells half the capacity and waits 13 s; the test performs only the buy-back.
+contract Gas01ProfileBuyBackTest is Rc2GasBenchTest {
+    RuleXShard internal s;
+    uint256 internal k;
+
+    function setUp() public {
+        if (!vm.envOr("GAS01_PROFILE", false)) return;
+        uint256 p = vm.envOr("GAS01_P", uint256(16));
+        _setUpRc2();
+        _addFairHook(8, 12, padapter, 0);
+        s = _shard(32);
+        for (uint256 i; i < p; ++i) {
+            _addLp(s, 10_000e6, 0);
+        }
+        vm.warp(vm.getBlockTimestamp() + 2 days);
+        _setFeeds(3000e8);
+        frouter.join(address(s));
+        (uint256 aIn,) = _aInFor(0, s.fundable() / 2);
+        k = fhooks[0].nonce() + 1;
+        _mustCall(_fairSellCall(0, aIn));
+        vm.warp(vm.getBlockTimestamp() + 13);
+        _setFeeds(3000e8);
+    }
+
+    function test_profileBuyBack() public {
+        if (!vm.envOr("GAS01_PROFILE", false)) vm.skip(true);
+        address[] memory a = new address[](1);
+        a[0] = address(s);
+        uint256 g = _m(address(swapRouter), _fairRecycleCall(0, k, a, _aOutOf(0, k, a)));
+        _row("GAS01", "buy-back", vm.envOr("GAS01_P", uint256(16)), 1, g);
+    }
+}
