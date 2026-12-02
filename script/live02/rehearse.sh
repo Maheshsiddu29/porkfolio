@@ -166,7 +166,9 @@ AB2=$(q "$HOOKB" "sellQuote(uint256)(uint256)" 1500000000)
 script/live02/calldata.sh swap_hookB_2 trader "swapB(uint256,uint256,uint256)" 1500000000 "$(scale "$AB2" 1001 1000)" 300 | tail -1
 send_printed swap_hookB_2 trader $TRADER "$(ls -t "$OUT"/calldata/swap_hookB_2.*.log | head -1)"
 expect_fail script/live02/stage.sh recover_hookB_2 trader "recoverDue(uint256,uint256)" 1 2
-echo "--- waiting 610 s of real time (quote TTL 600 s)"; sleep 610
+# TTL 600 s plus margin: forge simulates on the latest block, whose timestamp trails the clock by up to one 12 s block,
+# and recover needs block.timestamp > deadline (at exactly 610 s the latest block sat on the deadline and it refused).
+echo "--- waiting 640 s of real time (quote TTL 600 s + margin)"; sleep 640
 stage recover_hookB_2 trader "recoverDue(uint256,uint256)" 1 2
 stage recover_hookB_2 trader "recoverDue(uint256,uint256)" 1 2
 
