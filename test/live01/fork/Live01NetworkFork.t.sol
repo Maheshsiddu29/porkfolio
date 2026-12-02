@@ -65,13 +65,15 @@ interface IRouterOps {
 ///         are enforced by the router users would call. Time is advanced with `warp` on the local fork only (activation
 ///         12 s, TTL 600 s, lot 86,400 s); a public run must wait for real time instead. Nothing is broadcast.
 /// @dev Skipped without the network's RPC variable. UniversalRouter command 0x10 = V4_SWAP; its swap parameter
-///      structs are the deployed version's (no per-hop price field), verified by these calls succeeding.
+///      structs are those of the canonical v2.1.2 routers in Uniswap's deployments.json (with the per-hop price field,
+///      set to 0 = off), verified by these calls succeeding; the older routers' layout without it is refused there.
 abstract contract Live01NetworkForkBase is Test, Live01System {
     struct ExactInSingle {
         PoolKey poolKey;
         bool zeroForOne;
         uint128 amountIn;
         uint128 amountOutMinimum;
+        uint256 minHopPriceX36; // per-hop price floor, 0 = off (v2.1.x layout)
         bytes hookData;
     }
 
@@ -80,6 +82,7 @@ abstract contract Live01NetworkForkBase is Test, Live01System {
         bool zeroForOne;
         uint128 amountOut;
         uint128 amountInMaximum;
+        uint256 minHopPriceX36; // 0 = off
         bytes hookData;
     }
 
@@ -268,7 +271,7 @@ abstract contract Live01NetworkForkBase is Test, Live01System {
         bytes memory actions =
             abi.encodePacked(uint8(Actions.SWAP_EXACT_IN_SINGLE), uint8(Actions.SETTLE_ALL), uint8(Actions.TAKE_ALL));
         bytes[] memory params = new bytes[](3);
-        params[0] = abi.encode(ExactInSingle(k, false, uint128(aIn), uint128(minOut), hd));
+        params[0] = abi.encode(ExactInSingle(k, false, uint128(aIn), uint128(minOut), 0, hd));
         params[1] = abi.encode(Currency.wrap(n.weth), aIn);
         params[2] = abi.encode(Currency.wrap(n.usdc), minOut);
         _ur(actions, params, deadline);
@@ -279,7 +282,7 @@ abstract contract Live01NetworkForkBase is Test, Live01System {
         bytes memory actions =
             abi.encodePacked(uint8(Actions.SWAP_EXACT_OUT_SINGLE), uint8(Actions.SETTLE_ALL), uint8(Actions.TAKE_ALL));
         bytes[] memory params = new bytes[](3);
-        params[0] = abi.encode(ExactOutSingle(k, false, uint128(out), uint128(maxIn), hd));
+        params[0] = abi.encode(ExactOutSingle(k, false, uint128(out), uint128(maxIn), 0, hd));
         params[1] = abi.encode(Currency.wrap(n.weth), maxIn);
         params[2] = abi.encode(Currency.wrap(n.usdc), out);
         _ur(actions, params, deadline);
@@ -290,7 +293,7 @@ abstract contract Live01NetworkForkBase is Test, Live01System {
         bytes memory actions =
             abi.encodePacked(uint8(Actions.SWAP_EXACT_OUT_SINGLE), uint8(Actions.SETTLE_ALL), uint8(Actions.TAKE_ALL));
         bytes[] memory params = new bytes[](3);
-        params[0] = abi.encode(ExactOutSingle(k, true, uint128(aOut), uint128(maxIn), hd));
+        params[0] = abi.encode(ExactOutSingle(k, true, uint128(aOut), uint128(maxIn), 0, hd));
         params[1] = abi.encode(Currency.wrap(n.usdc), maxIn);
         params[2] = abi.encode(Currency.wrap(n.weth), aOut);
         _ur(actions, params, deadline);

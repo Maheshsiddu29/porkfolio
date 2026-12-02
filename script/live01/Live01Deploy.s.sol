@@ -62,14 +62,15 @@ interface IGatewayMin {
 ///      Stage arguments are function parameters (`--sig "swapA(uint256,uint256,uint256)" ...`).
 ///      No private key is read or printed here; the signer comes from forge's own `--account`/`--private-key`.
 contract Live01Deploy is Script, Live01System {
-    /// @dev The deployed UniversalRouter's single-pool swap parameters (no per-hop price field; the fork tests
-    ///      executed trades with exactly these encodings). They are ABI-encoded as structs, with the outer offset the
+    /// @dev The canonical UniversalRouter v2.1.2's single-pool swap parameters (per-hop price floor 0 = off; the fork
+    ///      tests executed trades with exactly these encodings). They are ABI-encoded as structs, with the outer offset the
     ///      router's calldata decoder expects.
     struct ExactInSingle {
         PoolKey poolKey;
         bool zeroForOne;
         uint128 amountIn;
         uint128 amountOutMinimum;
+        uint256 minHopPriceX36; // per-hop price floor, 0 = off (v2.1.x layout)
         bytes hookData;
     }
 
@@ -78,6 +79,7 @@ contract Live01Deploy is Script, Live01System {
         bool zeroForOne;
         uint128 amountOut;
         uint128 amountInMaximum;
+        uint256 minHopPriceX36; // 0 = off
         bytes hookData;
     }
 
@@ -182,8 +184,9 @@ contract Live01Deploy is Script, Live01System {
         bytes memory actions =
             abi.encodePacked(uint8(Actions.SWAP_EXACT_IN_SINGLE), uint8(Actions.SETTLE_ALL), uint8(Actions.TAKE_ALL));
         bytes[] memory params = new bytes[](3);
-        params[0] =
-            abi.encode(ExactInSingle(_key(n, d.hookA), false, uint128(aIn), uint128(minOut), abi.encode(uint256(3))));
+        params[0] = abi.encode(
+            ExactInSingle(_key(n, d.hookA), false, uint128(aIn), uint128(minOut), 0, abi.encode(uint256(3)))
+        );
         params[1] = abi.encode(Currency.wrap(n.weth), aIn);
         params[2] = abi.encode(Currency.wrap(n.usdc), minOut);
         _ur(n, s, actions, params, block.timestamp + ttl);
@@ -199,7 +202,7 @@ contract Live01Deploy is Script, Live01System {
             abi.encodePacked(uint8(Actions.SWAP_EXACT_OUT_SINGLE), uint8(Actions.SETTLE_ALL), uint8(Actions.TAKE_ALL));
         bytes[] memory params = new bytes[](3);
         params[0] = abi.encode(
-            ExactOutSingle(_key(n, d.hookB), false, uint128(q), uint128(maxIn), abi.encode(uint256(10), maxIn, dl))
+            ExactOutSingle(_key(n, d.hookB), false, uint128(q), uint128(maxIn), 0, abi.encode(uint256(10), maxIn, dl))
         );
         params[1] = abi.encode(Currency.wrap(n.weth), maxIn);
         params[2] = abi.encode(Currency.wrap(n.usdc), q);
@@ -223,7 +226,7 @@ contract Live01Deploy is Script, Live01System {
         bytes memory actions =
             abi.encodePacked(uint8(Actions.SWAP_EXACT_OUT_SINGLE), uint8(Actions.SETTLE_ALL), uint8(Actions.TAKE_ALL));
         bytes[] memory params = new bytes[](3);
-        params[0] = abi.encode(ExactOutSingle(_key(n, hook), true, uint128(p1), uint128(maxIn), hd));
+        params[0] = abi.encode(ExactOutSingle(_key(n, hook), true, uint128(p1), uint128(maxIn), 0, hd));
         params[1] = abi.encode(Currency.wrap(n.usdc), maxIn);
         params[2] = abi.encode(Currency.wrap(n.weth), p1);
         _ur(n, s, actions, params, dl);

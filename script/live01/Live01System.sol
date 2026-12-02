@@ -170,7 +170,7 @@ abstract contract Live01System is CommonBase {
         n.manager = 0x00B036B58a818B1BC34d502D3fE730Db729e62AC;
         n.usdc = 0x31d0220469e10c4E71834a79b1f276d740d3768F;
         n.weth = 0x4200000000000000000000000000000000000006;
-        n.universalRouter = 0xf70536B3bcC1bD1a972dc186A2cf84cC6da6Be5D;
+        n.universalRouter = 0xDf38F24fE153761634Be942F9d859f3DBA857E95; // v2.1.2, Uniswap deployments.json
         n.permit2 = 0x000000000022D473030F116dDEE9F6B43aC78BA3;
         n.s0u = Feed(0x25DdD2fEd0d51fe79d292Da47dd9f10AbdB4b3EC, 3100, 88_200);
         n.s0w = Feed(0xd9c93081210dFc33326B2af4C2c11848095E6a9a, 5100, 88_200);
@@ -189,7 +189,7 @@ abstract contract Live01System is CommonBase {
         n.manager = 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543;
         n.usdc = 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238;
         n.weth = 0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14;
-        n.universalRouter = 0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b;
+        n.universalRouter = 0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3; // v2.1.2, Uniswap deployments.json
         n.permit2 = 0x000000000022D473030F116dDEE9F6B43aC78BA3;
         n.s0u = Feed(0xA2F78ab2355fe2f984D808B5CeE7FD0A93D5270E, 10_100, 88_200);
         n.s0w = Feed(0x694AA1769357215DE4FAC081bf1f309aDC325306, 10_100, 5400);
