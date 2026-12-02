@@ -1,0 +1,116 @@
+No files changed, compilation skipped
+
+Ran 12 tests for test/gas01/Gas01Lifecycle.t.sol:Gas01LifecycleTest
+[PASS] test_buyBack8Legs() (gas: 433037668)
+Logs:
+  RC2GAS|buy-back|8-leg W1 quote|16|8|1600255
+
+[PASS] test_directLedger() (gas: 159413341)
+Logs:
+  RC2GAS|direct|reserveUpTo (first)|1|1|79470
+  RC2GAS|direct|fillReserved|1|1|55271
+  RC2GAS|direct|reserveUpTo (second open)|1|1|56532
+  RC2GAS|direct|recover after deadline (in kind)|1|1|11141
+  RC2GAS|direct|lapse after deadline|1|1|11451
+  RC2GAS|direct|reserveUpTo (after settlement)|1|1|34594
+  RC2GAS|direct|cancel (lapse by hook)|1|1|10474
+  RC2GAS|direct|reserveUpTo (first)|4|1|94651
+  RC2GAS|direct|fillReserved|4|1|55271
+  RC2GAS|direct|reserveUpTo (second open)|4|1|68599
+  RC2GAS|direct|recover after deadline (in kind)|4|1|25556
+  RC2GAS|direct|lapse after deadline|4|1|25161
+  RC2GAS|direct|reserveUpTo (after settlement)|4|1|46661
+  RC2GAS|direct|cancel (lapse by hook)|4|1|24184
+  RC2GAS|direct|reserveUpTo (first)|8|1|137188
+  RC2GAS|direct|fillReserved|8|1|55271
+  RC2GAS|direct|reserveUpTo (second open)|8|1|106984
+  RC2GAS|direct|recover after deadline (in kind)|8|1|45111
+  RC2GAS|direct|lapse after deadline|8|1|43776
+  RC2GAS|direct|reserveUpTo (after settlement)|8|1|63046
+  RC2GAS|direct|cancel (lapse by hook)|8|1|42799
+  RC2GAS|direct|reserveUpTo (first)|16|1|222266
+  RC2GAS|direct|fillReserved|16|1|55271
+  RC2GAS|direct|reserveUpTo (second open)|16|1|183758
+  RC2GAS|direct|recover after deadline (in kind)|16|1|84232
+  RC2GAS|direct|lapse after deadline|16|1|81017
+  RC2GAS|direct|reserveUpTo (after settlement)|16|1|95867
+  RC2GAS|direct|cancel (lapse by hook)|16|1|80040
+  RC2GAS|direct|reserveUpTo (first)|32|1|392441
+  RC2GAS|direct|fillReserved|32|1|55271
+  RC2GAS|direct|reserveUpTo (second open)|32|1|337325
+  RC2GAS|direct|recover after deadline (in kind)|32|1|162509
+  RC2GAS|direct|lapse after deadline|32|1|155534
+  RC2GAS|direct|reserveUpTo (after settlement)|32|1|161446
+  RC2GAS|direct|cancel (lapse by hook)|32|1|154557
+
+[PASS] test_lpFlows() (gas: 99309138)
+Logs:
+  RC2GAS|lp|deposit, new LP (W1 shard)|16|1|152320
+  RC2GAS|lp|deposit, top-up 13 s later|16|1|61733
+  RC2GAS|lp|deposit, top-up same second (merges)|16|1|17665
+  RC2GAS|lp|redeem 10% (plain, lots expired)|16|1|36042
+  RC2GAS|lp|request 50%|16|1|57381
+  RC2GAS|lp|complete|16|1|27735
+  RC2GAS|lp|redeem 100%|16|1|36114
+  RC2GAS|lp|vacate|16|1|46353
+
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+[PASS] test_release() (gas: 97792338)
+Logs:
+  RC2GAS|exit|redeem 100% of unlocked (becomes leaver)|4|1|35485
+  RC2GAS|exit|release leaver's part of a filled pool|4|1|49740
+  RC2GAS|exit|claimOwed|4|1|31371
+  RC2GAS|exit|redeem 100% of unlocked (becomes leaver)|16|1|35485
+  RC2GAS|exit|release leaver's part of a filled pool|16|1|49740
+  RC2GAS|exit|claimOwed|16|1|31371
+  RC2GAS|exit|redeem 100% of unlocked (becomes leaver)|32|1|35485
+  RC2GAS|exit|release leaver's part of a filled pool|32|1|49740
+  RC2GAS|exit|claimOwed|32|1|31371
+
+[PASS] test_repeatedQuotes() (gas: 176726458)
+Logs:
+  RC2GAS|repeat|1st quote (half capacity)|1|1|332488
+  RC2GAS|repeat|buy-back of 1st (settles all funders)|1|1|126194
+  RC2GAS|repeat|2nd quote after settlement|1|1|241927
+  RC2GAS|repeat|3rd quote, 2nd still open|1|1|204166
+  RC2GAS|repeat|1st quote (half capacity)|4|1|348013
+  RC2GAS|repeat|buy-back of 1st (settles all funders)|4|1|146426
+  RC2GAS|repeat|2nd quote after settlement|4|1|260179
+  RC2GAS|repeat|3rd quote, 2nd still open|4|1|221719
+  RC2GAS|repeat|1st quote (half capacity)|8|1|390550
+  RC2GAS|repeat|buy-back of 1st (settles all funders)|8|1|174245
+  RC2GAS|repeat|2nd quote after settlement|8|1|275871
+  RC2GAS|repeat|3rd quote, 2nd still open|8|1|264672
+  RC2GAS|repeat|1st quote (half capacity)|16|1|475284
+  RC2GAS|repeat|buy-back of 1st (settles all funders)|16|1|226642
+  RC2GAS|repeat|2nd quote after settlement|16|1|322074
+  RC2GAS|repeat|3rd quote, 2nd still open|16|1|376156
+  RC2GAS|repeat|1st quote (half capacity)|32|1|645459
+  RC2GAS|repeat|buy-back of 1st (settles all funders)|32|1|333687
+  RC2GAS|repeat|2nd quote after settlement|32|1|466128
+  RC2GAS|repeat|3rd quote, 2nd still open|32|1|599972
+
+[PASS] test_sellMultiLeg() (gas: 2304165735)
+Logs:
+  RC2GAS|sell multi-leg|W1 cells, first quote|16|2|769432
+  RC2GAS|sell multi-leg|W1 cells, first quote|16|4|1430891
+  RC2GAS|sell multi-leg|W1 cells, first quote|16|8|2757815
+  RC2GAS|sell multi-leg|W1 cells, first quote|32|2|1076014
+  RC2GAS|sell multi-leg|W1 cells, first quote|32|4|2040739
+  RC2GAS|sell multi-leg|W1 cells, first quote|32|8|3957035
+
+[PASS] test_sellW1Sweep() (gas: 496556206)
+Logs:
+  RC2GAS|sell|W1 cell, first quote|1|1|314005
+  RC2GAS|sell|W1 cell, first quote|4|1|326229
+  RC2GAS|sell|W1 cell, first quote|8|1|364362
+  RC2GAS|sell|W1 cell, first quote|16|1|440283
+  RC2GAS|sell|W1 cell, first quote|32|1|592824
+
+Suite result: ok. 7 passed; 0 failed; 5 skipped; finished in 776.80ms (1.20s CPU time)
+
+Ran 1 test suite in 782.96ms (776.80ms CPU time): 7 tests passed, 0 failed, 5 skipped (12 total tests)

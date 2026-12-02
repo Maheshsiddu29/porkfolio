@@ -1,0 +1,842 @@
+[
+ {
+  "section": "buy-back",
+  "op": "8-leg W1 quote",
+  "P": 16,
+  "legs": 8,
+  "rc2": 1980439,
+  "gas01": 1600255,
+  "delta": -380184,
+  "pct": -19.2
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (first)",
+  "P": 1,
+  "legs": 1,
+  "rc2": 128475,
+  "gas01": 79470,
+  "delta": -49005,
+  "pct": -38.14
+ },
+ {
+  "section": "direct",
+  "op": "fillReserved",
+  "P": 1,
+  "legs": 1,
+  "rc2": 76240,
+  "gas01": 55271,
+  "delta": -20969,
+  "pct": -27.5
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (second open)",
+  "P": 1,
+  "legs": 1,
+  "rc2": 104186,
+  "gas01": 56532,
+  "delta": -47654,
+  "pct": -45.74
+ },
+ {
+  "section": "direct",
+  "op": "recover after deadline (in kind)",
+  "P": 1,
+  "legs": 1,
+  "rc2": 14254,
+  "gas01": 11141,
+  "delta": -3113,
+  "pct": -21.84
+ },
+ {
+  "section": "direct",
+  "op": "lapse after deadline",
+  "P": 1,
+  "legs": 1,
+  "rc2": 14060,
+  "gas01": 11451,
+  "delta": -2609,
+  "pct": -18.56
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (after settlement)",
+  "P": 1,
+  "legs": 1,
+  "rc2": 124086,
+  "gas01": 34594,
+  "delta": -89492,
+  "pct": -72.12
+ },
+ {
+  "section": "direct",
+  "op": "cancel (lapse by hook)",
+  "P": 1,
+  "legs": 1,
+  "rc2": 13086,
+  "gas01": 10474,
+  "delta": -2612,
+  "pct": -19.96
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (first)",
+  "P": 4,
+  "legs": 1,
+  "rc2": 175490,
+  "gas01": 94651,
+  "delta": -80839,
+  "pct": -46.06
+ },
+ {
+  "section": "direct",
+  "op": "fillReserved",
+  "P": 4,
+  "legs": 1,
+  "rc2": 76240,
+  "gas01": 55271,
+  "delta": -20969,
+  "pct": -27.5
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (second open)",
+  "P": 4,
+  "legs": 1,
+  "rc2": 150034,
+  "gas01": 68599,
+  "delta": -81435,
+  "pct": -54.28
+ },
+ {
+  "section": "direct",
+  "op": "recover after deadline (in kind)",
+  "P": 4,
+  "legs": 1,
+  "rc2": 35311,
+  "gas01": 25556,
+  "delta": -9755,
+  "pct": -27.63
+ },
+ {
+  "section": "direct",
+  "op": "lapse after deadline",
+  "P": 4,
+  "legs": 1,
+  "rc2": 32936,
+  "gas01": 25161,
+  "delta": -7775,
+  "pct": -23.61
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (after settlement)",
+  "P": 4,
+  "legs": 1,
+  "rc2": 169934,
+  "gas01": 46661,
+  "delta": -123273,
+  "pct": -72.54
+ },
+ {
+  "section": "direct",
+  "op": "cancel (lapse by hook)",
+  "P": 4,
+  "legs": 1,
+  "rc2": 31962,
+  "gas01": 24184,
+  "delta": -7778,
+  "pct": -24.34
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (first)",
+  "P": 8,
+  "legs": 1,
+  "rc2": 253038,
+  "gas01": 137188,
+  "delta": -115850,
+  "pct": -45.78
+ },
+ {
+  "section": "direct",
+  "op": "fillReserved",
+  "P": 8,
+  "legs": 1,
+  "rc2": 76240,
+  "gas01": 55271,
+  "delta": -20969,
+  "pct": -27.5
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (second open)",
+  "P": 8,
+  "legs": 1,
+  "rc2": 226026,
+  "gas01": 106984,
+  "delta": -119042,
+  "pct": -52.67
+ },
+ {
+  "section": "direct",
+  "op": "recover after deadline (in kind)",
+  "P": 8,
+  "legs": 1,
+  "rc2": 63403,
+  "gas01": 45111,
+  "delta": -18292,
+  "pct": -28.85
+ },
+ {
+  "section": "direct",
+  "op": "lapse after deadline",
+  "P": 8,
+  "legs": 1,
+  "rc2": 58120,
+  "gas01": 43776,
+  "delta": -14344,
+  "pct": -24.68
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (after settlement)",
+  "P": 8,
+  "legs": 1,
+  "rc2": 245926,
+  "gas01": 63046,
+  "delta": -182880,
+  "pct": -74.36
+ },
+ {
+  "section": "direct",
+  "op": "cancel (lapse by hook)",
+  "P": 8,
+  "legs": 1,
+  "rc2": 57146,
+  "gas01": 42799,
+  "delta": -14347,
+  "pct": -25.11
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (first)",
+  "P": 16,
+  "legs": 1,
+  "rc2": 408242,
+  "gas01": 222266,
+  "delta": -185976,
+  "pct": -45.56
+ },
+ {
+  "section": "direct",
+  "op": "fillReserved",
+  "P": 16,
+  "legs": 1,
+  "rc2": 76240,
+  "gas01": 55271,
+  "delta": -20969,
+  "pct": -27.5
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (second open)",
+  "P": 16,
+  "legs": 1,
+  "rc2": 378118,
+  "gas01": 183758,
+  "delta": -194360,
+  "pct": -51.4
+ },
+ {
+  "section": "direct",
+  "op": "recover after deadline (in kind)",
+  "P": 16,
+  "legs": 1,
+  "rc2": 119614,
+  "gas01": 84232,
+  "delta": -35382,
+  "pct": -29.58
+ },
+ {
+  "section": "direct",
+  "op": "lapse after deadline",
+  "P": 16,
+  "legs": 1,
+  "rc2": 108515,
+  "gas01": 81017,
+  "delta": -27498,
+  "pct": -25.34
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (after settlement)",
+  "P": 16,
+  "legs": 1,
+  "rc2": 398065,
+  "gas01": 95867,
+  "delta": -302198,
+  "pct": -75.92
+ },
+ {
+  "section": "direct",
+  "op": "cancel (lapse by hook)",
+  "P": 16,
+  "legs": 1,
+  "rc2": 107541,
+  "gas01": 80040,
+  "delta": -27501,
+  "pct": -25.57
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (first)",
+  "P": 32,
+  "legs": 1,
+  "rc2": 719083,
+  "gas01": 392441,
+  "delta": -326642,
+  "pct": -45.42
+ },
+ {
+  "section": "direct",
+  "op": "fillReserved",
+  "P": 32,
+  "legs": 1,
+  "rc2": 76240,
+  "gas01": 55271,
+  "delta": -20969,
+  "pct": -27.5
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (second open)",
+  "P": 32,
+  "legs": 1,
+  "rc2": 682735,
+  "gas01": 337325,
+  "delta": -345410,
+  "pct": -50.59
+ },
+ {
+  "section": "direct",
+  "op": "recover after deadline (in kind)",
+  "P": 32,
+  "legs": 1,
+  "rc2": 232143,
+  "gas01": 162509,
+  "delta": -69634,
+  "pct": -30.0
+ },
+ {
+  "section": "direct",
+  "op": "lapse after deadline",
+  "P": 32,
+  "legs": 1,
+  "rc2": 209412,
+  "gas01": 155534,
+  "delta": -53878,
+  "pct": -25.73
+ },
+ {
+  "section": "direct",
+  "op": "reserveUpTo (after settlement)",
+  "P": 32,
+  "legs": 1,
+  "rc2": 702694,
+  "gas01": 161446,
+  "delta": -541248,
+  "pct": -77.02
+ },
+ {
+  "section": "direct",
+  "op": "cancel (lapse by hook)",
+  "P": 32,
+  "legs": 1,
+  "rc2": 208438,
+  "gas01": 154557,
+  "delta": -53881,
+  "pct": -25.85
+ },
+ {
+  "section": "lp",
+  "op": "deposit, new LP (W1 shard)",
+  "P": 16,
+  "legs": 1,
+  "rc2": 154763,
+  "gas01": 152320,
+  "delta": -2443,
+  "pct": -1.58
+ },
+ {
+  "section": "lp",
+  "op": "deposit, top-up 13 s later",
+  "P": 16,
+  "legs": 1,
+  "rc2": 63155,
+  "gas01": 61733,
+  "delta": -1422,
+  "pct": -2.25
+ },
+ {
+  "section": "lp",
+  "op": "deposit, top-up same second (merges)",
+  "P": 16,
+  "legs": 1,
+  "rc2": 19311,
+  "gas01": 17665,
+  "delta": -1646,
+  "pct": -8.52
+ },
+ {
+  "section": "lp",
+  "op": "redeem 10% (plain, lots expired)",
+  "P": 16,
+  "legs": 1,
+  "rc2": 39362,
+  "gas01": 36042,
+  "delta": -3320,
+  "pct": -8.43
+ },
+ {
+  "section": "lp",
+  "op": "request 50%",
+  "P": 16,
+  "legs": 1,
+  "rc2": 59447,
+  "gas01": 57381,
+  "delta": -2066,
+  "pct": -3.48
+ },
+ {
+  "section": "lp",
+  "op": "complete",
+  "P": 16,
+  "legs": 1,
+  "rc2": 29017,
+  "gas01": 27735,
+  "delta": -1282,
+  "pct": -4.42
+ },
+ {
+  "section": "lp",
+  "op": "redeem 100%",
+  "P": 16,
+  "legs": 1,
+  "rc2": 39979,
+  "gas01": 36114,
+  "delta": -3865,
+  "pct": -9.67
+ },
+ {
+  "section": "lp",
+  "op": "vacate",
+  "P": 16,
+  "legs": 1,
+  "rc2": 47396,
+  "gas01": 46353,
+  "delta": -1043,
+  "pct": -2.2
+ },
+ {
+  "section": "exit",
+  "op": "redeem 100% of unlocked (becomes leaver)",
+  "P": 4,
+  "legs": 1,
+  "rc2": 39325,
+  "gas01": 35485,
+  "delta": -3840,
+  "pct": -9.76
+ },
+ {
+  "section": "exit",
+  "op": "release leaver's part of a filled pool",
+  "P": 4,
+  "legs": 1,
+  "rc2": 54539,
+  "gas01": 49740,
+  "delta": -4799,
+  "pct": -8.8
+ },
+ {
+  "section": "exit",
+  "op": "claimOwed",
+  "P": 4,
+  "legs": 1,
+  "rc2": 29379,
+  "gas01": 31371,
+  "delta": 1992,
+  "pct": 6.78
+ },
+ {
+  "section": "exit",
+  "op": "redeem 100% of unlocked (becomes leaver)",
+  "P": 16,
+  "legs": 1,
+  "rc2": 39325,
+  "gas01": 35485,
+  "delta": -3840,
+  "pct": -9.76
+ },
+ {
+  "section": "exit",
+  "op": "release leaver's part of a filled pool",
+  "P": 16,
+  "legs": 1,
+  "rc2": 54539,
+  "gas01": 49740,
+  "delta": -4799,
+  "pct": -8.8
+ },
+ {
+  "section": "exit",
+  "op": "claimOwed",
+  "P": 16,
+  "legs": 1,
+  "rc2": 29379,
+  "gas01": 31371,
+  "delta": 1992,
+  "pct": 6.78
+ },
+ {
+  "section": "exit",
+  "op": "redeem 100% of unlocked (becomes leaver)",
+  "P": 32,
+  "legs": 1,
+  "rc2": 39325,
+  "gas01": 35485,
+  "delta": -3840,
+  "pct": -9.76
+ },
+ {
+  "section": "exit",
+  "op": "release leaver's part of a filled pool",
+  "P": 32,
+  "legs": 1,
+  "rc2": 54539,
+  "gas01": 49740,
+  "delta": -4799,
+  "pct": -8.8
+ },
+ {
+  "section": "exit",
+  "op": "claimOwed",
+  "P": 32,
+  "legs": 1,
+  "rc2": 29379,
+  "gas01": 31371,
+  "delta": 1992,
+  "pct": 6.78
+ },
+ {
+  "section": "repeat",
+  "op": "1st quote (half capacity)",
+  "P": 1,
+  "legs": 1,
+  "rc2": 402871,
+  "gas01": 332488,
+  "delta": -70383,
+  "pct": -17.47
+ },
+ {
+  "section": "repeat",
+  "op": "buy-back of 1st (settles all funders)",
+  "P": 1,
+  "legs": 1,
+  "rc2": 150466,
+  "gas01": 126194,
+  "delta": -24272,
+  "pct": -16.13
+ },
+ {
+  "section": "repeat",
+  "op": "2nd quote after settlement",
+  "P": 1,
+  "legs": 1,
+  "rc2": 352797,
+  "gas01": 241927,
+  "delta": -110870,
+  "pct": -31.43
+ },
+ {
+  "section": "repeat",
+  "op": "3rd quote, 2nd still open",
+  "P": 1,
+  "legs": 1,
+  "rc2": 273198,
+  "gas01": 204166,
+  "delta": -69032,
+  "pct": -25.27
+ },
+ {
+  "section": "repeat",
+  "op": "1st quote (half capacity)",
+  "P": 4,
+  "legs": 1,
+  "rc2": 450230,
+  "gas01": 348013,
+  "delta": -102217,
+  "pct": -22.7
+ },
+ {
+  "section": "repeat",
+  "op": "buy-back of 1st (settles all funders)",
+  "P": 4,
+  "legs": 1,
+  "rc2": 175550,
+  "gas01": 146426,
+  "delta": -29124,
+  "pct": -16.59
+ },
+ {
+  "section": "repeat",
+  "op": "2nd quote after settlement",
+  "P": 4,
+  "legs": 1,
+  "rc2": 404830,
+  "gas01": 260179,
+  "delta": -144651,
+  "pct": -35.73
+ },
+ {
+  "section": "repeat",
+  "op": "3rd quote, 2nd still open",
+  "P": 4,
+  "legs": 1,
+  "rc2": 324532,
+  "gas01": 221719,
+  "delta": -102813,
+  "pct": -31.68
+ },
+ {
+  "section": "repeat",
+  "op": "1st quote (half capacity)",
+  "P": 8,
+  "legs": 1,
+  "rc2": 527778,
+  "gas01": 390550,
+  "delta": -137228,
+  "pct": -26.0
+ },
+ {
+  "section": "repeat",
+  "op": "buy-back of 1st (settles all funders)",
+  "P": 8,
+  "legs": 1,
+  "rc2": 209501,
+  "gas01": 174245,
+  "delta": -35256,
+  "pct": -16.83
+ },
+ {
+  "section": "repeat",
+  "op": "2nd quote after settlement",
+  "P": 8,
+  "legs": 1,
+  "rc2": 480129,
+  "gas01": 275871,
+  "delta": -204258,
+  "pct": -42.54
+ },
+ {
+  "section": "repeat",
+  "op": "3rd quote, 2nd still open",
+  "P": 8,
+  "legs": 1,
+  "rc2": 405092,
+  "gas01": 264672,
+  "delta": -140420,
+  "pct": -34.66
+ },
+ {
+  "section": "repeat",
+  "op": "1st quote (half capacity)",
+  "P": 16,
+  "legs": 1,
+  "rc2": 682638,
+  "gas01": 475284,
+  "delta": -207354,
+  "pct": -30.38
+ },
+ {
+  "section": "repeat",
+  "op": "buy-back of 1st (settles all funders)",
+  "P": 16,
+  "legs": 1,
+  "rc2": 274180,
+  "gas01": 226642,
+  "delta": -47538,
+  "pct": -17.34
+ },
+ {
+  "section": "repeat",
+  "op": "2nd quote after settlement",
+  "P": 16,
+  "legs": 1,
+  "rc2": 645650,
+  "gas01": 322074,
+  "delta": -323576,
+  "pct": -50.12
+ },
+ {
+  "section": "repeat",
+  "op": "3rd quote, 2nd still open",
+  "P": 16,
+  "legs": 1,
+  "rc2": 591894,
+  "gas01": 376156,
+  "delta": -215738,
+  "pct": -36.45
+ },
+ {
+  "section": "repeat",
+  "op": "1st quote (half capacity)",
+  "P": 32,
+  "legs": 1,
+  "rc2": 993479,
+  "gas01": 645459,
+  "delta": -348020,
+  "pct": -35.03
+ },
+ {
+  "section": "repeat",
+  "op": "buy-back of 1st (settles all funders)",
+  "P": 32,
+  "legs": 1,
+  "rc2": 405860,
+  "gas01": 333687,
+  "delta": -72173,
+  "pct": -17.78
+ },
+ {
+  "section": "repeat",
+  "op": "2nd quote after settlement",
+  "P": 32,
+  "legs": 1,
+  "rc2": 1028754,
+  "gas01": 466128,
+  "delta": -562626,
+  "pct": -54.69
+ },
+ {
+  "section": "repeat",
+  "op": "3rd quote, 2nd still open",
+  "P": 32,
+  "legs": 1,
+  "rc2": 966760,
+  "gas01": 599972,
+  "delta": -366788,
+  "pct": -37.94
+ },
+ {
+  "section": "sell multi-leg",
+  "op": "W1 cells, first quote",
+  "P": 16,
+  "legs": 2,
+  "rc2": 1233564,
+  "gas01": 769432,
+  "delta": -464132,
+  "pct": -37.63
+ },
+ {
+  "section": "sell multi-leg",
+  "op": "W1 cells, first quote",
+  "P": 16,
+  "legs": 4,
+  "rc2": 2355395,
+  "gas01": 1430891,
+  "delta": -924504,
+  "pct": -39.25
+ },
+ {
+  "section": "sell multi-leg",
+  "op": "W1 cells, first quote",
+  "P": 16,
+  "legs": 8,
+  "rc2": 4603063,
+  "gas01": 2757815,
+  "delta": -1845248,
+  "pct": -40.09
+ },
+ {
+  "section": "sell multi-leg",
+  "op": "W1 cells, first quote",
+  "P": 32,
+  "legs": 2,
+  "rc2": 1870902,
+  "gas01": 1076014,
+  "delta": -794888,
+  "pct": -42.49
+ },
+ {
+  "section": "sell multi-leg",
+  "op": "W1 cells, first quote",
+  "P": 32,
+  "legs": 4,
+  "rc2": 3622995,
+  "gas01": 2040739,
+  "delta": -1582256,
+  "pct": -43.67
+ },
+ {
+  "section": "sell multi-leg",
+  "op": "W1 cells, first quote",
+  "P": 32,
+  "legs": 8,
+  "rc2": 7114027,
+  "gas01": 3957035,
+  "delta": -3156992,
+  "pct": -44.38
+ },
+ {
+  "section": "sell",
+  "op": "W1 cell, first quote",
+  "P": 1,
+  "legs": 1,
+  "rc2": 386050,
+  "gas01": 314005,
+  "delta": -72045,
+  "pct": -18.66
+ },
+ {
+  "section": "sell",
+  "op": "W1 cell, first quote",
+  "P": 4,
+  "legs": 1,
+  "rc2": 435094,
+  "gas01": 326229,
+  "delta": -108865,
+  "pct": -25.02
+ },
+ {
+  "section": "sell",
+  "op": "W1 cell, first quote",
+  "P": 8,
+  "legs": 1,
+  "rc2": 514886,
+  "gas01": 364362,
+  "delta": -150524,
+  "pct": -29.23
+ },
+ {
+  "section": "sell",
+  "op": "W1 cell, first quote",
+  "P": 16,
+  "legs": 1,
+  "rc2": 674229,
+  "gas01": 440283,
+  "delta": -233946,
+  "pct": -34.7
+ },
+ {
+  "section": "sell",
+  "op": "W1 cell, first quote",
+  "P": 32,
+  "legs": 1,
+  "rc2": 994028,
+  "gas01": 592824,
+  "delta": -401204,
+  "pct": -40.36
+ }
+]
