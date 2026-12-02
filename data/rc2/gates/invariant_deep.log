@@ -1,7 +1,81 @@
 Missing dependencies found. Installing now...
 
 No files changed, compilation skipped
-{"timestamp":1796169174,"event":"failure","invariant":"invariant_passSpreadBound","target":"test/rc2/Rc2Invariant.t.sol:Rc2InvariantTest","reason":"C-F spread bound: 3691105 > 3559211"}
+
+Ran 3 tests for test/rc2/Rc2Invariant.t.sol:Rc2InvariantTest
+[PASS] invariant_backing() (runs: 1000, calls: 256000, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 46441 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 23289 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 23264 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 23275 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 23282 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 23260 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 23103 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 46581 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 23505 | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+[PASS] invariant_passSpreadBound() (runs: 1000, calls: 256000, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 46441 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 23289 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 23264 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 23275 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 23282 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 23260 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 23103 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 46581 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 23505 | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+[PASS] invariant_treeConsistent() (runs: 1000, calls: 256000, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 46441 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 23289 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 23264 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 23275 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 23282 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 23260 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 23103 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 46581 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 23505 | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 164.91s (454.85s CPU time)
 
 Ran 3 tests for test/rc/RcInvariant.t.sol:RcInvariantTest
 [PASS] invariant_lentNotBacking() (runs: 1000, calls: 256000, reverts: 0)
@@ -100,182 +174,7 @@ Ran 3 tests for test/rc/RcInvariant.t.sol:RcInvariantTest
 | RcHandler | warp               | 18509 | 0       | 0        |
 ╰-----------+--------------------+-------+---------+----------╯
 
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 162.89s (392.88s CPU time)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 207.28s (494.50s CPU time)
 
-Ran 3 tests for test/rc2/Rc2Invariant.t.sol:Rc2InvariantTest
-[PASS] invariant_backing() (runs: 1000, calls: 256000, reverts: 0)
-
-╭------------+----------------+-------+---------+----------╮
-| Contract   | Selector       | Calls | Reverts | Discards |
-+==========================================================+
-| Rc2Handler | buyBack        | 46441 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | deposit        | 23289 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | joinOrEvict    | 23264 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | pause          | 23275 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | recoverExpired | 23282 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | redeem         | 23260 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | request        | 23103 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | routedSell     | 46581 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | warp           | 23505 | 0       | 0        |
-╰------------+----------------+-------+---------+----------╯
-
-[FAIL: C-F spread bound: 3691105 > 3559211]
-	[Sequence] (original: 146, shrunk: 43)
-		sender=0x00000000000000000000000000000000000028D4 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[10489830549794067427131845573508811701768791142812870317496147155 [1.048e64], 1518613837284564356602795698664554032178407599295754256741423600265325656 [1.518e72], 0]
-		sender=0x7679d67A6dEf4E266468776AD0606fdFB4d3cFE5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[86400 [8.64e4], 10936 [1.093e4], 5594]
-		sender=0x00000000000000000000000000000000000004CD addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[120766092694538682992787540943226 [1.207e32], 3874243531186697622 [3.874e18]]
-		sender=0x0000000000000000000000000000000000001246 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[11, 4327, 37634968186267598292081125295684425995303372134734737727550885131554589658830 [3.763e76]]
-		sender=0xEfb945d5be8dae29dEdD1c313212a4D472D9FDe5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[11450 [1.145e4], 18083 [1.808e4]]
-		sender=0x0000000000000000000000000000000000004b6E addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[15000000000000000000 [1.5e19]]
-		sender=0x000000000000000000000000000000000000242C addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[1502361585523319407561949420450774169 [1.502e36], 287492101347725341 [2.874e17], 488717209444348712496281764 [4.887e26]]
-		sender=0x0000000000000000000000000000000000000580 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[8429, 268435456 [2.684e8]]
-		sender=0x000000000000000000000000000000000000078A addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1224714 [1.224e6]]
-		sender=0x4845C0D31F829A55Dd28ADc153E0dF8B09DcC7bf addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[3692, 20000000000 [2e10]]
-		sender=0x0000000000000000000000000000000000000366 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[2216132096809106430548832489464843160998265683551157845137305 [2.216e60]]
-		sender=0x00000000000000000000000000000000000027dF addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[3, 5544553474112502487666368 [5.544e24], 169291836981560497500325980147072453553696366300346342392 [1.692e56]]
-		sender=0x0000000000000000000000000000000000000BE1 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[172800 [1.728e5], 7897]
-		sender=0x02888be7955d1d3c536B49CE29A8b7B593D3fe0f addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[18543 [1.854e4]]
-		sender=0x00000000000000000000000000000000000007ff addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[293940953054390644389145247485805169152044959984 [2.939e47], 13301779 [1.33e7]]
-		sender=0x00000000000000000000000000000000000009fB addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[13061135476587502820825131743105993447012344 [1.306e43]]
-		sender=0xdd0536f09e143718e85799B96ea7dd4325911bd5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[8]
-		sender=0x000000000000000000000000000000005Db06727 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[255, 18088 [1.808e4]]
-		sender=0x83d85c5D60A9aF16105da036ab2F91B71c42b7D6 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1004607391246900469633675988 [1.004e27]]
-		sender=0xd8791450db5C73d95C98C973bF4bbb522eB1E76c addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[2781747052979289521528368914882720806420318 [2.781e42], true]
-		sender=0x0000000000000000000000000000000000000C9C addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[1507864024 [1.507e9], 9]
-		sender=0x0000000000000000000000000000000000001aaD addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[49344 [4.934e4]]
-		sender=0x000000000000000000000000000000000000462B addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[31, true]
-		sender=0x796DB04C307DA36Cc9649Bd96fACAFF94C9c0d90 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[5513910 [5.513e6], 124407 [1.244e5]]
-		sender=0x00000000000000000000000000000000841F6219 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1640699633082142 [1.64e15]]
-		sender=0x000000000000000000000000000000000000239b addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[82, 10000000000000 [1e13]]
-		sender=0x00000000000000000000000000000000000001D5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[220994577220 [2.209e11]]
-		sender=0x0000000000000000000000000000000000002a71 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[5401633915148751925552842312500221189 [5.401e36], 8648513430748 [8.648e12]]
-		sender=0x000000000000000000000000000000000000251d addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[66715823280555728584334516383348077604318 [6.671e40], 503019147161682970514950794140497143244246132914368658 [5.03e53]]
-		sender=0x00000000000000000000000000000000000009fA addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[1889, 1790000000 [1.79e9]]
-		sender=0xF5D56952fe70f3c2f5eA086212b9eb235c5ba2d2 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[12322 [1.232e4]]
-		sender=0x9349295372330Ead70a827fbe70d56884E2d38FF addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1268228102032671 [1.268e15]]
-		sender=0x00000000000000000000000000000000000002D1 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[8618]
-		sender=0x00000000000000000000000000000000000013b0 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[940139432871850834616955463345135272741319115403 [9.401e47], 18083 [1.808e4]]
-		sender=0x9603E9de7ae6bCAb9bd1361b5D9b6429217FB99C addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[2509802725587516792728145 [2.509e24], 171556229183159315520931743764988672892109 [1.715e41]]
-		sender=0x0000000000000000000000000000000000004589 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[87139666651379 [8.713e13], 2246881464576957275168179481923315579547584452483421468554185291535 [2.246e66], 153384387006618026156850578562945540 [1.533e35]]
-		sender=0x00000000000000000000000000000000000028Ed addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[83682070732743514701701666490411972927707941306248388421954687192112 [8.368e67], true]
-		sender=0x0000000000000000000000000000000000003F8b addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[8508408281238432715574221915465 [8.508e30]]
-		sender=0x00000000000000000000000000000000000006E1 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[11312138803412846049 [1.131e19], true]
-		sender=0x4f56EAa31D303dFB45910eBA32f7488529109f81 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[31380636787829222559369204387946 [3.138e31], 2587443693829914009439920133980703318833835163 [2.587e45]]
-		sender=0x26322fd866Bdb4E635b59F24fEBb2EdB269B09DF addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[53919893334301279590477378926893614584590455688566150490296284448767 [5.391e67], 88200 [8.82e4]]
-		sender=0x00000000000000000000000000000000000040a0 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[838885402175092 [8.388e14], 52331013051052500729460457221792936686666970733629477983265300022457701473203 [5.233e76]]
-		sender=0xAAAeF0F5940d2Ed71663C7d39266eCAFaC728859 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[107956237815652545904249301378363286785473178980233063763397544 [1.079e62]]
- invariant_passSpreadBound() (runs: 770, calls: 197120, reverts: 0)
-
-╭------------+----------------+-------+---------+----------╮
-| Contract   | Selector       | Calls | Reverts | Discards |
-+==========================================================+
-| Rc2Handler | buyBack        | 35758 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | deposit        | 17927 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | joinOrEvict    | 17931 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | pause          | 18008 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | recoverExpired | 17944 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | redeem         | 17890 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | request        | 17755 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | routedSell     | 35890 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | warp           | 18163 | 0       | 0        |
-╰------------+----------------+-------+---------+----------╯
-
-[PASS] invariant_treeConsistent() (runs: 1000, calls: 256000, reverts: 0)
-
-╭------------+----------------+-------+---------+----------╮
-| Contract   | Selector       | Calls | Reverts | Discards |
-+==========================================================+
-| Rc2Handler | buyBack        | 46441 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | deposit        | 23289 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | joinOrEvict    | 23264 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | pause          | 23275 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | recoverExpired | 23282 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | redeem         | 23260 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | request        | 23103 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | routedSell     | 46581 | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | warp           | 23505 | 0       | 0        |
-╰------------+----------------+-------+---------+----------╯
-
-Suite result: FAILED. 2 passed; 1 failed; 0 skipped; finished in 164.16s (429.59s CPU time)
-
-Ran 2 test suites in 164.16s (327.05s CPU time): 5 tests passed, 1 failed, 0 skipped (6 total tests)
-
-Failing tests:
-Encountered 1 failing test in test/rc2/Rc2Invariant.t.sol:Rc2InvariantTest
-[FAIL: C-F spread bound: 3691105 > 3559211]
-	[Sequence] (original: 146, shrunk: 43)
-		sender=0x00000000000000000000000000000000000028D4 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[10489830549794067427131845573508811701768791142812870317496147155 [1.048e64], 1518613837284564356602795698664554032178407599295754256741423600265325656 [1.518e72], 0]
-		sender=0x7679d67A6dEf4E266468776AD0606fdFB4d3cFE5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[86400 [8.64e4], 10936 [1.093e4], 5594]
-		sender=0x00000000000000000000000000000000000004CD addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[120766092694538682992787540943226 [1.207e32], 3874243531186697622 [3.874e18]]
-		sender=0x0000000000000000000000000000000000001246 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[11, 4327, 37634968186267598292081125295684425995303372134734737727550885131554589658830 [3.763e76]]
-		sender=0xEfb945d5be8dae29dEdD1c313212a4D472D9FDe5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[11450 [1.145e4], 18083 [1.808e4]]
-		sender=0x0000000000000000000000000000000000004b6E addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[15000000000000000000 [1.5e19]]
-		sender=0x000000000000000000000000000000000000242C addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[1502361585523319407561949420450774169 [1.502e36], 287492101347725341 [2.874e17], 488717209444348712496281764 [4.887e26]]
-		sender=0x0000000000000000000000000000000000000580 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[8429, 268435456 [2.684e8]]
-		sender=0x000000000000000000000000000000000000078A addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1224714 [1.224e6]]
-		sender=0x4845C0D31F829A55Dd28ADc153E0dF8B09DcC7bf addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[3692, 20000000000 [2e10]]
-		sender=0x0000000000000000000000000000000000000366 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[2216132096809106430548832489464843160998265683551157845137305 [2.216e60]]
-		sender=0x00000000000000000000000000000000000027dF addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[3, 5544553474112502487666368 [5.544e24], 169291836981560497500325980147072453553696366300346342392 [1.692e56]]
-		sender=0x0000000000000000000000000000000000000BE1 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[172800 [1.728e5], 7897]
-		sender=0x02888be7955d1d3c536B49CE29A8b7B593D3fe0f addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[18543 [1.854e4]]
-		sender=0x00000000000000000000000000000000000007ff addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[293940953054390644389145247485805169152044959984 [2.939e47], 13301779 [1.33e7]]
-		sender=0x00000000000000000000000000000000000009fB addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[13061135476587502820825131743105993447012344 [1.306e43]]
-		sender=0xdd0536f09e143718e85799B96ea7dd4325911bd5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[8]
-		sender=0x000000000000000000000000000000005Db06727 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[255, 18088 [1.808e4]]
-		sender=0x83d85c5D60A9aF16105da036ab2F91B71c42b7D6 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1004607391246900469633675988 [1.004e27]]
-		sender=0xd8791450db5C73d95C98C973bF4bbb522eB1E76c addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[2781747052979289521528368914882720806420318 [2.781e42], true]
-		sender=0x0000000000000000000000000000000000000C9C addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[1507864024 [1.507e9], 9]
-		sender=0x0000000000000000000000000000000000001aaD addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[49344 [4.934e4]]
-		sender=0x000000000000000000000000000000000000462B addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[31, true]
-		sender=0x796DB04C307DA36Cc9649Bd96fACAFF94C9c0d90 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[5513910 [5.513e6], 124407 [1.244e5]]
-		sender=0x00000000000000000000000000000000841F6219 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1640699633082142 [1.64e15]]
-		sender=0x000000000000000000000000000000000000239b addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[82, 10000000000000 [1e13]]
-		sender=0x00000000000000000000000000000000000001D5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[220994577220 [2.209e11]]
-		sender=0x0000000000000000000000000000000000002a71 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[5401633915148751925552842312500221189 [5.401e36], 8648513430748 [8.648e12]]
-		sender=0x000000000000000000000000000000000000251d addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[66715823280555728584334516383348077604318 [6.671e40], 503019147161682970514950794140497143244246132914368658 [5.03e53]]
-		sender=0x00000000000000000000000000000000000009fA addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[1889, 1790000000 [1.79e9]]
-		sender=0xF5D56952fe70f3c2f5eA086212b9eb235c5ba2d2 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[12322 [1.232e4]]
-		sender=0x9349295372330Ead70a827fbe70d56884E2d38FF addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1268228102032671 [1.268e15]]
-		sender=0x00000000000000000000000000000000000002D1 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[8618]
-		sender=0x00000000000000000000000000000000000013b0 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[940139432871850834616955463345135272741319115403 [9.401e47], 18083 [1.808e4]]
-		sender=0x9603E9de7ae6bCAb9bd1361b5D9b6429217FB99C addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[2509802725587516792728145 [2.509e24], 171556229183159315520931743764988672892109 [1.715e41]]
-		sender=0x0000000000000000000000000000000000004589 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[87139666651379 [8.713e13], 2246881464576957275168179481923315579547584452483421468554185291535 [2.246e66], 153384387006618026156850578562945540 [1.533e35]]
-		sender=0x00000000000000000000000000000000000028Ed addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[83682070732743514701701666490411972927707941306248388421954687192112 [8.368e67], true]
-		sender=0x0000000000000000000000000000000000003F8b addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[8508408281238432715574221915465 [8.508e30]]
-		sender=0x00000000000000000000000000000000000006E1 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[11312138803412846049 [1.131e19], true]
-		sender=0x4f56EAa31D303dFB45910eBA32f7488529109f81 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[31380636787829222559369204387946 [3.138e31], 2587443693829914009439920133980703318833835163 [2.587e45]]
-		sender=0x26322fd866Bdb4E635b59F24fEBb2EdB269B09DF addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[53919893334301279590477378926893614584590455688566150490296284448767 [5.391e67], 88200 [8.82e4]]
-		sender=0x00000000000000000000000000000000000040a0 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[838885402175092 [8.388e14], 52331013051052500729460457221792936686666970733629477983265300022457701473203 [5.233e76]]
-		sender=0xAAAeF0F5940d2Ed71663C7d39266eCAFaC728859 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[107956237815652545904249301378363286785473178980233063763397544 [1.079e62]]
- invariant_passSpreadBound() (runs: 770, calls: 197120, reverts: 0)
-
-Encountered a total of 1 failing tests, 5 tests succeeded
-
-Tip: Run `forge test --rerun` to retry only the 1 failed test
-
-Fuzz seed: 0x5eed (use `--fuzz-seed` to reproduce)
+Ran 2 test suites in 207.28s (372.19s CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
 exit=0

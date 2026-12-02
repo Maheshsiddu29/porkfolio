@@ -3,7 +3,7 @@ Missing dependencies found. Installing now...
 No files changed, compilation skipped
 
 Ran 5 tests for test/rc2/Rc2GasBench.t.sol:Rc2GasBenchTest
-[PASS] test_rc1Cells() (gas: 2938110008)
+[PASS] test_rc1Cells() (gas: 2938995334)
 Logs:
   RC2GAS|W1|RC1-RH|16|1|947735
   RC2GAS|E2|RC1-RH|16|2|1632576
@@ -12,36 +12,36 @@ Logs:
   RC2GAS|E2|RC1-RH|32|2|2614062
   RC2GAS|E2|RC1-RH|32|4|4966806
 
-[PASS] test_rc2Cells() (gas: 6417884079)
+[PASS] test_rc2Cells() (gas: 6419405447)
 Logs:
-  RC2GAS|W1|RC2-FP fixed price|16|1|918870
-  RC2GAS|E2|RC2-FP fixed price|32|1|1411470
-  RC2GAS|W1|RC2-FP G04 adapter|16|1|972766
-  RC2GAS|E2|RC2-FP G04 adapter|16|2|1696033
-  RC2GAS|E2|RC2-FP G04 adapter|16|4|3138120
-  RC2GAS|E2|RC2-FP G04 adapter|16|8|6044140
-  RC2GAS|E2|RC2-FP G04 adapter|32|1|1465610
-  RC2GAS|E2|RC2-FP G04 adapter|32|2|2678967
-  RC2GAS|E2|RC2-FP G04 adapter|32|4|5094422
-  RC2GAS|E2|RC2-FP G04 adapter|32|8|9949052
+  RC2GAS|W1|RC2-FP fixed price|16|1|921363
+  RC2GAS|E2|RC2-FP fixed price|32|1|1413963
+  RC2GAS|W1|RC2-FP G04 adapter|16|1|975259
+  RC2GAS|E2|RC2-FP G04 adapter|16|2|1698628
+  RC2GAS|E2|RC2-FP G04 adapter|16|4|3140919
+  RC2GAS|E2|RC2-FP G04 adapter|16|8|6047347
+  RC2GAS|E2|RC2-FP G04 adapter|32|1|1468103
+  RC2GAS|E2|RC2-FP G04 adapter|32|2|2681562
+  RC2GAS|E2|RC2-FP G04 adapter|32|4|5097221
+  RC2GAS|E2|RC2-FP G04 adapter|32|8|9952259
 
-[PASS] test_rc2Independence() (gas: 96429655)
+[PASS] test_rc2Independence() (gas: 96485698)
 Logs:
-  RC2GAS|independence|RC2-FP before|8|1|702495
-  RC2GAS|independence|RC2-FP after +160 LPs in 10 non-member shards and +1 hook|8|1|702495
+  RC2GAS|independence|RC2-FP before|8|1|725962
+  RC2GAS|independence|RC2-FP after +160 LPs in 10 non-member shards and +1 hook|8|1|725962
 
-[PASS] test_rc2Occupancy() (gas: 956035382)
+[PASS] test_rc2Occupancy() (gas: 958444886)
 Logs:
-  RC2GAS|occupancy|RC2-FP members|1|1|702495
-  RC2GAS|occupancy|RC2-FP members|2|1|702609
-  RC2GAS|occupancy|RC2-FP members|64|1|703380
-  RC2GAS|occupancy|RC2-FP members|1024|1|704121
+  RC2GAS|occupancy|RC2-FP members|1|1|725962
+  RC2GAS|occupancy|RC2-FP members|2|1|706068
+  RC2GAS|occupancy|RC2-FP members|64|1|706839
+  RC2GAS|occupancy|RC2-FP members|1024|1|707580
 
-[PASS] test_rc2Recycle8() (gas: 1010808976)
+[PASS] test_rc2Recycle8() (gas: 1010975148)
 Logs:
-  RC2GAS|E2|RC2-FP recycle|16|8|3147171
+  RC2GAS|E2|RC2-FP recycle|16|8|3150387
 
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 122.41s (167.00s CPU time)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 140.73s (197.16s CPU time)
 
-Ran 1 test suite in 122.42s (122.41s CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)
+Ran 1 test suite in 140.74s (140.73s CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)
 exit=0

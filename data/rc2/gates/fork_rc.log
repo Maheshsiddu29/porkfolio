@@ -2,46 +2,6 @@ Missing dependencies found. Installing now...
 
 No files changed, compilation skipped
 
-Ran 10 tests for test/rc2/fork/Rc2UnichainFork.t.sol:Rc2UnichainForkTest
-[PASS] test_fork_W1_fixedPrice() (gas: 173821017)
-Logs:
-  RC2GAS|W1|RC2-FP fixed price (fork)|16|1|930970
-
-[PASS] test_fork_W1_liveAdapter() (gas: 179817812)
-Logs:
-  RC2GAS|W1|RC2-FP live G04 adapter (fork)|16|1|1015419
-
-[PASS] test_fork_W1_rc1() (gas: 173011456)
-Logs:
-  RC2GAS|W1|RC1-RH (fork)|16|1|959835
-
-[PASS] test_fork_liveReferenceAndQuotes() (gas: 712237)
-Logs:
-  FORK|block 64201758
-  FORK|uncertaintyPips 8082
-  FORK|validUntil - now (s) 4487
-  FORK|USD per ETH at mid 1800
-  FORK|sell USDC raw per 1 WETH 1786008568
-  FORK|recycle USDC raw per 1 WETH 1814994273
-  0x4c47a57fb935fb4729ea110f8cf0fb2e990986afba2d65f8980fe067b10addd2
-
-[PASS] test_fork_routedSellAndRecycle() (gas: 10484127)
-Logs:
-  FORK|routed sell 2 legs, call gas 850363
-  FORK|recycle 2 legs, call gas 467582
-
-[SKIP] test_rc1Cells() (gas: 0)
-[SKIP] test_rc2Cells() (gas: 0)
-[SKIP] test_rc2Independence() (gas: 0)
-[SKIP] test_rc2Occupancy() (gas: 0)
-[SKIP] test_rc2Recycle8() (gas: 0)
-Suite result: ok. 5 passed; 0 failed; 5 skipped; finished in 537.68ms (459.93ms CPU time)
-
-Ran 2 tests for test/rc/fork/RcUnichainFork.t.sol:RcUnichainForkTest
-[PASS] test_fork_fullLifecycle() (gas: 7010439)
-[PASS] test_fork_multiShard() (gas: 958744)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.67s (437.13ms CPU time)
-
 Ran 2 tests for test/rc/fork/RcUnichainVaultFork.t.sol:RcUnichainVaultForkTest
 [PASS] test_realVault_lendAccrueRecall() (gas: 2899915)
 Logs:
@@ -55,7 +15,47 @@ Logs:
   maxRedeem (shares): 35645772567
   sleeve shares: 35645772567
 
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.61s (1.21s CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 439.06ms (5.37ms CPU time)
 
-Ran 3 test suites in 2.62s (4.82s CPU time): 9 tests passed, 0 failed, 5 skipped (14 total tests)
+Ran 2 tests for test/rc/fork/RcUnichainFork.t.sol:RcUnichainForkTest
+[PASS] test_fork_fullLifecycle() (gas: 7010439)
+[PASS] test_fork_multiShard() (gas: 958744)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 442.32ms (7.03ms CPU time)
+
+Ran 10 tests for test/rc2/fork/Rc2UnichainFork.t.sol:Rc2UnichainForkTest
+[PASS] test_fork_W1_fixedPrice() (gas: 173959121)
+Logs:
+  RC2GAS|W1|RC2-FP fixed price (fork)|16|1|933463
+
+[PASS] test_fork_W1_liveAdapter() (gas: 179955916)
+Logs:
+  RC2GAS|W1|RC2-FP live G04 adapter (fork)|16|1|1017912
+
+[PASS] test_fork_W1_rc1() (gas: 173147067)
+Logs:
+  RC2GAS|W1|RC1-RH (fork)|16|1|959835
+
+[PASS] test_fork_liveReferenceAndQuotes() (gas: 712237)
+Logs:
+  FORK|block 64201758
+  FORK|uncertaintyPips 8082
+  FORK|validUntil - now (s) 4487
+  FORK|USD per ETH at mid 1800
+  FORK|sell USDC raw per 1 WETH 1786008568
+  FORK|recycle USDC raw per 1 WETH 1814994273
+  0x4c47a57fb935fb4729ea110f8cf0fb2e990986afba2d65f8980fe067b10addd2
+
+[PASS] test_fork_routedSellAndRecycle() (gas: 10510235)
+Logs:
+  FORK|routed sell 2 legs, call gas 872992
+  FORK|recycle 2 legs, call gas 469304
+
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+Suite result: ok. 5 passed; 0 failed; 5 skipped; finished in 668.73ms (666.44ms CPU time)
+
+Ran 3 test suites in 676.61ms (1.55s CPU time): 9 tests passed, 0 failed, 5 skipped (14 total tests)
 exit=0

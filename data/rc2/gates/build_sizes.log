@@ -10,8 +10,8 @@ fatal: destination path '/Users/mahesh/Desktop/Uniswap Hookathon/Piggybank-rc2/l
 fatal: clone of 'https://github.com/foundry-rs/forge-std' into submodule path '/Users/mahesh/Desktop/Uniswap Hookathon/Piggybank-rc2/lib/forge-std' failed
 Failed to clone 'lib/forge-std' a second time, aborting
 Warning: Your project has missing dependencies that could not be installed.
-Warning: Dependency 'lib/forge-std' revision mismatch: expected '77041d2ce690e692d6e03cc812b57d1ddaa4d505', found 'c2df54de20530ceeaecc9613c7fc9e672a0eb8c3'
-Warning: Dependency 'lib/v4-periphery' revision mismatch: expected 'c6e4754dab11bd38c6f08ac51c3c868569e93d64', found 'c2df54de20530ceeaecc9613c7fc9e672a0eb8c3'
+Warning: Dependency 'lib/v4-periphery' revision mismatch: expected 'c6e4754dab11bd38c6f08ac51c3c868569e93d64', found '6f2976103d383ab01fdec51a1bf815a6eb7cd2ba'
+Warning: Dependency 'lib/forge-std' revision mismatch: expected '77041d2ce690e692d6e03cc812b57d1ddaa4d505', found '6f2976103d383ab01fdec51a1bf815a6eb7cd2ba'
 No files changed, compilation skipped
 
 ╭-------------------------------------------------------------------------------------+------------------+-------------------+--------------------+---------------------╮
@@ -41,9 +41,9 @@ No files changed, compilation skipped
 |-------------------------------------------------------------------------------------+------------------+-------------------+--------------------+---------------------|
 | CustomRevert (lib/v4-periphery/lib/v4-core/src/libraries/CustomRevert.sol)          | 16               | 44                | 24,560             | 49,108              |
 |-------------------------------------------------------------------------------------+------------------+-------------------+--------------------+---------------------|
-| FairRouter                                                                          | 8,212            | 8,543             | 16,364             | 40,609              |
+| FairRouter                                                                          | 8,192            | 8,523             | 16,384             | 40,629              |
 |-------------------------------------------------------------------------------------+------------------+-------------------+--------------------+---------------------|
-| FairRouter.vault                                                                    | 5,761            | 6,092             | 18,815             | 43,060              |
+| FairRouter.vault                                                                    | 5,803            | 6,134             | 18,773             | 43,018              |
 |-------------------------------------------------------------------------------------+------------------+-------------------+--------------------+---------------------|
 | FairShardHook                                                                       | 10,165           | 11,356            | 14,411             | 37,796              |
 |-------------------------------------------------------------------------------------+------------------+-------------------+--------------------+---------------------|

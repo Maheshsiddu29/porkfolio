@@ -10,60 +10,18 @@ fatal: destination path '/Users/mahesh/Desktop/Uniswap Hookathon/Piggybank-rc2/l
 fatal: clone of 'https://github.com/foundry-rs/forge-std' into submodule path '/Users/mahesh/Desktop/Uniswap Hookathon/Piggybank-rc2/lib/forge-std' failed
 Failed to clone 'lib/forge-std' a second time, aborting
 Warning: Your project has missing dependencies that could not be installed.
-Compiling 272 files with Solc 0.8.26
-Compiling 219 files with Solc 0.8.26
-Solc 0.8.26 finished in 288.52s
-Solc 0.8.26 finished in 743.57s
-Compiler run successful with warnings:
-Warning (9302): Return value of low-level calls not used.
-   --> test/p3bv1/ShardAdversarial.t.sol:326:25:
-    |
-326 |                         address(swapRouter).call(_swapCall(hk, false, int256(p1), abi.encode(uint256(1), k, sh)));
-    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Warning (2018): Function state mutability can be restricted to view
-   --> test/bench/ProductionArtifactGas.t.sol:636:5:
-    |
-636 |     function test_bench_quotes() public {
-    |     ^ (Relevant source part starts here and spans across multiple lines).
-
-Warning (2018): Function state mutability can be restricted to pure
-   --> test/p3bv1/RuleXLedger.t.sol:409:5:
-    |
-409 |     function _same(bool okH, bool okM, bytes memory rh, bytes memory rm, bool isRedeem) internal {
-    |     ^ (Relevant source part starts here and spans across multiple lines).
-
-Warning (2018): Function state mutability can be restricted to view
-  --> test/p3bv11/P3BV11Demo.t.sol:41:5:
-   |
-41 |     function _backing(string memory step, string memory name, RuleXShard11 s) internal {
-   |     ^ (Relevant source part starts here and spans across multiple lines).
-
-Warning (2018): Function state mutability can be restricted to pure
-   --> test/p3bv11/RuleXLedger11.t.sol:452:5:
-    |
-452 |     function _same(bool okH, bool okM, bytes memory rh, bytes memory rm, bool isRedeem) internal {
-    |     ^ (Relevant source part starts here and spans across multiple lines).
-
-Warning (2018): Function state mutability can be restricted to pure
-   --> test/rc/RcLedgerModelDifferential.t.sol:453:5:
-    |
-453 |     function _same(bool okH, bool okM, bytes memory rh, bytes memory rm, bool isRedeem) internal {
-    |     ^ (Relevant source part starts here and spans across multiple lines).
-
-Warning (9302): Return value of low-level calls not used.
-   --> test/governance/GovernorIntegrity.t.sol:502:9:
-    |
-502 |         v.call(loosen);
-    |         ^^^^^^^^^^^^^^
-
+Compiling 2 files with Solc 0.8.26
+Compiling 11 files with Solc 0.8.26
+Solc 0.8.26 finished in 1.16s
+Solc 0.8.26 finished in 149.83s
+Compiler run successful!
 
 Ran 4 tests for test/gas/GasBaseline.t.sol:GasBaselineTest
 [PASS] test_gas_allocate() (gas: 399731)
 [PASS] test_gas_hookA_swap_zeroForOne() (gas: 594926)
 [PASS] test_gas_hookB_swap_oneForZero() (gas: 577042)
 [PASS] test_gas_nativeV4_swap_reference() (gas: 1407515)
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 59.41ms (1.26ms CPU time)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 10.75ms (1.20ms CPU time)
 
 Ran 5 tests for test/gas/AuthorizationComparison.t.sol:AuthorizationComparisonTest
 [PASS] test_allowanceMode_isExact() (gas: 253553)
@@ -71,23 +29,109 @@ Ran 5 tests for test/gas/AuthorizationComparison.t.sol:AuthorizationComparisonTe
 [PASS] test_gas_allowanceMode_swap() (gas: 240763)
 [PASS] test_gas_operatorMode_swap() (gas: 232602)
 [PASS] test_residualAuthority_afterSwap() (gas: 403586)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 60.35ms (1.46ms CPU time)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 18.29ms (2.55ms CPU time)
 
-Ran 5 tests for test/integration/CumulativePricing.t.sol:TraderProtectionTest
-[PASS] test_TP_exactOutputRefused() (gas: 447243)
-[PASS] test_TP_hookDataMinimum_exactBoundary() (gas: 633979)
-[PASS] test_TP_priceLimitIgnoredBothDirections() (gas: 1054765)
-[PASS] test_TP_sandwich_minimumProtectsVictim_floorStopsBackRun() (gas: 1099242)
-[PASS] test_TP_v4RouterAmountOutMinimum() (gas: 835222)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 63.60ms (5.23ms CPU time)
+Ran 4 tests for test/integration/HookPriceBands.t.sol:HookPriceBandsTest
+[PASS] test_HB_bothHooks_bothDirections_validPrices() (gas: 2030975)
+[PASS] test_HB_cyclicTradesThroughBothHooks_neverProfitable() (gas: 2002648)
+[PASS] test_HB_hookOwnerMispricing_isDirectional() (gas: 1042719)
+[PASS] test_HB_realHookQuote_atFloorPasses_oneUnitAboveReverts() (gas: 2875107)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 32.41ms (15.37ms CPU time)
+
+Ran 14 tests for test/security/OracleRiskBoundary.t.sol:OracleRiskBoundaryTest
+[PASS] test_adapterMode_requiresInventoryTarget() (gas: 752090)
+[PASS] test_clearStaticFloor_onlyInAdapterMode_closesOnRemoval() (gas: 1246109)
+[PASS] test_dynamicFloor_bothDirections_exactBoundary() (gas: 1365400)
+[PASS] test_dynamicFloor_tracksReference() (gas: 850697)
+[PASS] test_guardianRaisedFloor_survivesInstall() (gas: 853159)
+[PASS] test_guardian_canOnlyTightenRiskBounds() (gas: 168549)
+[PASS] test_haltAndPause_surviveTransitions() (gas: 1047315)
+[PASS] test_invalidReadings_refused() (gas: 1063963)
+[PASS] test_inventoryFloor_appliesInStaticMode() (gas: 827131)
+[PASS] test_lpPaths_independentOfAdapter() (gas: 1064390)
+[PASS] test_maliciousAdapter_stopsAtInventoryFloor() (gas: 1485024)
+[PASS] test_replaceAdapter_duringActiveAllocation() (gas: 1253992)
+[PASS] test_setRiskAdapter_rejectsOtherAsset1_andZeroCuratorFloor() (gas: 446365)
+[PASS] test_setRiskAdapter_validation() (gas: 531807)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 36.21ms (10.69ms CPU time)
 
 Ran 2 tests for test/integration/CumulativePricing.t.sol:CumulativePricingModelTest
 [PASS] test_model_hookA_scenario() (gas: 7675437)
 [PASS] test_model_hookB_scenario() (gas: 5939041)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 80.97ms (18.03ms CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 45.23ms (32.99ms CPU time)
+
+Ran 3 tests for test/security/BondEconomicGriefing.t.sol:BondEconomicGriefingTest
+[PASS] test_f8_partialFill_lateSyncStillChargesForWithheldRemainder() (gas: 1531915)
+[PASS] test_f8_rateAndTermMatrix() (gas: 11290915)
+[PASS] test_f8_rotationsBlockLongChange_guardianAndExpiryRecover() (gas: 7423625)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 77.28ms (16.14ms CPU time)
+
+Ran 7 tests for test/bench/IndependentHookCGas.t.sol:IndependentHookCGasTest
+[PASS] test_bench_200LiveAllocations() (gas: 333362)
+[PASS] test_bench_oneLiveAllocation() (gas: 333271)
+[PASS] test_bench_threeHooksSameFixture() (gas: 2713713)
+[PASS] test_crossHookAllocation_refusedAtomically() (gas: 6781169)
+[PASS] test_signedPayer_hookC_lifecycleAndLateSync() (gas: 7234293)
+[PASS] test_threePools_oneBlock_bondedSharedReserve() (gas: 8661372)
+[PASS] test_threePools_oneUnlock_reconcilesEveryDelta() (gas: 7904335)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 114.21ms (89.81ms CPU time)
+
+Ran 5 tests for test/security/InventoryProtectionBounds.t.sol:InventoryProtectionBoundsTest
+[PASS] test_Q1_holds_butLossFractionExceedsKappa_whenGainsLiftHoldings() (gas: 1658009)
+[PASS] test_Q3_cumulativeRealizedLoss_exceedsKappaOfStartingValue() (gas: 1617003)
+[PASS] test_Q4_depeg_markToMarketBeyondKappa_whileQ1Q2Hold() (gas: 781492)
+[PASS] test_recentring_restoresKappaOfHolding() (gas: 673937)
+[PASS] test_rounding_exactT2FailsBySubUnit() (gas: 785533)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 79.14ms (3.04ms CPU time)
+
+Ran 23 tests for test/unit/BondEscrow.t.sol:BondEscrowTest
+[PASS] test_cancel_unsyncedChargedToSettlement_syncedStopsAtOnce() (gas: 1726581)
+[PASS] test_claims_recipientsAndOnce() (gas: 6918671)
+[PASS] test_constructor_bounds() (gas: 157940)
+[PASS] test_exampleD_exactAmounts() (gas: 7398133)
+[PASS] test_lateSync_overchargeIsExact() (gas: 1984370)
+[PASS] test_minChargeLongerThanDuration_chargesWholeDuration() (gas: 645915)
+[PASS] test_mixedDecimals_6and18() (gas: 14422095)
+[PASS] test_post_bondIsPrepaidMaximumCharge_notBacking() (gas: 6886399)
+[PASS] test_post_bondRoundsUp() (gas: 668179)
+[PASS] test_post_callerAndFreshness() (gas: 3056739)
+[PASS] test_post_extremeAmounts() (gas: 7352251)
+[PASS] test_post_rateAboveMax_rollsBackEverything() (gas: 1055948)
+[PASS] test_post_refusedWhenNotTheVaultsEscrow() (gas: 3751594)
+[PASS] test_post_shortAllowance_rollsBackEverything() (gas: 640555)
+[PASS] test_post_zeroRate_recordedNothingPulled() (gas: 550285)
+[PASS] test_protocolShare_boundsAndChange() (gas: 1073862)
+[PASS] test_realize_raisesBackingOnly() (gas: 6985575)
+[PASS] test_sameBlockActivationAndCancellation_minimumCharge() (gas: 676862)
+[PASS] test_setters_onlyVaultOwner_bounded() (gas: 226287)
+[PASS] test_settle_closedBeforeExpiry_noSecondRelease() (gas: 900663)
+[PASS] test_settle_expiryBoundary_releasesOnce() (gas: 2043256)
+[PASS] test_syncAfterExpiry_clippedAtExpiry() (gas: 7101692)
+[PASS] test_termsFixedAtCreation() (gas: 1109687)
+Suite result: ok. 23 passed; 0 failed; 0 skipped; finished in 188.11ms (139.41ms CPU time)
+
+Ran 8 tests for test/model/IdleYieldModel.t.sol:IdleYieldModelTest
+[PASS] testFuzz_inKind_noDilutionAndNoRoundTripGain(uint256,uint256,uint256) (runs: 1000, μ: 291436, ~: 292110)
+[PASS] test_admission_physicalOnly() (gas: 185376)
+[PASS] test_bookValue_staleExitTransfersLoss() (gas: 1526962)
+[PASS] test_donatedExternalShares_notCounted() (gas: 179572)
+[PASS] test_exampleE_positiveYield() (gas: 297184)
+[PASS] test_exampleF_lossAndPause() (gas: 316838)
+[PASS] test_inflationAttack_onDeployment() (gas: 4771699)
+[PASS] test_recall_illiquidityAndFee() (gas: 208062)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 225.27ms (224.80ms CPU time)
+
+Ran 6 tests for test/security/Initialization.t.sol:InitializationTest
+[PASS] test_ownerPaysReceiverOwns_lockedSharesPermanent() (gas: 333149)
+[PASS] test_ownershipTransfer_movesInitializationRight() (gas: 256122)
+[PASS] test_pausedVaultCannotBeInitialized() (gas: 20128)
+[PASS] test_preInitializationFrontRunningHasNoEffect() (gas: 2482183)
+[PASS] test_subsequentDepositsArePermissionless() (gas: 400412)
+[PASS] test_unauthorizedCallersCannotInitialize() (gas: 32887)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 143.25ms (68.98ms CPU time)
 
 Ran 9 tests for test/security/ActivationSafety.t.sol:ActivationSafetyTest
-[PASS] testFuzz_ST_timeRulesMatchReference(uint64,uint256,uint256,uint256) (runs: 1000, μ: 88116, ~: 79648)
+[PASS] testFuzz_ST_timeRulesMatchReference(uint64,uint256,uint256,uint256) (runs: 1000, μ: 86786, ~: 79594)
 [PASS] test_RB_lastVaultCheckRefusalRollsBackEverything() (gas: 1879456)
 [PASS] test_ST_expiredSignature() (gas: 433235)
 [PASS] test_ST_futureDatedSignature() (gas: 2124109)
@@ -96,20 +140,20 @@ Ran 9 tests for test/security/ActivationSafety.t.sol:ActivationSafetyTest
 [PASS] test_ST_timeChecksRunBeforeWalletCode() (gas: 588148)
 [PASS] test_ST_windowBoundaries() (gas: 1451070)
 [PASS] test_W_failuresLeaveNoTrace() (gas: 2539612)
-Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 255.91ms (191.32ms CPU time)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 314.88ms (304.51ms CPU time)
 
-Ran 4 tests for test/model/CommitmentConflicts.t.sol:CommitmentConflictsTest
-[PASS] testFuzz_freeInventoryExit_shrinksRoomBelowReserved(uint256,uint256,uint256,uint24) (runs: 1000, μ: 13874, ~: 13966)
-[PASS] test_hardExecutableRule_costsOneOverKappa() (gas: 6568)
-[PASS] test_proRataFillCap_isNotStable() (gas: 4456)
-[PASS] test_roomAwareAdmission_refusesCE1() (gas: 4442)
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 31.25ms (31.12ms CPU time)
+Ran 4 tests for test/integration/IndependentHookC.t.sol:IndependentHookCIntegrationTest
+[PASS] test_crossHookAllocation_refusedAtomically() (gas: 6781103)
+[PASS] test_signedPayer_hookC_lifecycleAndLateSync() (gas: 7234313)
+[PASS] test_threePools_oneBlock_bondedSharedReserve() (gas: 8661372)
+[PASS] test_threePools_oneUnlock_reconcilesEveryDelta() (gas: 7904313)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 162.74ms (23.56ms CPU time)
 
 Ran 13 tests for test/unit/CumulativePricing.t.sol:CumulativePricingTest
-[PASS] testFuzz_cost_monotoneAndAboveReference(uint96,uint160,uint256) (runs: 1000, μ: 22291, ~: 22287)
-[PASS] testFuzz_decay_monotoneNoReset(uint128,uint128,uint32,uint64,uint64) (runs: 1000, μ: 12140, ~: 12119)
-[PASS] testFuzz_fee_monotoneBoundedContinuous(uint128,uint24,uint24,uint128,uint128) (runs: 1000, μ: 23456, ~: 23483)
-[PASS] testFuzz_inverse_isExact(uint96,uint160,uint24,uint256) (runs: 1000, μ: 22665, ~: 24106)
+[PASS] testFuzz_cost_monotoneAndAboveReference(uint96,uint160,uint256) (runs: 1000, μ: 22271, ~: 22268)
+[PASS] testFuzz_decay_monotoneNoReset(uint128,uint128,uint32,uint64,uint64) (runs: 1000, μ: 12140, ~: 12164)
+[PASS] testFuzz_fee_monotoneBoundedContinuous(uint128,uint24,uint24,uint128,uint128) (runs: 1000, μ: 23448, ~: 23483)
+[PASS] testFuzz_inverse_isExact(uint96,uint160,uint24,uint256) (runs: 1000, μ: 22665, ~: 24104)
 [PASS] testFuzz_maxPosition_isExactCap(uint96,uint24) (runs: 1000, μ: 17574, ~: 17481)
 [PASS] test_cost_specExamples() (gas: 13268)
 [PASS] test_extremes_revertInsteadOfWrapping() (gas: 26921)
@@ -119,20 +163,140 @@ Ran 13 tests for test/unit/CumulativePricing.t.sol:CumulativePricingTest
 [PASS] test_vectors_fee() (gas: 198884)
 [PASS] test_vectors_inverse() (gas: 176833)
 [PASS] test_vectors_maxPosition() (gas: 148161)
-Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 249.28ms (249.07ms CPU time)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 542.53ms (542.13ms CPU time)
 
-Ran 6 tests for test/model/P3B0bGasBench.t.sol:P3B0bGasBenchTest
-[PASS] test_fragmentedDeposits() (gas: 1833390)
-[PASS] test_inactivityRealization() (gas: 154282819)
-[PASS] test_lotCount() (gas: 2234029)
-[PASS] test_lpCountScaling() (gas: 13153976)
-[PASS] test_openQuotes() (gas: 12870226)
-[PASS] test_positionsWindow() (gas: 110802856)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 532.91ms (526.86ms CPU time)
+Ran 14 tests for test/security/IndependentHookC.t.sol:IndependentHookCSecurityTest
+[PASS] test_callbackBoundsAndTraderMinimum_rollback() (gas: 21156265)
+[PASS] test_crossHookAllocation_refusedAtomically() (gas: 6781501)
+[PASS] test_eachFlowScope_refusesWithoutStateChange() (gas: 19743913)
+[PASS] test_inventoryAndDynamicFloors_refuseWithoutStateChange() (gas: 13660867)
+[PASS] test_nativeLiquidityAdd_rejected() (gas: 1073737)
+[PASS] test_poolDirectionAndExactExpiry() (gas: 13972734)
+[PASS] test_quotaCuratorFloorAndQuoteFailure() (gas: 14074458)
+[PASS] test_registeredMaliciousHook_cannotSpendVaultClaimsOrMisaccount() (gas: 3837597)
+[PASS] test_registrationAndCuratorRestrictions() (gas: 17649870)
+[PASS] test_routerPaymentAndSameUnlockContention_rollback() (gas: 1800571)
+[PASS] test_signedPayer_hookC_lifecycleAndLateSync() (gas: 7234263)
+[PASS] test_threePools_oneBlock_bondedSharedReserve() (gas: 8661944)
+[PASS] test_threePools_oneUnlock_reconcilesEveryDelta() (gas: 7904797)
+[PASS] test_unconfiguredDirection_failsClosed() (gas: 6868255)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 346.87ms (270.71ms CPU time)
+
+Ran 1 test for test/security/BondEscrowDifferential.t.sol:BondEscrowDifferentialTest
+[PASS] testFuzz_realVaultMatchesBondModel(uint256) (runs: 64, μ: 6747749, ~: 6662224)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 972.62ms (821.37ms CPU time)
+
+Ran 7 tests for test/security/OracleFailureExecution.t.sol:OracleFailureExecutionTest
+[PASS] test_F1_asset1FloorCoversBandBottom_aboveOldFailureThreshold() (gas: 2382513)
+[PASS] test_adapterRemoval_assetWithoutTarget_losesInventoryFloor() (gas: 761374)
+[PASS] test_freshTierBoundary_staleNarrowBandCannotAuthorize() (gas: 853444)
+[PASS] test_jumpTheFeedsMissed_lossStopsAtInventoryRoom() (gas: 1027759)
+[PASS] test_outageWithReservation_exitsQueueBehindItUntilReleased() (gas: 1602772)
+[PASS] test_priceMoveBetweenReservationAndExecution() (gas: 987450)
+[PASS] test_swappedLegs_passInstallation_boundedByInventoryFloor() (gas: 2945710)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 113.88ms (5.18ms CPU time)
+
+Ran 21 tests for test/model/P3B0cEpochLedger.t.sol:P3B0cEpochLedgerTest
+[PASS] test_A1_amendmentBoundary() (gas: 10621744)
+[PASS] test_B1_bounds() (gas: 8155905)
+[PASS] test_C_capacitySensitiveDetach() (gas: 27296871)
+[PASS] test_L1_lotCapAndPruning() (gas: 11533105)
+[PASS] test_M1_manyOpenQuotes() (gas: 371882508)
+[PASS] test_R1_releaseWithReservation() (gas: 9613006)
+[PASS] test_S10_doubleUseAttemptsRejected() (gas: 8954583)
+[PASS] test_S11_leaverReleaseAndRejoin() (gas: 10406963)
+[PASS] test_S12_activationWindow() (gas: 8736797)
+[PASS] test_S1_lateEntry() (gas: 17877066)
+[PASS] test_S2_overlappingQuotesInAnyOrder() (gas: 68500428)
+[PASS] test_S3_exitsAcrossBoundaries() (gas: 9964069)
+[PASS] test_S4_lossThenDeposit() (gas: 8599305)
+[PASS] test_S5_riskCapExhaustion() (gas: 8764282)
+[PASS] test_S6_sybilFragmentation() (gas: 101989890)
+[PASS] test_S7_oneUnitPrecision() (gas: 9282954)
+[PASS] test_S8_rolloverWithPendingCommitments() (gas: 10633047)
+[PASS] test_S9_withdrawalMaturityDuringSettlement() (gas: 9872511)
+[PASS] test_Z1_smallDeposits() (gas: 9064175)
+[PASS] test_randomSequences() (gas: 389285076)
+[PASS] test_replayDetectsOneUnitChanges() (gas: 27919882)
+Suite result: ok. 21 passed; 0 failed; 0 skipped; finished in 1.42s (1.42s CPU time)
+
+Ran 15 tests for test/governance/GovernanceLiveness.t.sol:GovernanceLivenessTest
+[PASS] testFuzz_L2_executesWithoutReleaseOnceCommitmentsStop(uint256) (runs: 1000, μ: 1633429, ~: 1630560)
+[PASS] test_atomicHandover_leavesNoAcceptanceWindow() (gas: 1382689)
+[PASS] test_curatorLpCoalition_blocksLongChangeWhileRotating() (gas: 9087217)
+[PASS] test_deliverableRequestsBeforeExecution_areProcessedByTheBatch() (gas: 1777463)
+[PASS] test_emergencyRelease_endsBlockingInOneBlock_onlyWithARestriction() (gas: 1652927)
+[PASS] test_expiredOperation_requeueStartsAFullDelay() (gas: 1018133)
+[PASS] test_exposureCap_setsCapitalNeededToHoldTheQueue() (gas: 1173095)
+[PASS] test_leverAfterEta_originalExpires_recoveryPaths() (gas: 1107280)
+[PASS] test_leverDeadline_isQueueTimePlusNineDays() (gas: 1674168)
+[PASS] test_oneShare_holdsLongChange_whileFullyCommitted() (gas: 951424)
+[PASS] test_oracleFailure_doesNotHoldTheQueueOrGovernance() (gas: 1182537)
+[PASS] test_partialFulfillment_blocksWithExactRemainder() (gas: 1318131)
+[PASS] test_queueFlood_manyAccounts_costPerEntry() (gas: 26391703)
+[PASS] test_restrictingNewCommitments_endsBlockingWithinMaxHorizon() (gas: 3020765)
+[PASS] test_sharesBoughtAfterCommitment_redeemInstantly() (gas: 696300)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 1.57s (1.53s CPU time)
+
+Ran 6 tests for test/oracle/OracleFailureModes.t.sol:OracleFailureModesTest
+[PASS] testFuzz_normalizedFloorNeverInsideTheBand(uint256[2],uint256[4],uint256[2],uint8[2],uint8[2],uint256,uint256,bool) (runs: 1000, μ: 2405681, ~: 2474617)
+[PASS] test_fallbackToOneSource_staysOutsideRemainingBand() (gas: 2473897)
+[PASS] test_freshnessIsTheFeedsClaim_replayAndRollback() (gas: 1326736)
+[PASS] test_normalizedFloor_checksAreExercised() (gas: 721069855)
+[PASS] test_sequencer_initializationAndGrace() (gas: 1309115)
+[PASS] test_unavailableFallback_haltsEvenWhenOneSourceSuffices() (gas: 1281509)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 392.51ms (392.28ms CPU time)
+
+Ran 7 tests for test/research/HookBRootCause.t.sol:HookBRootCauseTest
+[PASS] test_RC_decayRestoresPriceNotInventory() (gas: 681837)
+[PASS] test_RC_gas_curveMath() (gas: 12301)
+[PASS] test_RC_gas_vaultInventoryReads() (gas: 196707)
+[PASS] test_RC_movingThePivotMovesTheRefusal() (gas: 1267715)
+[PASS] test_RC_reverseIsQuotedAboveReferenceAndRefused() (gas: 962545)
+[PASS] test_RC_reverseNeedsAnAllocationInItsDirection() (gas: 633851)
+[PASS] test_RC_reversePassesOnlyAfterDecay() (gas: 1024088)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 19.48ms (2.26ms CPU time)
+
+Ran 7 tests for test/security/AdmissibleCapacity.t.sol:AdmissibleCapacityTest
+[PASS] testFuzz_AC_allocateAgreesWithReference(uint256,uint256,bool) (runs: 1000, μ: 1056081, ~: 1004591)
+[PASS] testFuzz_AC_independentValues_matchReference(uint256,uint256,uint256,uint256,uint256,uint256) (runs: 1000, μ: 172353, ~: 172595)
+[PASS] testFuzz_AC_reachableValues_equalOldFormulaWhenNoOverflow(uint256,uint256,uint256,uint256,uint256,uint256,bool) (runs: 1000, μ: 164914, ~: 164950)
+[PASS] test_AC_bufferFloorNearMax_withReservedAndPending() (gas: 1156697)
+[PASS] test_AC_exactBoundary_withAllTermsNonZero() (gas: 1229801)
+[PASS] test_AC_guardianMaxBufferFloor_zeroCapacity_meaningfulRevert() (gas: 494604)
+[PASS] test_AC_referenceModel_selfCheck() (gas: 9056)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 1.87s (1.86s CPU time)
+
+Ran 8 tests for test/security/AuthModuleLifecycle.t.sol:AuthModuleLifecycleTest
+[PASS] test_ML_compromisedModuleBoundedByVault() (gas: 1131650)
+[PASS] test_ML_disableStopsOnlyNewActivations() (gas: 2331407)
+[PASS] test_ML_moduleForAnotherVaultRefused() (gas: 6198931)
+[PASS] test_ML_noModuleFailsClosed() (gas: 4617183)
+[PASS] test_ML_onlyOwnerInstalls_guardianOnlyDisables() (gas: 1621349)
+[PASS] test_ML_replacementInvalidatesOldSignatures() (gas: 2654627)
+[PASS] test_ML_retiredModuleNeverReinstalled() (gas: 3940252)
+[PASS] test_ML_vaultCallsModuleOnlyAtInstall() (gas: 2410001)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 131.34ms (8.26ms CPU time)
+
+Ran 5 tests for test/integration/CumulativePricing.t.sol:TraderProtectionTest
+[PASS] test_TP_exactOutputRefused() (gas: 447243)
+[PASS] test_TP_hookDataMinimum_exactBoundary() (gas: 633979)
+[PASS] test_TP_priceLimitIgnoredBothDirections() (gas: 1054765)
+[PASS] test_TP_sandwich_minimumProtectsVictim_floorStopsBackRun() (gas: 1099242)
+[PASS] test_TP_v4RouterAmountOutMinimum() (gas: 835222)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 79.33ms (2.02ms CPU time)
+
+Ran 5 tests for test/governance/GovernanceLivenessConfigured.t.sol:GovernanceLivenessConfiguredTest
+[PASS] testFuzz_configured_noQueueWhileOutsideBackingCoversCeilings(uint256,uint256,uint256) (runs: 1000, μ: 927557, ~: 787415)
+[PASS] test_configured_admittedWhileSellable_exitsShrinkRoom_admissionConstrained() (gas: 1115955)
+[PASS] test_configured_g02ConstructionsRefused_changeExecutesWhileCommitted() (gas: 1568443)
+[PASS] test_configured_heldOnlyWithFreshCapital_leverAndExpiryRecoverWithoutRelease() (gas: 3132304)
+[PASS] test_configured_honestBackingAboveCeilings_cannotBeHeld() (gas: 1807582)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 935.51ms (898.95ms CPU time)
 
 Ran 30 tests for test/security/CuratorAuthorization.t.sol:CuratorAuthorizationTest
-[PASS] testFuzz_CA_digestMatchesIndependentEncoders((address,uint32,address,bytes32,address,address,address,bool,uint128,uint160,uint64,uint64,uint64,uint256)) (runs: 1000, μ: 32764, ~: 32757)
-[PASS] testFuzz_CA_directAndSignedEquivalent(uint256,uint128,uint64,uint160) (runs: 1000, μ: 279644, ~: 179814)
+[PASS] testFuzz_CA_digestMatchesIndependentEncoders((address,uint32,address,bytes32,address,address,address,bool,uint128,uint160,uint64,uint64,uint64,uint256)) (runs: 1000, μ: 32761, ~: 32757)
+[PASS] testFuzz_CA_directAndSignedEquivalent(uint256,uint128,uint64,uint160) (runs: 1000, μ: 277221, ~: 179814)
 [PASS] test_CA_1271_failuresFailClosed() (gas: 507094)
 [PASS] test_CA_1271_gasBurnerAndReturnBomb() (gas: 7034287)
 [PASS] test_CA_1271_reentrancyIsStatic() (gas: 74502840)
@@ -161,7 +325,28 @@ Ran 30 tests for test/security/CuratorAuthorization.t.sol:CuratorAuthorizationTe
 [PASS] test_CA_typehashAndDomain() (gas: 21943)
 [PASS] test_CA_validityWindowAndExpiry() (gas: 1205956)
 [PASS] test_CA_wrongSigner() (gas: 119774)
-Suite result: ok. 30 passed; 0 failed; 0 skipped; finished in 554.70ms (534.01ms CPU time)
+Suite result: ok. 30 passed; 0 failed; 0 skipped; finished in 637.70ms (632.49ms CPU time)
+
+Ran 12 tests for test/integration/MultiLpAccounting.t.sol:MultiLpAccountingTest
+[PASS] testFuzz_depositRedeemRoundTrip_neverProfitable(uint256,uint256,bool) (runs: 1000, μ: 691671, ~: 881634)
+[PASS] testFuzz_queueDrainsAfterHorizon(uint256,uint256,uint256,uint256,uint256) (runs: 1000, μ: 1355894, ~: 1372403)
+[PASS] test_adverseInventory_assetNearlyDrained() (gas: 840471)
+[PASS] test_cancel_returnsPendingShares_statusTransitions() (gas: 1126883)
+[PASS] test_decimals_6and18() (gas: 6407080)
+[PASS] test_demo_threeLps_interleavedSwapsDepositsRedemptions() (gas: 1656669)
+[PASS] test_depositAfterTrades_doesNotDiluteExistingHolders() (gas: 784456)
+[PASS] test_fifoFairness_competingRequests() (gas: 1764579)
+[PASS] test_partialHeadFill_acrossReleases() (gas: 1061800)
+[PASS] test_partialThenFullRedemption() (gas: 342531)
+[PASS] test_pendingSharesKeepPnL_sameAsHolding() (gas: 1030943)
+[PASS] test_queuedRedemptionDuringActiveCommitments() (gas: 1075007)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 2.09s (1.99s CPU time)
+
+Ran 3 tests for test/integration/OracleBandHooks.t.sol:OracleBandHooksTest
+[PASS] test_atVaultBound_acceptsThenRefusesOnePipLower() (gas: 15249606)
+[PASS] test_matrix_18x18() (gas: 52680379)
+[PASS] test_matrix_6x18() (gas: 52741393)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 481.37ms (356.24ms CPU time)
 
 Ran 8 tests for test/integration/CumulativePricing.t.sol:HookBPricingTest
 [PASS] test_HBP_allocationAndCuratorDoNotAffectPrice() (gas: 1724413)
@@ -172,52 +357,10 @@ Ran 8 tests for test/integration/CumulativePricing.t.sol:HookBPricingTest
 [PASS] test_HBP_negativeCapIsAggregate() (gas: 606230)
 [PASS] test_HBP_parameterChanges() (gas: 670803)
 [PASS] test_HBP_roundTrip_hookPaysBackExactly_vaultFloorRefusesIt() (gas: 967551)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 7.58ms (4.60ms CPU time)
-
-Ran 3 tests for test/security/BondEconomicGriefing.t.sol:BondEconomicGriefingTest
-[PASS] test_f8_partialFill_lateSyncStillChargesForWithheldRemainder() (gas: 1531915)
-[PASS] test_f8_rateAndTermMatrix() (gas: 11290915)
-[PASS] test_f8_rotationsBlockLongChange_guardianAndExpiryRecover() (gas: 7423625)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 597.97ms (8.58ms CPU time)
-
-Ran 7 tests for test/security/CapitalCapResearch.t.sol:CapitalCapResearchTest
-[PASS] test_f8_belowRawCap_stillBlocksHonestAndLongDelay() (gas: 6822489)
-[PASS] test_f8_honestCapitalAndExposureMatrix() (gas: 5237249)
-[PASS] test_f8_partialFill_lateSyncStillChargesForWithheldRemainder() (gas: 1532080)
-[PASS] test_f8_rateAndTermMatrix() (gas: 11292338)
-[PASS] test_f8_rotationsBlockLongChange_guardianAndExpiryRecover() (gas: 7423917)
-[PASS] test_f8_singleDepositLimit_splitDepositsStillBlock() (gas: 1236320)
-[PASS] test_f8_singleDepositLimit_twoLpIdentitiesStillBlock() (gas: 1474033)
-Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 676.37ms (20.46ms CPU time)
-
-Ran 23 tests for test/unit/BondEscrow.t.sol:BondEscrowTest
-[PASS] test_cancel_unsyncedChargedToSettlement_syncedStopsAtOnce() (gas: 1726581)
-[PASS] test_claims_recipientsAndOnce() (gas: 6918671)
-[PASS] test_constructor_bounds() (gas: 157940)
-[PASS] test_exampleD_exactAmounts() (gas: 7398133)
-[PASS] test_lateSync_overchargeIsExact() (gas: 1984370)
-[PASS] test_minChargeLongerThanDuration_chargesWholeDuration() (gas: 645915)
-[PASS] test_mixedDecimals_6and18() (gas: 14422095)
-[PASS] test_post_bondIsPrepaidMaximumCharge_notBacking() (gas: 6886399)
-[PASS] test_post_bondRoundsUp() (gas: 668179)
-[PASS] test_post_callerAndFreshness() (gas: 3056739)
-[PASS] test_post_extremeAmounts() (gas: 7352251)
-[PASS] test_post_rateAboveMax_rollsBackEverything() (gas: 1055948)
-[PASS] test_post_refusedWhenNotTheVaultsEscrow() (gas: 3751594)
-[PASS] test_post_shortAllowance_rollsBackEverything() (gas: 640555)
-[PASS] test_post_zeroRate_recordedNothingPulled() (gas: 550285)
-[PASS] test_protocolShare_boundsAndChange() (gas: 1073862)
-[PASS] test_realize_raisesBackingOnly() (gas: 6985575)
-[PASS] test_sameBlockActivationAndCancellation_minimumCharge() (gas: 676862)
-[PASS] test_setters_onlyVaultOwner_bounded() (gas: 226287)
-[PASS] test_settle_closedBeforeExpiry_noSecondRelease() (gas: 900663)
-[PASS] test_settle_expiryBoundary_releasesOnce() (gas: 2043256)
-[PASS] test_syncAfterExpiry_clippedAtExpiry() (gas: 7101692)
-[PASS] test_termsFixedAtCreation() (gas: 1109687)
-Suite result: ok. 23 passed; 0 failed; 0 skipped; finished in 93.35ms (85.05ms CPU time)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 19.16ms (4.85ms CPU time)
 
 Ran 13 tests for test/security/CuratorCancellation.t.sol:CuratorCancellationTest
-[PASS] testFuzz_CC_partialConsumptionThenClose(uint256,uint8) (runs: 1000, μ: 713230, ~: 715209)
+[PASS] testFuzz_CC_partialConsumptionThenClose(uint256,uint8) (runs: 1000, μ: 712972, ~: 715209)
 [PASS] test_CC_allocationsAreIndependent() (gas: 1758028)
 [PASS] test_CC_cancelAfterPartial_releasesExactRemainder() (gas: 705044)
 [PASS] test_CC_cancelAvailableInEveryRestrictedState() (gas: 1595192)
@@ -230,192 +373,7 @@ Ran 13 tests for test/security/CuratorCancellation.t.sol:CuratorCancellationTest
 [PASS] test_CC_nonCuratorCannotCancel() (gas: 455860)
 [PASS] test_CC_race_cancelVsSwap_bothOrders() (gas: 863844)
 [PASS] test_CC_race_emergencyVsSwap_bothOrders() (gas: 705787)
-Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 814.34ms (805.04ms CPU time)
-
-Ran 15 tests for test/governance/GovernanceLiveness.t.sol:GovernanceLivenessTest
-[PASS] testFuzz_L2_executesWithoutReleaseOnceCommitmentsStop(uint256) (runs: 1000, μ: 1634549, ~: 1628192)
-[PASS] test_atomicHandover_leavesNoAcceptanceWindow() (gas: 1382689)
-[PASS] test_curatorLpCoalition_blocksLongChangeWhileRotating() (gas: 9087217)
-[PASS] test_deliverableRequestsBeforeExecution_areProcessedByTheBatch() (gas: 1777463)
-[PASS] test_emergencyRelease_endsBlockingInOneBlock_onlyWithARestriction() (gas: 1652927)
-[PASS] test_expiredOperation_requeueStartsAFullDelay() (gas: 1018133)
-[PASS] test_exposureCap_setsCapitalNeededToHoldTheQueue() (gas: 1173095)
-[PASS] test_leverAfterEta_originalExpires_recoveryPaths() (gas: 1107280)
-[PASS] test_leverDeadline_isQueueTimePlusNineDays() (gas: 1674168)
-[PASS] test_oneShare_holdsLongChange_whileFullyCommitted() (gas: 951424)
-[PASS] test_oracleFailure_doesNotHoldTheQueueOrGovernance() (gas: 1182537)
-[PASS] test_partialFulfillment_blocksWithExactRemainder() (gas: 1318131)
-[PASS] test_queueFlood_manyAccounts_costPerEntry() (gas: 26391703)
-[PASS] test_restrictingNewCommitments_endsBlockingWithinMaxHorizon() (gas: 3020765)
-[PASS] test_sharesBoughtAfterCommitment_redeemInstantly() (gas: 696300)
-Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 1.12s (1.10s CPU time)
-
-Ran 7 tests for test/security/AdmissibleCapacity.t.sol:AdmissibleCapacityTest
-[PASS] testFuzz_AC_allocateAgreesWithReference(uint256,uint256,bool) (runs: 1000, μ: 1054352, ~: 1004591)
-[PASS] testFuzz_AC_independentValues_matchReference(uint256,uint256,uint256,uint256,uint256,uint256) (runs: 1000, μ: 172392, ~: 172595)
-[PASS] testFuzz_AC_reachableValues_equalOldFormulaWhenNoOverflow(uint256,uint256,uint256,uint256,uint256,uint256,bool) (runs: 1000, μ: 164945, ~: 165028)
-[PASS] test_AC_bufferFloorNearMax_withReservedAndPending() (gas: 1156697)
-[PASS] test_AC_exactBoundary_withAllTermsNonZero() (gas: 1229801)
-[PASS] test_AC_guardianMaxBufferFloor_zeroCapacity_meaningfulRevert() (gas: 494604)
-[PASS] test_AC_referenceModel_selfCheck() (gas: 9056)
-Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 1.55s (1.49s CPU time)
-
-Ran 1 test for test/security/BondEscrowDifferential.t.sol:BondEscrowDifferentialTest
-[PASS] testFuzz_realVaultMatchesBondModel(uint256) (runs: 64, μ: 6747995, ~: 6683355)
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 822.54ms (586.74ms CPU time)
-
-Ran 8 tests for test/security/AuthModuleLifecycle.t.sol:AuthModuleLifecycleTest
-[PASS] test_ML_compromisedModuleBoundedByVault() (gas: 1131650)
-[PASS] test_ML_disableStopsOnlyNewActivations() (gas: 2331407)
-[PASS] test_ML_moduleForAnotherVaultRefused() (gas: 6198931)
-[PASS] test_ML_noModuleFailsClosed() (gas: 4617183)
-[PASS] test_ML_onlyOwnerInstalls_guardianOnlyDisables() (gas: 1621349)
-[PASS] test_ML_replacementInvalidatesOldSignatures() (gas: 2654627)
-[PASS] test_ML_retiredModuleNeverReinstalled() (gas: 3940252)
-[PASS] test_ML_vaultCallsModuleOnlyAtInstall() (gas: 2410001)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 164.08ms (157.37ms CPU time)
-
-Ran 19 tests for test/security/CuratorLifecycle.t.sol:CuratorLifecycleTest
-[PASS] testFuzz_CL_randomTransitions(uint256) (runs: 1000, μ: 364196, ~: 365304)
-[PASS] test_CL_deregister_bumpsGeneration_keepsAllocationsConsumable() (gas: 812530)
-[PASS] test_CL_emergencyActionsWorkWhilePaused() (gas: 73308)
-[PASS] test_CL_freezeAfterFullConsumption() (gas: 741789)
-[PASS] test_CL_freezeBeforeConsumption() (gas: 732840)
-[PASS] test_CL_freezeDuringPartialConsumption() (gas: 939873)
-[PASS] test_CL_frozenOrDeregisteredAllocationNotReleasableByStranger() (gas: 781750)
-[PASS] test_CL_generationExhaustion() (gas: 70115)
-[PASS] test_CL_generationRules() (gas: 120148)
-[PASS] test_CL_guardianCannotIncreaseAuthority() (gas: 58120)
-[PASS] test_CL_guardianFreezes_onlyOwnerUnfreezes() (gas: 48228)
-[PASS] test_CL_invalidTransitions() (gas: 52188)
-[PASS] test_CL_lpExitsWhileFrozenThenRevoked() (gas: 1148553)
-[PASS] test_CL_registrationAndFreezeAreIndependent() (gas: 824416)
-[PASS] test_CL_registrationRecord() (gas: 62998)
-[PASS] test_CL_revocationSurvivesOwnerAndGuardianChanges() (gas: 594397)
-[PASS] test_CL_revoke_stopsEveryAllocationInOneCall() (gas: 1831059)
-[PASS] test_CL_revokedCleanup_afterPartialConsumption_anyOrder() (gas: 1684593)
-[PASS] test_CL_zeroAddressRejected() (gas: 14436)
-Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 719.36ms (672.92ms CPU time)
-
-Ran 5 tests for test/governance/GovernanceLivenessConfigured.t.sol:GovernanceLivenessConfiguredTest
-[PASS] testFuzz_configured_noQueueWhileOutsideBackingCoversCeilings(uint256,uint256,uint256) (runs: 1000, μ: 934314, ~: 787415)
-[PASS] test_configured_admittedWhileSellable_exitsShrinkRoom_admissionConstrained() (gas: 1115955)
-[PASS] test_configured_g02ConstructionsRefused_changeExecutesWhileCommitted() (gas: 1568443)
-[PASS] test_configured_heldOnlyWithFreshCapital_leverAndExpiryRecoverWithoutRelease() (gas: 3132304)
-[PASS] test_configured_honestBackingAboveCeilings_cannotBeHeld() (gas: 1807582)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 743.68ms (613.03ms CPU time)
-
-Ran 6 tests for test/oracle/OracleFailureModes.t.sol:OracleFailureModesTest
-[PASS] testFuzz_normalizedFloorNeverInsideTheBand(uint256[2],uint256[4],uint256[2],uint8[2],uint8[2],uint256,uint256,bool) (runs: 1000, μ: 2388858, ~: 2474830)
-[PASS] test_fallbackToOneSource_staysOutsideRemainingBand() (gas: 2473897)
-[PASS] test_freshnessIsTheFeedsClaim_replayAndRollback() (gas: 1326736)
-[PASS] test_normalizedFloor_checksAreExercised() (gas: 721069855)
-[PASS] test_sequencer_initializationAndGrace() (gas: 1309115)
-[PASS] test_unavailableFallback_haltsEvenWhenOneSourceSuffices() (gas: 1281509)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 321.06ms (320.70ms CPU time)
-
-Ran 14 tests for test/security/OracleRiskBoundary.t.sol:OracleRiskBoundaryTest
-[PASS] test_adapterMode_requiresInventoryTarget() (gas: 752090)
-[PASS] test_clearStaticFloor_onlyInAdapterMode_closesOnRemoval() (gas: 1246109)
-[PASS] test_dynamicFloor_bothDirections_exactBoundary() (gas: 1365400)
-[PASS] test_dynamicFloor_tracksReference() (gas: 850697)
-[PASS] test_guardianRaisedFloor_survivesInstall() (gas: 853159)
-[PASS] test_guardian_canOnlyTightenRiskBounds() (gas: 168549)
-[PASS] test_haltAndPause_surviveTransitions() (gas: 1047315)
-[PASS] test_invalidReadings_refused() (gas: 1063963)
-[PASS] test_inventoryFloor_appliesInStaticMode() (gas: 827131)
-[PASS] test_lpPaths_independentOfAdapter() (gas: 1064390)
-[PASS] test_maliciousAdapter_stopsAtInventoryFloor() (gas: 1485024)
-[PASS] test_replaceAdapter_duringActiveAllocation() (gas: 1253992)
-[PASS] test_setRiskAdapter_rejectsOtherAsset1_andZeroCuratorFloor() (gas: 446365)
-[PASS] test_setRiskAdapter_validation() (gas: 531807)
-Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 136.67ms (13.14ms CPU time)
-
-Ran 12 tests for test/model/ClaimsBookModel.t.sol:ClaimsBookModelTest
-[PASS] testFuzz_floorAndConservation(uint256) (runs: 1000, μ: 3129284, ~: 3150304)
-[PASS] test_activationDelay() (gas: 249741)
-[PASS] test_floorIsOnValue_profitsOutLossesBlock() (gas: 850081)
-[PASS] test_gasGrowth_lotsAndOwners() (gas: 125009962)
-[PASS] test_leaverReleaseAndRecovery() (gas: 537704)
-[PASS] test_lotCreationAndMaturity() (gas: 366509)
-[PASS] test_multipleOverlappingLots() (gas: 574923)
-[PASS] test_noDuplicateClaimsOrPrematureRelease() (gas: 670388)
-[PASS] test_openCommitmentCrossesLotMaturity() (gas: 554376)
-[PASS] test_partialExitsBeforeAndAfterMaturity() (gas: 1969420)
-[PASS] test_transfersAndOwnershipChanges() (gas: 548777)
-[PASS] test_twoIndependentHooksShareBackedReserve() (gas: 936306)
-Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 2.32s (2.31s CPU time)
-
-Ran 11 tests for test/security/ModuleInstallation.t.sol:ModuleInstallationTest
-[PASS] testFuzz_MI_onlyTheModuleIdentityIsAccepted(bytes32) (runs: 1000, μ: 101400, ~: 101400)
-[PASS] testFuzz_MI_onlyThisVaultsAddressIsAccepted(bytes32) (runs: 1000, μ: 105279, ~: 105279)
-[PASS] test_MI_bothRightAnswersAreNotProofOfAModule() (gas: 1025885)
-[PASS] test_MI_failedOrShortAnswerCannotPass() (gas: 277251)
-[PASS] test_MI_gasBurningCandidateOnlyCostsTheOwner() (gas: 5984805)
-[PASS] test_MI_identityAskedFirst() (gas: 1592817)
-[PASS] test_MI_oneAnswerForEverySelectorIsRefused() (gas: 97865)
-[PASS] test_MI_refusesCandidatesThatAreNotModulesForThisVault() (gas: 6841048)
-[PASS] test_MI_repeatedInstallAndIdempotentDisable() (gas: 2049310)
-[PASS] test_MI_retiredModulePassesCheckButIsRefused() (gas: 1607389)
-[PASS] test_MI_retiredModuleReplay() (gas: 4391612)
-Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 755.83ms (601.71ms CPU time)
-
-Ran 7 tests for test/script/DeployScripts.t.sol:DeployScriptsTest
-[PASS] test_fullRehearsal_localChain() (gas: 221406710)
-[PASS] test_gate12_nomineeMustBeAReviewedGovernor() (gas: 151484559)
-[PASS] test_gates_deploymentPolicies() (gas: 274742073)
-[PASS] test_gates_oracleIdentityAndFixedFloorFallback() (gas: 232577705)
-[PASS] test_gates_refuseUntilGovernorAccepts() (gas: 206070717)
-[PASS] test_refusesMainnet() (gas: 22142)
-[PASS] test_refusesUnsafeConfigurations() (gas: 36446)
-Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 3.31s (4.76s CPU time)
-
-Ran 2 tests for test/security/EscrowReplacement.t.sol:EscrowReplacementTest
-[PASS] test_safeHandoff_drainsLpFees_preservesRefundAndProtocolClaims() (gas: 8616793)
-[PASS] test_safeHandoff_zeroBalances() (gas: 3535424)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 226.06ms (2.33ms CPU time)
-
-Ran 21 tests for test/model/P3B0cEpochLedger.t.sol:P3B0cEpochLedgerTest
-[PASS] test_A1_amendmentBoundary() (gas: 10621744)
-[PASS] test_B1_bounds() (gas: 8155905)
-[PASS] test_C_capacitySensitiveDetach() (gas: 27296871)
-[PASS] test_L1_lotCapAndPruning() (gas: 11533105)
-[PASS] test_M1_manyOpenQuotes() (gas: 371882508)
-[PASS] test_R1_releaseWithReservation() (gas: 9613006)
-[PASS] test_S10_doubleUseAttemptsRejected() (gas: 8954583)
-[PASS] test_S11_leaverReleaseAndRejoin() (gas: 10406963)
-[PASS] test_S12_activationWindow() (gas: 8736797)
-[PASS] test_S1_lateEntry() (gas: 17877066)
-[PASS] test_S2_overlappingQuotesInAnyOrder() (gas: 68500428)
-[PASS] test_S3_exitsAcrossBoundaries() (gas: 9964069)
-[PASS] test_S4_lossThenDeposit() (gas: 8599305)
-[PASS] test_S5_riskCapExhaustion() (gas: 8764282)
-[PASS] test_S6_sybilFragmentation() (gas: 101989890)
-[PASS] test_S7_oneUnitPrecision() (gas: 9282954)
-[PASS] test_S8_rolloverWithPendingCommitments() (gas: 10633047)
-[PASS] test_S9_withdrawalMaturityDuringSettlement() (gas: 9872511)
-[PASS] test_Z1_smallDeposits() (gas: 9064175)
-[PASS] test_randomSequences() (gas: 389285076)
-[PASS] test_replayDetectsOneUnitChanges() (gas: 27919882)
-Suite result: ok. 21 passed; 0 failed; 0 skipped; finished in 3.00s (3.00s CPU time)
-
-Ran 15 tests for test/security/ExpiryRing.t.sol:ExpiryRingTest
-[PASS] test_closeBeforeAndAfterSweep() (gas: 966413)
-[PASS] test_exchangeGas_independentOfElapsedBuckets() (gas: 2964333)
-[PASS] test_expiry_30DayBoundary_atAlignedNow() (gas: 440207)
-[PASS] test_fillAtExpiryMinusOne_refusedAtExpiry() (gas: 886584)
-[PASS] test_firstSweep_startsAtTheCurrentBucket() (gas: 78964)
-[PASS] test_longInactivity_singleRedeemExitsEverything() (gas: 833536)
-[PASS] test_oracleOutage_expiryAndExitsUnaffected() (gas: 1440822)
-[PASS] test_partialConsumptionThenExpiry() (gas: 1089805)
-[PASS] test_queuedWithdrawals_finalizeAfterExpiryWithoutRelease() (gas: 1558050)
-[PASS] test_renewedReservations_sweepFallsBehind_butStaysBoundedAndConverges() (gas: 25481232)
-[PASS] test_severalHooksCompeteForOneAsset() (gas: 1806111)
-[PASS] test_slotReuse_evictsOnce_acrossThreeHorizons() (gas: 6060183)
-[PASS] test_sweepAtMaxBucketExactly() (gas: 706831)
-[PASS] test_sweepCost_boundedWithEveryBucketPopulated() (gas: 8723691)
-[PASS] test_sweepGaps() (gas: 114114208)
-Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 92.22ms (88.57ms CPU time)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 1.20s (1.10s CPU time)
 
 Ran 2 tests for test/invariant/BondEscrowInvariants.t.sol:BondEscrowInvariantsTest
 [PASS] invariant_escrowConservationAndAggregate() (runs: 64, calls: 4096, reverts: 0)
@@ -451,7 +409,7 @@ Ran 2 tests for test/invariant/BondEscrowInvariants.t.sol:BondEscrowInvariantsTe
 ╰-------------------+---------------------+-------+---------+----------╯
 
 [PASS] test_handlerProgress() (gas: 2094708)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 4.53s (3.86s CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 4.46s (4.45s CPU time)
 
 Ran 11 tests for test/bench/BondGas.t.sol:BondGasTest
 [PASS] test_bench_bondedDirect_firstAndRepeat() (gas: 961296)
@@ -465,65 +423,29 @@ Ran 11 tests for test/bench/BondGas.t.sol:BondGasTest
 [PASS] test_bench_settleExpiry() (gas: 653991)
 [PASS] test_bench_sizes() (gas: 13654)
 [PASS] test_bench_syncFillAndSettleEarly() (gas: 869308)
-Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 47.67ms (2.51ms CPU time)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 242.57ms (5.91ms CPU time)
 
-Ran 12 tests for test/integration/MultiLpAccounting.t.sol:MultiLpAccountingTest
-[PASS] testFuzz_depositRedeemRoundTrip_neverProfitable(uint256,uint256,bool) (runs: 1000, μ: 718406, ~: 881634)
-[PASS] testFuzz_queueDrainsAfterHorizon(uint256,uint256,uint256,uint256,uint256) (runs: 1000, μ: 1378476, ~: 1389121)
-[PASS] test_adverseInventory_assetNearlyDrained() (gas: 840471)
-[PASS] test_cancel_returnsPendingShares_statusTransitions() (gas: 1126883)
-[PASS] test_decimals_6and18() (gas: 6407080)
-[PASS] test_demo_threeLps_interleavedSwapsDepositsRedemptions() (gas: 1656669)
-[PASS] test_depositAfterTrades_doesNotDiluteExistingHolders() (gas: 784456)
-[PASS] test_fifoFairness_competingRequests() (gas: 1764579)
-[PASS] test_partialHeadFill_acrossReleases() (gas: 1061800)
-[PASS] test_partialThenFullRedemption() (gas: 342531)
-[PASS] test_pendingSharesKeepPnL_sameAsHolding() (gas: 1030943)
-[PASS] test_queuedRedemptionDuringActiveCommitments() (gas: 1075007)
-Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 2.13s (2.06s CPU time)
-
-Ran 8 tests for test/security/BondedActivation.t.sol:BondedActivationTest
-[PASS] test_1271Wallet_bondedActivation_andFailures() (gas: 1024878422)
-[PASS] test_atomicRollback_everyFailure() (gas: 5658856)
-[PASS] test_constructor_escrowMustServeTheVault() (gas: 7906950)
-[PASS] test_payerBinding_andSignedTerms() (gas: 773142)
-[PASS] test_rateRaisedAfterSigning_refused() (gas: 506594)
-[PASS] test_replayAndGeneration() (gas: 767005)
-[PASS] test_signedEOA_payerActivates() (gas: 6833064)
-[PASS] test_unbondedEntryPointsDisabled() (gas: 67856)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 234.69ms (166.65ms CPU time)
-
-Ran 3 tests for test/integration/OracleBandHooks.t.sol:OracleBandHooksTest
-[PASS] test_atVaultBound_acceptsThenRefusesOnePipLower() (gas: 15249606)
-[PASS] test_matrix_18x18() (gas: 52680379)
-[PASS] test_matrix_6x18() (gas: 52741393)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 447.00ms (350.45ms CPU time)
-
-Ran 4 tests for test/integration/HookPriceBands.t.sol:HookPriceBandsTest
-[PASS] test_HB_bothHooks_bothDirections_validPrices() (gas: 2030975)
-[PASS] test_HB_cyclicTradesThroughBothHooks_neverProfitable() (gas: 2002648)
-[PASS] test_HB_hookOwnerMispricing_isDirectional() (gas: 1042719)
-[PASS] test_HB_realHookQuote_atFloorPasses_oneUnitAboveReverts() (gas: 2875107)
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 80.64ms (5.19ms CPU time)
-
-Ran 7 tests for test/security/OracleFailureExecution.t.sol:OracleFailureExecutionTest
-[PASS] test_F1_asset1FloorCoversBandBottom_aboveOldFailureThreshold() (gas: 2382513)
-[PASS] test_adapterRemoval_assetWithoutTarget_losesInventoryFloor() (gas: 761374)
-[PASS] test_freshTierBoundary_staleNarrowBandCannotAuthorize() (gas: 853444)
-[PASS] test_jumpTheFeedsMissed_lossStopsAtInventoryRoom() (gas: 1027759)
-[PASS] test_outageWithReservation_exitsQueueBehindItUntilReleased() (gas: 1602772)
-[PASS] test_priceMoveBetweenReservationAndExecution() (gas: 987450)
-[PASS] test_swappedLegs_passInstallation_boundedByInventoryFloor() (gas: 2945710)
-Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 26.59ms (4.95ms CPU time)
-
-Ran 6 tests for test/integration/HookPriceBands.t.sol:HookPriceBands6x18Test
-[PASS] test_HB_6x18_bothHooks_bothDirections_pivotAtReference() (gas: 1863568)
-[PASS] test_HB_6x18_crossedPhase1B0Example_rejected() (gas: 50078)
-[PASS] test_HB_6x18_exactBoundary_mixedDecimals() (gas: 1237473)
-[PASS] test_HB_6x18_floorValuesMatchSpec() (gas: 5623)
-[PASS] test_HB_6x18_pivotBelowMarket_onlyFavourableDirectionExecutes() (gas: 1050033)
-[PASS] test_productionBuilds6x18() (gas: 7393297)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 363.06ms (177.66ms CPU time)
+Ran 19 tests for test/security/CuratorLifecycle.t.sol:CuratorLifecycleTest
+[PASS] testFuzz_CL_randomTransitions(uint256) (runs: 1000, μ: 364234, ~: 365304)
+[PASS] test_CL_deregister_bumpsGeneration_keepsAllocationsConsumable() (gas: 812530)
+[PASS] test_CL_emergencyActionsWorkWhilePaused() (gas: 73308)
+[PASS] test_CL_freezeAfterFullConsumption() (gas: 741789)
+[PASS] test_CL_freezeBeforeConsumption() (gas: 732840)
+[PASS] test_CL_freezeDuringPartialConsumption() (gas: 939873)
+[PASS] test_CL_frozenOrDeregisteredAllocationNotReleasableByStranger() (gas: 781750)
+[PASS] test_CL_generationExhaustion() (gas: 70115)
+[PASS] test_CL_generationRules() (gas: 120148)
+[PASS] test_CL_guardianCannotIncreaseAuthority() (gas: 58120)
+[PASS] test_CL_guardianFreezes_onlyOwnerUnfreezes() (gas: 48228)
+[PASS] test_CL_invalidTransitions() (gas: 52188)
+[PASS] test_CL_lpExitsWhileFrozenThenRevoked() (gas: 1148553)
+[PASS] test_CL_registrationAndFreezeAreIndependent() (gas: 824416)
+[PASS] test_CL_registrationRecord() (gas: 62998)
+[PASS] test_CL_revocationSurvivesOwnerAndGuardianChanges() (gas: 594397)
+[PASS] test_CL_revoke_stopsEveryAllocationInOneCall() (gas: 1831059)
+[PASS] test_CL_revokedCleanup_afterPartialConsumption_anyOrder() (gas: 1684593)
+[PASS] test_CL_zeroAddressRejected() (gas: 14436)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 1.13s (907.68ms CPU time)
 
 Ran 15 tests for test/governance/GovernorIntegrity.t.sol:GovernorIntegrityTest
 [PASS] test_conflictCheck_verdictsAfterGuardianEmergency() (gas: 1136292)
@@ -541,137 +463,36 @@ Ran 15 tests for test/governance/GovernorIntegrity.t.sol:GovernorIntegrityTest
 [PASS] test_pendingNominee_canAcceptDuringRetractionDelay() (gas: 109657)
 [PASS] test_reviewedGovernorNominee_acceptingLate_keepsTheTimelock() (gas: 1378287)
 [PASS] test_targetCodeReplacedAfterQueue_gainsNothing() (gas: 552201)
-Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 89.89ms (86.58ms CPU time)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 31.84ms (6.20ms CPU time)
 
-Ran 8 tests for test/model/IdleYieldModel.t.sol:IdleYieldModelTest
-[PASS] testFuzz_inKind_noDilutionAndNoRoundTripGain(uint256,uint256,uint256) (runs: 1000, μ: 291571, ~: 292110)
-[PASS] test_admission_physicalOnly() (gas: 185376)
-[PASS] test_bookValue_staleExitTransfersLoss() (gas: 1526962)
-[PASS] test_donatedExternalShares_notCounted() (gas: 179572)
-[PASS] test_exampleE_positiveYield() (gas: 297184)
-[PASS] test_exampleF_lossAndPause() (gas: 316838)
-[PASS] test_inflationAttack_onDeployment() (gas: 4771699)
-[PASS] test_recall_illiquidityAndFee() (gas: 208062)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 114.10ms (113.63ms CPU time)
+Ran 2 tests for test/rc/fork/RcUnichainFork.t.sol:RcUnichainForkTest
+[PASS] test_fork_fullLifecycle() (gas: 2715435)
+[PASS] test_fork_multiShard() (gas: 871208)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 564.67ms (9.69ms CPU time)
 
-Ran 7 tests for test/research/HookBRootCause.t.sol:HookBRootCauseTest
-[PASS] test_RC_decayRestoresPriceNotInventory() (gas: 681837)
-[PASS] test_RC_gas_curveMath() (gas: 12301)
-[PASS] test_RC_gas_vaultInventoryReads() (gas: 196707)
-[PASS] test_RC_movingThePivotMovesTheRefusal() (gas: 1267715)
-[PASS] test_RC_reverseIsQuotedAboveReferenceAndRefused() (gas: 962545)
-[PASS] test_RC_reverseNeedsAnAllocationInItsDirection() (gas: 633851)
-[PASS] test_RC_reversePassesOnlyAfterDecay() (gas: 1024088)
-Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 135.76ms (2.16ms CPU time)
+Ran 2 tests for test/rc/fork/RcUnichainVaultFork.t.sol:RcUnichainVaultForkTest
+[PASS] test_realVault_lendAccrueRecall() (gas: 1553192)
+[PASS] test_realVault_recallBoundedByMaxRedeem() (gas: 831456)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 289.95ms (5.97ms CPU time)
 
-Ran 4 tests for test/integration/IndependentHookC.t.sol:IndependentHookCIntegrationTest
-[PASS] test_crossHookAllocation_refusedAtomically() (gas: 6781103)
-[PASS] test_signedPayer_hookC_lifecycleAndLateSync() (gas: 7234313)
-[PASS] test_threePools_oneBlock_bondedSharedReserve() (gas: 8661372)
-[PASS] test_threePools_oneUnlock_reconcilesEveryDelta() (gas: 7904313)
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 62.41ms (22.52ms CPU time)
+Ran 1 test for test/integration/RelayerOutage.t.sol:RelayerOutageTest
+[PASS] test_relayerOutage_widensThenHaltsOnlyWithTheProvider_recoversByItself() (gas: 3106306)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 9.18ms (4.56ms CPU time)
 
-Ran 14 tests for test/security/IndependentHookC.t.sol:IndependentHookCSecurityTest
-[PASS] test_callbackBoundsAndTraderMinimum_rollback() (gas: 21156265)
-[PASS] test_crossHookAllocation_refusedAtomically() (gas: 6781501)
-[PASS] test_eachFlowScope_refusesWithoutStateChange() (gas: 19743913)
-[PASS] test_inventoryAndDynamicFloors_refuseWithoutStateChange() (gas: 13660867)
-[PASS] test_nativeLiquidityAdd_rejected() (gas: 1073737)
-[PASS] test_poolDirectionAndExactExpiry() (gas: 13972734)
-[PASS] test_quotaCuratorFloorAndQuoteFailure() (gas: 14074458)
-[PASS] test_registeredMaliciousHook_cannotSpendVaultClaimsOrMisaccount() (gas: 3837597)
-[PASS] test_registrationAndCuratorRestrictions() (gas: 17649870)
-[PASS] test_routerPaymentAndSameUnlockContention_rollback() (gas: 1800571)
-[PASS] test_signedPayer_hookC_lifecycleAndLateSync() (gas: 7234263)
-[PASS] test_threePools_oneBlock_bondedSharedReserve() (gas: 8661944)
-[PASS] test_threePools_oneUnlock_reconcilesEveryDelta() (gas: 7904797)
-[PASS] test_unconfiguredDirection_failsClosed() (gas: 6868255)
-Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 161.70ms (144.30ms CPU time)
-
-Ran 8 tests for test/model/ExpiryRingModel.t.sol:ExpiryRingModelTest
-[PASS] testFuzz_ringMatchesReference(uint256) (runs: 1000, μ: 3743875, ~: 3718970)
-[PASS] test_closeBeforeAndAfterSweep() (gas: 1190150)
-[PASS] test_eviction_subtractsOnce() (gas: 1191663)
-[PASS] test_expiryWithoutAnyCall_exactBoundary() (gas: 1105746)
-[PASS] test_gas_operations() (gas: 1629422)
-[PASS] test_longGap_shortcut() (gas: 1138993)
-[PASS] test_readerCap_isConservative() (gas: 1478368)
-[PASS] test_slotReuseAfterWrap_isExact() (gas: 1119157)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 5.29s (5.29s CPU time)
-
-Ran 7 tests for test/bench/IndependentHookCGas.t.sol:IndependentHookCGasTest
-[PASS] test_bench_200LiveAllocations() (gas: 333362)
-[PASS] test_bench_oneLiveAllocation() (gas: 333271)
-[PASS] test_bench_threeHooksSameFixture() (gas: 2713713)
-[PASS] test_crossHookAllocation_refusedAtomically() (gas: 6781169)
-[PASS] test_signedPayer_hookC_lifecycleAndLateSync() (gas: 7234293)
-[PASS] test_threePools_oneBlock_bondedSharedReserve() (gas: 8661372)
-[PASS] test_threePools_oneUnlock_reconcilesEveryDelta() (gas: 7904335)
-Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 129.90ms (99.43ms CPU time)
-
-Ran 6 tests for test/security/Initialization.t.sol:InitializationTest
-[PASS] test_ownerPaysReceiverOwns_lockedSharesPermanent() (gas: 333149)
-[PASS] test_ownershipTransfer_movesInitializationRight() (gas: 256122)
-[PASS] test_pausedVaultCannotBeInitialized() (gas: 20128)
-[PASS] test_preInitializationFrontRunningHasNoEffect() (gas: 2482183)
-[PASS] test_subsequentDepositsArePermissionless() (gas: 400412)
-[PASS] test_unauthorizedCallersCannotInitialize() (gas: 32887)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 149.93ms (7.06ms CPU time)
-
-Ran 5 tests for test/security/InventoryProtectionBounds.t.sol:InventoryProtectionBoundsTest
-[PASS] test_Q1_holds_butLossFractionExceedsKappa_whenGainsLiftHoldings() (gas: 1658009)
-[PASS] test_Q3_cumulativeRealizedLoss_exceedsKappaOfStartingValue() (gas: 1617003)
-[PASS] test_Q4_depeg_markToMarketBeyondKappa_whileQ1Q2Hold() (gas: 781492)
-[PASS] test_recentring_restoresKappaOfHolding() (gas: 673937)
-[PASS] test_rounding_exactT2FailsBySubUnit() (gas: 785533)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 189.43ms (6.84ms CPU time)
-
-Ran 9 tests for test/security/FeeRealization.t.sol:FeeRealizationTest
-[PASS] test_brokenEscrow_onlyDepositsStop() (gas: 2666662)
-[PASS] test_escrowBehind_depositsRevert_catchUpRestores() (gas: 1528935)
-[PASS] test_escrowReplacement_openBondsStrandLpPart_procedureAvoidsIt() (gas: 11443826)
-[PASS] test_exitBeforeRealization_forfeitsProRata() (gas: 1436933)
-[PASS] test_jitDeposit_buysNoPastFees() (gas: 1196181)
-[PASS] test_realizeFee_boundsAndPull() (gas: 735292)
-[PASS] test_realizeFee_onlyInstalledEscrow() (gas: 57536)
-[PASS] test_setFeeEscrow_authorizationAndInstallCheck() (gas: 7874236)
-[PASS] test_sharedAsset_threeHooksThreeCurators_conserve() (gas: 8337562)
-Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 479.56ms (223.23ms CPU time)
-
-Ran 11 tests for test/gas/LpGas.t.sol:LpGasTest
-[PASS] test_gas_cancelRequest() (gas: 525958)
-[PASS] test_gas_claim() (gas: 601010)
-[PASS] test_gas_deposit_newLp() (gas: 138066)
-[PASS] test_gas_initialDeposit() (gas: 4856082)
-[PASS] test_gas_processQueue_oneRequest() (gas: 553016)
-[PASS] test_gas_processQueue_skipTenCanceled() (gas: 1605831)
-[PASS] test_gas_redeem_instant_full() (gas: 193080)
-[PASS] test_gas_redeem_partialInstantPlusQueue() (gas: 652419)
-[PASS] test_gas_redeem_queued() (gas: 544127)
-[PASS] test_gas_redeem_whileHeadBlocked() (gas: 808130)
-[PASS] test_gas_redeem_whileHeadDeliverable() (gas: 809058)
-Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 106.08ms (1.74ms CPU time)
-
-Ran 5 tests for test/integration/CumulativePricing.t.sol:HookAPricingTest
-[PASS] testFuzz_HAP_splitVersusSingle(uint256,uint256,uint256,bool,uint256) (runs: 1000, μ: 2957398, ~: 3004645)
-[PASS] test_HAP_directionsIndependent_roundTripPaysBoth() (gas: 1048974)
-[PASS] test_HAP_freshAllocationDoesNotResetFee() (gas: 1083957)
-[PASS] test_HAP_parameterTightening() (gas: 649616)
-[PASS] test_HAP_repeatedAcrossBlocks() (gas: 3159901)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 6.48s (6.43s CPU time)
-
-Ran 10 tests for test/security/ExposureCaps.t.sol:ExposureCapsTest
-[PASS] testFuzz_EX_boundaryMatchesFormula(uint256,uint16,uint16,uint16,uint256) (runs: 1000, μ: 1045334, ~: 1116771)
-[PASS] test_EX_atCap_andOneAbove() (gas: 541613)
-[PASS] test_EX_backingChanges_depositsAndWithdrawals() (gas: 1205190)
-[PASS] test_EX_guardianTightening() (gas: 874985)
-[PASS] test_EX_multipleCuratorsAndHooks() (gas: 957077)
-[PASS] test_EX_partialConsumptionAndCloses() (gas: 1256227)
-[PASS] test_EX_pendingDemandReducesEligibleBacking() (gas: 875870)
-[PASS] test_EX_reRegistrationAndGenerations() (gas: 463830)
-[PASS] test_EX_roundsDown() (gas: 709269)
-[PASS] test_EX_zeroBpsAndZeroBacking() (gas: 640056)
-Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 1.30s (1.15s CPU time)
+Ran 12 tests for test/security/Reentrancy.t.sol:ReentrancyTest
+[PASS] test_RE_bondPostAndRefundPayout_holdEscrowLock() (gas: 6237083)
+[PASS] test_RE_claimTwice_reentrantAndSequential() (gas: 366665)
+[PASS] test_RE_depositWindow_everyLockedEntryPointRejectsReentry() (gas: 5389875)
+[PASS] test_RE_hook_cancelDuringConsumption() (gas: 938460)
+[PASS] test_RE_hook_claimDuringSwap_reverts() (gas: 1468665)
+[PASS] test_RE_hook_doubleExchange_quotaHolds() (gas: 735103)
+[PASS] test_RE_hook_unexpectedNestedCalls_revertAtomically() (gas: 1303341)
+[PASS] test_RE_hook_withdrawDuringSwap_reverts() (gas: 956700)
+[PASS] test_RE_lockReleasedBetweenCalls() (gas: 621236)
+[PASS] test_RE_lockScope_unlockedFunctions() (gas: 615295)
+[PASS] test_RE_payoutWindow_receiverCannotReenter() (gas: 4555793)
+[PASS] test_RE_productionBuilds() (gas: 24991020)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 446.71ms (328.00ms CPU time)
 
 Ran 15 tests for test/model/P3B0cGasBench.t.sol:P3B0cGasBenchTest
 [SKIP] test_dormant_180d_300() (gas: 0)
@@ -689,16 +510,16 @@ Ran 15 tests for test/model/P3B0cGasBench.t.sol:P3B0cGasBenchTest
 [PASS] test_lots() (gas: 12173245)
 [PASS] test_lpCountScaling() (gas: 16669598)
 [PASS] test_openQuotes() (gas: 20964244)
-Suite result: ok. 13 passed; 0 failed; 2 skipped; finished in 5.48s (5.48s CPU time)
+Suite result: ok. 13 passed; 0 failed; 2 skipped; finished in 5.67s (5.67s CPU time)
 
 Ran 1 test for test/p3bv11/P3BV11Demo.t.sol:P3BV11DemoTest
 [PASS] test_demo() (gas: 87169039)
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 59.44ms (58.77ms CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 63.97ms (63.24ms CPU time)
 
 Ran 2 tests for test/p3bv11/P3BV11Fairness.t.sol:P3BV11FairnessTest
 [SKIP] test_fairness_large() (gas: 0)
 [SKIP] test_fairness_small() (gas: 0)
-Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 664.12µs (21.54µs CPU time)
+Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 711.50µs (23.67µs CPU time)
 
 Ran 6 tests for test/p3bv11/P3BV11GasBench.t.sol:P3BV11GasBenchTest
 [SKIP] test_0_sizes() (gas: 0)
@@ -707,19 +528,19 @@ Ran 6 tests for test/p3bv11/P3BV11GasBench.t.sol:P3BV11GasBenchTest
 [SKIP] test_3_concurrent() (gas: 0)
 [SKIP] test_3_worstRouted() (gas: 0)
 [SKIP] test_4_onboarding() (gas: 0)
-Suite result: ok. 0 passed; 0 failed; 6 skipped; finished in 731.17µs (37.25µs CPU time)
+Suite result: ok. 0 passed; 0 failed; 6 skipped; finished in 823.67µs (45.33µs CPU time)
 
 Ran 2 tests for test/p3bv11/P3BV11PendingBaseline.t.sol:P3BV11PendingBaselineTest
 [SKIP] test_baselinePendingMatrix() (gas: 0)
 [SKIP] test_baselineSybils() (gas: 0)
-Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 548.58µs (11.29µs CPU time)
+Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 628.04µs (12.58µs CPU time)
 
 Ran 4 tests for test/p3bv11/P3BV11Scalability.t.sol:P3BV11ScalabilityTest
 [SKIP] test_useful_100() (gas: 0)
 [SKIP] test_useful_1000() (gas: 0)
 [SKIP] test_useful_10000() (gas: 0)
 [SKIP] test_useful_10000_preloaded() (gas: 0)
-Suite result: ok. 0 passed; 0 failed; 4 skipped; finished in 661.25µs (21.08µs CPU time)
+Suite result: ok. 0 passed; 0 failed; 4 skipped; finished in 772.67µs (29.62µs CPU time)
 
 Ran 6 tests for test/p3bv1/P3BV1CapitalEfficiency.t.sol:P3BV1CapitalEfficiencyTest
 [SKIP] test_balanced() (gas: 0)
@@ -728,7 +549,7 @@ Ran 6 tests for test/p3bv1/P3BV1CapitalEfficiency.t.sol:P3BV1CapitalEfficiencyTe
 [SKIP] test_heavy_concentrated() (gas: 0)
 [SKIP] test_heavy_rotating() (gas: 0)
 [SKIP] test_rotating() (gas: 0)
-Suite result: ok. 0 passed; 0 failed; 6 skipped; finished in 2.30ms (46.13µs CPU time)
+Suite result: ok. 0 passed; 0 failed; 6 skipped; finished in 4.37ms (130.00µs CPU time)
 
 Ran 15 tests for test/p3bv1/P3BV1GasBench.t.sol:P3BV1GasBenchTest
 [SKIP] test_0_calibrationAndSizes() (gas: 0)
@@ -746,7 +567,7 @@ Ran 15 tests for test/p3bv1/P3BV1GasBench.t.sol:P3BV1GasBenchTest
 [SKIP] test_5_legs() (gas: 0)
 [SKIP] test_6_activity() (gas: 0)
 [SKIP] test_7_worstCells() (gas: 0)
-Suite result: ok. 0 passed; 0 failed; 15 skipped; finished in 934.25µs (79.38µs CPU time)
+Suite result: ok. 0 passed; 0 failed; 15 skipped; finished in 2.13ms (193.46µs CPU time)
 
 Ran 7 tests for test/rc2/P3bv11W1Recheck.t.sol:P3bv11W1RecheckTest
 [SKIP] test_0_sizes() (gas: 0)
@@ -756,7 +577,48 @@ Ran 7 tests for test/rc2/P3bv11W1Recheck.t.sol:P3bv11W1RecheckTest
 [SKIP] test_3_worstRouted() (gas: 0)
 [SKIP] test_4_onboarding() (gas: 0)
 [SKIP] test_recheckW1State() (gas: 0)
-Suite result: ok. 0 passed; 0 failed; 7 skipped; finished in 725.12µs (35.33µs CPU time)
+Suite result: ok. 0 passed; 0 failed; 7 skipped; finished in 1.32ms (49.21µs CPU time)
+
+Ran 7 tests for test/script/DeployScripts.t.sol:DeployScriptsTest
+[PASS] test_fullRehearsal_localChain() (gas: 221406710)
+[PASS] test_gate12_nomineeMustBeAReviewedGovernor() (gas: 151484559)
+[PASS] test_gates_deploymentPolicies() (gas: 274742073)
+[PASS] test_gates_oracleIdentityAndFixedFloorFallback() (gas: 232577705)
+[PASS] test_gates_refuseUntilGovernorAccepts() (gas: 206070717)
+[PASS] test_refusesMainnet() (gas: 22142)
+[PASS] test_refusesUnsafeConfigurations() (gas: 36446)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 6.01s (6.01s CPU time)
+
+Ran 5 tests for test/integration/CumulativePricing.t.sol:HookAPricingTest
+[PASS] testFuzz_HAP_splitVersusSingle(uint256,uint256,uint256,bool,uint256) (runs: 1000, μ: 2970151, ~: 3006104)
+[PASS] test_HAP_directionsIndependent_roundTripPaysBoth() (gas: 1048974)
+[PASS] test_HAP_freshAllocationDoesNotResetFee() (gas: 1083957)
+[PASS] test_HAP_parameterTightening() (gas: 649616)
+[PASS] test_HAP_repeatedAcrossBlocks() (gas: 3159901)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 7.44s (7.39s CPU time)
+
+Ran 2 tests for test/security/EscrowReplacement.t.sol:EscrowReplacementTest
+[PASS] test_safeHandoff_drainsLpFees_preservesRefundAndProtocolClaims() (gas: 8616793)
+[PASS] test_safeHandoff_zeroBalances() (gas: 3535424)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 254.38ms (2.71ms CPU time)
+
+Ran 15 tests for test/security/ExpiryRing.t.sol:ExpiryRingTest
+[PASS] test_closeBeforeAndAfterSweep() (gas: 966413)
+[PASS] test_exchangeGas_independentOfElapsedBuckets() (gas: 2964333)
+[PASS] test_expiry_30DayBoundary_atAlignedNow() (gas: 440207)
+[PASS] test_fillAtExpiryMinusOne_refusedAtExpiry() (gas: 886584)
+[PASS] test_firstSweep_startsAtTheCurrentBucket() (gas: 78964)
+[PASS] test_longInactivity_singleRedeemExitsEverything() (gas: 833536)
+[PASS] test_oracleOutage_expiryAndExitsUnaffected() (gas: 1440822)
+[PASS] test_partialConsumptionThenExpiry() (gas: 1089805)
+[PASS] test_queuedWithdrawals_finalizeAfterExpiryWithoutRelease() (gas: 1558050)
+[PASS] test_renewedReservations_sweepFallsBehind_butStaysBoundedAndConverges() (gas: 25481232)
+[PASS] test_severalHooksCompeteForOneAsset() (gas: 1806111)
+[PASS] test_slotReuse_evictsOnce_acrossThreeHorizons() (gas: 6060183)
+[PASS] test_sweepAtMaxBucketExactly() (gas: 706831)
+[PASS] test_sweepCost_boundedWithEveryBucketPopulated() (gas: 8723691)
+[PASS] test_sweepGaps() (gas: 114114208)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 298.40ms (215.16ms CPU time)
 
 Ran 4 tests for test/invariant/OracleRiskInvariants.t.sol:OracleRiskHandlerLivenessTest
 [PASS] invariant_accountingConsistent() (runs: 64, calls: 4096, reverts: 0)
@@ -838,11 +700,11 @@ Ran 4 tests for test/invariant/OracleRiskInvariants.t.sol:OracleRiskHandlerLiven
 ╰-------------------+-----------------+-------+---------+----------╯
 
 [PASS] test_handler_drainsAndIsRefusedAtFloor() (gas: 1449806)
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 7.86s (7.80s CPU time)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 8.93s (8.89s CPU time)
 
 Ran 17 tests for test/security/PricePolicy.t.sol:PricePolicyTest
-[PASS] testFuzz_PP_D14_roundTripAtFloors_neverProfitable(uint256,uint256) (runs: 1000, μ: 1091883, ~: 1110512)
-[PASS] testFuzz_PP_acceptanceIsExactRationalInequality(uint256,uint256,int256,bool) (runs: 1000, μ: 605157, ~: 609731)
+[PASS] testFuzz_PP_D14_roundTripAtFloors_neverProfitable(uint256,uint256) (runs: 1000, μ: 1094537, ~: 1110512)
+[PASS] testFuzz_PP_acceptanceIsExactRationalInequality(uint256,uint256,int256,bool) (runs: 1000, μ: 605655, ~: 610051)
 [PASS] test_PP_D14_crossedPair_wouldBeProfitable_andIsRejected() (gas: 40664)
 [PASS] test_PP_D14_extremeFloors_noOverflow() (gas: 44703)
 [PASS] test_PP_D14_inconsistentFloorsRejected_exactBoundary() (gas: 55504)
@@ -858,7 +720,7 @@ Ran 17 tests for test/security/PricePolicy.t.sol:PricePolicyTest
 [PASS] test_PP_unconfiguredDirection_isClosed() (gas: 6357088)
 [PASS] test_PP_unsetFloorAtExchange_failsClosed() (gas: 552616)
 [PASS] test_PP_zeroAndInvalidFloorsRejected() (gas: 766738)
-Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 1.84s (1.70s CPU time)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 2.86s (2.67s CPU time)
 
 Ran 13 tests for test/oracle/PriceRiskAdapter.t.sol:PriceRiskAdapterTest
 [PASS] test_bothSourcesLive() (gas: 75624)
@@ -874,39 +736,10 @@ Ran 13 tests for test/oracle/PriceRiskAdapter.t.sol:PriceRiskAdapterTest
 [PASS] test_sequencerDownOrInGrace() (gas: 93999)
 [PASS] test_staleSource() (gas: 1307339)
 [PASS] test_unusableLegReverts() (gas: 148950)
-Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 15.45ms (14.98ms CPU time)
-
-Ran 26 tests for test/security/FlowLimits.t.sol:FlowLimitsTest
-[PASS] testFuzz_FL_matchesReferenceModel(uint256,uint96) (runs: 1000, μ: 2046306, ~: 2018209)
-[PASS] test_FL_closesNeverRefundFlow() (gas: 1773714)
-[PASS] test_FL_crossAssetIsolation() (gas: 1070238)
-[PASS] test_FL_curatorLimit_acrossHooks() (gas: 1585594)
-[PASS] test_FL_epochAtUint40Limit_failsClosed() (gas: 687378)
-[PASS] test_FL_exchangeFailsClosedOnUnconfiguredRecord() (gas: 491575)
-[PASS] test_FL_hookLimit_exhaustion() (gas: 1029282)
-[PASS] test_FL_largestCap_noOverflow() (gas: 856459)
-[PASS] test_FL_laterFailureRollsBackUsage() (gas: 725530)
-[PASS] test_FL_lifecycleNeverResetsUsage() (gas: 1099724)
-[PASS] test_FL_lpPathsIgnoreFlowLimits_atHighUtilization() (gas: 1428020)
-[PASS] test_FL_multiplePoolsSameHook_shareHookLimit() (gas: 1247658)
-[PASS] test_FL_nearUint64Timestamps_failClosed() (gas: 483509)
-[PASS] test_FL_normalSwap_recordsAllThreeScopes() (gas: 734339)
-[PASS] test_FL_pauseStopsTrading_preservesUsage() (gas: 882881)
-[PASS] test_FL_repeatedAllocations_cannotBypassCuratorLimit() (gas: 1358691)
-[PASS] test_FL_setterValidationAndRoles() (gas: 142491)
-[PASS] test_FL_skippedWindows() (gas: 880717)
-[PASS] test_FL_splitInsideOneSwap_byHook() (gas: 973835)
-[PASS] test_FL_splitTradesInOneTransaction() (gas: 1136428)
-[PASS] test_FL_tighteningAndRaisingDuringWindow() (gas: 1289108)
-[PASS] test_FL_unconfigured_failsClosed() (gas: 7194909)
-[PASS] test_FL_vaultLimit_acrossCurators() (gas: 1309838)
-[PASS] test_FL_windowBoundary_bothSides() (gas: 1033782)
-[PASS] test_FL_year2106_noResetAtUint32Wrap() (gas: 1391290)
-[PASS] test_FL_zeroCap_allowsNothing() (gas: 643753)
-Suite result: ok. 26 passed; 0 failed; 0 skipped; finished in 5.21s (5.02s CPU time)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 14.93ms (14.43ms CPU time)
 
 Ran 13 tests for test/security/PricingAdversarial.t.sol:PricingAdversarialTest
-[PASS] testFuzz_ADV_hookA_decayGainBounded(uint256,uint256,uint256) (runs: 1000, μ: 613046, ~: 613193)
+[PASS] testFuzz_ADV_hookA_decayGainBounded(uint256,uint256,uint256) (runs: 1000, μ: 613025, ~: 613193)
 [PASS] test_ADV_crossHookSplit_boundedByVaultFlowLimit() (gas: 1493825)
 [PASS] test_ADV_extremeInputsAndDepths() (gas: 1426549)
 [PASS] test_ADV_hookA_levelOverflowRefused() (gas: 104986)
@@ -919,7 +752,12 @@ Ran 13 tests for test/security/PricingAdversarial.t.sol:PricingAdversarialTest
 [PASS] test_ADV_hookB_staleReference_lossBoundedByCap() (gas: 1796768)
 [PASS] test_ADV_split_2_5_10_100_sameAndCrossTx() (gas: 50520901)
 [PASS] test_ADV_split_acrossAllocationsAndCurators() (gas: 3037403)
-Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 644.25ms (579.95ms CPU time)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 702.28ms (628.45ms CPU time)
+
+Ran 2 tests for test/model/P3B0FixtureStats.t.sol:P3B0FixtureStatsTest
+[PASS] test_statsCommittedPrefix() (gas: 39752774)
+[SKIP] test_statsFullLog() (gas: 0)
+Suite result: ok. 1 passed; 0 failed; 1 skipped; finished in 10.46s (10.46s CPU time)
 
 Ran 38 tests for test/bench/ProductionArtifactGas.t.sol:ProductionArtifactGasTest
 [PASS] test_bench_activate_signed1271() (gas: 1445666)
@@ -960,7 +798,7 @@ Ran 38 tests for test/bench/ProductionArtifactGas.t.sol:ProductionArtifactGasTes
 [PASS] test_bench_swap_otherDirections() (gas: 1042960)
 [PASS] test_bench_swap_steadyState() (gas: 1230919)
 [PASS] test_bench_unfreezeCurator() (gas: 417758)
-Suite result: ok. 38 passed; 0 failed; 0 skipped; finished in 275.27ms (254.51ms CPU time)
+Suite result: ok. 38 passed; 0 failed; 0 skipped; finished in 192.01ms (189.89ms CPU time)
 
 Ran 25 tests for test/bench/ProductionArtifactSecurity.t.sol:ProductionArtifactSecurityTest
 [PASS] test_PA_auth_compromisedModuleBounded() (gas: 839665)
@@ -988,7 +826,46 @@ Ran 25 tests for test/bench/ProductionArtifactSecurity.t.sol:ProductionArtifactS
 [PASS] test_PA_pricing_roundTrips() (gas: 1697354)
 [PASS] test_PA_pricing_splitInvariance() (gas: 3298887)
 [PASS] test_PA_revokedCurator_executionRejected_thenCleanup() (gas: 1019096)
-Suite result: ok. 25 passed; 0 failed; 0 skipped; finished in 1.26s (1.19s CPU time)
+Suite result: ok. 25 passed; 0 failed; 0 skipped; finished in 497.63ms (436.93ms CPU time)
+
+Ran 2 tests for test/rc2/Rc2Fairness.t.sol:Rc2FairnessTest
+[SKIP] test_fairness_large() (gas: 0)
+[SKIP] test_fairness_small() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 1.24ms (45.75µs CPU time)
+
+Ran 5 tests for test/rc2/Rc2GasBench.t.sol:Rc2GasBenchTest
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 5 skipped; finished in 1.26ms (76.88µs CPU time)
+
+Ran 7 tests for test/security/CapitalCapResearch.t.sol:CapitalCapResearchTest
+[PASS] test_f8_belowRawCap_stillBlocksHonestAndLongDelay() (gas: 6822489)
+[PASS] test_f8_honestCapitalAndExposureMatrix() (gas: 5237249)
+[PASS] test_f8_partialFill_lateSyncStillChargesForWithheldRemainder() (gas: 1532080)
+[PASS] test_f8_rateAndTermMatrix() (gas: 11292338)
+[PASS] test_f8_rotationsBlockLongChange_guardianAndExpiryRecover() (gas: 7423917)
+[PASS] test_f8_singleDepositLimit_splitDepositsStillBlock() (gas: 1236320)
+[PASS] test_f8_singleDepositLimit_twoLpIdentitiesStillBlock() (gas: 1474033)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 321.12ms (21.43ms CPU time)
+
+Ran 4 tests for test/unit/ProductionBuilds.t.sol:ProductionBuildsTest
+[PASS] test_bondContractsUseProductionBuilds_andFitEip170() (gas: 11098161)
+[PASS] test_fixtureDeploysProductionBuilds() (gas: 68573143)
+[PASS] test_maskedHashDistinguishesBuilds() (gas: 2598568)
+[PASS] test_productionSizesWithinLimits() (gas: 31014)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 841.27ms (1.13s CPU time)
+
+Ran 6 tests for test/model/P3B0GasBench.t.sol:P3B0GasBenchTest
+[PASS] test_denseNodeCost() (gas: 71835711)
+[PASS] test_exactLowerBound() (gas: 59719904)
+[PASS] test_inactiveLpsAddCost() (gas: 14625114)
+[PASS] test_modelScaling() (gas: 376930826)
+[PASS] test_replayRealizationCost() (gas: 5672390)
+[PASS] test_sybilLpsAddCost() (gas: 147030066)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 1.51s (1.51s CPU time)
 
 Ran 7 tests for test/security/QueueGriefing.t.sol:QueueGriefingTest
 [PASS] test_DOS_staleDeliverableEntry_doesNotBlockInstantExit() (gas: 1068718)
@@ -998,27 +875,327 @@ Ran 7 tests for test/security/QueueGriefing.t.sol:QueueGriefingTest
 [PASS] test_interleaved_depositSwapCancelEmergencyRelease() (gas: 2439228)
 [PASS] test_processingAcrossTransactions_longQueue() (gas: 2453778)
 [PASS] test_queueAndCancelCycles_boundedImpact() (gas: 3280912)
-Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 11.00ms (7.65ms CPU time)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 98.23ms (8.37ms CPU time)
 
-Ran 2 tests for test/rc2/Rc2Fairness.t.sol:Rc2FairnessTest
-[SKIP] test_fairness_large() (gas: 0)
-[SKIP] test_fairness_small() (gas: 0)
-Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 860.67µs (20.83µs CPU time)
+Ran 14 tests for test/model/P3B0bEpochLedger.t.sol:P3B0bEpochLedgerTest
+[PASS] test_S10_doubleUseAttemptsRejected() (gas: 6307586)
+[PASS] test_S11_leaverReleaseAndRejoin() (gas: 7066606)
+[PASS] test_S12_activationWindow() (gas: 6645902)
+[PASS] test_S1_lateEntry() (gas: 13550961)
+[PASS] test_S2_overlappingQuotesInAnyOrder() (gas: 51461228)
+[PASS] test_S3_exitsAcrossBoundaries() (gas: 6853139)
+[PASS] test_S4_lossThenDeposit() (gas: 6358480)
+[PASS] test_S5_riskCapExhaustion() (gas: 6584021)
+[PASS] test_S6_sybilFragmentation() (gas: 109547112)
+[PASS] test_S7_oneUnitPrecision() (gas: 6983437)
+[PASS] test_S8_rolloverWithPendingCommitments() (gas: 8047356)
+[PASS] test_S9_withdrawalMaturityDuringSettlement() (gas: 6864588)
+[PASS] test_randomSequences() (gas: 315147199)
+[PASS] test_replayDetectsOneUnitChanges() (gas: 19607588)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 1.09s (1.09s CPU time)
 
-Ran 4 tests for test/unit/ProductionBuilds.t.sol:ProductionBuildsTest
-[PASS] test_bondContractsUseProductionBuilds_andFitEip170() (gas: 11098161)
-[PASS] test_fixtureDeploysProductionBuilds() (gas: 68573143)
-[PASS] test_maskedHashDistinguishesBuilds() (gas: 2598568)
-[PASS] test_productionSizesWithinLimits() (gas: 31014)
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 876.87ms (1.47s CPU time)
+Ran 6 tests for test/model/P3B0bGasBench.t.sol:P3B0bGasBenchTest
+[PASS] test_fragmentedDeposits() (gas: 1833390)
+[PASS] test_inactivityRealization() (gas: 154282819)
+[PASS] test_lotCount() (gas: 2234029)
+[PASS] test_lpCountScaling() (gas: 13153976)
+[PASS] test_openQuotes() (gas: 12870226)
+[PASS] test_positionsWindow() (gas: 110802856)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 717.22ms (716.82ms CPU time)
 
-Ran 5 tests for test/rc2/Rc2GasBench.t.sol:Rc2GasBenchTest
-[SKIP] test_rc1Cells() (gas: 0)
-[SKIP] test_rc2Cells() (gas: 0)
-[SKIP] test_rc2Independence() (gas: 0)
-[SKIP] test_rc2Occupancy() (gas: 0)
-[SKIP] test_rc2Recycle8() (gas: 0)
-Suite result: ok. 0 passed; 0 failed; 5 skipped; finished in 1.34ms (107.58µs CPU time)
+Ran 9 tests for test/model/ReservationBondModel.t.sol:ReservationBondModelTest
+[PASS] testFuzz_checkpointsArePathIndependent(uint256) (runs: 1000, μ: 5855448, ~: 5867953)
+[PASS] testFuzz_conservationAndExactCharge(uint256) (runs: 1000, μ: 2933933, ~: 2939333)
+[PASS] test_bondIsNeverBacking() (gas: 1709026)
+[PASS] test_exampleD_partialUseAndEarlyRelease() (gas: 1777802)
+[PASS] test_feeAttribution_requiresCheckpointBeforeSupplyChange() (gas: 3396282)
+[PASS] test_minimumCharge_onImmediateRelease() (gas: 1695086)
+[PASS] test_partialEarlyRelease() (gas: 1687049)
+[PASS] test_permissionlessSettlementAfterExpiry_stopsAtExpiry() (gas: 1708985)
+[PASS] test_schedulesExerciseEveryOperation() (gas: 109086006)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 8.95s (8.95s CPU time)
+
+Ran 4 tests for test/security/ReservationDeliverability.t.sol:ReservationDeliverabilityTest
+[PASS] testFuzz_exchangeNeverReducesDeliverableShares(uint256,uint256,uint256,uint256,bool) (runs: 1000, μ: 1132432, ~: 1139671)
+[PASS] test_admissionRefusesBeyondInventoryRoom_CE1() (gas: 920791)
+[PASS] test_lpExitShrinksInventoryRoomOfExistingReservation() (gas: 1519924)
+[PASS] test_twoHooksOneAsset_noDoubleCounting() (gas: 1125691)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.33s (1.30s CPU time)
+
+Ran 9 tests for test/security/Roles.t.sol:RolesTest
+[PASS] test_RO_curatorRegistry() (gas: 1037178)
+[PASS] test_RO_guardianCannotEscalateOrIncreaseRisk() (gas: 104748)
+[PASS] test_RO_guardianEmergencyActions_moveNoAssets() (gas: 827235)
+[PASS] test_RO_guardianPause_doesNotBlockLpExits() (gas: 1362496)
+[PASS] test_RO_nominationCanBeReplacedOrCanceled() (gas: 41286)
+[PASS] test_RO_removedGuardianLosesEveryPower() (gas: 424391)
+[PASS] test_RO_strangersCannotConfigure() (gas: 61548)
+[PASS] test_RO_twoStepOwnership() (gas: 84838)
+[PASS] test_RO_zeroAddressRejected() (gas: 14250)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 224.40ms (6.07ms CPU time)
+
+Ran 8 tests for test/model/ExpiryRingModel.t.sol:ExpiryRingModelTest
+[PASS] testFuzz_ringMatchesReference(uint256) (runs: 1000, μ: 3741356, ~: 3722952)
+[PASS] test_closeBeforeAndAfterSweep() (gas: 1190150)
+[PASS] test_eviction_subtractsOnce() (gas: 1191663)
+[PASS] test_expiryWithoutAnyCall_exactBoundary() (gas: 1105746)
+[PASS] test_gas_operations() (gas: 1629422)
+[PASS] test_longGap_shortcut() (gas: 1138993)
+[PASS] test_readerCap_isConservative() (gas: 1478368)
+[PASS] test_slotReuseAfterWrap_isExact() (gas: 1119157)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 6.42s (6.42s CPU time)
+
+Ran 12 tests for test/model/ClaimsBookModel.t.sol:ClaimsBookModelTest
+[PASS] testFuzz_floorAndConservation(uint256) (runs: 1000, μ: 3142237, ~: 3158935)
+[PASS] test_activationDelay() (gas: 249741)
+[PASS] test_floorIsOnValue_profitsOutLossesBlock() (gas: 850081)
+[PASS] test_gasGrowth_lotsAndOwners() (gas: 125009962)
+[PASS] test_leaverReleaseAndRecovery() (gas: 537704)
+[PASS] test_lotCreationAndMaturity() (gas: 366509)
+[PASS] test_multipleOverlappingLots() (gas: 574923)
+[PASS] test_noDuplicateClaimsOrPrematureRelease() (gas: 670388)
+[PASS] test_openCommitmentCrossesLotMaturity() (gas: 554376)
+[PASS] test_partialExitsBeforeAndAfterMaturity() (gas: 1969420)
+[PASS] test_transfersAndOwnershipChanges() (gas: 548777)
+[PASS] test_twoIndependentHooksShareBackedReserve() (gas: 936306)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 3.49s (3.49s CPU time)
+
+Ran 4 tests for test/model/CommitmentConflicts.t.sol:CommitmentConflictsTest
+[PASS] testFuzz_freeInventoryExit_shrinksRoomBelowReserved(uint256,uint256,uint256,uint24) (runs: 1000, μ: 13878, ~: 13966)
+[PASS] test_hardExecutableRule_costsOneOverKappa() (gas: 6568)
+[PASS] test_proRataFillCap_isNotStable() (gas: 4456)
+[PASS] test_roomAwareAdmission_refusesCE1() (gas: 4442)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 74.59ms (74.45ms CPU time)
+
+Ran 3 tests for test/invariant/OracleRiskInvariants.t.sol:OracleRiskInvariantsTest
+[PASS] invariant_accountingConsistent() (runs: 64, calls: 4096, reverts: 0)
+
+╭-------------------+-----------------+-------+---------+----------╮
+| Contract          | Selector        | Calls | Reverts | Discards |
++==================================================================+
+| OracleRiskHandler | cancel          | 375   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | claim           | 421   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | deposit         | 438   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | drain           | 409   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | guardianTighten | 427   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | honestFill      | 395   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | processQueue    | 400   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | redeem          | 401   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | setReference    | 439   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | warp            | 391   | 0       | 0        |
+╰-------------------+-----------------+-------+---------+----------╯
+
+[PASS] invariant_holdingsAtOrAboveInventoryFloor() (runs: 64, calls: 4096, reverts: 0)
+
+╭-------------------+-----------------+-------+---------+----------╮
+| Contract          | Selector        | Calls | Reverts | Discards |
++==================================================================+
+| OracleRiskHandler | cancel          | 375   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | claim           | 421   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | deposit         | 438   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | drain           | 409   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | guardianTighten | 427   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | honestFill      | 395   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | processQueue    | 400   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | redeem          | 401   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | setReference    | 439   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | warp            | 391   | 0       | 0        |
+╰-------------------+-----------------+-------+---------+----------╯
+
+[PASS] invariant_perShareHoldingAboveFloorOrPrevious() (runs: 64, calls: 4096, reverts: 0)
+
+╭-------------------+-----------------+-------+---------+----------╮
+| Contract          | Selector        | Calls | Reverts | Discards |
++==================================================================+
+| OracleRiskHandler | cancel          | 375   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | claim           | 421   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | deposit         | 438   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | drain           | 409   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | guardianTighten | 427   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | honestFill      | 395   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | processQueue    | 400   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | redeem          | 401   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | setReference    | 439   | 0       | 0        |
+|-------------------+-----------------+-------+---------+----------|
+| OracleRiskHandler | warp            | 391   | 0       | 0        |
+╰-------------------+-----------------+-------+---------+----------╯
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 9.20s (9.18s CPU time)
+
+Ran 12 tests for test/model/P3B0Counterexamples.t.sol:P3B0CounterexamplesTest
+[PASS] test_B1_largestRemainderDependsOnEveryOtherOwner() (gas: 7500529)
+[PASS] test_B2_integerPathIsNotAProductOfFactors() (gas: 3742807)
+[PASS] test_B4_clipCrossingDependsOnFunderState() (gas: 6769445)
+[PASS] test_B5_activationWindowSettlementIsNotLinear() (gas: 3495820)
+[PASS] test_T1_joinAfterFunding() (gas: 15183)
+[PASS] test_T2_overlappingOutOfOrder() (gas: 17113)
+[PASS] test_T3_withdrawWhileOpen() (gas: 15294)
+[PASS] test_T4_lossBeforeNextCommitment() (gas: 14792)
+[PASS] test_T5_tenureBoundary() (gas: 14711)
+[PASS] test_T6_oneUnitRemainder() (gas: 14518)
+[PASS] test_T7_twoHooksOneReserve() (gas: 16452)
+[PASS] test_T8_activationWindow() (gas: 14919)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 494.71ms (494.17ms CPU time)
+
+Ran 10 tests for test/security/ExposureCaps.t.sol:ExposureCapsTest
+[PASS] testFuzz_EX_boundaryMatchesFormula(uint256,uint16,uint16,uint16,uint256) (runs: 1000, μ: 1045231, ~: 1116771)
+[PASS] test_EX_atCap_andOneAbove() (gas: 541613)
+[PASS] test_EX_backingChanges_depositsAndWithdrawals() (gas: 1205190)
+[PASS] test_EX_guardianTightening() (gas: 874985)
+[PASS] test_EX_multipleCuratorsAndHooks() (gas: 957077)
+[PASS] test_EX_partialConsumptionAndCloses() (gas: 1256227)
+[PASS] test_EX_pendingDemandReducesEligibleBacking() (gas: 875870)
+[PASS] test_EX_reRegistrationAndGenerations() (gas: 463830)
+[PASS] test_EX_roundsDown() (gas: 709269)
+[PASS] test_EX_zeroBpsAndZeroBacking() (gas: 640056)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 1.40s (1.33s CPU time)
+
+Ran 9 tests for test/security/FeeRealization.t.sol:FeeRealizationTest
+[PASS] test_brokenEscrow_onlyDepositsStop() (gas: 2666662)
+[PASS] test_escrowBehind_depositsRevert_catchUpRestores() (gas: 1528935)
+[PASS] test_escrowReplacement_openBondsStrandLpPart_procedureAvoidsIt() (gas: 11443826)
+[PASS] test_exitBeforeRealization_forfeitsProRata() (gas: 1436933)
+[PASS] test_jitDeposit_buysNoPastFees() (gas: 1196181)
+[PASS] test_realizeFee_boundsAndPull() (gas: 735292)
+[PASS] test_realizeFee_onlyInstalledEscrow() (gas: 57536)
+[PASS] test_setFeeEscrow_authorizationAndInstallCheck() (gas: 7874236)
+[PASS] test_sharedAsset_threeHooksThreeCurators_conserve() (gas: 8337562)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 270.43ms (14.37ms CPU time)
+
+Ran 11 tests for test/security/RoomAwareAdmission.t.sol:RoomAwareAdmissionTest
+[PASS] testFuzz_adapterMode_everythingAdmittedIsFillable(uint256,uint256,uint256,uint256,bool) (runs: 1000, μ: 1089779, ~: 1479373)
+[PASS] testFuzz_limitIsExactAndBothRulesHoldAfterAdmission(uint256,uint256,uint256,uint256,uint256,bool) (runs: 1000, μ: 1204011, ~: 1430361)
+[PASS] test_adapterMode_targetsSet_exactBoundaryBothAssets() (gas: 2276663)
+[PASS] test_adapterMode_zeroTarget_refusalRollsBackTheSweep_staticRuleUnchanged() (gas: 1206310)
+[PASS] test_adapterMode_zeroTarget_refusedAtAdmission_bothAssets() (gas: 1765339)
+[PASS] test_admissionAndFillUseTheSameFloor() (gas: 649776)
+[PASS] test_ceilingAndExposureCapsStillBind() (gas: 621955)
+[PASS] test_exactBoundary_bothAssets() (gas: 1841068)
+[PASS] test_fillDoesNotReopenRoom() (gas: 750952)
+[PASS] test_pendingWithdrawals_bothRulesAtTheirBoundary() (gas: 1226250)
+[PASS] test_zeroTargetOrFullTolerance_noRoomRule() (gas: 895489)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 2.75s (2.54s CPU time)
+
+Ran 17 tests for test/p3bv11/Router11.t.sol:Router11Test
+[PASS] test_CE_callerChoosesTheRemainder() (gas: 764448)
+[PASS] test_CE_grindingSteersTheDrawnLeg() (gas: 9129591)
+[PASS] test_drawFrequencies() (gas: 29391148)
+[PASS] test_drawOnlyByRegisteredHooks() (gas: 14387)
+[PASS] test_evictAndReuse() (gas: 716153)
+[PASS] test_fakeAndDuplicateCandidates() (gas: 1181620)
+[PASS] test_fragmentedQuoteRevertsAtomically() (gas: 593129)
+[PASS] test_joinRules() (gas: 1121795)
+[PASS] test_livenessHybridRandomized() (gas: 192731748)
+[PASS] test_outOfGasCannotSkipTheDrawnShard() (gas: 125139159)
+[PASS] test_pausedOrNonAcceptingDrawnShardIsSkipped() (gas: 925204)
+[PASS] test_randomizedRoutedBacking() (gas: 667925340)
+[PASS] test_routedLegsSettleToOriginalFunders() (gas: 1094334)
+[PASS] test_routedSellFallsBackToCandidates() (gas: 800841)
+[PASS] test_routedSellUsesTheDrawnShard() (gas: 551610)
+[PASS] test_staleWeightCorrectsWhenDrawn() (gas: 643863)
+[PASS] test_syncIsTruthfulAndPermissionless() (gas: 341793)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 1.27s (1.27s CPU time)
+
+Ran 24 tests for test/governance/VaultGovernor.t.sol:VaultGovernorTest
+[PASS] test_cancel_roles() (gas: 125248)
+[PASS] test_compromisedScheduler_cannotShortenAnyDelay() (gas: 116961)
+[PASS] test_constructor_rejectsBadDelays() (gas: 810273)
+[PASS] test_delayClasses_matchVaultSelectors() (gas: 55545)
+[PASS] test_delay_window_replay_andEvents() (gas: 88947)
+[PASS] test_escrowSettings_andInstallation_waitDelay() (gas: 3571196)
+[PASS] test_escrowTargets_refuseWrongOwnerOrVault() (gas: 171937)
+[PASS] test_execute_cannotSubstituteCalldataOrTarget() (gas: 68097)
+[PASS] test_expiry_afterGrace() (gas: 38580)
+[PASS] test_guardianTightening_isImmediate() (gas: 66617)
+[PASS] test_handover_governorOwnsVaultAndHooks() (gas: 44979)
+[PASS] test_hookParameters_waitDelay() (gas: 151466)
+[PASS] test_incorrectConfiguration_revertsAndStaysQueued() (gas: 247808)
+[PASS] test_longDelay_forFloorChange() (gas: 60986)
+[PASS] test_maliciousTarget_cannotReenterGovernor() (gas: 352003)
+[PASS] test_onlyAdmin_queuesAndExecutes_noDuplicates() (gas: 65679)
+[PASS] test_operationId_bindsTargetAndCalldata() (gas: 18051)
+[PASS] test_ownershipEscape_waitsLongDelayAndQueue() (gas: 848548)
+[PASS] test_queueCheck_onlyForLongDelay() (gas: 742651)
+[PASS] test_queuedLp_earlyInNotice_finalizedBeforeLoosening() (gas: 801455)
+[PASS] test_queuedLp_lateInNotice_blocksLooseningUntilFinalized() (gas: 815952)
+[PASS] test_queuedLp_pauseHaltFreezeDoNotBlockExit_guardianReleaseUnblocks() (gas: 735822)
+[PASS] test_targets_onlyVaultAndOwnHooks() (gas: 4685987)
+[PASS] test_trailingBytes_areSeparateIds_eachDelayedAndCancellable() (gas: 72874)
+Suite result: ok. 24 passed; 0 failed; 0 skipped; finished in 481.27ms (231.81ms CPU time)
+
+Ran 16 tests for test/integration/SharedCoreHooks.t.sol:SharedCoreHooksTest
+[PASS] testFuzz_quotesEqualLibraries_randomStates(uint256,uint256,uint256,uint256,uint256,bool) (runs: 1000, μ: 1946933, ~: 2183934)
+[PASS] testFuzz_routingAcrossHooks_neverBeatsTheCore(uint256,uint256,bool) (runs: 1000, μ: 1951593, ~: 2023124)
+[PASS] test_adapterFailure_stopsBothHooks() (gas: 102559)
+[PASS] test_bothHooks_fillOutsideBand() (gas: 1816314)
+[PASS] test_coreInputs_matchGetters() (gas: 831782)
+[PASS] test_crossHookCycles_lose() (gas: 6719849)
+[PASS] test_guardianTightening_reachesHooks() (gas: 197753)
+[PASS] test_hookA_activityLevelPersistsInCoreMode() (gas: 665899)
+[PASS] test_hookEdge_isVaultEdgePlusOne() (gas: 2284555)
+[PASS] test_inventoryCap_sharedAcrossHooks() (gas: 3513744)
+[PASS] test_quotesEqualLibraries() (gas: 132623)
+[PASS] test_quotesFollowTheVaultsAdapter() (gas: 494203)
+[PASS] test_removingAdapter_restoresStaticPricing() (gas: 51247)
+[PASS] test_splitAcrossHooks_paysAtLeastTheCore() (gas: 1025260)
+[PASS] test_wrongReference_refusedByStoredFloor() (gas: 549328)
+[PASS] test_wrongReference_stopsAtCapAboveVaultFloor() (gas: 3587659)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 4.56s (4.44s CPU time)
+
+Ran 26 tests for test/security/FlowLimits.t.sol:FlowLimitsTest
+[PASS] testFuzz_FL_matchesReferenceModel(uint256,uint96) (runs: 1000, μ: 2040523, ~: 2018200)
+[PASS] test_FL_closesNeverRefundFlow() (gas: 1773714)
+[PASS] test_FL_crossAssetIsolation() (gas: 1070238)
+[PASS] test_FL_curatorLimit_acrossHooks() (gas: 1585594)
+[PASS] test_FL_epochAtUint40Limit_failsClosed() (gas: 687378)
+[PASS] test_FL_exchangeFailsClosedOnUnconfiguredRecord() (gas: 491575)
+[PASS] test_FL_hookLimit_exhaustion() (gas: 1029282)
+[PASS] test_FL_largestCap_noOverflow() (gas: 856459)
+[PASS] test_FL_laterFailureRollsBackUsage() (gas: 725530)
+[PASS] test_FL_lifecycleNeverResetsUsage() (gas: 1099724)
+[PASS] test_FL_lpPathsIgnoreFlowLimits_atHighUtilization() (gas: 1428020)
+[PASS] test_FL_multiplePoolsSameHook_shareHookLimit() (gas: 1247658)
+[PASS] test_FL_nearUint64Timestamps_failClosed() (gas: 483509)
+[PASS] test_FL_normalSwap_recordsAllThreeScopes() (gas: 734339)
+[PASS] test_FL_pauseStopsTrading_preservesUsage() (gas: 882881)
+[PASS] test_FL_repeatedAllocations_cannotBypassCuratorLimit() (gas: 1358691)
+[PASS] test_FL_setterValidationAndRoles() (gas: 142491)
+[PASS] test_FL_skippedWindows() (gas: 880717)
+[PASS] test_FL_splitInsideOneSwap_byHook() (gas: 973835)
+[PASS] test_FL_splitTradesInOneTransaction() (gas: 1136428)
+[PASS] test_FL_tighteningAndRaisingDuringWindow() (gas: 1289108)
+[PASS] test_FL_unconfigured_failsClosed() (gas: 7194909)
+[PASS] test_FL_vaultLimit_acrossCurators() (gas: 1309838)
+[PASS] test_FL_windowBoundary_bothSides() (gas: 1033782)
+[PASS] test_FL_year2106_noResetAtUint32Wrap() (gas: 1391290)
+[PASS] test_FL_zeroCap_allowsNothing() (gas: 643753)
+Suite result: ok. 26 passed; 0 failed; 0 skipped; finished in 5.78s (5.62s CPU time)
 
 Ran 6 tests for test/invariant/GovernanceLivenessInvariants.t.sol:GovernanceLivenessCampaignTest
 [PASS] invariant_L1_requestsHeldOnlyByOlderCommitments() (runs: 64, calls: 4096, reverts: 0)
@@ -1212,134 +1389,158 @@ Ran 6 tests for test/invariant/GovernanceLivenessInvariants.t.sol:GovernanceLive
 ╰---------------------------+------------------+-------+---------+----------╯
 
 [PASS] test_handler_reachesEveryBranch() (gas: 4813629)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 14.18s (14.08s CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 22.33s (16.64s CPU time)
 
-Ran 2 tests for test/rc/fork/RcUnichainFork.t.sol:RcUnichainForkTest
-[PASS] test_fork_fullLifecycle() (gas: 2715435)
-[PASS] test_fork_multiShard() (gas: 871208)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 695.23ms (9.58ms CPU time)
+Ran 4 tests for test/rc2/Rc2InvReplay.t.sol:Rc2InvReplayTest
+[PASS] invariant_backing() (runs: 64, calls: 4096, reverts: 0)
 
-Ran 2 tests for test/rc/fork/RcUnichainVaultFork.t.sol:RcUnichainVaultForkTest
-[PASS] test_realVault_lendAccrueRecall() (gas: 1553192)
-[PASS] test_realVault_recallBoundedByMaxRedeem() (gas: 831456)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 495.56ms (6.45ms CPU time)
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 722   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 399   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 361   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 368   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 370   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 378   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 365   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 744   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 389   | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
 
-Ran 1 test for test/integration/RelayerOutage.t.sol:RelayerOutageTest
-[PASS] test_relayerOutage_widensThenHaltsOnlyWithTheProvider_recoversByItself() (gas: 3106306)
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 270.84ms (4.68ms CPU time)
+[PASS] invariant_passSpreadBound() (runs: 64, calls: 4096, reverts: 0)
 
-Ran 3 tests for test/invariant/OracleRiskInvariants.t.sol:OracleRiskInvariantsTest
-[PASS] invariant_accountingConsistent() (runs: 64, calls: 4096, reverts: 0)
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 722   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 399   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 361   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 368   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 370   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 378   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 365   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 744   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 389   | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
 
-╭-------------------+-----------------+-------+---------+----------╮
-| Contract          | Selector        | Calls | Reverts | Discards |
-+==================================================================+
-| OracleRiskHandler | cancel          | 375   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | claim           | 421   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | deposit         | 438   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | drain           | 409   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | guardianTighten | 427   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | honestFill      | 395   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | processQueue    | 400   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | redeem          | 401   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | setReference    | 439   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | warp            | 391   | 0       | 0        |
-╰-------------------+-----------------+-------+---------+----------╯
+[PASS] invariant_treeConsistent() (runs: 64, calls: 4096, reverts: 0)
 
-[PASS] invariant_holdingsAtOrAboveInventoryFloor() (runs: 64, calls: 4096, reverts: 0)
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 722   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 399   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 361   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 368   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 370   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 378   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 365   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 744   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 389   | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
 
-╭-------------------+-----------------+-------+---------+----------╮
-| Contract          | Selector        | Calls | Reverts | Discards |
-+==================================================================+
-| OracleRiskHandler | cancel          | 375   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | claim           | 421   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | deposit         | 438   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | drain           | 409   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | guardianTighten | 427   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | honestFill      | 395   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | processQueue    | 400   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | redeem          | 401   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | setReference    | 439   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | warp            | 391   | 0       | 0        |
-╰-------------------+-----------------+-------+---------+----------╯
+[SKIP] test_replay() (gas: 0)
+Suite result: ok. 3 passed; 0 failed; 1 skipped; finished in 13.63s (13.62s CPU time)
 
-[PASS] invariant_perShareHoldingAboveFloorOrPrevious() (runs: 64, calls: 4096, reverts: 0)
+Ran 11 tests for test/pricing/SharedCoreProperties.t.sol:SharedCorePropertiesTest
+[PASS] testFuzz_bandModePassesDynamicFloor(uint256,uint256,bool,bool) (runs: 1000, μ: 28821, ~: 28858)
+[PASS] testFuzz_bracketCoversMarket(uint256,uint256,uint256,uint256) (runs: 1000, μ: 15795, ~: 15882)
+[PASS] testFuzz_crossStrategyRoundTripLoses(uint256,uint256,bool) (runs: 1000, μ: 40873, ~: 41006)
+[PASS] testFuzz_extCostContinuousMonotoneAndInverse(uint256,uint256,uint256,int256) (runs: 1000, μ: 45511, ~: 45807)
+[PASS] testFuzz_quotesPassFloorsPivotedAtReference(uint256,uint256,bool,bool) (runs: 1000, μ: 28282, ~: 28331)
+[PASS] testFuzz_sharedCap(uint256,uint256,bool,bool) (runs: 1000, μ: 28470, ~: 28481)
+[PASS] testFuzz_splitNeverGains(uint256,uint256,uint256,bool,bool) (runs: 1000, μ: 54339, ~: 54384)
+[PASS] testFuzz_straddle_bothStrategies(uint256,uint256,bool,bool) (runs: 1000, μ: 28135, ~: 28105)
+[PASS] test_capBoundaryIsExact() (gas: 28252)
+[PASS] test_dustAndLimits() (gas: 119880)
+[PASS] test_flatSteps_askNeverPassesCap() (gas: 81780)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 3.23s (3.23s CPU time)
 
-╭-------------------+-----------------+-------+---------+----------╮
-| Contract          | Selector        | Calls | Reverts | Discards |
-+==================================================================+
-| OracleRiskHandler | cancel          | 375   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | claim           | 421   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | deposit         | 438   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | drain           | 409   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | guardianTighten | 427   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | honestFill      | 395   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | processQueue    | 400   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | redeem          | 401   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | setReference    | 439   | 0       | 0        |
-|-------------------+-----------------+-------+---------+----------|
-| OracleRiskHandler | warp            | 391   | 0       | 0        |
-╰-------------------+-----------------+-------+---------+----------╯
+Ran 16 tests for test/rc2/Rc2Router.t.sol:Rc2RouterTest
+[PASS] test_CE5_replay_noVolumeAdvantage() (gas: 541333266)
+[PASS] test_T2_compositionCounterexample() (gas: 2919436)
+[PASS] test_fragmentedIsAtomic() (gas: 6449209)
+[PASS] test_hookDataIsStrict() (gas: 2542252)
+[PASS] test_membershipRules() (gas: 1390286)
+[PASS] test_minPassOrderAndCharges() (gas: 3969653)
+[PASS] test_multiLegTakesWholeCapacityInPassOrder() (gas: 3398347)
+[PASS] test_pendingOnlyShardChargedAsDeclared() (gas: 5442230)
+[PASS] test_recycleSettlesFundersAndWakesDrainedShard() (gas: 2436899)
+[PASS] test_rejoinKeepsPassAndStillFundsRemainder() (gas: 2797861)
+[PASS] test_routerFull() (gas: 4025337)
+[PASS] test_selectionIndependentOfSubmitterGasAndRandomness() (gas: 22885690)
+[PASS] test_staleCapacityPausedParkedGrowthChargedFresh() (gas: 4948610)
+[PASS] test_sybilSplitGainsNothing() (gas: 93751451)
+[PASS] test_twoHooksSameBlockShareOneOrder() (gas: 8540964)
+[PASS] test_unclosedRouteChangesNothingPersistent() (gas: 1897435)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 1.74s (1.74s CPU time)
 
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 7.96s (7.77s CPU time)
+Ran 3 tests for test/pricing/SharedCoreVectors.t.sol:SharedCoreVectorsTest
+[PASS] test_vectors_brackets() (gas: 1403123)
+[PASS] test_vectors_inventoryQuoteV1() (gas: 12260816)
+[PASS] test_vectors_strategies() (gas: 18432623)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 218.94ms (218.68ms CPU time)
 
-Ran 12 tests for test/security/Reentrancy.t.sol:ReentrancyTest
-[PASS] test_RE_bondPostAndRefundPayout_holdEscrowLock() (gas: 6237083)
-[PASS] test_RE_claimTwice_reentrantAndSequential() (gas: 366665)
-[PASS] test_RE_depositWindow_everyLockedEntryPointRejectsReentry() (gas: 5389875)
-[PASS] test_RE_hook_cancelDuringConsumption() (gas: 938460)
-[PASS] test_RE_hook_claimDuringSwap_reverts() (gas: 1468665)
-[PASS] test_RE_hook_doubleExchange_quotaHolds() (gas: 735103)
-[PASS] test_RE_hook_unexpectedNestedCalls_revertAtomically() (gas: 1303341)
-[PASS] test_RE_hook_withdrawDuringSwap_reverts() (gas: 956700)
-[PASS] test_RE_lockReleasedBetweenCalls() (gas: 621236)
-[PASS] test_RE_lockScope_unlockedFunctions() (gas: 615295)
-[PASS] test_RE_payoutWindow_receiverCannotReenter() (gas: 4555793)
-[PASS] test_RE_productionBuilds() (gas: 24991020)
-Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 776.16ms (705.46ms CPU time)
-Warning: Replayed invariant failure from "/Users/mahesh/Desktop/Uniswap Hookathon/Piggybank-rc2/cache/invariant/failures/Rc2InvariantTest/invariant_passSpreadBound" file. 
-Run `forge clean` or remove file to ignore failure and to continue invariant test campaign.
+Ran 10 tests for test/rc2/fork/Rc2UnichainFork.t.sol:Rc2UnichainForkTest
+[PASS] test_fork_W1_fixedPrice() (gas: 82056140)
+[PASS] test_fork_W1_liveAdapter() (gas: 83381586)
+[PASS] test_fork_W1_rc1() (gas: 82118884)
+[PASS] test_fork_liveReferenceAndQuotes() (gas: 467853)
+[PASS] test_fork_routedSellAndRecycle() (gas: 4224515)
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+Suite result: ok. 5 passed; 0 failed; 5 skipped; finished in 562.88ms (189.95ms CPU time)
 
-Ran 12 tests for test/model/P3B0Counterexamples.t.sol:P3B0CounterexamplesTest
-[PASS] test_B1_largestRemainderDependsOnEveryOtherOwner() (gas: 7500529)
-[PASS] test_B2_integerPathIsNotAProductOfFactors() (gas: 3742807)
-[PASS] test_B4_clipCrossingDependsOnFunderState() (gas: 6769445)
-[PASS] test_B5_activationWindowSettlementIsNotLinear() (gas: 3495820)
-[PASS] test_T1_joinAfterFunding() (gas: 15183)
-[PASS] test_T2_overlappingOutOfOrder() (gas: 17113)
-[PASS] test_T3_withdrawWhileOpen() (gas: 15294)
-[PASS] test_T4_lossBeforeNextCommitment() (gas: 14792)
-[PASS] test_T5_tenureBoundary() (gas: 14711)
-[PASS] test_T6_oneUnitRemainder() (gas: 14518)
-[PASS] test_T7_twoHooksOneReserve() (gas: 16452)
-[PASS] test_T8_activationWindow() (gas: 14919)
-Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 1.16s (1.16s CPU time)
+Ran 2 tests for test/rc2/Rc2Useful.t.sol:Rc2UsefulTest
+[SKIP] test_useful_1000() (gas: 0)
+[SKIP] test_useful_10000() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 900.71µs (22.75µs CPU time)
+
+Ran 4 tests for test/rc/RcGasBench.t.sol:RcGasBenchTest
+[SKIP] test_W1_routedSell() (gas: 0)
+[SKIP] test_accessibleCapital() (gas: 0)
+[SKIP] test_independence() (gas: 0)
+[SKIP] test_lendingOps() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 4 skipped; finished in 799.50µs (28.88µs CPU time)
+
+Ran 8 tests for test/security/BondedActivation.t.sol:BondedActivationTest
+[PASS] test_1271Wallet_bondedActivation_andFailures() (gas: 1024878422)
+[PASS] test_atomicRollback_everyFailure() (gas: 5658856)
+[PASS] test_constructor_escrowMustServeTheVault() (gas: 7906950)
+[PASS] test_payerBinding_andSignedTerms() (gas: 773142)
+[PASS] test_rateRaisedAfterSigning_refused() (gas: 506594)
+[PASS] test_replayAndGeneration() (gas: 767005)
+[PASS] test_signedEOA_payerActivates() (gas: 6833064)
+[PASS] test_unbondedEntryPointsDisabled() (gas: 67856)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 353.20ms (131.52ms CPU time)
 
 Ran 13 tests for test/rc/RcIntegration.t.sol:RcIntegrationTest
 [PASS] test_assetIdentityFixed() (gas: 27121)
@@ -1355,162 +1556,129 @@ Ran 13 tests for test/rc/RcIntegration.t.sol:RcIntegrationTest
 [PASS] test_staleHighWeight_cannotOverfund() (gas: 1112556)
 [PASS] test_staleWeightAfterLend_resyncedBySell() (gas: 1101976)
 [PASS] test_twoHooks_drawFromOneShard_exactParts() (gas: 851363)
-Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 7.88ms (5.64ms CPU time)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 8.24ms (5.92ms CPU time)
 
-Ran 16 tests for test/rc2/Rc2Router.t.sol:Rc2RouterTest
-[PASS] test_CE5_replay_noVolumeAdvantage() (gas: 540305674)
-[PASS] test_T2_compositionCounterexample() (gas: 2896323)
-[PASS] test_fragmentedIsAtomic() (gas: 6426832)
-[PASS] test_hookDataIsStrict() (gas: 2542065)
-[PASS] test_membershipRules() (gas: 1390251)
-[PASS] test_minPassOrderAndCharges() (gas: 3966396)
-[PASS] test_multiLegTakesWholeCapacityInPassOrder() (gas: 3377277)
-[PASS] test_pendingOnlyShardChargedAsDeclared() (gas: 5411316)
-[PASS] test_recycleSettlesFundersAndWakesDrainedShard() (gas: 2415931)
-[PASS] test_rejoinKeepsPassAndStillFundsRemainder() (gas: 2775891)
-[PASS] test_routerFull() (gas: 4016430)
-[PASS] test_selectionIndependentOfSubmitterGasAndRandomness() (gas: 22800648)
-[PASS] test_staleCapacityPausedParkedGrowthChargedFresh() (gas: 4924369)
-[PASS] test_sybilSplitGainsNothing() (gas: 93559274)
-[PASS] test_twoHooksSameBlockShareOneOrder() (gas: 8511497)
-[PASS] test_unclosedRouteChangesNothingPersistent() (gas: 1897295)
-Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 1.89s (1.86s CPU time)
+Ran 12 tests for test/integration/SharedLiquiditySwap.t.sol:SharedLiquiditySwapTest
+[PASS] testFuzz_hookA_exactAccounting(uint256,bool) (runs: 1000, μ: 690699, ~: 690737)
+[PASS] testFuzz_hookB_exactAccounting(uint256,bool) (runs: 1000, μ: 672761, ~: 672809)
+[PASS] test_bothDirections_bothHooks() (gas: 1758037)
+[PASS] test_happyPath_hookA_zeroForOne() (gas: 692964)
+[PASS] test_happyPath_hookB_oneForZero() (gas: 638058)
+[PASS] test_minOut_violation_rollsBack() (gas: 605666)
+[PASS] test_nativeCurveNotExecuted_poolStateUnchanged() (gas: 601648)
+[PASS] test_nativeLiquidityAdd_isRejected() (gas: 975195)
+[PASS] test_priceLimitIsNotEnforcedForFullyInterceptedSwaps() (gas: 592266)
+[PASS] test_sameTx_contention_atomicRollback() (gas: 782826)
+[PASS] test_sameTx_twoHooks_deltasReconcile() (gas: 1084224)
+[PASS] test_twoHooks_shareReserve_quotaIsolation() (gas: 1073828)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 1.75s (1.54s CPU time)
 
-Ran 10 tests for test/rc2/fork/Rc2UnichainFork.t.sol:Rc2UnichainForkTest
-[PASS] test_fork_W1_fixedPrice() (gas: 82048057)
-[PASS] test_fork_W1_liveAdapter() (gas: 83373503)
-[PASS] test_fork_W1_rc1() (gas: 82111196)
-[PASS] test_fork_liveReferenceAndQuotes() (gas: 467853)
-[PASS] test_fork_routedSellAndRecycle() (gas: 4203547)
-[SKIP] test_rc1Cells() (gas: 0)
-[SKIP] test_rc2Cells() (gas: 0)
-[SKIP] test_rc2Independence() (gas: 0)
-[SKIP] test_rc2Occupancy() (gas: 0)
-[SKIP] test_rc2Recycle8() (gas: 0)
-Suite result: ok. 5 passed; 0 failed; 5 skipped; finished in 739.67ms (190.60ms CPU time)
+Ran 4 tests for test/integration/TradeSplitting.t.sol:TradeSplittingTest
+[PASS] test_TS_gasPerExtraPiece() (gas: 1540100)
+[PASS] test_TS_hookA_splitPaysSameFee() (gas: 1717815)
+[PASS] test_TS_hookB_capIsAggregate_splitCannotBypassIt() (gas: 5638414)
+[PASS] test_TS_hookB_splitPaysSameImpact() (gas: 1594475)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 100.23ms (11.64ms CPU time)
 
-Ran 2 tests for test/rc2/Rc2Useful.t.sol:Rc2UsefulTest
-[SKIP] test_useful_1000() (gas: 0)
-[SKIP] test_useful_10000() (gas: 0)
-Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 1.56ms (45.29µs CPU time)
+Ran 13 tests for test/p3bv1/ShardAdversarial.t.sol:ShardAdversarialTest
+[PASS] test_CE_curatorRoutesToOwnShard() (gas: 810250)
+[PASS] test_CE_dustAccountsFillAShard() (gas: 930790)
+[PASS] test_CE_routerChoosesWhichIdenticalLpEarns() (gas: 1186659)
+[PASS] test_duplicateAndUnpaidFundingRejected() (gas: 571966)
+[PASS] test_emptyPausedNonAcceptingAndFakeShards() (gas: 1412128)
+[PASS] test_failedLegRevertsEveryShard() (gas: 510497)
+[PASS] test_migrationCannotBypassTenure() (gas: 461025)
+[PASS] test_multiShardSettlementFailureAndRecovery() (gas: 724404)
+[PASS] test_newShardServesExistingHooks() (gas: 1159521)
+[PASS] test_randomizedMultiShardBacking() (gas: 602116525)
+[PASS] test_releaseAndRecoveryOnce() (gas: 496580)
+[PASS] test_twoHooksCompeteForTheLastUnits() (gas: 1580380)
+[PASS] test_withdrawalBetweenPreviewAndSwap() (gas: 592824)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 1.55s (1.55s CPU time)
 
-Ran 4 tests for test/rc/RcGasBench.t.sol:RcGasBenchTest
+Ran 4 tests for test/p3bv1/ShardFlow.t.sol:ShardFlowTest
+[PASS] test_exitsAndLotFloor() (gas: 212798)
+[PASS] test_recoverAfterDeadlineInKind() (gas: 402914)
+[PASS] test_reservationFillAndLapse() (gas: 500117)
+[PASS] test_sellRecycleSettlesToFunders() (gas: 703416)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 6.97ms (4.29ms CPU time)
+
+Ran 3 tests for test/fork/UnichainIntegratedSwap.t.sol:UnichainIntegratedSwapForkTest
+[PASS] test_fork_quotesBeyondBand() (gas: 246043)
+[PASS] test_fork_sharedCoreSwapGas() (gas: 2073107)
+[PASS] test_fork_staticModeSwapGas() (gas: 763775)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 635.52ms (5.57ms CPU time)
+
+Ran 15 tests for test/security/ShareSecurity.t.sol:ShareSecurityTest
+[PASS] testFuzz_oneShareRounding(uint256) (runs: 1000, μ: 810505, ~: 810525)
+[PASS] test_claimableAssetsAreRingFenced() (gas: 1263784)
+[PASS] test_depositAlwaysPullsFromCaller() (gas: 218155)
+[PASS] test_donation_toLiveVault_doesNotMoveSharePrice() (gas: 332450)
+[PASS] test_failedDeposit_rollsBackShareState() (gas: 317143)
+[PASS] test_failedSwapSettlement_leavesQueueUntouched() (gas: 998943)
+[PASS] test_inflationAttack_firstDepositorCannotStealFromVictim() (gas: 5329264)
+[PASS] test_initialDeposit_minimumAndLockedShares() (gas: 4904449)
+[PASS] test_maliciousHook_cannotReachClaimable() (gas: 1341656)
+[PASS] test_ownerHasNoPathToShareholderAssets() (gas: 380721)
+[PASS] test_pause_blocksInflowsAndCommitments_notExits() (gas: 867845)
+[PASS] test_queueSpam_boundedProcessing() (gas: 6442969)
+[PASS] test_requestAuthority() (gas: 732921)
+[PASS] test_sharesCannotBeRedeemedTwice() (gas: 803542)
+[PASS] test_slippageBounds_depositAndRedeem() (gas: 877009)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 695.56ms (548.84ms CPU time)
+
+Ran 1 test for test/pricing/SharedCoreGas.t.sol:SharedCoreGasTest
+[PASS] test_gas_strategies() (gas: 78402)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 252.62µs (117.50µs CPU time)
+
+Ran 8 tests for test/unit/VaultFunding.t.sol:VaultFundingTest
+[PASS] test_R1_reserveConditionDoesNotGrantFullExit() (gas: 825416)
+[PASS] test_admin_onlyOwner() (gas: 70641)
+[PASS] test_constructor_rejectsZeroAddressesAndBadPairs() (gas: 532320)
+[PASS] test_consumptionChangesAssetComposition() (gas: 733439)
+[PASS] test_funding_accessControlAndValidation() (gas: 4737673)
+[PASS] test_initialDeposit_mintsSharesBackedByRealClaims() (gas: 60863)
+[PASS] test_instantRedeem_burnsClaimsAndReturnsErc20() (gas: 266742)
+[PASS] test_redeem_cannotNestInsideUnlock() (gas: 555116)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 214.83ms (3.67ms CPU time)
+
+Ran 5 tests for test/fork/UnichainOracles.t.sol:UnichainOraclesForkTest
+[PASS] test_fork_adapterReadingAndGas() (gas: 1316017)
+[PASS] test_fork_feedsAnswerAndGas() (gas: 135843)
+[PASS] test_fork_pythStoredPriceAge() (gas: 17289)
+[PASS] test_fork_roundHistory() (gas: 56235)
+[PASS] test_fork_v3Twap() (gas: 71736)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 523.00ms (2.24ms CPU time)
+
+Ran 11 tests for test/gas/LpGas.t.sol:LpGasTest
+[PASS] test_gas_cancelRequest() (gas: 525958)
+[PASS] test_gas_claim() (gas: 601010)
+[PASS] test_gas_deposit_newLp() (gas: 138066)
+[PASS] test_gas_initialDeposit() (gas: 4856082)
+[PASS] test_gas_processQueue_oneRequest() (gas: 553016)
+[PASS] test_gas_processQueue_skipTenCanceled() (gas: 1605831)
+[PASS] test_gas_redeem_instant_full() (gas: 193080)
+[PASS] test_gas_redeem_partialInstantPlusQueue() (gas: 652419)
+[PASS] test_gas_redeem_queued() (gas: 544127)
+[PASS] test_gas_redeem_whileHeadBlocked() (gas: 808130)
+[PASS] test_gas_redeem_whileHeadDeliverable() (gas: 809058)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 124.32ms (4.21ms CPU time)
+
+Ran 5 tests for test/rc2/Rc2Pricing.t.sol:Rc2PricingTest
+[PASS] test_noPriceAuthorityAndConstructorChecks() (gas: 409483)
+[PASS] test_priceFollowsFeedsOnly() (gas: 116528)
+[PASS] test_refusesWithoutAcceptableReference() (gas: 1510646)
+[PASS] test_sellAndRecycleAtBandEdges() (gas: 733844)
+[PASS] test_uncertaintyCap() (gas: 715123)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 6.10ms (2.39ms CPU time)
+
+Ran 5 tests for test/rc2/Rc2ProfileW1.t.sol:Rc2ProfileW1Test
 [SKIP] test_W1_routedSell() (gas: 0)
 [SKIP] test_accessibleCapital() (gas: 0)
 [SKIP] test_independence() (gas: 0)
 [SKIP] test_lendingOps() (gas: 0)
-Suite result: ok. 0 passed; 0 failed; 4 skipped; finished in 1.18ms (73.58µs CPU time)
-
-Ran 17 tests for test/p3bv11/Router11.t.sol:Router11Test
-[PASS] test_CE_callerChoosesTheRemainder() (gas: 764448)
-[PASS] test_CE_grindingSteersTheDrawnLeg() (gas: 9129591)
-[PASS] test_drawFrequencies() (gas: 29391148)
-[PASS] test_drawOnlyByRegisteredHooks() (gas: 14387)
-[PASS] test_evictAndReuse() (gas: 716153)
-[PASS] test_fakeAndDuplicateCandidates() (gas: 1181620)
-[PASS] test_fragmentedQuoteRevertsAtomically() (gas: 593129)
-[PASS] test_joinRules() (gas: 1121795)
-[PASS] test_livenessHybridRandomized() (gas: 192731748)
-[PASS] test_outOfGasCannotSkipTheDrawnShard() (gas: 125139159)
-[PASS] test_pausedOrNonAcceptingDrawnShardIsSkipped() (gas: 925204)
-[PASS] test_randomizedRoutedBacking() (gas: 667925340)
-[PASS] test_routedLegsSettleToOriginalFunders() (gas: 1094334)
-[PASS] test_routedSellFallsBackToCandidates() (gas: 800841)
-[PASS] test_routedSellUsesTheDrawnShard() (gas: 551610)
-[PASS] test_staleWeightCorrectsWhenDrawn() (gas: 643863)
-[PASS] test_syncIsTruthfulAndPermissionless() (gas: 341793)
-Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 1.02s (1.02s CPU time)
-
-Ran 6 tests for test/model/P3B0GasBench.t.sol:P3B0GasBenchTest
-[PASS] test_denseNodeCost() (gas: 71835711)
-[PASS] test_exactLowerBound() (gas: 59719904)
-[PASS] test_inactiveLpsAddCost() (gas: 14625114)
-[PASS] test_modelScaling() (gas: 376930826)
-[PASS] test_replayRealizationCost() (gas: 5672390)
-[PASS] test_sybilLpsAddCost() (gas: 147030066)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 1.23s (1.23s CPU time)
-
-Ran 24 tests for test/governance/VaultGovernor.t.sol:VaultGovernorTest
-[PASS] test_cancel_roles() (gas: 125248)
-[PASS] test_compromisedScheduler_cannotShortenAnyDelay() (gas: 116961)
-[PASS] test_constructor_rejectsBadDelays() (gas: 810273)
-[PASS] test_delayClasses_matchVaultSelectors() (gas: 55545)
-[PASS] test_delay_window_replay_andEvents() (gas: 88947)
-[PASS] test_escrowSettings_andInstallation_waitDelay() (gas: 3571196)
-[PASS] test_escrowTargets_refuseWrongOwnerOrVault() (gas: 171937)
-[PASS] test_execute_cannotSubstituteCalldataOrTarget() (gas: 68097)
-[PASS] test_expiry_afterGrace() (gas: 38580)
-[PASS] test_guardianTightening_isImmediate() (gas: 66617)
-[PASS] test_handover_governorOwnsVaultAndHooks() (gas: 44979)
-[PASS] test_hookParameters_waitDelay() (gas: 151466)
-[PASS] test_incorrectConfiguration_revertsAndStaysQueued() (gas: 247808)
-[PASS] test_longDelay_forFloorChange() (gas: 60986)
-[PASS] test_maliciousTarget_cannotReenterGovernor() (gas: 352003)
-[PASS] test_onlyAdmin_queuesAndExecutes_noDuplicates() (gas: 65679)
-[PASS] test_operationId_bindsTargetAndCalldata() (gas: 18051)
-[PASS] test_ownershipEscape_waitsLongDelayAndQueue() (gas: 848548)
-[PASS] test_queueCheck_onlyForLongDelay() (gas: 742651)
-[PASS] test_queuedLp_earlyInNotice_finalizedBeforeLoosening() (gas: 801455)
-[PASS] test_queuedLp_lateInNotice_blocksLooseningUntilFinalized() (gas: 815952)
-[PASS] test_queuedLp_pauseHaltFreezeDoNotBlockExit_guardianReleaseUnblocks() (gas: 735822)
-[PASS] test_targets_onlyVaultAndOwnHooks() (gas: 4685987)
-[PASS] test_trailingBytes_areSeparateIds_eachDelayedAndCancellable() (gas: 72874)
-Suite result: ok. 24 passed; 0 failed; 0 skipped; finished in 255.14ms (15.22ms CPU time)
-
-Ran 9 tests for test/model/ReservationBondModel.t.sol:ReservationBondModelTest
-[PASS] testFuzz_checkpointsArePathIndependent(uint256) (runs: 1000, μ: 5850188, ~: 5860032)
-[PASS] testFuzz_conservationAndExactCharge(uint256) (runs: 1000, μ: 2931300, ~: 2935370)
-[PASS] test_bondIsNeverBacking() (gas: 1709026)
-[PASS] test_exampleD_partialUseAndEarlyRelease() (gas: 1777802)
-[PASS] test_feeAttribution_requiresCheckpointBeforeSupplyChange() (gas: 3396282)
-[PASS] test_minimumCharge_onImmediateRelease() (gas: 1695086)
-[PASS] test_partialEarlyRelease() (gas: 1687049)
-[PASS] test_permissionlessSettlementAfterExpiry_stopsAtExpiry() (gas: 1708985)
-[PASS] test_schedulesExerciseEveryOperation() (gas: 109086006)
-Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 7.46s (7.46s CPU time)
-
-Ran 16 tests for test/integration/SharedCoreHooks.t.sol:SharedCoreHooksTest
-[PASS] testFuzz_quotesEqualLibraries_randomStates(uint256,uint256,uint256,uint256,uint256,bool) (runs: 1000, μ: 1992341, ~: 2189525)
-[PASS] testFuzz_routingAcrossHooks_neverBeatsTheCore(uint256,uint256,bool) (runs: 1000, μ: 1901148, ~: 2001180)
-[PASS] test_adapterFailure_stopsBothHooks() (gas: 102559)
-[PASS] test_bothHooks_fillOutsideBand() (gas: 1816314)
-[PASS] test_coreInputs_matchGetters() (gas: 831782)
-[PASS] test_crossHookCycles_lose() (gas: 6719849)
-[PASS] test_guardianTightening_reachesHooks() (gas: 197753)
-[PASS] test_hookA_activityLevelPersistsInCoreMode() (gas: 665899)
-[PASS] test_hookEdge_isVaultEdgePlusOne() (gas: 2284555)
-[PASS] test_inventoryCap_sharedAcrossHooks() (gas: 3513744)
-[PASS] test_quotesEqualLibraries() (gas: 132623)
-[PASS] test_quotesFollowTheVaultsAdapter() (gas: 494203)
-[PASS] test_removingAdapter_restoresStaticPricing() (gas: 51247)
-[PASS] test_splitAcrossHooks_paysAtLeastTheCore() (gas: 1025260)
-[PASS] test_wrongReference_refusedByStoredFloor() (gas: 549328)
-[PASS] test_wrongReference_stopsAtCapAboveVaultFloor() (gas: 3587659)
-Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 3.92s (3.78s CPU time)
-
-Ran 4 tests for test/security/ReservationDeliverability.t.sol:ReservationDeliverabilityTest
-[PASS] testFuzz_exchangeNeverReducesDeliverableShares(uint256,uint256,uint256,uint256,bool) (runs: 1000, μ: 1133163, ~: 1139690)
-[PASS] test_admissionRefusesBeyondInventoryRoom_CE1() (gas: 920791)
-[PASS] test_lpExitShrinksInventoryRoomOfExistingReservation() (gas: 1519924)
-[PASS] test_twoHooksOneAsset_noDoubleCounting() (gas: 1125691)
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.03s (869.09ms CPU time)
-
-Ran 9 tests for test/security/Roles.t.sol:RolesTest
-[PASS] test_RO_curatorRegistry() (gas: 1037178)
-[PASS] test_RO_guardianCannotEscalateOrIncreaseRisk() (gas: 104748)
-[PASS] test_RO_guardianEmergencyActions_moveNoAssets() (gas: 827235)
-[PASS] test_RO_guardianPause_doesNotBlockLpExits() (gas: 1362496)
-[PASS] test_RO_nominationCanBeReplacedOrCanceled() (gas: 41286)
-[PASS] test_RO_removedGuardianLosesEveryPower() (gas: 424391)
-[PASS] test_RO_strangersCannotConfigure() (gas: 61548)
-[PASS] test_RO_twoStepOwnership() (gas: 84838)
-[PASS] test_RO_zeroAddressRejected() (gas: 14250)
-Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 178.07ms (5.54ms CPU time)
-
-Ran 2 tests for test/model/P3B0FixtureStats.t.sol:P3B0FixtureStatsTest
-[PASS] test_statsCommittedPrefix() (gas: 39752774)
-[SKIP] test_statsFullLog() (gas: 0)
-Suite result: ok. 1 passed; 0 failed; 1 skipped; finished in 8.42s (8.42s CPU time)
+[SKIP] test_profileW1() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 5 skipped; finished in 826.71µs (42.21µs CPU time)
 
 Ran 6 tests for test/invariant/InventoryProtectionInvariants.t.sol:InventoryProtectionInvariantsTest
 [PASS] invariant_Q1_perShareFloor() (runs: 64, calls: 4096, reverts: 0)
@@ -1729,73 +1897,30 @@ Ran 6 tests for test/invariant/InventoryProtectionInvariants.t.sol:InventoryProt
 | InventoryProtectionHandler | warp             | 251   | 0       | 0        |
 ╰----------------------------+------------------+-------+---------+----------╯
 
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 27.88s (30.88s CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 31.50s (36.06s CPU time)
 
-Ran 11 tests for test/pricing/SharedCoreProperties.t.sol:SharedCorePropertiesTest
-[PASS] testFuzz_bandModePassesDynamicFloor(uint256,uint256,bool,bool) (runs: 1000, μ: 28639, ~: 28858)
-[PASS] testFuzz_bracketCoversMarket(uint256,uint256,uint256,uint256) (runs: 1000, μ: 15753, ~: 15867)
-[PASS] testFuzz_crossStrategyRoundTripLoses(uint256,uint256,bool) (runs: 1000, μ: 40902, ~: 41026)
-[PASS] testFuzz_extCostContinuousMonotoneAndInverse(uint256,uint256,uint256,int256) (runs: 1000, μ: 45484, ~: 45621)
-[PASS] testFuzz_quotesPassFloorsPivotedAtReference(uint256,uint256,bool,bool) (runs: 1000, μ: 28101, ~: 28327)
-[PASS] testFuzz_sharedCap(uint256,uint256,bool,bool) (runs: 1000, μ: 28298, ~: 28477)
-[PASS] testFuzz_splitNeverGains(uint256,uint256,uint256,bool,bool) (runs: 1000, μ: 53714, ~: 53749)
-[PASS] testFuzz_straddle_bothStrategies(uint256,uint256,bool,bool) (runs: 1000, μ: 27974, ~: 28101)
-[PASS] test_capBoundaryIsExact() (gas: 28252)
-[PASS] test_dustAndLimits() (gas: 119880)
-[PASS] test_flatSteps_askNeverPassesCap() (gas: 81780)
-Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 2.70s (2.70s CPU time)
-
-Ran 11 tests for test/security/RoomAwareAdmission.t.sol:RoomAwareAdmissionTest
-[PASS] testFuzz_adapterMode_everythingAdmittedIsFillable(uint256,uint256,uint256,uint256,bool) (runs: 1000, μ: 1122022, ~: 1479811)
-[PASS] testFuzz_limitIsExactAndBothRulesHoldAfterAdmission(uint256,uint256,uint256,uint256,uint256,bool) (runs: 1000, μ: 1217247, ~: 1430755)
-[PASS] test_adapterMode_targetsSet_exactBoundaryBothAssets() (gas: 2276663)
-[PASS] test_adapterMode_zeroTarget_refusalRollsBackTheSweep_staticRuleUnchanged() (gas: 1206310)
-[PASS] test_adapterMode_zeroTarget_refusedAtAdmission_bothAssets() (gas: 1765339)
-[PASS] test_admissionAndFillUseTheSameFloor() (gas: 649776)
-[PASS] test_ceilingAndExposureCapsStillBind() (gas: 621955)
-[PASS] test_exactBoundary_bothAssets() (gas: 1841068)
-[PASS] test_fillDoesNotReopenRoom() (gas: 750952)
-[PASS] test_pendingWithdrawals_bothRulesAtTheirBoundary() (gas: 1226250)
-[PASS] test_zeroTargetOrFullTolerance_noRoomRule() (gas: 895489)
-Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 1.91s (1.85s CPU time)
-
-Ran 3 tests for test/pricing/SharedCoreVectors.t.sol:SharedCoreVectorsTest
-[PASS] test_vectors_brackets() (gas: 1403123)
-[PASS] test_vectors_inventoryQuoteV1() (gas: 12260816)
-[PASS] test_vectors_strategies() (gas: 18432623)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 138.12ms (137.96ms CPU time)
-
-Ran 13 tests for test/p3bv1/ShardAdversarial.t.sol:ShardAdversarialTest
-[PASS] test_CE_curatorRoutesToOwnShard() (gas: 810250)
-[PASS] test_CE_dustAccountsFillAShard() (gas: 930790)
-[PASS] test_CE_routerChoosesWhichIdenticalLpEarns() (gas: 1186659)
-[PASS] test_duplicateAndUnpaidFundingRejected() (gas: 571966)
-[PASS] test_emptyPausedNonAcceptingAndFakeShards() (gas: 1412128)
-[PASS] test_failedLegRevertsEveryShard() (gas: 510497)
-[PASS] test_migrationCannotBypassTenure() (gas: 461025)
-[PASS] test_multiShardSettlementFailureAndRecovery() (gas: 724404)
-[PASS] test_newShardServesExistingHooks() (gas: 1159521)
-[PASS] test_randomizedMultiShardBacking() (gas: 602116525)
-[PASS] test_releaseAndRecoveryOnce() (gas: 496580)
-[PASS] test_twoHooksCompeteForTheLastUnits() (gas: 1580380)
-[PASS] test_withdrawalBetweenPreviewAndSwap() (gas: 592824)
-Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 1.15s (1.14s CPU time)
-
-Ran 4 tests for test/p3bv1/ShardFlow.t.sol:ShardFlowTest
-[PASS] test_exitsAndLotFloor() (gas: 212798)
-[PASS] test_recoverAfterDeadlineInKind() (gas: 402914)
-[PASS] test_reservationFillAndLapse() (gas: 500117)
-[PASS] test_sellRecycleSettlesToFunders() (gas: 703416)
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 2.68ms (1.17ms CPU time)
+Ran 11 tests for test/security/ModuleInstallation.t.sol:ModuleInstallationTest
+[PASS] testFuzz_MI_onlyTheModuleIdentityIsAccepted(bytes32) (runs: 1000, μ: 101400, ~: 101400)
+[PASS] testFuzz_MI_onlyThisVaultsAddressIsAccepted(bytes32) (runs: 1000, μ: 105279, ~: 105279)
+[PASS] test_MI_bothRightAnswersAreNotProofOfAModule() (gas: 1025885)
+[PASS] test_MI_failedOrShortAnswerCannotPass() (gas: 277251)
+[PASS] test_MI_gasBurningCandidateOnlyCostsTheOwner() (gas: 5984805)
+[PASS] test_MI_identityAskedFirst() (gas: 1592817)
+[PASS] test_MI_oneAnswerForEverySelectorIsRefused() (gas: 97865)
+[PASS] test_MI_refusesCandidatesThatAreNotModulesForThisVault() (gas: 6841048)
+[PASS] test_MI_repeatedInstallAndIdempotentDisable() (gas: 2049310)
+[PASS] test_MI_retiredModulePassesCheckButIsRefused() (gas: 1607389)
+[PASS] test_MI_retiredModuleReplay() (gas: 4391612)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 1.03s (908.83ms CPU time)
 
 Ran 6 tests for test/risk/VaultRiskBoundary.t.sol:VaultRiskBoundaryTest
-[PASS] testFuzz_dynamicFloorEqualsPair(uint256,uint256,uint256) (runs: 1000, μ: 11052, ~: 11217)
-[PASS] testFuzz_floorsConsistent(uint256,uint256,uint256) (runs: 1000, μ: 10298, ~: 10408)
-[PASS] testFuzz_holdingNeverEndsBelowFloor(uint256,uint256,uint256[8]) (runs: 1000, μ: 30559, ~: 30628)
-[PASS] testFuzz_inventoryFloorRoundsUp(uint256,uint256,uint256) (runs: 1000, μ: 10112, ~: 10125)
+[PASS] testFuzz_dynamicFloorEqualsPair(uint256,uint256,uint256) (runs: 1000, μ: 11016, ~: 11217)
+[PASS] testFuzz_floorsConsistent(uint256,uint256,uint256) (runs: 1000, μ: 10253, ~: 10408)
+[PASS] testFuzz_holdingNeverEndsBelowFloor(uint256,uint256,uint256[8]) (runs: 1000, μ: 30527, ~: 30619)
+[PASS] testFuzz_inventoryFloorRoundsUp(uint256,uint256,uint256) (runs: 1000, μ: 10093, ~: 10047)
 [PASS] test_uncertaintyBreaker() (gas: 9663)
 [PASS] test_vectors_vaultRisk() (gas: 9065070)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 481.66ms (481.56ms CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 897.75ms (897.63ms CPU time)
 
 Ran 40 tests for test/security/VaultSecurity.t.sol:VaultSecurityTest
 [PASS] test_allocate_consumerKeyMismatch_reverts() (gas: 87376)
@@ -1838,62 +1963,7 @@ Ran 40 tests for test/security/VaultSecurity.t.sol:VaultSecurityTest
 [PASS] test_wrongDirection_reverts() (gas: 490894)
 [PASS] test_wrongPool_sameHook_reverts() (gas: 571731)
 [PASS] test_zeroAmountSwap_rejectedBeforeAndInsideHook() (gas: 461019)
-Suite result: ok. 40 passed; 0 failed; 0 skipped; finished in 188.88ms (6.56ms CPU time)
-
-Ran 15 tests for test/security/ShareSecurity.t.sol:ShareSecurityTest
-[PASS] testFuzz_oneShareRounding(uint256) (runs: 1000, μ: 810498, ~: 810525)
-[PASS] test_claimableAssetsAreRingFenced() (gas: 1263784)
-[PASS] test_depositAlwaysPullsFromCaller() (gas: 218155)
-[PASS] test_donation_toLiveVault_doesNotMoveSharePrice() (gas: 332450)
-[PASS] test_failedDeposit_rollsBackShareState() (gas: 317143)
-[PASS] test_failedSwapSettlement_leavesQueueUntouched() (gas: 998943)
-[PASS] test_inflationAttack_firstDepositorCannotStealFromVictim() (gas: 5329264)
-[PASS] test_initialDeposit_minimumAndLockedShares() (gas: 4904449)
-[PASS] test_maliciousHook_cannotReachClaimable() (gas: 1341656)
-[PASS] test_ownerHasNoPathToShareholderAssets() (gas: 380721)
-[PASS] test_pause_blocksInflowsAndCommitments_notExits() (gas: 867845)
-[PASS] test_queueSpam_boundedProcessing() (gas: 6442969)
-[PASS] test_requestAuthority() (gas: 732921)
-[PASS] test_sharesCannotBeRedeemedTwice() (gas: 803542)
-[PASS] test_slippageBounds_depositAndRedeem() (gas: 877009)
-Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 712.11ms (598.16ms CPU time)
-
-Ran 1 test for test/pricing/SharedCoreGas.t.sol:SharedCoreGasTest
-[PASS] test_gas_strategies() (gas: 78402)
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 228.67µs (110.79µs CPU time)
-
-Ran 4 tests for test/integration/TradeSplitting.t.sol:TradeSplittingTest
-[PASS] test_TS_gasPerExtraPiece() (gas: 1540100)
-[PASS] test_TS_hookA_splitPaysSameFee() (gas: 1717815)
-[PASS] test_TS_hookB_capIsAggregate_splitCannotBypassIt() (gas: 5638414)
-[PASS] test_TS_hookB_splitPaysSameImpact() (gas: 1594475)
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 40.17ms (16.26ms CPU time)
-
-Ran 12 tests for test/integration/SharedLiquiditySwap.t.sol:SharedLiquiditySwapTest
-[PASS] testFuzz_hookA_exactAccounting(uint256,bool) (runs: 1000, μ: 690694, ~: 690737)
-[PASS] testFuzz_hookB_exactAccounting(uint256,bool) (runs: 1000, μ: 672756, ~: 672809)
-[PASS] test_bothDirections_bothHooks() (gas: 1758037)
-[PASS] test_happyPath_hookA_zeroForOne() (gas: 692964)
-[PASS] test_happyPath_hookB_oneForZero() (gas: 638058)
-[PASS] test_minOut_violation_rollsBack() (gas: 605666)
-[PASS] test_nativeCurveNotExecuted_poolStateUnchanged() (gas: 601648)
-[PASS] test_nativeLiquidityAdd_isRejected() (gas: 975195)
-[PASS] test_priceLimitIsNotEnforcedForFullyInterceptedSwaps() (gas: 592266)
-[PASS] test_sameTx_contention_atomicRollback() (gas: 782826)
-[PASS] test_sameTx_twoHooks_deltasReconcile() (gas: 1084224)
-[PASS] test_twoHooks_shareReserve_quotaIsolation() (gas: 1073828)
-Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 1.26s (1.20s CPU time)
-
-Ran 8 tests for test/unit/VaultStorageLayout.t.sol:VaultStorageLayoutTest
-[PASS] testFuzz_extsload_returnsRawWord(bytes32,bytes32,address) (runs: 1000, μ: 7576, ~: 7576)
-[PASS] testFuzz_layout_feeEscrowSlot(bytes32) (runs: 1000, μ: 110937, ~: 110937)
-[PASS] testFuzz_layout_packedWordsDecodeLikeGetters(bytes32,bytes32) (runs: 1000, μ: 105452, ~: 105452)
-[PASS] testFuzz_layout_ringWordsDecodeLikeGetters(bytes32,bytes32,uint256) (runs: 1000, μ: 33733, ~: 33756)
-[PASS] test_layout_arrayIndexOutOfRangePanics() (gas: 18917)
-[PASS] test_layout_expiryRing_populatedAndWrapped() (gas: 652415)
-[PASS] test_layout_readerRingConstants() (gas: 12002)
-[PASS] test_layout_slotsHoldGetterValues() (gas: 266982)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 747.60ms (626.06ms CPU time)
+Suite result: ok. 40 passed; 0 failed; 0 skipped; finished in 235.04ms (6.80ms CPU time)
 
 Ran 8 tests for test/security/ZeroAssetStates.t.sol:ZeroAssetStatesTest
 [PASS] test_asset0AtZero_mirror() (gas: 834191)
@@ -1904,189 +1974,7 @@ Ran 8 tests for test/security/ZeroAssetStates.t.sol:ZeroAssetStatesTest
 [PASS] test_emptiedVault_reentry() (gas: 546647)
 [PASS] test_pendingRequest_capacityProtected_valueSharesLoss() (gas: 1528910)
 [PASS] test_uninitializedVault_viewsAndCallsNeverDivideByZero() (gas: 4679580)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 22.86ms (12.38ms CPU time)
-
-Ran 3 tests for test/rc/RcInvariant.t.sol:RcInvariantTest
-[PASS] invariant_lentNotBacking() (runs: 64, calls: 4096, reverts: 0)
-
-╭-----------+--------------------+-------+---------+----------╮
-| Contract  | Selector           | Calls | Reverts | Discards |
-+=============================================================+
-| RcHandler | buyBack            | 301   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | deposit            | 300   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | exitOwn            | 288   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | lend               | 284   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | recall             | 284   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | recoverExpired     | 301   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | redeem             | 287   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | requestAndComplete | 275   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | routedSell         | 615   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | vaultIncome        | 245   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | vaultLiquidity     | 317   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | vaultLoss          | 291   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | warp               | 308   | 0       | 0        |
-╰-----------+--------------------+-------+---------+----------╯
-
-[PASS] invariant_shardBackingAndAccountIdentity() (runs: 64, calls: 4096, reverts: 0)
-
-╭-----------+--------------------+-------+---------+----------╮
-| Contract  | Selector           | Calls | Reverts | Discards |
-+=============================================================+
-| RcHandler | buyBack            | 301   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | deposit            | 300   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | exitOwn            | 288   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | lend               | 284   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | recall             | 284   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | recoverExpired     | 301   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | redeem             | 287   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | requestAndComplete | 275   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | routedSell         | 615   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | vaultIncome        | 245   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | vaultLiquidity     | 317   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | vaultLoss          | 291   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | warp               | 308   | 0       | 0        |
-╰-----------+--------------------+-------+---------+----------╯
-
-[PASS] invariant_sleeveLedger() (runs: 64, calls: 4096, reverts: 0)
-
-╭-----------+--------------------+-------+---------+----------╮
-| Contract  | Selector           | Calls | Reverts | Discards |
-+=============================================================+
-| RcHandler | buyBack            | 301   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | deposit            | 300   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | exitOwn            | 288   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | lend               | 284   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | recall             | 284   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | recoverExpired     | 301   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | redeem             | 287   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | requestAndComplete | 275   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | routedSell         | 615   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | vaultIncome        | 245   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | vaultLiquidity     | 317   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | vaultLoss          | 291   | 0       | 0        |
-|-----------+--------------------+-------+---------+----------|
-| RcHandler | warp               | 308   | 0       | 0        |
-╰-----------+--------------------+-------+---------+----------╯
-
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 9.95s (9.93s CPU time)
-
-Ran 3 tests for test/fork/UnichainIntegratedSwap.t.sol:UnichainIntegratedSwapForkTest
-[PASS] test_fork_quotesBeyondBand() (gas: 246043)
-[PASS] test_fork_sharedCoreSwapGas() (gas: 2073107)
-[PASS] test_fork_staticModeSwapGas() (gas: 763775)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 966.57ms (102.48ms CPU time)
-
-Ran 5 tests for test/fork/UnichainOracles.t.sol:UnichainOraclesForkTest
-[PASS] test_fork_adapterReadingAndGas() (gas: 1316017)
-[PASS] test_fork_feedsAnswerAndGas() (gas: 135843)
-[PASS] test_fork_pythStoredPriceAge() (gas: 17289)
-[PASS] test_fork_roundHistory() (gas: 56235)
-[PASS] test_fork_v3Twap() (gas: 71736)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 391.13ms (8.34ms CPU time)
-
-Ran 8 tests for test/unit/VaultFunding.t.sol:VaultFundingTest
-[PASS] test_R1_reserveConditionDoesNotGrantFullExit() (gas: 825416)
-[PASS] test_admin_onlyOwner() (gas: 70641)
-[PASS] test_constructor_rejectsZeroAddressesAndBadPairs() (gas: 532320)
-[PASS] test_consumptionChangesAssetComposition() (gas: 733439)
-[PASS] test_funding_accessControlAndValidation() (gas: 4737673)
-[PASS] test_initialDeposit_mintsSharesBackedByRealClaims() (gas: 60863)
-[PASS] test_instantRedeem_burnsClaimsAndReturnsErc20() (gas: 266742)
-[PASS] test_redeem_cannotNestInsideUnlock() (gas: 555116)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 143.22ms (3.57ms CPU time)
-
-Ran 6 tests for test/unit/VaultLens.t.sol:VaultLensTest
-[PASS] testFuzz_lensMatchesExecution(uint256,uint256,uint256,uint256,uint256) (runs: 1000, μ: 1466333, ~: 1459559)
-[PASS] test_effectiveFloor_haltedDirection_revertsLikeExchange() (gas: 517694)
-[PASS] test_effectiveFloor_tracksLiveVaultFloor() (gas: 436441)
-[PASS] test_effectiveFloor_unknownAllocation_reverts() (gas: 40108)
-[PASS] test_lens_readsOnlyAndHasNoStorage() (gas: 643542)
-[PASS] test_previewDeposit_beforeInitialization_revertsLikeDeposit() (gas: 4590822)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 1.29s (1.24s CPU time)
-
-Ran 28 tests for test/rc/RcLending.t.sol:RcLendingTest
-[PASS] testFuzz_lendRecallConservation(uint256) (runs: 1000, μ: 2693646, ~: 2606305)
-[PASS] test_coarseShares_refused() (gas: 910284)
-[PASS] test_exit_ownSharesOnly_creditedAsPending() (gas: 781992)
-[PASS] test_exit_pendingCapDelaysAtMost12s() (gas: 984140)
-[PASS] test_freezeAndDisable() (gas: 1275039)
-[PASS] test_illiquid_revertsChangesNothing_tradingAndExitsContinue() (gas: 1371742)
-[PASS] test_leavingLpRetainsLendingEntitlement() (gas: 848398)
-[PASS] test_lend_splitsProRataAndLeavesBacking() (gas: 770987)
-[PASS] test_lentUsdcIsNotExecutionBacking() (gas: 1442634)
-[PASS] test_limits() (gas: 889270)
-[PASS] test_loss_fallsOnlyOnHolders() (gas: 1008647)
-[PASS] test_neverLendsCommittedOrLockedUsdc() (gas: 1339945)
-[PASS] test_newcomerCannotCaptureAccruedIncome() (gas: 1222084)
-[PASS] test_partialLiquidity_recallsOnlyAvailable() (gas: 848199)
-[PASS] test_positiveYield_attributedByShares() (gas: 793544)
-[PASS] test_reentrancy_blocked() (gas: 1183431)
-[PASS] test_roleBoundaries() (gas: 713842)
-[PASS] test_sharePriceManipulation() (gas: 898520)
-[PASS] test_simultaneousHookDemandAndExits() (gas: 2099910)
-[PASS] test_sixDecimalShares_dustLenderAccounted() (gas: 564556225)
-[PASS] test_suspendedRedeem_reverts_nothingChanges() (gas: 775805)
-[PASS] test_unexpectedReturnValues_ignored() (gas: 732227)
-[PASS] test_vacateBlockedWhileHoldingShares() (gas: 859753)
-[PASS] test_valuation_conservativeAfterLoss() (gas: 686661)
-[PASS] test_vaultBurnsMore_reverts() (gas: 808770)
-[PASS] test_vaultTakesLess_reverts() (gas: 376874)
-[PASS] test_wrongAssetVault_refused() (gas: 2308372)
-[PASS] test_zeroYield_noGainNoLossBeyondVaultRounding() (gas: 725103)
-Suite result: ok. 28 passed; 0 failed; 0 skipped; finished in 3.72s (3.78s CPU time)
-
-Ran 3 tests for test/security/LpRounding.t.sol:LpRoundingTest
-[PASS] testFuzz_repeatedRoundTrips_neverGain(uint256,uint256) (runs: 1000, μ: 1144554, ~: 1193355)
-[PASS] testFuzz_splitInstantRedemption_neverPaysMoreThanOneShot(uint256,uint256,uint256) (runs: 1000, μ: 837921, ~: 863456)
-[PASS] test_queueSlices_roundingBoundedBySliceCount() (gas: 1874424)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 27.12s (28.99s CPU time)
-
-Ran 3 tests for test/unit/VaultLensParity.t.sol:VaultLensParityTest
-[PASS] testFuzz_lensMatchesGetters(uint256) (runs: 256, μ: 24453689, ~: 24409089)
-[PASS] test_admissibleCapacity_maxBufferAndQueue() (gas: 933035)
-[PASS] test_sequence_reachesEveryOperation() (gas: 74312380)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 15.84s (15.84s CPU time)
-
-Ran 3 tests for test/p3bv1/RuleXLedger.t.sol:RuleXLedgerTest
-[PASS] test_randomizedDifferential() (gas: 3191)
-[PASS] test_replayDetectsOneUnitChange() (gas: 170157408)
-[PASS] test_replayResearchFixture() (gas: 3455)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 26.66s (26.66s CPU time)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 377.74ms (7.61ms CPU time)
 
 Ran 10 tests for test/p3bv11/ShardAdmission11.t.sol:ShardAdmission11Test
 [PASS] test_CE2_dustDepositRefused() (gas: 226225)
@@ -2099,52 +1987,18 @@ Ran 10 tests for test/p3bv11/ShardAdmission11.t.sol:ShardAdmission11Test
 [PASS] test_pendingCap() (gas: 539494)
 [PASS] test_pendingCapBoundsTrancheEntries() (gas: 2004357)
 [PASS] test_sameSecondDepositsMerge() (gas: 2467855)
-Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 15.56ms (13.96ms CPU time)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 14.64ms (11.73ms CPU time)
 
-Ran 5 tests for test/rc2/Rc2Pricing.t.sol:Rc2PricingTest
-[PASS] test_noPriceAuthorityAndConstructorChecks() (gas: 409483)
-[PASS] test_priceFollowsFeedsOnly() (gas: 116528)
-[PASS] test_refusesWithoutAcceptableReference() (gas: 1510646)
-[PASS] test_sellAndRecycleAtBandEdges() (gas: 710377)
-[PASS] test_uncertaintyCap() (gas: 715123)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 4.64ms (2.29ms CPU time)
-
-Ran 5 tests for test/rc2/Rc2ProfileW1.t.sol:Rc2ProfileW1Test
-[SKIP] test_W1_routedSell() (gas: 0)
-[SKIP] test_accessibleCapital() (gas: 0)
-[SKIP] test_independence() (gas: 0)
-[SKIP] test_lendingOps() (gas: 0)
-[SKIP] test_profileW1() (gas: 0)
-Suite result: ok. 0 passed; 0 failed; 5 skipped; finished in 750.17µs (38.79µs CPU time)
-
-Ran 14 tests for test/model/P3B0bEpochLedger.t.sol:P3B0bEpochLedgerTest
-[PASS] test_S10_doubleUseAttemptsRejected() (gas: 6307586)
-[PASS] test_S11_leaverReleaseAndRejoin() (gas: 7066606)
-[PASS] test_S12_activationWindow() (gas: 6645902)
-[PASS] test_S1_lateEntry() (gas: 13550961)
-[PASS] test_S2_overlappingQuotesInAnyOrder() (gas: 51461228)
-[PASS] test_S3_exitsAcrossBoundaries() (gas: 6853139)
-[PASS] test_S4_lossThenDeposit() (gas: 6358480)
-[PASS] test_S5_riskCapExhaustion() (gas: 6584021)
-[PASS] test_S6_sybilFragmentation() (gas: 109547112)
-[PASS] test_S7_oneUnitPrecision() (gas: 6983437)
-[PASS] test_S8_rolloverWithPendingCommitments() (gas: 8047356)
-[PASS] test_S9_withdrawalMaturityDuringSettlement() (gas: 6864588)
-[PASS] test_randomSequences() (gas: 315147199)
-[PASS] test_replayDetectsOneUnitChanges() (gas: 19607588)
-Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 39.55s (15.47s CPU time)
-
-Ran 3 tests for test/p3bv11/RuleXLedger11.t.sol:RuleXLedger11Test
-[PASS] test_randomizedDifferential() (gas: 3191)
-[PASS] test_replayDetectsOneUnitChange() (gas: 170157408)
-[PASS] test_replayResearchFixture() (gas: 3455)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 23.10s (27.74s CPU time)
-
-Ran 3 tests for test/rc/RcLedgerModelDifferential.t.sol:RcLedgerModelDifferentialTest
-[PASS] test_randomizedDifferential() (gas: 3191)
-[PASS] test_replayDetectsOneUnitChange() (gas: 170157408)
-[PASS] test_replayResearchFixture() (gas: 3455)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 40.66s (27.62s CPU time)
+Ran 8 tests for test/unit/VaultStorageLayout.t.sol:VaultStorageLayoutTest
+[PASS] testFuzz_extsload_returnsRawWord(bytes32,bytes32,address) (runs: 1000, μ: 7576, ~: 7576)
+[PASS] testFuzz_layout_feeEscrowSlot(bytes32) (runs: 1000, μ: 110937, ~: 110937)
+[PASS] testFuzz_layout_packedWordsDecodeLikeGetters(bytes32,bytes32) (runs: 1000, μ: 105452, ~: 105452)
+[PASS] testFuzz_layout_ringWordsDecodeLikeGetters(bytes32,bytes32,uint256) (runs: 1000, μ: 33723, ~: 33756)
+[PASS] test_layout_arrayIndexOutOfRangePanics() (gas: 18917)
+[PASS] test_layout_expiryRing_populatedAndWrapped() (gas: 652415)
+[PASS] test_layout_readerRingConstants() (gas: 12002)
+[PASS] test_layout_slotsHoldGetterValues() (gas: 266982)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 1.54s (1.21s CPU time)
 
 Ran 9 tests for test/invariant/InventoryProtectionInvariants.t.sol:InventoryProtectionLivenessTest
 [PASS] invariant_Q1_perShareFloor() (runs: 64, calls: 4096, reverts: 0)
@@ -2366,12 +2220,196 @@ Ran 9 tests for test/invariant/InventoryProtectionInvariants.t.sol:InventoryProt
 [PASS] test_handler_claimAfterSameCallSlice_isNotAViolation() (gas: 8370940)
 [PASS] test_handler_corruptReferenceCanBlockEveryTrade() (gas: 3178510)
 [PASS] test_handler_reachesEveryBranch() (gas: 9673387)
-Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 54.79s (30.13s CPU time)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 33.52s (34.57s CPU time)
 
-Ran 2 tests for test/security/ExpiryRingDifferential.t.sol:ExpiryRingDifferentialTest
-[PASS] testFuzz_vaultRingMatchesModel(uint256,bool) (runs: 256, μ: 77443182, ~: 74863463)
-[PASS] test_schedulesReachEveryOperation() (gas: 405809700)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 62.98s (63.16s CPU time)
+Ran 6 tests for test/unit/VaultLens.t.sol:VaultLensTest
+[PASS] testFuzz_lensMatchesExecution(uint256,uint256,uint256,uint256,uint256) (runs: 1000, μ: 1465206, ~: 1459559)
+[PASS] test_effectiveFloor_haltedDirection_revertsLikeExchange() (gas: 517694)
+[PASS] test_effectiveFloor_tracksLiveVaultFloor() (gas: 436441)
+[PASS] test_effectiveFloor_unknownAllocation_reverts() (gas: 40108)
+[PASS] test_lens_readsOnlyAndHasNoStorage() (gas: 643542)
+[PASS] test_previewDeposit_beforeInitialization_revertsLikeDeposit() (gas: 4590822)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 1.88s (1.44s CPU time)
+
+Ran 3 tests for test/rc2/Rc2Invariant.t.sol:Rc2InvariantTest
+[PASS] invariant_backing() (runs: 64, calls: 4096, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 722   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 399   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 361   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 368   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 370   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 378   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 365   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 744   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 389   | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+[PASS] invariant_passSpreadBound() (runs: 64, calls: 4096, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 722   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 399   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 361   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 368   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 370   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 378   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 365   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 744   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 389   | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+[PASS] invariant_treeConsistent() (runs: 64, calls: 4096, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 722   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 399   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 361   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 368   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 370   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 378   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 365   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 744   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 389   | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 11.71s (11.70s CPU time)
+
+Ran 3 tests for test/rc/RcInvariant.t.sol:RcInvariantTest
+[PASS] invariant_lentNotBacking() (runs: 64, calls: 4096, reverts: 0)
+
+╭-----------+--------------------+-------+---------+----------╮
+| Contract  | Selector           | Calls | Reverts | Discards |
++=============================================================+
+| RcHandler | buyBack            | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | deposit            | 300   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | exitOwn            | 288   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | lend               | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recall             | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recoverExpired     | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | redeem             | 287   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | requestAndComplete | 275   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | routedSell         | 615   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultIncome        | 245   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLiquidity     | 317   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLoss          | 291   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | warp               | 308   | 0       | 0        |
+╰-----------+--------------------+-------+---------+----------╯
+
+[PASS] invariant_shardBackingAndAccountIdentity() (runs: 64, calls: 4096, reverts: 0)
+
+╭-----------+--------------------+-------+---------+----------╮
+| Contract  | Selector           | Calls | Reverts | Discards |
++=============================================================+
+| RcHandler | buyBack            | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | deposit            | 300   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | exitOwn            | 288   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | lend               | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recall             | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recoverExpired     | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | redeem             | 287   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | requestAndComplete | 275   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | routedSell         | 615   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultIncome        | 245   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLiquidity     | 317   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLoss          | 291   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | warp               | 308   | 0       | 0        |
+╰-----------+--------------------+-------+---------+----------╯
+
+[PASS] invariant_sleeveLedger() (runs: 64, calls: 4096, reverts: 0)
+
+╭-----------+--------------------+-------+---------+----------╮
+| Contract  | Selector           | Calls | Reverts | Discards |
++=============================================================+
+| RcHandler | buyBack            | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | deposit            | 300   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | exitOwn            | 288   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | lend               | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recall             | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recoverExpired     | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | redeem             | 287   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | requestAndComplete | 275   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | routedSell         | 615   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultIncome        | 245   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLiquidity     | 317   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLoss          | 291   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | warp               | 308   | 0       | 0        |
+╰-----------+--------------------+-------+---------+----------╯
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 10.65s (10.64s CPU time)
+
+Ran 3 tests for test/model/ClaimsBookDifferential.t.sol:ClaimsBookDifferentialTest
+[PASS] test_replayCommittedPrefix() (gas: 89605013)
+[PASS] test_replayDetectsTamperedRecordAndRuleChanges() (gas: 273083414)
+[SKIP] test_replayFullLog() (gas: 0)
+Suite result: ok. 2 passed; 0 failed; 1 skipped; finished in 29.64s (29.64s CPU time)
 
 Ran 5 tests for test/invariant/GovernanceLivenessInvariants.t.sol:GovernanceLivenessInvariantsTest
 [PASS] invariant_L1_requestsHeldOnlyByOlderCommitments() (runs: 64, calls: 4096, reverts: 0)
@@ -2564,17 +2602,92 @@ Ran 5 tests for test/invariant/GovernanceLivenessInvariants.t.sol:GovernanceLive
 | GovernanceLivenessHandler | warp             | 375   | 0       | 0        |
 ╰---------------------------+------------------+-------+---------+----------╯
 
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 53.94s (13.38s CPU time)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 41.52s (15.80s CPU time)
+
+Ran 3 tests for test/unit/VaultLensParity.t.sol:VaultLensParityTest
+[PASS] testFuzz_lensMatchesGetters(uint256) (runs: 256, μ: 24440913, ~: 24358602)
+[PASS] test_admissibleCapacity_maxBufferAndQueue() (gas: 933035)
+[PASS] test_sequence_reachesEveryOperation() (gas: 74312380)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 15.84s (15.61s CPU time)
+
+Ran 28 tests for test/rc/RcLending.t.sol:RcLendingTest
+[PASS] testFuzz_lendRecallConservation(uint256) (runs: 1000, μ: 2688928, ~: 2594693)
+[PASS] test_coarseShares_refused() (gas: 910284)
+[PASS] test_exit_ownSharesOnly_creditedAsPending() (gas: 781992)
+[PASS] test_exit_pendingCapDelaysAtMost12s() (gas: 984140)
+[PASS] test_freezeAndDisable() (gas: 1275039)
+[PASS] test_illiquid_revertsChangesNothing_tradingAndExitsContinue() (gas: 1371742)
+[PASS] test_leavingLpRetainsLendingEntitlement() (gas: 848398)
+[PASS] test_lend_splitsProRataAndLeavesBacking() (gas: 770987)
+[PASS] test_lentUsdcIsNotExecutionBacking() (gas: 1442634)
+[PASS] test_limits() (gas: 889270)
+[PASS] test_loss_fallsOnlyOnHolders() (gas: 1008647)
+[PASS] test_neverLendsCommittedOrLockedUsdc() (gas: 1339945)
+[PASS] test_newcomerCannotCaptureAccruedIncome() (gas: 1222084)
+[PASS] test_partialLiquidity_recallsOnlyAvailable() (gas: 848199)
+[PASS] test_positiveYield_attributedByShares() (gas: 793544)
+[PASS] test_reentrancy_blocked() (gas: 1183431)
+[PASS] test_roleBoundaries() (gas: 713842)
+[PASS] test_sharePriceManipulation() (gas: 898520)
+[PASS] test_simultaneousHookDemandAndExits() (gas: 2099910)
+[PASS] test_sixDecimalShares_dustLenderAccounted() (gas: 564556225)
+[PASS] test_suspendedRedeem_reverts_nothingChanges() (gas: 775805)
+[PASS] test_unexpectedReturnValues_ignored() (gas: 732227)
+[PASS] test_vacateBlockedWhileHoldingShares() (gas: 859753)
+[PASS] test_valuation_conservativeAfterLoss() (gas: 686661)
+[PASS] test_vaultBurnsMore_reverts() (gas: 808770)
+[PASS] test_vaultTakesLess_reverts() (gas: 376874)
+[PASS] test_wrongAssetVault_refused() (gas: 2308372)
+[PASS] test_zeroYield_noGainNoLossBeyondVaultRounding() (gas: 725103)
+Suite result: ok. 28 passed; 0 failed; 0 skipped; finished in 4.53s (4.58s CPU time)
+
+Ran 3 tests for test/p3bv11/RuleXLedger11.t.sol:RuleXLedger11Test
+[PASS] test_randomizedDifferential() (gas: 3191)
+[PASS] test_replayDetectsOneUnitChange() (gas: 170157408)
+[PASS] test_replayResearchFixture() (gas: 3455)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 27.92s (27.92s CPU time)
+
+Ran 3 tests for test/p3bv1/RuleXLedger.t.sol:RuleXLedgerTest
+[PASS] test_randomizedDifferential() (gas: 3191)
+[PASS] test_replayDetectsOneUnitChange() (gas: 170157408)
+[PASS] test_replayResearchFixture() (gas: 3455)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 42.00s (29.84s CPU time)
+
+Ran 3 tests for test/rc/RcLedgerModelDifferential.t.sol:RcLedgerModelDifferentialTest
+[PASS] test_randomizedDifferential() (gas: 3191)
+[PASS] test_replayDetectsOneUnitChange() (gas: 170157408)
+[PASS] test_replayResearchFixture() (gas: 3455)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 31.38s (28.00s CPU time)
+
+Ran 3 tests for test/security/LpRounding.t.sol:LpRoundingTest
+[PASS] testFuzz_repeatedRoundTrips_neverGain(uint256,uint256) (runs: 1000, μ: 1145074, ~: 1193355)
+[PASS] testFuzz_splitInstantRedemption_neverPaysMoreThanOneShot(uint256,uint256,uint256) (runs: 1000, μ: 834048, ~: 853686)
+[PASS] test_queueSlices_roundingBoundedBySliceCount() (gas: 1874424)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 36.23s (19.93s CPU time)
+
+Ran 2 tests for test/security/ExpiryRingDifferential.t.sol:ExpiryRingDifferentialTest
+[PASS] testFuzz_vaultRingMatchesModel(uint256,bool) (runs: 256, μ: 76140421, ~: 74075779)
+[PASS] test_schedulesReachEveryOperation() (gas: 405809700)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 61.32s (61.53s CPU time)
+
+Ran 6 tests for test/integration/HookPriceBands.t.sol:HookPriceBands6x18Test
+[PASS] test_HB_6x18_bothHooks_bothDirections_pivotAtReference() (gas: 1863568)
+[PASS] test_HB_6x18_crossedPhase1B0Example_rejected() (gas: 50078)
+[PASS] test_HB_6x18_exactBoundary_mixedDecimals() (gas: 1237473)
+[PASS] test_HB_6x18_floorValuesMatchSpec() (gas: 5623)
+[PASS] test_HB_6x18_pivotBelowMarket_onlyFavourableDirectionExecutes() (gas: 1050033)
+[PASS] test_productionBuilds6x18() (gas: 7393297)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 68.08s (68.00s CPU time)
 
 Ran 7 tests for test/model/BondLedgerModel.t.sol:BondLedgerModelTest
-[PASS] testFuzz_aggregateIsExactAndEscrowSolvent(uint256) (runs: 1000, μ: 11347510, ~: 11173504)
-[PASS] testFuzz_realizationFrequencyIsIrrelevant(uint256) (runs: 1000, μ: 14717679, ~: 14656848)
+[PASS] testFuzz_aggregateIsExactAndEscrowSolvent(uint256) (runs: 1000, μ: 11372848, ~: 11183161)
+[PASS] testFuzz_realizationFrequencyIsIrrelevant(uint256) (runs: 1000, μ: 14687818, ~: 14638140)
 [PASS] test_aggregateRealization_matchesPerReservationCharge() (gas: 2529537)
 [PASS] test_exitBeforeRealization_forfeitsProRata() (gas: 2826309)
 [PASS] test_jitDeposit_buysNoPastFees() (gas: 2672239)
 [PASS] test_lazySync_overchargeIsExact() (gas: 5441670)
 [PASS] test_schedulesExerciseEveryOperation() (gas: 140046950)
-Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 65.03s (121.82s CPU time)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 67.01s (67.06s CPU time)
 
 Ran 39 tests for test/invariant/VaultInvariants.t.sol:VaultInvariantsTest
 [PASS] invariant_actualBalanceMovementsMatchAccounting() (runs: 64, calls: 4096, reverts: 0)
@@ -5421,165 +5534,7 @@ Ran 39 tests for test/invariant/VaultInvariants.t.sol:VaultInvariantsTest
 [PASS] test_handler_makesProgress() (gas: 6071013)
 [PASS] test_handler_pricingProgress() (gas: 4430597)
 [PASS] test_handler_riskLimitsProgress() (gas: 2991917)
-Suite result: ok. 39 passed; 0 failed; 0 skipped; finished in 42.18s (268.04s CPU time)
+Suite result: ok. 39 passed; 0 failed; 0 skipped; finished in 50.05s (313.14s CPU time)
 
-Ran 3 tests for test/model/ClaimsBookDifferential.t.sol:ClaimsBookDifferentialTest
-[PASS] test_replayCommittedPrefix() (gas: 89605013)
-[PASS] test_replayDetectsTamperedRecordAndRuleChanges() (gas: 273083414)
-[SKIP] test_replayFullLog() (gas: 0)
-Suite result: ok. 2 passed; 0 failed; 1 skipped; finished in 65.93s (28.54s CPU time)
-
-Ran 3 tests for test/rc2/Rc2Invariant.t.sol:Rc2InvariantTest
-[PASS] invariant_backing() (runs: 64, calls: 4096, reverts: 0)
-
-╭------------+----------------+-------+---------+----------╮
-| Contract   | Selector       | Calls | Reverts | Discards |
-+==========================================================+
-| Rc2Handler | buyBack        | 722   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | deposit        | 399   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | joinOrEvict    | 361   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | pause          | 368   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | recoverExpired | 370   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | redeem         | 378   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | request        | 365   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | routedSell     | 744   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | warp           | 389   | 0       | 0        |
-╰------------+----------------+-------+---------+----------╯
-
-[FAIL: C-F spread bound: 3772835 > 3551852]
-	[Sequence] (original: 43, shrunk: 43)
-		sender=0x00000000000000000000000000000000000028D4 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[10489830549794067427131845573508811701768791142812870317496147155 [1.048e64], 1518613837284564356602795698664554032178407599295754256741423600265325656 [1.518e72], 0]
-		sender=0x7679d67A6dEf4E266468776AD0606fdFB4d3cFE5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[86400 [8.64e4], 10936 [1.093e4], 5594]
-		sender=0x00000000000000000000000000000000000004CD addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[120766092694538682992787540943226 [1.207e32], 3874243531186697622 [3.874e18]]
-		sender=0x0000000000000000000000000000000000001246 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[11, 4327, 37634968186267598292081125295684425995303372134734737727550885131554589658830 [3.763e76]]
-		sender=0xEfb945d5be8dae29dEdD1c313212a4D472D9FDe5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[11450 [1.145e4], 18083 [1.808e4]]
-		sender=0x0000000000000000000000000000000000004b6E addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[15000000000000000000 [1.5e19]]
-		sender=0x000000000000000000000000000000000000242C addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[1502361585523319407561949420450774169 [1.502e36], 287492101347725341 [2.874e17], 488717209444348712496281764 [4.887e26]]
-		sender=0x0000000000000000000000000000000000000580 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[8429, 268435456 [2.684e8]]
-		sender=0x000000000000000000000000000000000000078A addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1224714 [1.224e6]]
-		sender=0x4845C0D31F829A55Dd28ADc153E0dF8B09DcC7bf addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[3692, 20000000000 [2e10]]
-		sender=0x0000000000000000000000000000000000000366 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[2216132096809106430548832489464843160998265683551157845137305 [2.216e60]]
-		sender=0x00000000000000000000000000000000000027dF addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[3, 5544553474112502487666368 [5.544e24], 169291836981560497500325980147072453553696366300346342392 [1.692e56]]
-		sender=0x0000000000000000000000000000000000000BE1 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[172800 [1.728e5], 7897]
-		sender=0x02888be7955d1d3c536B49CE29A8b7B593D3fe0f addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[18543 [1.854e4]]
-		sender=0x00000000000000000000000000000000000007ff addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[293940953054390644389145247485805169152044959984 [2.939e47], 13301779 [1.33e7]]
-		sender=0x00000000000000000000000000000000000009fB addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[13061135476587502820825131743105993447012344 [1.306e43]]
-		sender=0xdd0536f09e143718e85799B96ea7dd4325911bd5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[8]
-		sender=0x000000000000000000000000000000005Db06727 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[255, 18088 [1.808e4]]
-		sender=0x83d85c5D60A9aF16105da036ab2F91B71c42b7D6 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1004607391246900469633675988 [1.004e27]]
-		sender=0xd8791450db5C73d95C98C973bF4bbb522eB1E76c addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[2781747052979289521528368914882720806420318 [2.781e42], true]
-		sender=0x0000000000000000000000000000000000000C9C addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[1507864024 [1.507e9], 9]
-		sender=0x0000000000000000000000000000000000001aaD addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[49344 [4.934e4]]
-		sender=0x000000000000000000000000000000000000462B addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[31, true]
-		sender=0x796DB04C307DA36Cc9649Bd96fACAFF94C9c0d90 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[5513910 [5.513e6], 124407 [1.244e5]]
-		sender=0x00000000000000000000000000000000841F6219 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1640699633082142 [1.64e15]]
-		sender=0x000000000000000000000000000000000000239b addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[82, 10000000000000 [1e13]]
-		sender=0x00000000000000000000000000000000000001D5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[220994577220 [2.209e11]]
-		sender=0x0000000000000000000000000000000000002a71 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[5401633915148751925552842312500221189 [5.401e36], 8648513430748 [8.648e12]]
-		sender=0x000000000000000000000000000000000000251d addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[66715823280555728584334516383348077604318 [6.671e40], 503019147161682970514950794140497143244246132914368658 [5.03e53]]
-		sender=0x00000000000000000000000000000000000009fA addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[1889, 1790000000 [1.79e9]]
-		sender=0xF5D56952fe70f3c2f5eA086212b9eb235c5ba2d2 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[12322 [1.232e4]]
-		sender=0x9349295372330Ead70a827fbe70d56884E2d38FF addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1268228102032671 [1.268e15]]
-		sender=0x00000000000000000000000000000000000002D1 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[8618]
-		sender=0x00000000000000000000000000000000000013b0 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[940139432871850834616955463345135272741319115403 [9.401e47], 18083 [1.808e4]]
-		sender=0x9603E9de7ae6bCAb9bd1361b5D9b6429217FB99C addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[2509802725587516792728145 [2.509e24], 171556229183159315520931743764988672892109 [1.715e41]]
-		sender=0x0000000000000000000000000000000000004589 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[87139666651379 [8.713e13], 2246881464576957275168179481923315579547584452483421468554185291535 [2.246e66], 153384387006618026156850578562945540 [1.533e35]]
-		sender=0x00000000000000000000000000000000000028Ed addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[83682070732743514701701666490411972927707941306248388421954687192112 [8.368e67], true]
-		sender=0x0000000000000000000000000000000000003F8b addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[8508408281238432715574221915465 [8.508e30]]
-		sender=0x00000000000000000000000000000000000006E1 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[11312138803412846049 [1.131e19], true]
-		sender=0x4f56EAa31D303dFB45910eBA32f7488529109f81 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[31380636787829222559369204387946 [3.138e31], 2587443693829914009439920133980703318833835163 [2.587e45]]
-		sender=0x26322fd866Bdb4E635b59F24fEBb2EdB269B09DF addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[53919893334301279590477378926893614584590455688566150490296284448767 [5.391e67], 88200 [8.82e4]]
-		sender=0x00000000000000000000000000000000000040a0 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[838885402175092 [8.388e14], 52331013051052500729460457221792936686666970733629477983265300022457701473203 [5.233e76]]
-		sender=0xAAAeF0F5940d2Ed71663C7d39266eCAFaC728859 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[107956237815652545904249301378363286785473178980233063763397544 [1.079e62]]
- invariant_passSpreadBound() (runs: 1, calls: 1, reverts: 1)
-[PASS] invariant_treeConsistent() (runs: 64, calls: 4096, reverts: 0)
-
-╭------------+----------------+-------+---------+----------╮
-| Contract   | Selector       | Calls | Reverts | Discards |
-+==========================================================+
-| Rc2Handler | buyBack        | 722   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | deposit        | 399   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | joinOrEvict    | 361   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | pause          | 368   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | recoverExpired | 370   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | redeem         | 378   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | request        | 365   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | routedSell     | 744   | 0       | 0        |
-|------------+----------------+-------+---------+----------|
-| Rc2Handler | warp           | 389   | 0       | 0        |
-╰------------+----------------+-------+---------+----------╯
-
-Suite result: FAILED. 2 passed; 1 failed; 0 skipped; finished in 94.41s (97.97s CPU time)
-
-Ran 125 test suites in 108.42s (783.04s CPU time): 1061 tests passed, 1 failed, 69 skipped (1131 total tests)
-
-Failing tests:
-Encountered 1 failing test in test/rc2/Rc2Invariant.t.sol:Rc2InvariantTest
-[FAIL: C-F spread bound: 3772835 > 3551852]
-	[Sequence] (original: 43, shrunk: 43)
-		sender=0x00000000000000000000000000000000000028D4 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[10489830549794067427131845573508811701768791142812870317496147155 [1.048e64], 1518613837284564356602795698664554032178407599295754256741423600265325656 [1.518e72], 0]
-		sender=0x7679d67A6dEf4E266468776AD0606fdFB4d3cFE5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[86400 [8.64e4], 10936 [1.093e4], 5594]
-		sender=0x00000000000000000000000000000000000004CD addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[120766092694538682992787540943226 [1.207e32], 3874243531186697622 [3.874e18]]
-		sender=0x0000000000000000000000000000000000001246 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[11, 4327, 37634968186267598292081125295684425995303372134734737727550885131554589658830 [3.763e76]]
-		sender=0xEfb945d5be8dae29dEdD1c313212a4D472D9FDe5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[11450 [1.145e4], 18083 [1.808e4]]
-		sender=0x0000000000000000000000000000000000004b6E addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[15000000000000000000 [1.5e19]]
-		sender=0x000000000000000000000000000000000000242C addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[1502361585523319407561949420450774169 [1.502e36], 287492101347725341 [2.874e17], 488717209444348712496281764 [4.887e26]]
-		sender=0x0000000000000000000000000000000000000580 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[8429, 268435456 [2.684e8]]
-		sender=0x000000000000000000000000000000000000078A addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1224714 [1.224e6]]
-		sender=0x4845C0D31F829A55Dd28ADc153E0dF8B09DcC7bf addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[3692, 20000000000 [2e10]]
-		sender=0x0000000000000000000000000000000000000366 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[2216132096809106430548832489464843160998265683551157845137305 [2.216e60]]
-		sender=0x00000000000000000000000000000000000027dF addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[3, 5544553474112502487666368 [5.544e24], 169291836981560497500325980147072453553696366300346342392 [1.692e56]]
-		sender=0x0000000000000000000000000000000000000BE1 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[172800 [1.728e5], 7897]
-		sender=0x02888be7955d1d3c536B49CE29A8b7B593D3fe0f addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[18543 [1.854e4]]
-		sender=0x00000000000000000000000000000000000007ff addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[293940953054390644389145247485805169152044959984 [2.939e47], 13301779 [1.33e7]]
-		sender=0x00000000000000000000000000000000000009fB addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[13061135476587502820825131743105993447012344 [1.306e43]]
-		sender=0xdd0536f09e143718e85799B96ea7dd4325911bd5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[8]
-		sender=0x000000000000000000000000000000005Db06727 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[255, 18088 [1.808e4]]
-		sender=0x83d85c5D60A9aF16105da036ab2F91B71c42b7D6 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1004607391246900469633675988 [1.004e27]]
-		sender=0xd8791450db5C73d95C98C973bF4bbb522eB1E76c addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[2781747052979289521528368914882720806420318 [2.781e42], true]
-		sender=0x0000000000000000000000000000000000000C9C addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[1507864024 [1.507e9], 9]
-		sender=0x0000000000000000000000000000000000001aaD addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[49344 [4.934e4]]
-		sender=0x000000000000000000000000000000000000462B addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[31, true]
-		sender=0x796DB04C307DA36Cc9649Bd96fACAFF94C9c0d90 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[5513910 [5.513e6], 124407 [1.244e5]]
-		sender=0x00000000000000000000000000000000841F6219 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1640699633082142 [1.64e15]]
-		sender=0x000000000000000000000000000000000000239b addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[82, 10000000000000 [1e13]]
-		sender=0x00000000000000000000000000000000000001D5 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[220994577220 [2.209e11]]
-		sender=0x0000000000000000000000000000000000002a71 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[5401633915148751925552842312500221189 [5.401e36], 8648513430748 [8.648e12]]
-		sender=0x000000000000000000000000000000000000251d addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[66715823280555728584334516383348077604318 [6.671e40], 503019147161682970514950794140497143244246132914368658 [5.03e53]]
-		sender=0x00000000000000000000000000000000000009fA addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[1889, 1790000000 [1.79e9]]
-		sender=0xF5D56952fe70f3c2f5eA086212b9eb235c5ba2d2 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[12322 [1.232e4]]
-		sender=0x9349295372330Ead70a827fbe70d56884E2d38FF addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[1268228102032671 [1.268e15]]
-		sender=0x00000000000000000000000000000000000002D1 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[8618]
-		sender=0x00000000000000000000000000000000000013b0 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[940139432871850834616955463345135272741319115403 [9.401e47], 18083 [1.808e4]]
-		sender=0x9603E9de7ae6bCAb9bd1361b5D9b6429217FB99C addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[2509802725587516792728145 [2.509e24], 171556229183159315520931743764988672892109 [1.715e41]]
-		sender=0x0000000000000000000000000000000000004589 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=deposit(uint256,uint256,uint256) args=[87139666651379 [8.713e13], 2246881464576957275168179481923315579547584452483421468554185291535 [2.246e66], 153384387006618026156850578562945540 [1.533e35]]
-		sender=0x00000000000000000000000000000000000028Ed addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[83682070732743514701701666490411972927707941306248388421954687192112 [8.368e67], true]
-		sender=0x0000000000000000000000000000000000003F8b addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=recoverExpired(uint256) args=[8508408281238432715574221915465 [8.508e30]]
-		sender=0x00000000000000000000000000000000000006E1 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=pause(uint256,bool) args=[11312138803412846049 [1.131e19], true]
-		sender=0x4f56EAa31D303dFB45910eBA32f7488529109f81 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[31380636787829222559369204387946 [3.138e31], 2587443693829914009439920133980703318833835163 [2.587e45]]
-		sender=0x26322fd866Bdb4E635b59F24fEBb2EdB269B09DF addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[53919893334301279590477378926893614584590455688566150490296284448767 [5.391e67], 88200 [8.82e4]]
-		sender=0x00000000000000000000000000000000000040a0 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=routedSell(uint256,uint256) args=[838885402175092 [8.388e14], 52331013051052500729460457221792936686666970733629477983265300022457701473203 [5.233e76]]
-		sender=0xAAAeF0F5940d2Ed71663C7d39266eCAFaC728859 addr=[test/rc2/Rc2Invariant.t.sol:Rc2Handler]0x92a6649Fdcc044DA968d94202465578a9371C7b1 calldata=buyBack(uint256) args=[107956237815652545904249301378363286785473178980233063763397544 [1.079e62]]
- invariant_passSpreadBound() (runs: 1, calls: 1, reverts: 1)
-
-Encountered a total of 1 failing tests, 1061 tests succeeded
-
-Tip: Run `forge test --rerun` to retry only the 1 failed test
-
-Fuzz seed: 0x5eed (use `--fuzz-seed` to reproduce)
-exit=1
+Ran 126 test suites in 71.72s (732.68s CPU time): 1065 tests passed, 0 failed, 70 skipped (1135 total tests)
+exit=0

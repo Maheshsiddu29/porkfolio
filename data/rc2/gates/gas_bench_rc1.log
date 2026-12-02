@@ -39,7 +39,7 @@ Logs:
   RC1GAS|exit|one LP exits its own shares (pending credit)|32|221716
   RC1GAS|recall|pro-rata recall of all remaining shares|32|1291184
 
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.91s (2.35s CPU time)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 2.14s (2.64s CPU time)
 
-Ran 1 test suite in 1.91s (1.91s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+Ran 1 test suite in 2.14s (2.14s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
 exit=0

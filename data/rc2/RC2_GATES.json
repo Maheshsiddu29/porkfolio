@@ -1,5 +1,5 @@
 {
- "commit": "c2df54de20530ceeaecc9613c7fc9e672a0eb8c3",
+ "commit": "6f2976103d383ab01fdec51a1bf815a6eb7cd2ba",
  "gates": {
   "fmt": {
    "status": "PASS",
@@ -20,28 +20,42 @@
   "rc_default": {
    "status": "PASS",
    "exit": 0,
-   "passed": 80,
+   "passed": 83,
    "failed": 0,
-   "skipped": 30,
+   "skipped": 31,
    "failing": []
   },
   "invariant_deep": {
-   "status": "FAIL",
+   "status": "PASS",
    "exit": 0,
-   "passed": 5,
-   "failed": 1,
+   "passed": 6,
+   "failed": 0,
+   "skipped": 0,
+   "failing": []
+  },
+  "invariant_deep_seed2": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "failing": []
+  },
+  "invariant_deep_seed3": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 3,
+   "failed": 0,
    "skipped": 0,
    "failing": []
   },
   "adversarial_isolated": {
-   "status": "FAIL",
+   "status": "PASS",
    "exit": 0,
-   "passed": 20,
-   "failed": 1,
+   "passed": 21,
+   "failed": 0,
    "skipped": 0,
-   "failing": [
-    "test_CE5_replay_noVolumeAdvantage()"
-   ]
+   "failing": []
   },
   "gas_bench_rc1": {
    "status": "PASS",
@@ -92,11 +106,11 @@
    "failing": []
   },
   "full_project": {
-   "status": "FAIL",
-   "exit": 1,
-   "passed": 1061,
-   "failed": 1,
-   "skipped": 69,
+   "status": "PASS",
+   "exit": 0,
+   "passed": 1065,
+   "failed": 0,
+   "skipped": 70,
    "failing": []
   }
  }

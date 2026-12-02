@@ -3,7 +3,7 @@ Missing dependencies found. Installing now...
 No files changed, compilation skipped
 
 Ran 2 tests for test/rc2/Rc2Fairness.t.sol:Rc2FairnessTest
-[PASS] test_fairness_large() (gas: 1838938220)
+[PASS] test_fairness_large() (gas: 1840847819)
 Logs:
   RC2FAIR|RC1-RO|large|probeCapTime=1992604,2103618,2372028,2512743,1974786,2185634,2352114,2495496
   RC2FAIR|RC1-RO|large|served=236|refused=64|refusedIdle=10|meanLegsMilli=1618
@@ -14,11 +14,11 @@ Logs:
   RC2FAIR|RC2-FP4|large|probeCapTime=2532112,2556805,2334751,2341975,2478810,2366547,2440971,2294214
   RC2FAIR|RC2-FP4|large|served=238|refused=62|refusedIdle=8|meanLegsMilli=1827
   RC2FAIR|RC2-FP4|large|newcomerProbeCapTime=1189722|newcomerVolume=224507|newcomerMeanWeightPpm=56730|volumeAfterJoin=3554308
-  RC2FAIR|RC2-FP8|large|probeCapTime=2601086,2476652,2418401,2375488,2554523,2480375,2476756,2311920
-  RC2FAIR|RC2-FP8|large|served=237|refused=63|refusedIdle=2|meanLegsMilli=1932
-  RC2FAIR|RC2-FP8|large|newcomerProbeCapTime=1239236|newcomerVolume=232273|newcomerMeanWeightPpm=64960|volumeAfterJoin=3549820
+  RC2FAIR|RC2-FP8|large|probeCapTime=2601086,2479669,2410416,2383874,2555467,2487580,2473773,2307485
+  RC2FAIR|RC2-FP8|large|served=237|refused=63|refusedIdle=2|meanLegsMilli=1962
+  RC2FAIR|RC2-FP8|large|newcomerProbeCapTime=1234676|newcomerVolume=237620|newcomerMeanWeightPpm=71083|volumeAfterJoin=3549820
 
-[PASS] test_fairness_small() (gas: 1741741592)
+[PASS] test_fairness_small() (gas: 1742821004)
 Logs:
   RC2FAIR|RC1-RO|small|probeCapTime=0,0,0,939573,0,0,0,940303
   RC2FAIR|RC1-RO|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
@@ -33,7 +33,7 @@ Logs:
   RC2FAIR|RC2-FP8|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
   RC2FAIR|RC2-FP8|small|newcomerProbeCapTime=269151|newcomerVolume=46757|newcomerMeanWeightPpm=61223|volumeAfterJoin=677657
 
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.53s (2.97s CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.80s (3.50s CPU time)
 
-Ran 1 test suite in 1.53s (1.53s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+Ran 1 test suite in 1.80s (1.80s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
 exit=0
