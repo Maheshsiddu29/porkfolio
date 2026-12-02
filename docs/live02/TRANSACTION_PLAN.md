@@ -114,9 +114,23 @@ Measured at the end of the rehearsed session 1 (after one extra judge sale on ea
 (`data/live02/rehearsal/state_end_session1.txt`). The capacity is about 90% of the pUSD backing (the exposure limit).
 Projected after session 2 (not rehearsed): L1 removes about 9,865 pUSD and L2 half of its 19,730, leaving about 108,516
 pUSD of backing and **≈ 97,600 pUSD** of capacity, far above the router's minimum weight (1,000 pUSD). L3's 100,000
-pUSD stays for the whole judging window. That supports, for example, 40 judge sales of 2,000 pUSD each with more than
-half the capacity left. A single hook-B quote is limited to 47,500 pUSD by its edge schedule (`SizeLimit` above
-e(q) = 200 pips); hook A has no size schedule.
+pUSD stays for the whole judging window. A single hook-B quote is limited to 47,500 pUSD by its edge schedule
+(`SizeLimit` above e(q) = 200 pips); hook A has no size schedule.
+
+**Capacity arithmetic (corrected 2026-12-02; the earlier text claimed 40 sales of 2,000 pUSD left "more than half the
+capacity", which is wrong).** Per account, capacity is ⌊(0.9·un − 0.1·E)⌋ (`RuleXLedger._ecap`: un unlocked pUSD, E
+open commitments). A sale of q pUSD moves q from un to E, so capacity falls by exactly 0.9q + 0.1q = q while the quote is
+open. A recycle restores it in full; a recovery after the 600 s TTL removes E but leaves un lower by q (the funders take
+pETH), so capacity stays 0.9q lower permanently. From the projected ≈ 97,664 pUSD (0.9 × 108,516; a projection, not a
+measurement):
+
+| Judge activity (40 judges) | Open at once | Capacity left while open | If every quote is recovered, not recycled |
+| --- | ---: | ---: | ---: |
+| one 2,000 pUSD sale each (the earlier example) | 80,000 | ≈ 17,664 (18%) | ≈ 25,664 |
+| one 1,000 pUSD sale each | 40,000 | ≈ 57,664 (59%) | ≈ 61,664 |
+| **recommended**: one hook-A sale of 0.5 pETH (≈ 835 pUSD) + one hook-B buy of 500 pUSD each | ≈ 53,400 | ≈ 44,250 (45%) | ≈ 49,600 |
+
+Capacity stays far above the router's 1,000 pUSD minimum weight in every row.
 
 Capacity falls by the pUSD of each sale until the quote is recycled (pUSD back) or recovered after its 600 s TTL (the
 funders take pETH instead, permanently reducing pUSD capacity). T runs `recoverDue` for expired judge quotes as
@@ -128,6 +142,22 @@ recycle, then anyone `poke`s it (`joinIfNeeded`).
 Judges use their own wallets. On request, D tops a judge up with `stage.sh fund_judge_<n> deployer "fund(address,uint256,uint256)" <judge> 2000000000 1000000000000000000`
 (2,000 pUSD and 1 pETH; 2 transactions, 102,288 gas). Budgeted for 40 judges. Judges then need 4 approval
 transactions (two ERC-20 approvals to Permit2, two Permit2 approvals to the UniversalRouter) before trading.
+
+**Affordable judge trade sizes (corrected 2026-12-02).** A judge holds 1 pETH, so a hook-B buy of 2,000 pUSD is not
+affordable: at the reading of Ethereum Sepolia block 12,258,889 (mid 1,674.49 USD/ETH, uncertainty u = 2,205 pips, hook B
+edge e(2,000) = 18 pips) it costs 1.1970 pETH, and 1.2183 pETH at the hooks' uncertainty cap (20,000 pips). Sizes per
+judge (`sellQuote` arithmetic at that reading; re-read before each trade):
+
+| Trade | Size | At u = 2,205 pips | At u = 20,000 pips |
+| --- | --- | ---: | ---: |
+| hook A sell (exact pETH in) | 0.5 pETH | receives 835.4 pUSD | receives 820.8 pUSD |
+| hook B buy (exact pUSD out) | 500 pUSD | pays ≈ 0.299 pETH | pays ≈ 0.305 pETH |
+| both | | 0.80 pETH of the judge's 1 pETH | 0.81 pETH |
+| largest single hook-B buy with 1 pETH | | ≈ 1,667 pUSD | ≈ 1,640 pUSD |
+
+Recycling a judge's own quote costs the quote's pUSD times (1 + u)(1 + e), well inside the 2,000 pUSD top-up. The
+budget is unchanged (A-3): 40 × (2,000 pUSD + 1 pETH) = 80,000 pUSD and 40 pETH from D's balance, sent only on the
+owner's request.
 
 ### What a judge can do (contract level, for the dashboard)
 

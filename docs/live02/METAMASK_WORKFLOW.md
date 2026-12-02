@@ -40,22 +40,34 @@ account. It therefore tests forge's side of route A: request format, nonces, gas
    receipt for more than six minutes despite `--timeout 20`. forge saves each sent hash and receipt as it goes, so
    interrupting it (Ctrl-C) loses nothing: `stage.sh` then records the mined transactions, and re-running the stage
    sends only what is missing (`RESUMABLE_DEPLOYMENT.md`).
-5. **Rejecting in MetaMask** returns an error to forge, which stops the stage; transactions confirmed before it are
+5. **The wallet must connect within about 5 minutes.** forge 1.7.1 gives up with `Error: Wallet connection timeout`
+   if no wallet connects to the page (observed 12:55 to 13:00 on 2026-12-02, fork rehearsal); there is no option to
+   lengthen it. Nothing is sent in that case and `stage.sh` reports "forge sent nothing". Start a stage only when the
+   owner is at the browser, with MetaMask already on the right network and account.
+6. **Rejecting in MetaMask** returns an error to forge, which stops the stage; transactions confirmed before it are
    recorded; re-run the stage.
 
-## 4. Owner's zero-value dry run of the MetaMask screen (recommended before the public run)
+## 4. Owner's dry run of the MetaMask screen (disposable accounts only)
 
-Covers what the rehearsal could not: MetaMask's own confirmation flow with the five real account addresses.
+Covers what the stand-in could not: MetaMask's own confirmation flow, for contract creations, calls and hex data.
 
-1. Start a local fork: `anvil --fork-url <Sepolia RPC> --port 8545 --chain-id 11155111`.
-2. In MetaMask, add a network "Sepolia fork (local)", RPC `http://127.0.0.1:8545`, chain id 11155111, currency ETH.
-   (Do not edit the built-in Sepolia network.)
-3. Give the five addresses fork-local test ETH: `cast rpc anvil_setBalance <address> 0x8AC7230489E80000 --rpc-url
-   http://127.0.0.1:8545` (10 ETH each; exists only on the fork).
-4. Run the deployer stages with `LIVE01_ENV=local-fork LIVE02_SIGNING=browser`, `LIVE02_RPC=http://127.0.0.1:8545`
-   and a scratch `LIVE02_DIR` under `cache/live01/`; open `http://127.0.0.1:9545`, connect the deployer account, confirm
-   each request. Then one route-B transaction (e.g. `fund`) from MetaMask's hex-data send, recorded with `ledger.py add`.
-5. Switch MetaMask back to Sepolia and delete the fork network afterwards. Discard the scratch ledger.
+**Never sign with the public deployment accounts on a fork.** The fork keeps chain id 11155111 (the preflight and the
+configuration hash require it), so a transaction signed there is also a valid Ethereum Sepolia transaction and could be
+replayed on the public network. (The earlier text of this section used the five real addresses; that is withdrawn.)
+
+1. Use a separate Chrome profile with its own MetaMask, created from a new throwaway seed, holding two disposable
+   accounts and none of the five deployment accounts. Check on the public network that both disposable accounts hold
+   0 ETH and have nonce 0, so that nothing signed on the fork can do anything if replayed there.
+2. Start a local fork on a loopback port (`anvil --fork-url <Sepolia RPC> --port 8545 --block-time 12`); fund the two
+   disposable accounts there only (`cast rpc anvil_setBalance <address> 0x8AC7230489E80000`).
+3. In that profile's MetaMask, add a network "Sepolia fork (local)", RPC `http://127.0.0.1:8545`, chain id 11155111.
+4. With `LIVE01_ENV=local-fork`, `LIVE02_RPC=http://127.0.0.1:8545` and a scratch `LIVE02_DIR` under `cache/live01/`,
+   initialize a scratch ledger with the disposable accounts (deployer = disposable 1, an LP = disposable 2) and run a
+   creation stage and a call stage with `LIVE02_SIGNING=browser`, opening `http://127.0.0.1:9545` in that profile; then
+   one route-B hex-data transaction from disposable 2, recorded with `ledger.py add`. Rejecting one request in MetaMask
+   and re-running the stage exercises the resume path.
+5. Afterwards remove the fork network from that profile and discard the scratch ledger.
+6. Record what was observed (fields MetaMask showed, fees it proposed, receipts) in `data/live02/`.
 
 ## 5. Rules for the public run
 
