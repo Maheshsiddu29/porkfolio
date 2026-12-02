@@ -386,13 +386,21 @@ contract Live02Deploy is Live01Deploy {
 
     /// @notice Exits `frac` ppm of the signer's unlocked tokens and turns every claim the signer holds into tokens.
     ///         If claims are already waiting (an earlier attempt redeemed from the shard but did not finish), only
-    ///         the claims are converted; run it again for a further exit.
+    ///         the claims are converted. A further exit needs a new stage label.
+    /// @dev `RuleXShard.redeem` is not idempotent: each call exits `frac` of what is left. Claims alone cannot tell
+    ///      "not yet redeemed" from "redeemed and already converted", so the ledger decides: `stage.sh` and
+    ///      `calldata.sh` set LIVE02_REDEEM_RECORDED=true when this stage label already holds a successful `redeem`
+    ///      receipt, and the redeem is then refused. Their `ledger.py check` refuses first if the signer has any mined
+    ///      transaction the ledger does not hold, so an unrecorded redeem cannot slip past this check.
     function lpRedeemR(uint256 frac) external {
         (Net memory n,, Deployed memory d, address s) = _opContext();
         uint256 id0 = uint256(uint160(n.usdc));
         uint256 id1 = uint256(uint160(n.weth));
         IERC6909Claims pm = IERC6909Claims(n.manager);
         if (pm.balanceOf(s, id0) == 0 && pm.balanceOf(s, id1) == 0) {
+            if (vm.envOr("LIVE02_REDEEM_RECORDED", false)) {
+                revert NotApproved("this stage already redeemed and its claims are converted; use a new stage label");
+            }
             _tx(s, d.shard, abi.encodeCall(IShardMin.redeem, (frac)));
         }
         uint256 c0 = pm.balanceOf(s, id0);

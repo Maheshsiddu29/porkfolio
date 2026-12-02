@@ -54,12 +54,22 @@ of receipts are not used.
 
 | Stage | Idempotency |
 | --- | --- |
-| `fund(to, usd, eth)` | tops `to` up to the targets; sends nothing for an asset already at or above its target |
+| `fund(to, usd, eth)` | tops `to` up to the targets; sends nothing for an asset already at or above its target. Resumable while partial; a completed fund stage is refused (after the recipient spends, a re-run would send again) |
 | `lpDepositR(a0)` | uses claims already minted and allowances already set; refuses a second deposit by an LP that already has an account unless `LIVE02_ALLOW_REPEAT=true` |
 | `joinIfNeeded()` | joins if not a member; pokes if dormant; otherwise nothing |
-| `lpRedeemR(frac)` | if claims are already waiting (an earlier attempt redeemed from the shard), only converts them; otherwise redeems then converts |
+| `lpRedeemR(frac)` | if claims are already waiting (an earlier attempt redeemed from the shard), only converts them; otherwise redeems then converts, **unless the ledger already holds a successful `redeem` for this stage label** (`LIVE02_REDEEM_RECORDED`, set by `stage.sh` / `calldata.sh` from `ledger.py guard`): `RuleXShard.redeem` exits a further fraction on every call, and zero claims cannot tell "not redeemed" from "redeemed and converted". A further exit needs a new stage label |
 | `recoverDue(which, k)` | nothing if the quote is already settled; refuses at or before its deadline as read from the latest block (wait ≥ 640 s after the sale: a 610 s wait was observed to land exactly on the deadline) |
 | `traderApprove`, `swapA`, `swapB`, `recycle` (inherited) | each trade is one atomic transaction; approvals set absolute values |
+
+**Re-run guard (added after the LIVE-02 recheck).** Before forge runs, `stage.sh` and `calldata.sh` call `ledger.py
+guard`: a stage the ledger marks `complete` is refused unless its signature is idempotent (the deployer stages, `joinIfNeeded`,
+`recoverDue`, `traderApprove`, `lpDepositR`); trades, exits, `fund` (it tops up to a target, so it sends again once the
+recipient has deposited) and any unlisted signature are refused
+(`LIVE02_RERUN_COMPLETE=true` overrides the stage check only; `lpRedeemR` still refuses a second redeem). Found while
+checking restart safety: before the guard, re-running a completed `lp2_exit` (the recovery step in §6) would have sent a
+second 50% exit, and re-running a completed swap stage a second trade. Evidence: `test/live02/ledger_guard_test.py`
+(16 cases) and `script/live02/regress_guards.sh` (anvil fork, real contracts, no clock changes), results in
+`data/live02/guards/`.
 
 ## 5. Rehearsal: injected failures and what the re-run sent
 
@@ -74,7 +84,7 @@ interrupts forge as an operator would (SIGINT); forge has already saved every se
 | Unrecorded D transaction (a 0-value self-transfer) before `stagePeriphery` | `stage.sh` refuses (`ledger.py check`: on-chain nonce ahead of the ledger); calling the forge stage directly is refused by the Solidity guard ("ledger out of sync") | after `ledger.py add`, the stage runs |
 | `stageHooks`: hook B never lands | hook A recorded | hook A found at its address and skipped; only hook B sent |
 | LP1 `lpDepositR`: the deposit itself never lands | approve, mint, claim approval recorded | only the deposit is sent |
-| Re-runs of every completed deployer stage, of `fund`, `joinIfNeeded`, `recoverDue` | — | nothing sent |
+| Re-runs of every completed deployer stage, of `fund`, `joinIfNeeded`, `recoverDue` | — | nothing sent (at `c06c6df`; a completed `fund` stage is now refused instead, §4) |
 | Re-run of a completed LP deposit | — | refused (already deposited) |
 
 **Defect found and fixed by the rehearsal.** The first rehearsal used v4-periphery's `HookMiner.find`, which skips
@@ -93,7 +103,7 @@ different hook address. Unit tests: `test/live02/Live02CorePlan.t.sol` (`test_mi
    - "pending transaction(s)": wait until mined, then sync the same broadcast copy again:
      `ledger.py sync --ledger … --stage <label> --role <role> --broadcast $LIVE02_DIR/broadcast/<label>.<n>.json --log $LIVE02_DIR/logs/<label>.<n>.log`
    - "unrecorded transactions": find the hash on the explorer (the account's nonce in question) and `ledger.py add` it.
-3. Re-run the same `stage.sh` command. The stage prints what it will send; only the missing transactions appear.
+3. Re-run the same `stage.sh` command. The stage prints what it will send; only the missing transactions appear. A stage the sync marked `complete` is refused unless idempotent (see §4): that is the intended outcome, not an error.
 4. A reverted transaction (status 0) is recorded as such (it consumed a nonce and gas). Read the revert reason from the
    stage log before re-running. Never re-run a deployer stage with a different configuration: the hash gate refuses.
 5. If MetaMask shows a different nonce from the ledger's, stop: something else used the account.

@@ -1,0 +1,16 @@
+PASS lp1_exit complete with 1 redeem
+PASS case 1: without the guards a second redeem was sent and mined (hazard reproduced)
+PASS case 2 stage.sh re-run of a complete exit: refused, nonce unchanged (36518)
+PASS case 2: refused by ledger guard
+PASS case 3 override, lpRedeemR refuses: refused, nonce unchanged (36518)
+PASS case 3: refused by lpRedeemR (redeem recorded)
+PASS case 4 calldata.sh: refused, nonce unchanged (36518)
+PASS cases 2-4: still exactly 2 redeems on chain
+PASS case 5 setup: stage partial, 100 pUSD claims waiting
+PASS case 5: claims converted (selectors: 0xdb006a75 0x426a8493 0xca631da9), no further redeem
+PASS swap_hookA complete
+PASS case 6 swap re-run: refused, nonce unchanged (30362)
+PASS case 6 completed fund re-run after the LP deposited: refused, nonce unchanged (48765)
+PASS case 6: idempotent joinIfNeeded re-run allowed (exit 0, nothing sent)
+fork of Ethereum Sepolia at block 12258946; source 5c2d493 + working tree
+failed: 0

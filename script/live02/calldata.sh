@@ -16,6 +16,10 @@ L=$LIVE02_DIR/ledger.json
 signer=$(jq -r ".accounts.$role" "$L")
 case $sig in stage*|finalize*) echo "deployer stages cannot be sent as hex data" >&2; exit 1 ;; esac
 python3 -I script/live02/ledger.py check --ledger "$L" --role "$role"
+# Refuses a completed stage whose signature is not idempotent, and tells lpRedeemR whether this stage already
+# redeemed from the shard (a second redeem would exit a further fraction).
+LIVE02_REDEEM_RECORDED=$(python3 -I script/live02/ledger.py guard --ledger "$L" --stage "$label" --sig "$sig")
+export LIVE02_REDEEM_RECORDED
 mkdir -p "$LIVE02_DIR/calldata"
 out=$LIVE02_DIR/calldata/$label.$(date +%s).log
 LIVE01_EMIT_CALLDATA=true LIVE01_SIGNER=$signer LIVE02_LEDGER=$L forge script \

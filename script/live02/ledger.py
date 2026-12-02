@@ -20,6 +20,10 @@ Commands (the RPC URL comes from the environment variable LIVE02_RPC and is neve
             Records one transaction sent outside forge (MetaMask hex data). With --calldata-log, checks that the
             transaction's target and data equal the I-th transaction printed by the calldata mode. --complete (on the
             stage's last transaction) marks the stage complete if every transaction recorded for it succeeded.
+  guard     --ledger L --stage S --sig SIG
+            Exit 1 if stage S is complete and SIG is not idempotent (LIVE02_RERUN_COMPLETE=true overrides); otherwise
+            prints true if S already holds a successful shard `redeem`, else false (stage.sh and calldata.sh pass it
+            to `lpRedeemR` as LIVE02_REDEEM_RECORDED). Needs no RPC.
   manifest  --ledger L --core C --out O
             Re-fetches every receipt and every contract's code, then writes the schema-3 manifest: the core written by
             `Live02Deploy.finalize` (schema 2 fields) plus the deployment and demonstration transactions.
@@ -271,6 +275,32 @@ def cmd_sync(a):
         sys.exit(1)
 
 
+# Signatures whose re-run after completion sends nothing that changes the outcome: the deployer stages skip what
+# exists, `joinIfNeeded` acts only on a non-member or dormant shard, `recoverDue` does nothing for a settled quote,
+# `traderApprove` sets absolute values and `lpDepositR` refuses an LP that has deposited. Every other signature moves
+# tokens again when repeated: trades, exits, and `fund`, which tops the recipient up to a target and therefore sends
+# again once the recipient has spent (an LP that deposited). A partial stage of any kind may still be resumed.
+IDEMPOTENT = ("stage", "joinIfNeeded(", "recoverDue(", "traderApprove(", "lpDepositR(")
+REDEEM_SELECTOR = "0xdb006a75"  # RuleXShard.redeem(uint256)
+
+
+def cmd_guard(a):
+    """Refuses to re-run a completed stage unless its signature is idempotent, then prints whether the stage already
+    holds a successful `redeem` (the shard's exit is not idempotent: each call exits a further fraction)."""
+    led = load(a.ledger)
+    st = led["stages"].get(a.stage, {})
+    if st.get("status") == "complete" and not a.sig.startswith(IDEMPOTENT):
+        if os.environ.get("LIVE02_RERUN_COMPLETE") != "true":
+            sys.exit(f"stage {a.stage} is complete in the ledger and {a.sig} is not idempotent: refusing to send it "
+                     "again (use a new stage label for a new operation)")
+    shard = low((led["contracts"].get("shard") or {}).get("address"))
+    done = any(
+        t["stage"] == a.stage and t["status"] == 1 and t["selector"] == REDEEM_SELECTOR and t["to"] == shard
+        for t in led["transactions"]
+    )
+    print("true" if done else "false")
+
+
 def cmd_add(a):
     led = load(a.ledger)
     if recorded(led, a.hash):
@@ -423,6 +453,10 @@ def main():
     s.add_argument("--role", required=True, choices=ROLES)
     s.add_argument("--broadcast", required=True)
     s.add_argument("--log")
+    s = sub.add_parser("guard")
+    s.add_argument("--ledger", required=True)
+    s.add_argument("--stage", required=True)
+    s.add_argument("--sig", required=True)
     s = sub.add_parser("add")
     s.add_argument("--ledger", required=True)
     s.add_argument("--stage", required=True)

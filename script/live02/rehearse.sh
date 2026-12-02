@@ -131,8 +131,8 @@ stage fund_lp1 deployer "fund(address,uint256,uint256)" $LP1 10000000000 0
 stage fund_lp2 deployer "fund(address,uint256,uint256)" $LP2 20000000000 0
 stage fund_lp3 deployer "fund(address,uint256,uint256)" $LP3 100000000000 0
 stage fund_trader deployer "fund(address,uint256,uint256)" $TRADER 50000000000 5000000000000000000
-echo "--- funding re-run: already at target, nothing sent"
-stage fund_lp1 deployer "fund(address,uint256,uint256)" $LP1 10000000000 0
+echo "--- funding re-run of a completed stage: refused by the ledger guard (fund tops up to a target)"
+expect_fail script/live02/stage.sh fund_lp1 deployer "fund(address,uint256,uint256)" $LP1 10000000000 0
 
 echo "--- LP1 deposit: the deposit transaction itself is made to never land; the re-run sends only the deposit"
 inject $LP1 3 lp1_drop_deposit "lpDepositR(uint256)"

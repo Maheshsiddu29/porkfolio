@@ -23,6 +23,10 @@ export LIVE02_LEDGER=$L
 mkdir -p "$LIVE02_DIR/logs" "$LIVE02_DIR/broadcast"
 signer=$(jq -r ".accounts.$role" "$L")
 python3 -I script/live02/ledger.py check --ledger "$L" --role "$role"
+# Refuses a completed stage whose signature is not idempotent, and tells lpRedeemR whether this stage already
+# redeemed from the shard (a second redeem would exit a further fraction).
+LIVE02_REDEEM_RECORDED=$(python3 -I script/live02/ledger.py guard --ledger "$L" --stage "$label" --sig "$sig")
+export LIVE02_REDEEM_RECORDED
 attempt=$(( $(jq -r ".stages[\"$label\"].attempts // 0" "$L") + 1 ))
 log=$LIVE02_DIR/logs/$label.$attempt.log
 case $LIVE02_SIGNING in
