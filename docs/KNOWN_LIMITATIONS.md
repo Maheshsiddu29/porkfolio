@@ -1,6 +1,7 @@
 # Known limitations
 
-- The release reports W1 at **1,017,912 gas** on the pinned fork with the live G04 adapter. The target is 1,000,000 gas.
+- The RC2 release reports W1 at **1,017,912 gas** on the pinned fork with the live G04 adapter. The target is 1,000,000
+  gas. GAS-01, on branch `integrate/gas01-rulex` and not yet merged, measures 727,766 on the same fork.
 - CE-4 missed one requirement. Refusal while idle fell from 14.56% to zero in the designated cell, while the largest admitted quote fell from 549,000 to 540,000 USDC.
 - The T1 fairness result concerns normalized routed volume. A trader with private knowledge of order quality can still steer which quotes reach its shard under T2.
 - Dormant shards can need a permissionless `poke` after deposit, lapse or recovery. The economic study assumed prompt keeper activity.

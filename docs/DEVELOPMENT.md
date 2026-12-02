@@ -11,7 +11,15 @@ forge test -vvv
 FOUNDRY_PROFILE=deep sh script/rc2/test_rc2.sh --match-contract 'RcInvariantTest|Rc2InvariantTest'
 ```
 
-For pinned fork coverage set `UNICHAIN_RPC_URL` to a read-only archive endpoint and `UNICHAIN_FORK_BLOCK=64201758`. The RC1 real-vault fixture pins block 65368411. Fork tests execute transactions only inside Foundry's local simulation. The [RC2 release report](release/RC2_RELEASE_REPORT.md) lists the recorded checks and the live-feed gas result. The historical demo runner creates local fixture contracts and is separate from the normal suite.
+For pinned fork coverage set `UNICHAIN_RPC_URL` to a read-only archive endpoint and `UNICHAIN_FORK_BLOCK=64201758`. The RC1 real-vault fixture pins block 65368411. Fork tests execute transactions only inside Foundry's local simulation. The [RC2 release report](release/RC2_RELEASE_REPORT.md) lists the recorded checks and the live-feed gas result. The historical demo runner creates local fixture contracts and is separate from the normal suite. It writes to a scratch
+directory and never into a committed recording; recordings are versioned directories (`data/rc1/demo`, the RC1
+recording read by the dashboard, and `data/gas01/demo`).
+
+```sh
+MODE=local sh script/rc/demo.sh                                        # writes cache/demo/run
+python3 -I script/rc/demo_repro.py check --baseline data/gas01/demo --state-reference data/rc1/demo
+python3 -I script/rc/demo_repro.py record --version <name>              # new recording; never overwrites
+```
 
 ```sh
 node frontend/rc1-dashboard/check.mjs

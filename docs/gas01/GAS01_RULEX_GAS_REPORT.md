@@ -1,9 +1,10 @@
 # GAS-01: Rule-X funding-loop gas
 
-Branch `perf/rulex-gas` (worktree `../Piggybank-gas01`), from RC2 `5cadd8a`. The baseline was measured in a detached
-checkout of `5cadd8a` (`../Piggybank-gas01-base`) running the same benchmark files with the same compiler settings
-(solc 0.8.26, cancun, via-IR; `RuleXShard` at 200 optimizer runs, as in RC2). Nothing is merged, pushed, deployed or
-published.
+Developed on branch `perf/rulex-gas` from RC2 `5cadd8a` (in a separate worktree, `../Piggybank-gas01`, before the
+single-repository policy). The baseline was measured in a detached checkout of `5cadd8a` running the same benchmark files
+with the same compiler settings (solc 0.8.26, cancun, via-IR; `RuleXShard` at 200 optimizer runs, as in RC2).
+Integrated into the consolidated repository on branch `integrate/gas01-rulex` from `98ab197` (section 8). Nothing is
+merged into `main`, pushed, deployed or published.
 
 ## Result
 
@@ -257,7 +258,8 @@ digest (every stage's balances and accounts) is equal (`4c37f66ffe57c5c8` both).
 transaction's `gasUsed` and hash, and both depend on gas and on the shard's bytecode, so any gas optimization fails it.
 A replay in a separate checkout of `16b5bf8` (`data/gas01/bench/demo_replay.txt`): all 51 statuses equal, every stage's
 state equal, total gas 27,959,757 → 27,539,352. Passing it again requires re-recording the demo, which is left to the
-owner.
+owner. The owner then asked for a versioned re-recording: see section 8, where `demo_repro` passes against
+`data/gas01/demo` with the RC1 recording kept unchanged.
 
 **Semantic boundaries that changed (none reachable through the shard).**
 - The ledger rejects a deadline of 2^40 or more (`TooLarge`); RC2 truncated deadlines to 64 bits. The shard only
@@ -297,3 +299,46 @@ python3 script/gas01/compare.py RC2.log GAS01.log
 # gates (writes data/rc2/RC2_GATES.json in the tree it runs in)
 UNICHAIN_RPC_URL=https://mainnet.unichain.org sh script/rc2/release_gates.sh
 ```
+
+## 8. Integration into the consolidated repository
+
+**Branch.** `integrate/gas01-rulex` from `98ab197` (origin/main, the consolidation of RC2). The six GAS-01 commits were
+cherry-picked with `-x` (provenance lines name the originals); `src/`, the GAS-01 tests, scripts and evidence are
+byte-identical to `perf/rulex-gas`.
+
+| Original | Integrated | |
+| --- | --- | --- |
+| `7debde7` | `2391361` | profiling harness, RC2 baseline attribution |
+| `60358f5` | `7887b5f` | account word and pending-deposit bound |
+| `28af627` | `6860c7f` | commitment word, packed funder entries, reusable parts slots |
+| `5ad8c91` | `8ae2aee` | lifecycle benchmark, fork data |
+| `16b5bf8` | `553fd8e` | settlement profile |
+| `ca9eec2` | `88c2760` | this report, GAS-01 gates |
+
+**Demo recordings.** The RC1 recording (`data/rc1/demo`, recorded at `8fdbc18`) is unchanged and remains the
+dashboard's source. A run now writes to a scratch directory (`DEMO_OUT`, default `cache/demo/run`); `demo.sh` refuses a
+directory that holds a committed recording, and Foundry may no longer write to `data/rc1`. The GAS-01 recording is
+`data/gas01/demo` (recorded at `7ddfe74`, `PROVENANCE.json`): 12 stages, 51 transactions, all succeeded, state digest
+`4c37f66ffe57c5c8abcec03dc7214650f202d3140cb830bf4f97a36be1c593fc` (equal to the RC1 recording's), transaction digest
+`8499bb2ea9a60af65c1158a497d9b4abbef7d7e1eef5641d43002574a6111a33`, 27,539,352 gas (RC1 recording: 27,959,757). Two further
+runs reproduced both digests exactly. `demo_repro.py check` reads the baseline as committed at HEAD and requires:
+provenance matching the recording, equal state at every stage, every transaction successful with the recorded status,
+equal gasUsed and hashes, every stage's state equal to the RC1 recording, and both recordings unmodified. Tampering one
+gasUsed or one state field fails it; `record` refuses to overwrite an existing recording.
+
+**Integration review** (`test/gas01/Gas01Boundary.t.sol`, against the frozen model): ring positions wrapping more than
+three times with funding, recycling and exits in between; funding at q = 2^56 − 1, 2^56, 2^77 − 1 and 2^77 with a leaver
+release and recovery; 300 commitments of varying width settled out of order; the 2^40 deadline and 255-account bounds;
+the stored pending-deposit bound after a prune, the exact path and an exit trim; reuse of every freed parts slot; the
+non-funder cursor write; a fully released commitment keeping no slot; and lending credit ending leaver status (also
+untested in RC2).
+
+**Mutation** (`data/gas01/mutants_integration.json`): 26 of 26 storage-semantic mutants killed, including the two GAS-01
+survivors (now pinned by storage-level tests rather than accepted as equivalent), three mutants that keep a looser
+pending-deposit bound, a free-list leak and a lending-credit mutant that RC2's tests also missed.
+
+**Release gates at `e39718d`** (`data/gas01/integration_gates/`; the RC2 evidence in `data/rc2` is untouched):
+14 of 14 PASS. RC and RC2 suites 83/0/31; deep invariants 6/0/0, 3/0/0, 3/0/0; adversarial 21/0/0; RC1 and RC2 gas
+benches 4/0/0, 5/0/0 (every number identical to section 4); fairness 2/0/0; Unichain fork 9/0/5 (live-oracle W1
+727,766); demo 6/0/0; whole project 1,083/0/101. Frontend: dashboard check 100/100; website lint, 4/4 tests and build
+pass.
