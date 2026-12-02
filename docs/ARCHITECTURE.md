@@ -1,40 +1,14 @@
-# Architecture hypothesis (v0 / feasibility)
+# RC2 architecture
 
-```mermaid
-flowchart TB
-    LP[LP / depositor] --> D[Depositor/claim onboarding]
-    D --> V[Shared commitment vault: policy + accounting]
-    V -->|vault-owned ERC-6909 claims| PM[Uniswap v4 PoolManager]
-    C[Curator: bounded intent / authority] --> A[Admission / commitment registry]
-    A --> V
-    R[Router / unlockCallback] --> PM
-    PM -->|beforeSwap callbacks| HA[Hook A: dynamic-fee consumer]
-    PM -->|beforeSwap callbacks| HB[Hook B: bounded-impact consumer]
-    HA -->|controlled, atomic request| V
-    HB -->|controlled, atomic request| V
-    HA -->|return delta| PM
-    HB -->|return delta| PM
-    T[Foundry invariants & adversarial tests] -.-> V
-    T -.-> HA
-    T -.-> HB
-```
+`FairShardHook` receives the swap callback from the configured Uniswap v4 PoolManager. It reads a fixed G04 risk adapter, computes a band-edge execution price, and accepts a routed sell or a recycle under its strict hook-data format. `FairRouter` assigns each sell leg to the active shard with the least normalized routed volume. The hook limits the quote to eight legs by default and rolls back the swap if the quote cannot be funded.
 
-*Diagram is conceptual and is not an assertion that ERC-6909 claims can be spent by arbitrary hooks safely. The actual flow is the primary feasibility question.*
+`ShardFactory` registers hooks and creates Rule-X shards. A curator can pause new commitments or restrict the registered hooks a shard accepts. The shard holds the funded and counter assets as PoolManager ERC-6909 claims. Its ledger allocates each fill across eligible LPs, keeps the original parts with the hook-scoped quote, and distributes proceeds or recovered inventory using those parts. The RC2 routing change retains RC1's ledger, shard, factory and optional lending sleeve bytecode.
 
-## Trust boundaries to demonstrate
+Each v4 unlock reconciles its currency deltas. During a sell the hook mints counter claims to the funded shard, fills the reservation, then burns the funded claims. Recycle pays funded claims first and settles the remaining inventory to original funders. Some state updates require a permissionless `poke` before a dormant shard can route again.
 
-- PoolManager controls currency deltas, flash accounting, ERC-6909 mints/burns, and requires all deltas zero before unlock completes.
-- The vault, not the hook, controls LP reserve claims. A hook must not hold an unlimited ERC-6909 operator approval over the vault.
-- Admission binds **consumer address + pool id + currency + per-epoch quota + maximum amount + expiry** to a single operation. A stale or replayed request must fail.
-- Hook code is not assumed benign merely because it implements `ICommitmentConsumer`. Whitelisting and audited adapter logic are explicit trust assumptions.
-- Real-time withdrawable backing is not equivalent to deployed, lent, promised, or hypothetical reserve value.
-- Quote availability is not a guarantee of inclusion, price, gas, liveness, or execution. Identify which quantity is actually guaranteed.
+- `src/rc2` contains the fair router and hook.
+- `src/rc` contains shared custody and accounting, the factory, and the RC1 reference hook and router.
+- `src/oracle` and `src/risk` contain the existing pricing and risk boundary.
+- `test/rc2` and `test/rc` contain real PoolManager, pricing, accounting, fork and invariant evidence. Older protocol generations remain available for cross-version regressions.
 
-## Read-this-first constraints
-
-1. `beforeSwapReturnDelta` is a hook callback with a particular delta/sign and exact-in/exact-out encoding, **not** generic cross-pool fund transfer.
-2. ERC-6909 claim balances exist on the real PoolManager and must reconcile with transient deltas; mint/burn are not free money.
-3. Independent hooks with different pricing logic can consume shared backing only with explicit accounting of **both** assets and exchange risk.
-4. Fixed-size ring buffer must address long gaps, slot reuse, wraparound, bucket aggregation and whether expiry is lazily recognized during subsequent interactions.
-5. A dynamic LP fee override applies only to pools actually configured for dynamic fees.
-6. No liquidity reserve design can assert unconditional immediate full withdrawal while the same capital remains irrevocably committed elsewhere. Specify cancellation, queue, haircut or a provable instant-redemption bound.
+[Router design and proof assumptions](release/RC2_ROUTER.md) · [Preregistered thresholds and amendments](release/RC2_PREREGISTRATION.md)

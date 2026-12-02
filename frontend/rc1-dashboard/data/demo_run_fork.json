@@ -1,0 +1,3189 @@
+{
+ "environment": {
+  "mode": "fork",
+  "chainId": 130,
+  "description": "Private local anvil fork of Unichain mainnet (chain 130) using the canonical PoolManager; transactions exist only in the local fork",
+  "tokens": "TEST USDC (6 decimals) and TEST WETH (18 decimals): mintable test tokens with no value",
+  "lendingVault": "MockLendingVault: OpenZeppelin ERC-4626 test vault; its income is a simulated mint",
+  "pricing": "Hook price is admin-set (no oracle); the 3,000 -> 3,100 move is a scripted input",
+  "signers": "anvil public development keys (mnemonic 'test ... junk'); no real wallet",
+  "notAudited": true
+ },
+ "addresses": {
+  "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "buyer": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+  "claimsRouter": "0x262e2b50219620226C5fB5956432A88fffd94Ba7",
+  "controller": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+  "factory": "0xd710a67624Ad831683C86a48291c597adE30F787",
+  "hookA": "0xA1b6901c944057Ba0434dd325A37C0b8dAb40888",
+  "hookB": "0xb330173f5C38B3bB7FbF2FBA1715f79409A80888",
+  "lpA": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "lpB": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "lpC": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+  "poolIdA": "0x3184e0d3588f449a823a7105122ab8210195ded65df1cbedda48aca100f3a839",
+  "poolIdB": "0xaa1f7a4a1ec3bc8f218734bcab8a704226609958b82aaf646e81754f576fe0b3",
+  "poolManager": "0x1F98400000000000000000000000000000000004",
+  "poolManagerDeployedHere": false,
+  "router": "0xd30bF3219A0416602bE8D482E0396eF332b0494E",
+  "seller": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+  "shard": "0x599c27BC0e00C0cB4771945fdDe2eDF0c7B09049",
+  "sleeve": "0x58376a9c5922Ab335ea193619Ee1E60167380Fd5",
+  "swapRouter": "0xC32609C91d6B6b51D48f2611308FEf121B02041f",
+  "usdc": "0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE",
+  "vault": "0x06b3244b086cecC40F1e5A826f736Ded68068a0F",
+  "weth": "0xBEe6FFc1E8627F51CcDF0b4399a1e1abc5165f15"
+ },
+ "build": {
+  "gitCommit": "8fdbc18c4df08b034879521316a78fe968423315",
+  "srcOrScriptModified": false,
+  "runtimeCodeKeccak": {
+   "factory": "0x6606c70ec5489daa150a5c55083558386ac4b175657faca194943b5d9a1fda3c",
+   "router": "0x55373951454242aa21b24c70a1af13040da8841eab1940d02ff0e3b906fe4e74",
+   "vault": "0xe5b62451e5fb6d70afe63601bbcedfa96fb5d045f7ad2612566adae0e2b5852a",
+   "hookA": "0x5e695498ac1b6aeb4024d3885cb729fd30a942e64c5caf7ff649f305660d4ec2",
+   "hookB": "0x5e695498ac1b6aeb4024d3885cb729fd30a942e64c5caf7ff649f305660d4ec2",
+   "shard": "0x2504fe53ef2d5eb909ef67065d424c8862f182b905a1a27d05c4fa5fff79a0fd",
+   "sleeve": "0x8b43d78ad220cbaf9d20f43169b0d01c3d4420acf2b03d366259b713fc0bce16"
+  },
+  "note": "shard and sleeve are EIP-1167 clones; their runtime is the 45-byte proxy"
+ },
+ "parameters": {
+  "source": "constants of src/rc/RuleXLedger.sol and the demo deployment arguments",
+  "exposureLimitPpm_u": 900000,
+  "activationDelaySeconds": 12,
+  "lotTenureSeconds": 86400,
+  "queuedExitMaturitySeconds": 3600,
+  "pendingTrancheCap": 2,
+  "minDepositValueUsd": 1000,
+  "maxLendPpm": 500000,
+  "routerDepth": 12,
+  "routerMinWeightUsdcRaw": 1000000000,
+  "commitmentStateCodes": {
+   "0": "none or settled",
+   "1": "reserved",
+   "2": "filled"
+  }
+ },
+ "stages": [
+  {
+   "id": "00-deploy",
+   "stage": "deploy",
+   "label": "Deploy the RC1 system: factory, router, two hooks and pools, lending shard and sleeve",
+   "block": 64201780,
+   "blockHash": "0x40f210429726a237ea0742efae9e2a6514a4cd0d6a4b3e57d29444a48e593187",
+   "timestamp": 1794950139,
+   "transactions": [
+    {
+     "hash": "0xffc28a47d15b873a7d040a995b4339d715338daadd32dc785e779d6e2757749c",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0x8e45c0936fa1a65bdad3222befec6a03c83372ce",
+     "function": "CREATE MockERC20",
+     "contractName": "MockERC20",
+     "arguments": [
+      "TEST USDC",
+      "tUSDC",
+      "6"
+     ],
+     "status": 1,
+     "gasUsed": 702278,
+     "block": 64201759
+    },
+    {
+     "hash": "0x2a27b1b7b167003486746709644215e839e93f33c5806e0621321a03eb74709b",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xbee6ffc1e8627f51ccdf0b4399a1e1abc5165f15",
+     "function": "CREATE MockERC20",
+     "contractName": "MockERC20",
+     "arguments": [
+      "TEST WETH",
+      "tWETH",
+      "18"
+     ],
+     "status": 1,
+     "gasUsed": 702278,
+     "block": 64201760
+    },
+    {
+     "hash": "0x2e56f7703e4b482ffe2b91afb0ed441a740a569eef5defce1d98a367ee140c5d",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xc32609c91d6b6b51d48f2611308fef121b02041f",
+     "function": "CREATE PoolSwapTest",
+     "contractName": "PoolSwapTest",
+     "arguments": [
+      "0x1F98400000000000000000000000000000000004"
+     ],
+     "status": 1,
+     "gasUsed": 1134198,
+     "block": 64201761
+    },
+    {
+     "hash": "0x3070af0673309ac7715a76f33a4cf3aed28aba2e71e8cc6e0cd3155f8c427670",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0x262e2b50219620226c5fb5956432a88fffd94ba7",
+     "function": "CREATE PoolClaimsTest",
+     "contractName": "PoolClaimsTest",
+     "arguments": [
+      "0x1F98400000000000000000000000000000000004"
+     ],
+     "status": 1,
+     "gasUsed": 517587,
+     "block": 64201762
+    },
+    {
+     "hash": "0x9cb415f6702e63c9c1bb852643fd9bc27d04f53497eccc061037255874ce2a97",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0x10e38ee9dd4c549b61400fc19347d00ed3edafc4",
+     "function": "CREATE RuleXShard",
+     "contractName": "RuleXShard",
+     "arguments": [
+      "0x1F98400000000000000000000000000000000004",
+      "0xd710a67624Ad831683C86a48291c597adE30F787",
+      "812232216604474302267012417088709477116062954190",
+      "1089859697468493289992011198203194218278016147221",
+      "2",
+      "1000000000000000000000000000"
+     ],
+     "status": 1,
+     "gasUsed": 4930819,
+     "block": 64201763
+    },
+    {
+     "hash": "0xe5b6231bbbcf7ae9346974d3215dabec351a331af5e3e23e75375c5d9e86257b",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xd753c12650c280383ce873cc3a898f6f53973d16",
+     "function": "CREATE LendingSleeve.vault",
+     "contractName": "LendingSleeve.vault",
+     "arguments": [
+      "0x1F98400000000000000000000000000000000004",
+      "0xd710a67624Ad831683C86a48291c597adE30F787",
+      "0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE"
+     ],
+     "status": 1,
+     "gasUsed": 2537825,
+     "block": 64201764
+    },
+    {
+     "hash": "0xf6fc01598b79e9d06d0cf9e64551f5c3f78a611693d48adb8a98d19e87555f89",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xd710a67624ad831683c86a48291c597ade30f787",
+     "function": "CREATE ",
+     "contractName": "",
+     "arguments": null,
+     "status": 1,
+     "gasUsed": 894536,
+     "block": 64201765
+    },
+    {
+     "hash": "0x18cc581b8bd5fe2a4460be4b6cca9c807f3209583f54b1626d68a1a89cc0b115",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xd30bf3219a0416602be8d482e0396ef332b0494e",
+     "function": "CREATE ",
+     "contractName": "",
+     "arguments": null,
+     "status": 1,
+     "gasUsed": 758910,
+     "block": 64201766
+    },
+    {
+     "hash": "0xdefed0b0aa0b9ca0b9c27b3887482c1f68c854d41697a4140c76739e27554a21",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0x06b3244b086cecc40f1e5a826f736ded68068a0f",
+     "function": "CREATE MockLendingVault",
+     "contractName": "MockLendingVault",
+     "arguments": [
+      "0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE",
+      "6"
+     ],
+     "status": 1,
+     "gasUsed": 1539328,
+     "block": 64201767
+    },
+    {
+     "hash": "0x48fb5e1f7b445af5dd9f5ecc7c2038c6e7c2d4a08b788c96c03bf860c9ef90b8",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xd710a67624ad831683c86a48291c597ade30f787",
+     "function": "approveVault(address,uint256)",
+     "contractName": "",
+     "arguments": [
+      "0x06b3244b086cecC40F1e5A826f736Ded68068a0F",
+      "1000000000000"
+     ],
+     "status": 1,
+     "gasUsed": 51342,
+     "block": 64201768
+    },
+    {
+     "hash": "0x4440e3c26a93b5582a097b2553398955acd30d2f5e7d1b35a366e406c45f4baf",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xd710a67624ad831683c86a48291c597ade30f787",
+     "function": "createShardWithLending(uint256,bool,uint256,address,address,uint256)",
+     "contractName": "",
+     "arguments": [
+      "16",
+      "true",
+      "0",
+      "0x06b3244b086cecC40F1e5A826f736Ded68068a0F",
+      "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "500000"
+     ],
+     "status": 1,
+     "gasUsed": 434590,
+     "block": 64201769
+    },
+    {
+     "hash": "0x45c1b1d9bd4fba52c3c6b4a7a44d124bd745aa3c2b5cdb4cd65cfa8a9da61ff2",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xa1b6901c944057ba0434dd325a37c0b8dab40888",
+     "function": "CREATE RoutedShardHook.vault",
+     "contractName": "RoutedShardHook.vault",
+     "arguments": [
+      "0x1F98400000000000000000000000000000000004",
+      "0xd710a67624Ad831683C86a48291c597adE30F787",
+      "0xd30bF3219A0416602bE8D482E0396eF332b0494E",
+      "1",
+      "0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE",
+      "0xBEe6FFc1E8627F51CcDF0b4399a1e1abc5165f15",
+      "3000000000",
+      "1000000000000000000",
+      "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+     ],
+     "status": 1,
+     "gasUsed": 2182302,
+     "block": 64201770
+    },
+    {
+     "hash": "0x85fbf31b966762049f3fbb6fa9b0f3ce26826fc41e010cab103fc9d1584d7b20",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xb330173f5c38b3bb7fbf2fba1715f79409a80888",
+     "function": "CREATE RoutedShardHook.vault",
+     "contractName": "RoutedShardHook.vault",
+     "arguments": [
+      "0x1F98400000000000000000000000000000000004",
+      "0xd710a67624Ad831683C86a48291c597adE30F787",
+      "0xd30bF3219A0416602bE8D482E0396eF332b0494E",
+      "1",
+      "0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE",
+      "0xBEe6FFc1E8627F51CcDF0b4399a1e1abc5165f15",
+      "3000000000",
+      "1000000000000000000",
+      "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+     ],
+     "status": 1,
+     "gasUsed": 2182302,
+     "block": 64201771
+    },
+    {
+     "hash": "0x80f45f1588db905487c31653c329700aa1b44d68018a695dc0edfd1c0e835b1c",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xd710a67624ad831683c86a48291c597ade30f787",
+     "function": "registerHook(address)",
+     "contractName": "",
+     "arguments": [
+      "0xA1b6901c944057Ba0434dd325A37C0b8dAb40888"
+     ],
+     "status": 1,
+     "gasUsed": 92572,
+     "block": 64201772
+    },
+    {
+     "hash": "0x76aeac94010b225a32c1eb7bd75358541ff854abd9004cccb522d393b8f973ba",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xd710a67624ad831683c86a48291c597ade30f787",
+     "function": "registerHook(address)",
+     "contractName": "",
+     "arguments": [
+      "0xb330173f5C38B3bB7FbF2FBA1715f79409A80888"
+     ],
+     "status": 1,
+     "gasUsed": 75472,
+     "block": 64201773
+    },
+    {
+     "hash": "0x69f5e6ff76925399e9d12cdc49a9f845a9fb268a060b9a79549ff0c13efe35e3",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0x1f98400000000000000000000000000000000004",
+     "function": "initialize((address,address,uint24,int24,address),uint160)",
+     "contractName": "",
+     "arguments": [
+      "(0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE, 0xBEe6FFc1E8627F51CcDF0b4399a1e1abc5165f15, 0, 60, 0xA1b6901c944057Ba0434dd325A37C0b8dAb40888)",
+      "79228162514264337593543950336"
+     ],
+     "status": 1,
+     "gasUsed": 51739,
+     "block": 64201774
+    },
+    {
+     "hash": "0x230a4916c32fcf213a3afc23539e58c9f536f7c5252534b03a936cd101cabac4",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0x1f98400000000000000000000000000000000004",
+     "function": "initialize((address,address,uint24,int24,address),uint160)",
+     "contractName": "",
+     "arguments": [
+      "(0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE, 0xBEe6FFc1E8627F51CcDF0b4399a1e1abc5165f15, 0, 60, 0xb330173f5C38B3bB7FbF2FBA1715f79409A80888)",
+      "79228162514264337593543950336"
+     ],
+     "status": 1,
+     "gasUsed": 51739,
+     "block": 64201775
+    },
+    {
+     "hash": "0x9771d042ee0589427534e8f53cbb3c19eef113add871a255aac18de7650d9f01",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0x8e45c0936fa1a65bdad3222befec6a03c83372ce",
+     "function": "mint(address,uint256)",
+     "contractName": "MockERC20",
+     "arguments": [
+      "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "50000000000"
+     ],
+     "status": 1,
+     "gasUsed": 68106,
+     "block": 64201776
+    },
+    {
+     "hash": "0xf8b1859adbd660b0c6730bffc99959b8feb7460123c4bfd3491af0d7364f7773",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0x8e45c0936fa1a65bdad3222befec6a03c83372ce",
+     "function": "mint(address,uint256)",
+     "contractName": "MockERC20",
+     "arguments": [
+      "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "30000000000"
+     ],
+     "status": 1,
+     "gasUsed": 50994,
+     "block": 64201777
+    },
+    {
+     "hash": "0xbd15b70a54ad22b278b6d1139130305117a3285170f7e7aca3aca762cad70543",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0x8e45c0936fa1a65bdad3222befec6a03c83372ce",
+     "function": "mint(address,uint256)",
+     "contractName": "MockERC20",
+     "arguments": [
+      "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "20000000000"
+     ],
+     "status": 1,
+     "gasUsed": 51006,
+     "block": 64201778
+    },
+    {
+     "hash": "0x835feccc35805726ceb18d9d9951be88df4a74a1f93d17ac54a0fecb722b8599",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xbee6ffc1e8627f51ccdf0b4399a1e1abc5165f15",
+     "function": "mint(address,uint256)",
+     "contractName": "MockERC20",
+     "arguments": [
+      "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "10000000000000000000"
+     ],
+     "status": 1,
+     "gasUsed": 68130,
+     "block": 64201779
+    },
+    {
+     "hash": "0xd282e6699087c21157c7bfeba3b7d4c2996371ee703844e63269d18ed76ccea2",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0x8e45c0936fa1a65bdad3222befec6a03c83372ce",
+     "function": "mint(address,uint256)",
+     "contractName": "MockERC20",
+     "arguments": [
+      "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "30000000000"
+     ],
+     "status": 1,
+     "gasUsed": 51006,
+     "block": 64201780
+    }
+   ],
+   "state": {
+    "shard": {
+     "backing": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "pools": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "owed": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "openCommitments": 0,
+     "lpAccounts": 0,
+     "physicalClaims": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "fundableNow": 0,
+     "capacityHint": 0,
+     "lendable": 0,
+     "routerWeight": 0
+    },
+    "sleeve": {
+     "accountedShares": 0,
+     "physicalShares": 0,
+     "principal": 0,
+     "conservativeValue": 0,
+     "unattributedShares": 0,
+     "unattributedAssets": 0,
+     "holders": 0,
+     "maxLendPpm": 500000,
+     "disabled": false
+    },
+    "vault": {
+     "totalAssets": 0,
+     "totalSupply": 0
+    },
+    "router": {
+     "total": 0,
+     "members": 0
+    },
+    "hookPrices": {
+     "hookA": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     },
+     "hookB": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     }
+    },
+    "factoryExposure": 0,
+    "lps": {
+     "A": {
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "free": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 50000000000,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "B": {
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "free": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 30000000000,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "C": {
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "free": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 20000000000,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     }
+    },
+    "commitments": [],
+    "reconciliation": {
+     "freeUsdcPlusPoolsEqualsBacking": true,
+     "physicalCoversBackingPlusOwedUsdc": true,
+     "physicalCoversBackingPlusOwedWeth": true,
+     "sleeveSharesEqualHolderSum": true,
+     "sleevePrincipalEqualsHolderSum": true,
+     "physicalSharesCoverAccounted": true,
+     "exposureEqualsPrincipal": true
+    }
+   }
+  },
+  {
+   "id": "01-deposits",
+   "stage": "deposits",
+   "label": "LPs A, B and C deposit 50,000 / 30,000 / 20,000 TEST USDC",
+   "block": 64201793,
+   "blockHash": "0x198769e5fda805141edec1cf0d1cbf238c488fe6d96628eff21672ed9f341c33",
+   "timestamp": 1794950152,
+   "transactions": [
+    {
+     "hash": "0x0e29c1835ded4671c94751f2a78a344af7364eab6c2abc85af0170d7827a4854",
+     "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+     "to": "0x8e45c0936fa1a65bdad3222befec6a03c83372ce",
+     "function": "approve(address,uint256)",
+     "contractName": "",
+     "arguments": [
+      "0x262e2b50219620226C5fB5956432A88fffd94Ba7",
+      "50000000000"
+     ],
+     "status": 1,
+     "gasUsed": 45913,
+     "block": 64201781
+    },
+    {
+     "hash": "0x066b205eca3f11edbb3ab06d35d8deaacf43e8cfca6545b1020ff483de64285e",
+     "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+     "to": "0x262e2b50219620226c5fb5956432a88fffd94ba7",
+     "function": "deposit(address,address,uint256)",
+     "contractName": "",
+     "arguments": [
+      "0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE",
+      "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "50000000000"
+     ],
+     "status": 1,
+     "gasUsed": 89665,
+     "block": 64201782
+    },
+    {
+     "hash": "0xb25820a62ab0aab43a82d69332463938f240a3051b33f54607f1dd1aae20d034",
+     "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+     "to": "0x1f98400000000000000000000000000000000004",
+     "function": "approve(address,uint256,uint256)",
+     "contractName": "",
+     "arguments": [
+      "0x599c27BC0e00C0cB4771945fdDe2eDF0c7B09049",
+      "812232216604474302267012417088709477116062954190",
+      "50000000000"
+     ],
+     "status": 1,
+     "gasUsed": 46914,
+     "block": 64201783
+    },
+    {
+     "hash": "0xc69a3a68b82bcd2820cc3cb6a0af8e0653b0edbbd105f5ab415a1a068787a92a",
+     "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+     "to": "0x599c27bc0e00c0cb4771945fdde2edf0c7b09049",
+     "function": "deposit(uint256,uint256)",
+     "contractName": "",
+     "arguments": [
+      "50000000000",
+      "0"
+     ],
+     "status": 1,
+     "gasUsed": 324170,
+     "block": 64201784
+    },
+    {
+     "hash": "0x014d4ca06f0ee65efcf4aa0ffc29d406e1b9fb0e1880e7ef9189802205078190",
+     "from": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+     "to": "0x8e45c0936fa1a65bdad3222befec6a03c83372ce",
+     "function": "approve(address,uint256)",
+     "contractName": "",
+     "arguments": [
+      "0x262e2b50219620226C5fB5956432A88fffd94Ba7",
+      "30000000000"
+     ],
+     "status": 1,
+     "gasUsed": 45913,
+     "block": 64201785
+    },
+    {
+     "hash": "0x2ad39dd2252a44dc38dde5a46468b4613ab1bd816d595d41e4e614fa126f94c9",
+     "from": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+     "to": "0x262e2b50219620226c5fb5956432a88fffd94ba7",
+     "function": "deposit(address,address,uint256)",
+     "contractName": "",
+     "arguments": [
+      "0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE",
+      "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "30000000000"
+     ],
+     "status": 1,
+     "gasUsed": 72553,
+     "block": 64201786
+    },
+    {
+     "hash": "0x1a7b1a416550a6e03a1ff53ae6044dbcb6bdbc205dd9c8cbe41db54cfffc6b4c",
+     "from": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+     "to": "0x1f98400000000000000000000000000000000004",
+     "function": "approve(address,uint256,uint256)",
+     "contractName": "",
+     "arguments": [
+      "0x599c27BC0e00C0cB4771945fdDe2eDF0c7B09049",
+      "812232216604474302267012417088709477116062954190",
+      "30000000000"
+     ],
+     "status": 1,
+     "gasUsed": 46914,
+     "block": 64201787
+    },
+    {
+     "hash": "0x58889dd76731cec3e4725380c2f7f41c9ca5f70e1e85e2346a6f335bba61db66",
+     "from": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+     "to": "0x599c27bc0e00c0cb4771945fdde2edf0c7b09049",
+     "function": "deposit(uint256,uint256)",
+     "contractName": "",
+     "arguments": [
+      "30000000000",
+      "0"
+     ],
+     "status": 1,
+     "gasUsed": 221570,
+     "block": 64201788
+    },
+    {
+     "hash": "0x4a90c16270c2b2ee3d7a56e091242c58f079f41a0afa5e0a214778b2f290852a",
+     "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+     "to": "0x8e45c0936fa1a65bdad3222befec6a03c83372ce",
+     "function": "approve(address,uint256)",
+     "contractName": "",
+     "arguments": [
+      "0x262e2b50219620226C5fB5956432A88fffd94Ba7",
+      "20000000000"
+     ],
+     "status": 1,
+     "gasUsed": 45913,
+     "block": 64201789
+    },
+    {
+     "hash": "0x4b8a57e5cc493315b46afcd747cced4772d3b1dcec612866e0b7bd16a8d99b4d",
+     "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+     "to": "0x262e2b50219620226c5fb5956432a88fffd94ba7",
+     "function": "deposit(address,address,uint256)",
+     "contractName": "",
+     "arguments": [
+      "0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE",
+      "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "20000000000"
+     ],
+     "status": 1,
+     "gasUsed": 72565,
+     "block": 64201790
+    },
+    {
+     "hash": "0x75121d814336769248ee08da4b82f432b08366b2a4ebfd3ba0dc5a33317f08dc",
+     "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+     "to": "0x1f98400000000000000000000000000000000004",
+     "function": "approve(address,uint256,uint256)",
+     "contractName": "",
+     "arguments": [
+      "0x599c27BC0e00C0cB4771945fdDe2eDF0c7B09049",
+      "812232216604474302267012417088709477116062954190",
+      "20000000000"
+     ],
+     "status": 1,
+     "gasUsed": 46914,
+     "block": 64201791
+    },
+    {
+     "hash": "0x56743a5a3b676ee7f3fcb8b4321e843dac8ca6b406eb7d4136be308713434110",
+     "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+     "to": "0x599c27bc0e00c0cb4771945fdde2edf0c7b09049",
+     "function": "deposit(uint256,uint256)",
+     "contractName": "",
+     "arguments": [
+      "20000000000",
+      "0"
+     ],
+     "status": 1,
+     "gasUsed": 221570,
+     "block": 64201792
+    },
+    {
+     "hash": "0xabaaf245a168ec752b8869b1dee465763501d57dd2726fc0c9c5c5befba85522",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xd30bf3219a0416602be8d482e0396ef332b0494e",
+     "function": "join(address)",
+     "contractName": "",
+     "arguments": [
+      "0x599c27BC0e00C0cB4771945fdDe2eDF0c7B09049"
+     ],
+     "status": 1,
+     "gasUsed": 465559,
+     "block": 64201793
+    }
+   ],
+   "state": {
+    "shard": {
+     "backing": {
+      "usdc": 100000000000,
+      "weth": 0
+     },
+     "pools": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "owed": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "openCommitments": 0,
+     "lpAccounts": 3,
+     "physicalClaims": {
+      "usdc": 100000000000,
+      "weth": 0
+     },
+     "fundableNow": 0,
+     "capacityHint": 90000000000,
+     "lendable": 100000000000,
+     "routerWeight": 90000000000
+    },
+    "sleeve": {
+     "accountedShares": 0,
+     "physicalShares": 0,
+     "principal": 0,
+     "conservativeValue": 0,
+     "unattributedShares": 0,
+     "unattributedAssets": 0,
+     "holders": 0,
+     "maxLendPpm": 500000,
+     "disabled": false
+    },
+    "vault": {
+     "totalAssets": 0,
+     "totalSupply": 0
+    },
+    "router": {
+     "total": 90000000000,
+     "members": 1
+    },
+    "hookPrices": {
+     "hookA": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     },
+     "hookB": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     }
+    },
+    "factoryExposure": 0,
+    "lps": {
+     "A": {
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "free": {
+       "usdc": 50000000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 50000000000000000000000000000,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "B": {
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "free": {
+       "usdc": 30000000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 30000000000000000000000000000,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "C": {
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "free": {
+       "usdc": 20000000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 20000000000000000000000000000,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     }
+    },
+    "commitments": [],
+    "reconciliation": {
+     "freeUsdcPlusPoolsEqualsBacking": true,
+     "physicalCoversBackingPlusOwedUsdc": true,
+     "physicalCoversBackingPlusOwedWeth": true,
+     "sleeveSharesEqualHolderSum": true,
+     "sleevePrincipalEqualsHolderSum": true,
+     "physicalSharesCoverAccounted": true,
+     "exposureEqualsPrincipal": true
+    }
+   }
+  },
+  {
+   "id": "02-clock",
+   "stage": "clock",
+   "label": "Clock advanced 13 s (anvil evm_setNextBlockTimestamp: local simulation)",
+   "block": 64201794,
+   "blockHash": "0xa8ea1a726ff71a21274ed1f46f26c3123af134ce19edc6e49bb489e34624b59d",
+   "timestamp": 1794950165,
+   "transactions": [],
+   "state": {
+    "shard": {
+     "backing": {
+      "usdc": 100000000000,
+      "weth": 0
+     },
+     "pools": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "owed": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "openCommitments": 0,
+     "lpAccounts": 3,
+     "physicalClaims": {
+      "usdc": 100000000000,
+      "weth": 0
+     },
+     "fundableNow": 90000000000,
+     "capacityHint": 90000000000,
+     "lendable": 100000000000,
+     "routerWeight": 90000000000
+    },
+    "sleeve": {
+     "accountedShares": 0,
+     "physicalShares": 0,
+     "principal": 0,
+     "conservativeValue": 0,
+     "unattributedShares": 0,
+     "unattributedAssets": 0,
+     "holders": 0,
+     "maxLendPpm": 500000,
+     "disabled": false
+    },
+    "vault": {
+     "totalAssets": 0,
+     "totalSupply": 0
+    },
+    "router": {
+     "total": 90000000000,
+     "members": 1
+    },
+    "hookPrices": {
+     "hookA": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     },
+     "hookB": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     }
+    },
+    "factoryExposure": 0,
+    "lps": {
+     "A": {
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "free": {
+       "usdc": 50000000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 50000000000000000000000000000,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "B": {
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "free": {
+       "usdc": 30000000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 30000000000000000000000000000,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "C": {
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "free": {
+       "usdc": 20000000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 20000000000000000000000000000,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     }
+    },
+    "commitments": [],
+    "reconciliation": {
+     "freeUsdcPlusPoolsEqualsBacking": true,
+     "physicalCoversBackingPlusOwedUsdc": true,
+     "physicalCoversBackingPlusOwedWeth": true,
+     "sleeveSharesEqualHolderSum": true,
+     "sleevePrincipalEqualsHolderSum": true,
+     "physicalSharesCoverAccounted": true,
+     "exposureEqualsPrincipal": true
+    }
+   }
+  },
+  {
+   "id": "03-trades",
+   "stage": "trades",
+   "label": "Hook A sells 12,000 and hook B sells 9,000 TEST USDC from the shared shard",
+   "block": 64201797,
+   "blockHash": "0x37addd943149c3026bbd914070e7267f1a44d329da30d01b174bda4eded50b06",
+   "timestamp": 1794950168,
+   "transactions": [
+    {
+     "hash": "0x384036c5a7325da15de4953ea61b83ead9ece745c33f723ae6f56d4e5c318190",
+     "from": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+     "to": "0xbee6ffc1e8627f51ccdf0b4399a1e1abc5165f15",
+     "function": "approve(address,uint256)",
+     "contractName": "",
+     "arguments": [
+      "0xC32609C91d6B6b51D48f2611308FEf121B02041f",
+      "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+     ],
+     "status": 1,
+     "gasUsed": 46249,
+     "block": 64201795
+    },
+    {
+     "hash": "0xf0275d9f2949241170fefce632196a3a2c4a29a333dadb4ea01881fd51d46e0c",
+     "from": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+     "to": "0xc32609c91d6b6b51d48f2611308fef121b02041f",
+     "function": "swap((address,address,uint24,int24,address),(bool,int256,uint160),(bool,bool),bytes)",
+     "contractName": "",
+     "arguments": [
+      "(0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE, 0xBEe6FFc1E8627F51CcDF0b4399a1e1abc5165f15, 0, 60, 0xA1b6901c944057Ba0434dd325A37C0b8dAb40888)",
+      "(false, -4000000000000000000, 1461446703485210103287273052203988822378723970341)",
+      "(false, false)",
+      "0x000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000"
+     ],
+     "status": 1,
+     "gasUsed": 595321,
+     "block": 64201796
+    },
+    {
+     "hash": "0x82d02be1ccd4f60dd43d3f359b44deecde064fba01cf7f4f9c156753ed79292b",
+     "from": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+     "to": "0xc32609c91d6b6b51d48f2611308fef121b02041f",
+     "function": "swap((address,address,uint24,int24,address),(bool,int256,uint160),(bool,bool),bytes)",
+     "contractName": "",
+     "arguments": [
+      "(0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE, 0xBEe6FFc1E8627F51CcDF0b4399a1e1abc5165f15, 0, 60, 0xb330173f5C38B3bB7FbF2FBA1715f79409A80888)",
+      "(false, -3000000000000000000, 1461446703485210103287273052203988822378723970341)",
+      "(false, false)",
+      "0x000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000"
+     ],
+     "status": 1,
+     "gasUsed": 468454,
+     "block": 64201797
+    }
+   ],
+   "state": {
+    "shard": {
+     "backing": {
+      "usdc": 79000000000,
+      "weth": 7000000000000000000
+     },
+     "pools": {
+      "usdc": 0,
+      "weth": 7000000000000000000
+     },
+     "owed": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "openCommitments": 2,
+     "lpAccounts": 3,
+     "physicalClaims": {
+      "usdc": 79000000000,
+      "weth": 7000000000000000000
+     },
+     "fundableNow": 69000000000,
+     "capacityHint": 69000000000,
+     "lendable": 79000000000,
+     "routerWeight": 69000000000
+    },
+    "sleeve": {
+     "accountedShares": 0,
+     "physicalShares": 0,
+     "principal": 0,
+     "conservativeValue": 0,
+     "unattributedShares": 0,
+     "unattributedAssets": 0,
+     "holders": 0,
+     "maxLendPpm": 500000,
+     "disabled": false
+    },
+    "vault": {
+     "totalAssets": 0,
+     "totalSupply": 0
+    },
+    "router": {
+     "total": 69000000000,
+     "members": 1
+    },
+    "hookPrices": {
+     "hookA": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     },
+     "hookB": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     }
+    },
+    "factoryExposure": 0,
+    "lps": {
+     "A": {
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "free": {
+       "usdc": 39500000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 10500000000,
+      "leaving": false,
+      "lotFloorValue": 50000000000000000000000000000,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "B": {
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "free": {
+       "usdc": 23700000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 6300000000,
+      "leaving": false,
+      "lotFloorValue": 30000000000000000000000000000,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "C": {
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "free": {
+       "usdc": 15800000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 4200000000,
+      "leaving": false,
+      "lotFloorValue": 20000000000000000000000000000,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     }
+    },
+    "commitments": [
+     {
+      "hook": "hookA",
+      "k": 1,
+      "state": 2,
+      "q": 12000000000,
+      "poolUsdc": 0,
+      "poolWeth": 4000000000000000000,
+      "funders": 3,
+      "deadline": 1794950767,
+      "partsUsdc": {
+       "A": 6000000000,
+       "B": 3600000000,
+       "C": 2400000000
+      }
+     },
+     {
+      "hook": "hookB",
+      "k": 1,
+      "state": 2,
+      "q": 9000000000,
+      "poolUsdc": 0,
+      "poolWeth": 3000000000000000000,
+      "funders": 3,
+      "deadline": 1794950768,
+      "partsUsdc": {
+       "A": 4500000000,
+       "B": 2700000000,
+       "C": 1800000000
+      }
+     }
+    ],
+    "reconciliation": {
+     "freeUsdcPlusPoolsEqualsBacking": true,
+     "physicalCoversBackingPlusOwedUsdc": true,
+     "physicalCoversBackingPlusOwedWeth": true,
+     "sleeveSharesEqualHolderSum": true,
+     "sleevePrincipalEqualsHolderSum": true,
+     "physicalSharesCoverAccounted": true,
+     "exposureEqualsPrincipal": true
+    }
+   }
+  },
+  {
+   "id": "04-lend",
+   "stage": "lend",
+   "label": "Controller lends 39,500 TEST USDC of idle capital to the ERC-4626 sleeve",
+   "block": 64201799,
+   "blockHash": "0x5fa3ec1db41f10392a973cd0f5d0152ee9ba88a1f1b1ca0aae627bf9c4365ce5",
+   "timestamp": 1794950170,
+   "transactions": [
+    {
+     "hash": "0x50bbf2d201938adcc17bdc730bbb410493790a1c64484cffe27e157ae0779729",
+     "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+     "to": "0x58376a9c5922ab335ea193619ee1e60167380fd5",
+     "function": "lend(uint256,uint256)",
+     "contractName": "",
+     "arguments": [
+      "39500000000",
+      "39500000000000000"
+     ],
+     "status": 1,
+     "gasUsed": 635340,
+     "block": 64201798
+    },
+    {
+     "hash": "0x08575ee777a46f9fcdce8dfe4f767762c96dd16db8c7e15c24e1619fab2d40c6",
+     "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+     "to": "0xd30bf3219a0416602be8d482e0396ef332b0494e",
+     "function": "sync(address)",
+     "contractName": "",
+     "arguments": [
+      "0x599c27BC0e00C0cB4771945fdDe2eDF0c7B09049"
+     ],
+     "status": 1,
+     "gasUsed": 114533,
+     "block": 64201799
+    }
+   ],
+   "state": {
+    "shard": {
+     "backing": {
+      "usdc": 39500000000,
+      "weth": 7000000000000000000
+     },
+     "pools": {
+      "usdc": 0,
+      "weth": 7000000000000000000
+     },
+     "owed": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "openCommitments": 2,
+     "lpAccounts": 3,
+     "physicalClaims": {
+      "usdc": 39500000000,
+      "weth": 7000000000000000000
+     },
+     "fundableNow": 33450000000,
+     "capacityHint": 33450000000,
+     "lendable": 39500000000,
+     "routerWeight": 33450000000
+    },
+    "sleeve": {
+     "accountedShares": 39500000000000000,
+     "physicalShares": 39500000000000000,
+     "principal": 39500000000,
+     "conservativeValue": 39500000000,
+     "unattributedShares": 0,
+     "unattributedAssets": 0,
+     "holders": 3,
+     "maxLendPpm": 500000,
+     "disabled": false
+    },
+    "vault": {
+     "totalAssets": 39500000000,
+     "totalSupply": 39500000000000000
+    },
+    "router": {
+     "total": 33450000000,
+     "members": 1
+    },
+    "hookPrices": {
+     "hookA": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     },
+     "hookB": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     }
+    },
+    "factoryExposure": 39500000000,
+    "lps": {
+     "A": {
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "free": {
+       "usdc": 19750000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 10500000000,
+      "leaving": false,
+      "lotFloorValue": 50000000000000000000000000000,
+      "lending": {
+       "shares": 19750000000000000,
+       "principal": 19750000000,
+       "conservativeValue": 19750000000,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "B": {
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "free": {
+       "usdc": 11850000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 6300000000,
+      "leaving": false,
+      "lotFloorValue": 30000000000000000000000000000,
+      "lending": {
+       "shares": 11850000000000000,
+       "principal": 11850000000,
+       "conservativeValue": 11850000000,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "C": {
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "free": {
+       "usdc": 7900000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 4200000000,
+      "leaving": false,
+      "lotFloorValue": 20000000000000000000000000000,
+      "lending": {
+       "shares": 7900000000000000,
+       "principal": 7900000000,
+       "conservativeValue": 7900000000,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     }
+    },
+    "commitments": [
+     {
+      "hook": "hookA",
+      "k": 1,
+      "state": 2,
+      "q": 12000000000,
+      "poolUsdc": 0,
+      "poolWeth": 4000000000000000000,
+      "funders": 3,
+      "deadline": 1794950767,
+      "partsUsdc": {
+       "A": 6000000000,
+       "B": 3600000000,
+       "C": 2400000000
+      }
+     },
+     {
+      "hook": "hookB",
+      "k": 1,
+      "state": 2,
+      "q": 9000000000,
+      "poolUsdc": 0,
+      "poolWeth": 3000000000000000000,
+      "funders": 3,
+      "deadline": 1794950768,
+      "partsUsdc": {
+       "A": 4500000000,
+       "B": 2700000000,
+       "C": 1800000000
+      }
+     }
+    ],
+    "reconciliation": {
+     "freeUsdcPlusPoolsEqualsBacking": true,
+     "physicalCoversBackingPlusOwedUsdc": true,
+     "physicalCoversBackingPlusOwedWeth": true,
+     "sleeveSharesEqualHolderSum": true,
+     "sleevePrincipalEqualsHolderSum": true,
+     "physicalSharesCoverAccounted": true,
+     "exposureEqualsPrincipal": true
+    }
+   }
+  },
+  {
+   "id": "05-clock",
+   "stage": "clock",
+   "label": "Clock advanced 86400 s (anvil evm_setNextBlockTimestamp: local simulation)",
+   "block": 64201800,
+   "blockHash": "0x5237ee0df6ab9bdc2bd088a9d1c9eba9e01edbf74446e51654aeace3ea44789e",
+   "timestamp": 1795036570,
+   "transactions": [],
+   "state": {
+    "shard": {
+     "backing": {
+      "usdc": 39500000000,
+      "weth": 7000000000000000000
+     },
+     "pools": {
+      "usdc": 0,
+      "weth": 7000000000000000000
+     },
+     "owed": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "openCommitments": 2,
+     "lpAccounts": 3,
+     "physicalClaims": {
+      "usdc": 39500000000,
+      "weth": 7000000000000000000
+     },
+     "fundableNow": 33450000000,
+     "capacityHint": 33450000000,
+     "lendable": 39500000000,
+     "routerWeight": 33450000000
+    },
+    "sleeve": {
+     "accountedShares": 39500000000000000,
+     "physicalShares": 39500000000000000,
+     "principal": 39500000000,
+     "conservativeValue": 39500000000,
+     "unattributedShares": 0,
+     "unattributedAssets": 0,
+     "holders": 3,
+     "maxLendPpm": 500000,
+     "disabled": false
+    },
+    "vault": {
+     "totalAssets": 39500000000,
+     "totalSupply": 39500000000000000
+    },
+    "router": {
+     "total": 33450000000,
+     "members": 1
+    },
+    "hookPrices": {
+     "hookA": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     },
+     "hookB": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     }
+    },
+    "factoryExposure": 39500000000,
+    "lps": {
+     "A": {
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "free": {
+       "usdc": 19750000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 10500000000,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 19750000000000000,
+       "principal": 19750000000,
+       "conservativeValue": 19750000000,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "B": {
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "free": {
+       "usdc": 11850000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 6300000000,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 11850000000000000,
+       "principal": 11850000000,
+       "conservativeValue": 11850000000,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "C": {
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "free": {
+       "usdc": 7900000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 4200000000,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 7900000000000000,
+       "principal": 7900000000,
+       "conservativeValue": 7900000000,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     }
+    },
+    "commitments": [
+     {
+      "hook": "hookA",
+      "k": 1,
+      "state": 2,
+      "q": 12000000000,
+      "poolUsdc": 0,
+      "poolWeth": 4000000000000000000,
+      "funders": 3,
+      "deadline": 1794950767,
+      "partsUsdc": {
+       "A": 6000000000,
+       "B": 3600000000,
+       "C": 2400000000
+      }
+     },
+     {
+      "hook": "hookB",
+      "k": 1,
+      "state": 2,
+      "q": 9000000000,
+      "poolUsdc": 0,
+      "poolWeth": 3000000000000000000,
+      "funders": 3,
+      "deadline": 1794950768,
+      "partsUsdc": {
+       "A": 4500000000,
+       "B": 2700000000,
+       "C": 1800000000
+      }
+     }
+    ],
+    "reconciliation": {
+     "freeUsdcPlusPoolsEqualsBacking": true,
+     "physicalCoversBackingPlusOwedUsdc": true,
+     "physicalCoversBackingPlusOwedWeth": true,
+     "sleeveSharesEqualHolderSum": true,
+     "sleevePrincipalEqualsHolderSum": true,
+     "physicalSharesCoverAccounted": true,
+     "exposureEqualsPrincipal": true
+    }
+   }
+  },
+  {
+   "id": "06-accrue",
+   "stage": "accrue",
+   "label": "SIMULATED vault income: 395 TEST USDC minted into the mock vault",
+   "block": 64201801,
+   "blockHash": "0xc4c70a943fed34f43fcedec16de9b517bf1324982e4b79a0b463047366cd88f4",
+   "timestamp": 1795036571,
+   "transactions": [
+    {
+     "hash": "0x1898907645e6d9a86ddb1853611077acf3b7f4eb1a75675937b0f081cb69146a",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0x06b3244b086cecc40f1e5a826f736ded68068a0f",
+     "function": "accrue(uint256)",
+     "contractName": "",
+     "arguments": [
+      "395000000"
+     ],
+     "status": 1,
+     "gasUsed": 37093,
+     "block": 64201801
+    }
+   ],
+   "state": {
+    "shard": {
+     "backing": {
+      "usdc": 39500000000,
+      "weth": 7000000000000000000
+     },
+     "pools": {
+      "usdc": 0,
+      "weth": 7000000000000000000
+     },
+     "owed": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "openCommitments": 2,
+     "lpAccounts": 3,
+     "physicalClaims": {
+      "usdc": 39500000000,
+      "weth": 7000000000000000000
+     },
+     "fundableNow": 33450000000,
+     "capacityHint": 33450000000,
+     "lendable": 39500000000,
+     "routerWeight": 33450000000
+    },
+    "sleeve": {
+     "accountedShares": 39500000000000000,
+     "physicalShares": 39500000000000000,
+     "principal": 39500000000,
+     "conservativeValue": 39894999999,
+     "unattributedShares": 0,
+     "unattributedAssets": 0,
+     "holders": 3,
+     "maxLendPpm": 500000,
+     "disabled": false
+    },
+    "vault": {
+     "totalAssets": 39895000000,
+     "totalSupply": 39500000000000000
+    },
+    "router": {
+     "total": 33450000000,
+     "members": 1
+    },
+    "hookPrices": {
+     "hookA": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     },
+     "hookB": {
+      "usdcRawPerWethWei_num": 3000000000,
+      "den": 1000000000000000000
+     }
+    },
+    "factoryExposure": 39500000000,
+    "lps": {
+     "A": {
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "free": {
+       "usdc": 19750000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 10500000000,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 19750000000000000,
+       "principal": 19750000000,
+       "conservativeValue": 19947499999,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "B": {
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "free": {
+       "usdc": 11850000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 6300000000,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 11850000000000000,
+       "principal": 11850000000,
+       "conservativeValue": 11968499999,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "C": {
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "free": {
+       "usdc": 7900000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 4200000000,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 7900000000000000,
+       "principal": 7900000000,
+       "conservativeValue": 7978999999,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     }
+    },
+    "commitments": [
+     {
+      "hook": "hookA",
+      "k": 1,
+      "state": 2,
+      "q": 12000000000,
+      "poolUsdc": 0,
+      "poolWeth": 4000000000000000000,
+      "funders": 3,
+      "deadline": 1794950767,
+      "partsUsdc": {
+       "A": 6000000000,
+       "B": 3600000000,
+       "C": 2400000000
+      }
+     },
+     {
+      "hook": "hookB",
+      "k": 1,
+      "state": 2,
+      "q": 9000000000,
+      "poolUsdc": 0,
+      "poolWeth": 3000000000000000000,
+      "funders": 3,
+      "deadline": 1794950768,
+      "partsUsdc": {
+       "A": 4500000000,
+       "B": 2700000000,
+       "C": 1800000000
+      }
+     }
+    ],
+    "reconciliation": {
+     "freeUsdcPlusPoolsEqualsBacking": true,
+     "physicalCoversBackingPlusOwedUsdc": true,
+     "physicalCoversBackingPlusOwedWeth": true,
+     "sleeveSharesEqualHolderSum": true,
+     "sleevePrincipalEqualsHolderSum": true,
+     "physicalSharesCoverAccounted": true,
+     "exposureEqualsPrincipal": true
+    }
+   }
+  },
+  {
+   "id": "07-reprice",
+   "stage": "reprice",
+   "label": "Scripted price input: hook price 3,000 -> 3,100 TEST USDC per TEST WETH",
+   "block": 64201803,
+   "blockHash": "0xce26bef828e4a6b0de99a00af73f4608acce7f98e898485e26145d67fd76222f",
+   "timestamp": 1795036573,
+   "transactions": [
+    {
+     "hash": "0x6b4e064c55a9e0f2b3d9606379b583160d319abfce3fb9ad89eaadccc37975d7",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xa1b6901c944057ba0434dd325a37c0b8dab40888",
+     "function": "setPrice(uint256,uint256)",
+     "contractName": "",
+     "arguments": [
+      "3100000000",
+      "1000000000000000000"
+     ],
+     "status": 1,
+     "gasUsed": 31420,
+     "block": 64201802
+    },
+    {
+     "hash": "0x36f72ad9239f2b7209d89a18f71467f5bc32966af242f32c91aea1834e837e66",
+     "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+     "to": "0xb330173f5c38b3bb7fbf2fba1715f79409a80888",
+     "function": "setPrice(uint256,uint256)",
+     "contractName": "",
+     "arguments": [
+      "3100000000",
+      "1000000000000000000"
+     ],
+     "status": 1,
+     "gasUsed": 31420,
+     "block": 64201803
+    }
+   ],
+   "state": {
+    "shard": {
+     "backing": {
+      "usdc": 39500000000,
+      "weth": 7000000000000000000
+     },
+     "pools": {
+      "usdc": 0,
+      "weth": 7000000000000000000
+     },
+     "owed": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "openCommitments": 2,
+     "lpAccounts": 3,
+     "physicalClaims": {
+      "usdc": 39500000000,
+      "weth": 7000000000000000000
+     },
+     "fundableNow": 33450000000,
+     "capacityHint": 33450000000,
+     "lendable": 39500000000,
+     "routerWeight": 33450000000
+    },
+    "sleeve": {
+     "accountedShares": 39500000000000000,
+     "physicalShares": 39500000000000000,
+     "principal": 39500000000,
+     "conservativeValue": 39894999999,
+     "unattributedShares": 0,
+     "unattributedAssets": 0,
+     "holders": 3,
+     "maxLendPpm": 500000,
+     "disabled": false
+    },
+    "vault": {
+     "totalAssets": 39895000000,
+     "totalSupply": 39500000000000000
+    },
+    "router": {
+     "total": 33450000000,
+     "members": 1
+    },
+    "hookPrices": {
+     "hookA": {
+      "usdcRawPerWethWei_num": 3100000000,
+      "den": 1000000000000000000
+     },
+     "hookB": {
+      "usdcRawPerWethWei_num": 3100000000,
+      "den": 1000000000000000000
+     }
+    },
+    "factoryExposure": 39500000000,
+    "lps": {
+     "A": {
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "free": {
+       "usdc": 19750000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 10500000000,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 19750000000000000,
+       "principal": 19750000000,
+       "conservativeValue": 19947499999,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "B": {
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "free": {
+       "usdc": 11850000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 6300000000,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 11850000000000000,
+       "principal": 11850000000,
+       "conservativeValue": 11968499999,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "C": {
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "free": {
+       "usdc": 7900000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 4200000000,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 7900000000000000,
+       "principal": 7900000000,
+       "conservativeValue": 7978999999,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     }
+    },
+    "commitments": [
+     {
+      "hook": "hookA",
+      "k": 1,
+      "state": 2,
+      "q": 12000000000,
+      "poolUsdc": 0,
+      "poolWeth": 4000000000000000000,
+      "funders": 3,
+      "deadline": 1794950767,
+      "partsUsdc": {
+       "A": 6000000000,
+       "B": 3600000000,
+       "C": 2400000000
+      }
+     },
+     {
+      "hook": "hookB",
+      "k": 1,
+      "state": 2,
+      "q": 9000000000,
+      "poolUsdc": 0,
+      "poolWeth": 3000000000000000000,
+      "funders": 3,
+      "deadline": 1794950768,
+      "partsUsdc": {
+       "A": 4500000000,
+       "B": 2700000000,
+       "C": 1800000000
+      }
+     }
+    ],
+    "reconciliation": {
+     "freeUsdcPlusPoolsEqualsBacking": true,
+     "physicalCoversBackingPlusOwedUsdc": true,
+     "physicalCoversBackingPlusOwedWeth": true,
+     "sleeveSharesEqualHolderSum": true,
+     "sleevePrincipalEqualsHolderSum": true,
+     "physicalSharesCoverAccounted": true,
+     "exposureEqualsPrincipal": true
+    }
+   }
+  },
+  {
+   "id": "08-settle",
+   "stage": "settle",
+   "label": "Buy-backs through both hooks settle both quotes to their funders",
+   "block": 64201806,
+   "blockHash": "0xe447f4dfab32a59c926c01e1052e2fec42176c6fa3cb90d3d48e6cb860b2a0be",
+   "timestamp": 1795036576,
+   "transactions": [
+    {
+     "hash": "0xc406e99536d379916f9524064cea710ad44e658652f56088bd05659158f6ad71",
+     "from": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+     "to": "0x8e45c0936fa1a65bdad3222befec6a03c83372ce",
+     "function": "approve(address,uint256)",
+     "contractName": "",
+     "arguments": [
+      "0xC32609C91d6B6b51D48f2611308FEf121B02041f",
+      "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+     ],
+     "status": 1,
+     "gasUsed": 46249,
+     "block": 64201804
+    },
+    {
+     "hash": "0x83bc8e621006e774affd2ad10bf62af0bcf43dbf71fe253116d7080c618c90b5",
+     "from": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+     "to": "0xc32609c91d6b6b51d48f2611308fef121b02041f",
+     "function": "swap((address,address,uint24,int24,address),(bool,int256,uint160),(bool,bool),bytes)",
+     "contractName": "",
+     "arguments": [
+      "(0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE, 0xBEe6FFc1E8627F51CcDF0b4399a1e1abc5165f15, 0, 60, 0xA1b6901c944057Ba0434dd325A37C0b8dAb40888)",
+      "(true, 4000000000000000000, 4295128740)",
+      "(false, false)",
+      "0x0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000001000000000000000000000000599c27bc0e00c0cb4771945fdde2edf0c7b09049"
+     ],
+     "status": 1,
+     "gasUsed": 349866,
+     "block": 64201805
+    },
+    {
+     "hash": "0x981caeeb428abd1727b93516aa0b1fc9e23d09790e433c954a7c104acf88dc82",
+     "from": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+     "to": "0xc32609c91d6b6b51d48f2611308fef121b02041f",
+     "function": "swap((address,address,uint24,int24,address),(bool,int256,uint160),(bool,bool),bytes)",
+     "contractName": "",
+     "arguments": [
+      "(0x8E45C0936fa1a65bDaD3222bEFeC6a03C83372cE, 0xBEe6FFc1E8627F51CcDF0b4399a1e1abc5165f15, 0, 60, 0xb330173f5C38B3bB7FbF2FBA1715f79409A80888)",
+      "(true, 3000000000000000000, 4295128740)",
+      "(false, false)",
+      "0x0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000001000000000000000000000000599c27bc0e00c0cb4771945fdde2edf0c7b09049"
+     ],
+     "status": 1,
+     "gasUsed": 308766,
+     "block": 64201806
+    }
+   ],
+   "state": {
+    "shard": {
+     "backing": {
+      "usdc": 61200000000,
+      "weth": 0
+     },
+     "pools": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "owed": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "openCommitments": 0,
+     "lpAccounts": 3,
+     "physicalClaims": {
+      "usdc": 61200000000,
+      "weth": 0
+     },
+     "fundableNow": 55080000000,
+     "capacityHint": 55080000000,
+     "lendable": 61200000000,
+     "routerWeight": 55080000000
+    },
+    "sleeve": {
+     "accountedShares": 39500000000000000,
+     "physicalShares": 39500000000000000,
+     "principal": 39500000000,
+     "conservativeValue": 39894999999,
+     "unattributedShares": 0,
+     "unattributedAssets": 0,
+     "holders": 3,
+     "maxLendPpm": 500000,
+     "disabled": false
+    },
+    "vault": {
+     "totalAssets": 39895000000,
+     "totalSupply": 39500000000000000
+    },
+    "router": {
+     "total": 55080000000,
+     "members": 1
+    },
+    "hookPrices": {
+     "hookA": {
+      "usdcRawPerWethWei_num": 3100000000,
+      "den": 1000000000000000000
+     },
+     "hookB": {
+      "usdcRawPerWethWei_num": 3100000000,
+      "den": 1000000000000000000
+     }
+    },
+    "factoryExposure": 39500000000,
+    "lps": {
+     "A": {
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "free": {
+       "usdc": 30600000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 19750000000000000,
+       "principal": 19750000000,
+       "conservativeValue": 19947499999,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "B": {
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "free": {
+       "usdc": 18360000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 11850000000000000,
+       "principal": 11850000000,
+       "conservativeValue": 11968499999,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "C": {
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "free": {
+       "usdc": 12240000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 7900000000000000,
+       "principal": 7900000000,
+       "conservativeValue": 7978999999,
+       "realized": 0
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     }
+    },
+    "commitments": [
+     {
+      "hook": "hookA",
+      "k": 1,
+      "state": 0,
+      "q": 0,
+      "poolUsdc": 0,
+      "poolWeth": 0,
+      "funders": 0,
+      "deadline": 0,
+      "partsUsdc": {
+       "A": 0,
+       "B": 0,
+       "C": 0
+      }
+     },
+     {
+      "hook": "hookB",
+      "k": 1,
+      "state": 0,
+      "q": 0,
+      "poolUsdc": 0,
+      "poolWeth": 0,
+      "funders": 0,
+      "deadline": 0,
+      "partsUsdc": {
+       "A": 0,
+       "B": 0,
+       "C": 0
+      }
+     }
+    ],
+    "reconciliation": {
+     "freeUsdcPlusPoolsEqualsBacking": true,
+     "physicalCoversBackingPlusOwedUsdc": true,
+     "physicalCoversBackingPlusOwedWeth": true,
+     "sleeveSharesEqualHolderSum": true,
+     "sleevePrincipalEqualsHolderSum": true,
+     "physicalSharesCoverAccounted": true,
+     "exposureEqualsPrincipal": true
+    }
+   }
+  },
+  {
+   "id": "09-recall",
+   "stage": "recall",
+   "label": "Controller recalls all lent USDC to the shard",
+   "block": 64201808,
+   "blockHash": "0x5ebca8187568e2443ed42c825c6576d5ab7549b45e864d3e0d6b067ddf2ded10",
+   "timestamp": 1795036578,
+   "transactions": [
+    {
+     "hash": "0x0b47bd09a261e4cdab6e6016dac273c9d2882f2cce2065f2cf3be7b722e43e20",
+     "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+     "to": "0x58376a9c5922ab335ea193619ee1e60167380fd5",
+     "function": "recall(uint256,uint256)",
+     "contractName": "",
+     "arguments": [
+      "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "0"
+     ],
+     "status": 1,
+     "gasUsed": 301346,
+     "block": 64201807
+    },
+    {
+     "hash": "0x1c5b12c033ff6230bab819a5b27964dbb7fa6a24ef2059288c7a771e5d12cafd",
+     "from": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+     "to": "0xd30bf3219a0416602be8d482e0396ef332b0494e",
+     "function": "sync(address)",
+     "contractName": "",
+     "arguments": [
+      "0x599c27BC0e00C0cB4771945fdDe2eDF0c7B09049"
+     ],
+     "status": 1,
+     "gasUsed": 114535,
+     "block": 64201808
+    }
+   ],
+   "state": {
+    "shard": {
+     "backing": {
+      "usdc": 101094999999,
+      "weth": 0
+     },
+     "pools": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "owed": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "openCommitments": 0,
+     "lpAccounts": 3,
+     "physicalClaims": {
+      "usdc": 101094999999,
+      "weth": 0
+     },
+     "fundableNow": 90985499999,
+     "capacityHint": 90985499999,
+     "lendable": 101094999999,
+     "routerWeight": 90985499999
+    },
+    "sleeve": {
+     "accountedShares": 0,
+     "physicalShares": 0,
+     "principal": 0,
+     "conservativeValue": 0,
+     "unattributedShares": 0,
+     "unattributedAssets": 0,
+     "holders": 0,
+     "maxLendPpm": 500000,
+     "disabled": false
+    },
+    "vault": {
+     "totalAssets": 1,
+     "totalSupply": 0
+    },
+    "router": {
+     "total": 90985499999,
+     "members": 1
+    },
+    "hookPrices": {
+     "hookA": {
+      "usdcRawPerWethWei_num": 3100000000,
+      "den": 1000000000000000000
+     },
+     "hookB": {
+      "usdcRawPerWethWei_num": 3100000000,
+      "den": 1000000000000000000
+     }
+    },
+    "factoryExposure": 0,
+    "lps": {
+     "A": {
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "free": {
+       "usdc": 50547499999,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 197499999
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "B": {
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "free": {
+       "usdc": 30328500000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 118500000
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "C": {
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "free": {
+       "usdc": 20219000000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 79000000
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     }
+    },
+    "commitments": [
+     {
+      "hook": "hookA",
+      "k": 1,
+      "state": 0,
+      "q": 0,
+      "poolUsdc": 0,
+      "poolWeth": 0,
+      "funders": 0,
+      "deadline": 0,
+      "partsUsdc": {
+       "A": 0,
+       "B": 0,
+       "C": 0
+      }
+     },
+     {
+      "hook": "hookB",
+      "k": 1,
+      "state": 0,
+      "q": 0,
+      "poolUsdc": 0,
+      "poolWeth": 0,
+      "funders": 0,
+      "deadline": 0,
+      "partsUsdc": {
+       "A": 0,
+       "B": 0,
+       "C": 0
+      }
+     }
+    ],
+    "reconciliation": {
+     "freeUsdcPlusPoolsEqualsBacking": true,
+     "physicalCoversBackingPlusOwedUsdc": true,
+     "physicalCoversBackingPlusOwedWeth": true,
+     "sleeveSharesEqualHolderSum": true,
+     "sleevePrincipalEqualsHolderSum": true,
+     "physicalSharesCoverAccounted": true,
+     "exposureEqualsPrincipal": true
+    }
+   }
+  },
+  {
+   "id": "10-exitC",
+   "stage": "exitC",
+   "label": "LP C exits its whole position",
+   "block": 64201810,
+   "blockHash": "0xbbb3dfdf9a1577f682415d7b699a15f94eb320adbc604248dca41e5963e9bc3d",
+   "timestamp": 1795036580,
+   "transactions": [
+    {
+     "hash": "0x5525ff7bc38481436e1032b4b964e9ee1eb2cd86b7d371688f77ceb4e73d1433",
+     "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+     "to": "0x599c27bc0e00c0cb4771945fdde2edf0c7b09049",
+     "function": "redeem(uint256)",
+     "contractName": "",
+     "arguments": [
+      "1000000"
+     ],
+     "status": 1,
+     "gasUsed": 97076,
+     "block": 64201809
+    },
+    {
+     "hash": "0xc603947fae75b81c8c5003ce73388bcca8d0e062db13fe92aa53c1aee394aeba",
+     "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+     "to": "0xd30bf3219a0416602be8d482e0396ef332b0494e",
+     "function": "sync(address)",
+     "contractName": "",
+     "arguments": [
+      "0x599c27BC0e00C0cB4771945fdDe2eDF0c7B09049"
+     ],
+     "status": 1,
+     "gasUsed": 114533,
+     "block": 64201810
+    }
+   ],
+   "state": {
+    "shard": {
+     "backing": {
+      "usdc": 80875999999,
+      "weth": 0
+     },
+     "pools": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "owed": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "openCommitments": 0,
+     "lpAccounts": 3,
+     "physicalClaims": {
+      "usdc": 80875999999,
+      "weth": 0
+     },
+     "fundableNow": 72788399999,
+     "capacityHint": 72788399999,
+     "lendable": 80875999999,
+     "routerWeight": 72788399999
+    },
+    "sleeve": {
+     "accountedShares": 0,
+     "physicalShares": 0,
+     "principal": 0,
+     "conservativeValue": 0,
+     "unattributedShares": 0,
+     "unattributedAssets": 0,
+     "holders": 0,
+     "maxLendPpm": 500000,
+     "disabled": false
+    },
+    "vault": {
+     "totalAssets": 1,
+     "totalSupply": 0
+    },
+    "router": {
+     "total": 72788399999,
+     "members": 1
+    },
+    "hookPrices": {
+     "hookA": {
+      "usdcRawPerWethWei_num": 3100000000,
+      "den": 1000000000000000000
+     },
+     "hookB": {
+      "usdcRawPerWethWei_num": 3100000000,
+      "den": 1000000000000000000
+     }
+    },
+    "factoryExposure": 0,
+    "lps": {
+     "A": {
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "free": {
+       "usdc": 50547499999,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 197499999
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "B": {
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "free": {
+       "usdc": 30328500000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 118500000
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "C": {
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "free": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": true,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 79000000
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 20219000000,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     }
+    },
+    "commitments": [
+     {
+      "hook": "hookA",
+      "k": 1,
+      "state": 0,
+      "q": 0,
+      "poolUsdc": 0,
+      "poolWeth": 0,
+      "funders": 0,
+      "deadline": 0,
+      "partsUsdc": {
+       "A": 0,
+       "B": 0,
+       "C": 0
+      }
+     },
+     {
+      "hook": "hookB",
+      "k": 1,
+      "state": 0,
+      "q": 0,
+      "poolUsdc": 0,
+      "poolWeth": 0,
+      "funders": 0,
+      "deadline": 0,
+      "partsUsdc": {
+       "A": 0,
+       "B": 0,
+       "C": 0
+      }
+     }
+    ],
+    "reconciliation": {
+     "freeUsdcPlusPoolsEqualsBacking": true,
+     "physicalCoversBackingPlusOwedUsdc": true,
+     "physicalCoversBackingPlusOwedWeth": true,
+     "sleeveSharesEqualHolderSum": true,
+     "sleevePrincipalEqualsHolderSum": true,
+     "physicalSharesCoverAccounted": true,
+     "exposureEqualsPrincipal": true
+    }
+   }
+  },
+  {
+   "id": "11-finalize",
+   "stage": "finalize",
+   "label": "Final reconciliation",
+   "block": 64201810,
+   "blockHash": "0xbbb3dfdf9a1577f682415d7b699a15f94eb320adbc604248dca41e5963e9bc3d",
+   "timestamp": 1795036580,
+   "transactions": [],
+   "state": {
+    "shard": {
+     "backing": {
+      "usdc": 80875999999,
+      "weth": 0
+     },
+     "pools": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "owed": {
+      "usdc": 0,
+      "weth": 0
+     },
+     "openCommitments": 0,
+     "lpAccounts": 3,
+     "physicalClaims": {
+      "usdc": 80875999999,
+      "weth": 0
+     },
+     "fundableNow": 72788399999,
+     "capacityHint": 72788399999,
+     "lendable": 80875999999,
+     "routerWeight": 72788399999
+    },
+    "sleeve": {
+     "accountedShares": 0,
+     "physicalShares": 0,
+     "principal": 0,
+     "conservativeValue": 0,
+     "unattributedShares": 0,
+     "unattributedAssets": 0,
+     "holders": 0,
+     "maxLendPpm": 500000,
+     "disabled": false
+    },
+    "vault": {
+     "totalAssets": 1,
+     "totalSupply": 0
+    },
+    "router": {
+     "total": 72788399999,
+     "members": 1
+    },
+    "hookPrices": {
+     "hookA": {
+      "usdcRawPerWethWei_num": 3100000000,
+      "den": 1000000000000000000
+     },
+     "hookB": {
+      "usdcRawPerWethWei_num": 3100000000,
+      "den": 1000000000000000000
+     }
+    },
+    "factoryExposure": 0,
+    "lps": {
+     "A": {
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "free": {
+       "usdc": 50547499999,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 197499999
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "B": {
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "free": {
+       "usdc": 30328500000,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": false,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 118500000
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     },
+     "C": {
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "free": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "locked": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "committedUsdc": 0,
+      "leaving": true,
+      "lotFloorValue": 0,
+      "lending": {
+       "shares": 0,
+       "principal": 0,
+       "conservativeValue": 0,
+       "realized": 79000000
+      },
+      "wallet": {
+       "usdc": 0,
+       "weth": 0
+      },
+      "claims": {
+       "usdc": 20219000000,
+       "weth": 0
+      },
+      "owed": [
+       0,
+       0
+      ]
+     }
+    },
+    "commitments": [
+     {
+      "hook": "hookA",
+      "k": 1,
+      "state": 0,
+      "q": 0,
+      "poolUsdc": 0,
+      "poolWeth": 0,
+      "funders": 0,
+      "deadline": 0,
+      "partsUsdc": {
+       "A": 0,
+       "B": 0,
+       "C": 0
+      }
+     },
+     {
+      "hook": "hookB",
+      "k": 1,
+      "state": 0,
+      "q": 0,
+      "poolUsdc": 0,
+      "poolWeth": 0,
+      "funders": 0,
+      "deadline": 0,
+      "partsUsdc": {
+       "A": 0,
+       "B": 0,
+       "C": 0
+      }
+     }
+    ],
+    "reconciliation": {
+     "freeUsdcPlusPoolsEqualsBacking": true,
+     "physicalCoversBackingPlusOwedUsdc": true,
+     "physicalCoversBackingPlusOwedWeth": true,
+     "sleeveSharesEqualHolderSum": true,
+     "sleevePrincipalEqualsHolderSum": true,
+     "physicalSharesCoverAccounted": true,
+     "exposureEqualsPrincipal": true
+    }
+   }
+  }
+ ],
+ "verification": {
+  "after_trades": {
+   "block": 64201797,
+   "competingQuoteAccepted": false,
+   "competingQuoteRevertData": "0x90bfb865000000000000000000000000b330173f5c38b3bb7fbf2fba1715f79409a80888575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000044a80f3c620000000000000000000000000000000000000000000000000000001010b872000000000000000000000000000000000000000000000000000000001010e638c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f00000000000000000000000000000000000000000000000000000000",
+   "competingQuoteUsdc": 69003000000,
+   "remainingCapacityUsdc": 69000000000,
+   "competingQuoteErrors": [
+    "RoutedShardHook.Fragmented(uint256,uint256): the quote cannot be fully funded",
+    "PoolManager WrappedError(address,bytes4,bytes,bytes): a hook reverted inside the swap"
+   ],
+   "afterStage": "trades",
+   "method": "eth_call simulation against the anvil state at this block (forge script without --broadcast); no transaction was sent"
+  },
+  "after_accrue": {
+   "block": 64201801,
+   "competingQuoteAccepted": false,
+   "competingQuoteRevertData": "0x90bfb865000000000000000000000000b330173f5c38b3bb7fbf2fba1715f79409a80888575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000044a80f3c6200000000000000000000000000000000000000000000000000000007c9c67e8000000000000000000000000000000000000000000000000000000007c9f44540000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f00000000000000000000000000000000000000000000000000000000",
+   "competingQuoteUsdc": 33453000000,
+   "illiquidRecallAccepted": false,
+   "illiquidRecallRevertData": "0x48fcda1b",
+   "remainingCapacityUsdc": 33450000000,
+   "competingQuoteErrors": [
+    "RoutedShardHook.Fragmented(uint256,uint256): the quote cannot be fully funded",
+    "PoolManager WrappedError(address,bytes4,bytes,bytes): a hook reverted inside the swap"
+   ],
+   "illiquidRecallErrors": [
+    "LendingSleeve.Illiquid(): the vault allows no redemption now"
+   ],
+   "afterStage": "accrue",
+   "method": "eth_call simulation against the anvil state at this block (forge script without --broadcast); no transaction was sent"
+  }
+ }
+}

@@ -1,0 +1,311 @@
+{
+ "schema": "porkfolio-rc1-release-manifest/1",
+ "generatedAt": "2026-12-01T21:05:38+00:00",
+ "git": {
+  "branch": "",
+  "commit": "b57bfbe7d620b0b66cb2ed2c37ab525705fb1ed0",
+  "uncommittedChanges": "",
+  "gatesRunAtCommit": "242815523d26a9a428b697b5f0b1b7b8ac32d74f",
+  "gatesRunFrom": "a clean detached worktree (../Piggybank-rc1-gate) with the pinned libraries copied in"
+ },
+ "build": {
+  "forge": "forge Version: 1.7.1",
+  "solc": "0.8.26",
+  "evm": "cancun",
+  "viaIR": true,
+  "optimizerRunsDefault": 44444444,
+  "bytecodeHash": "none",
+  "restrictions": {
+   "src/rc/RuleXShard.sol": 200,
+   "src/SharedCommitmentVault.sol": 200
+  },
+  "dependencies": {
+   "v4-periphery": "c6e4754dab11bd38c6f08ac51c3c868569e93d64",
+   "forge-std": "77041d2ce690e692d6e03cc812b57d1ddaa4d505"
+  }
+ },
+ "contracts": {
+  "RuleXShard": {
+   "artifact": "cache/rc/out/RuleXShard.sol/RuleXShard.json",
+   "runtimeBytes": 22456,
+   "runtimeKeccak": "0x1e242d5e749617b4a9dcdacafe5e566e50ae93308bea5b517d911bdcc4a18892",
+   "optimizerRuns": 200
+  },
+  "LendingSleeve": {
+   "artifact": "cache/rc/out/LendingSleeve.sol/LendingSleeve.json",
+   "runtimeBytes": 15553,
+   "runtimeKeccak": "0x2b58482f5d5efae98ff845f8d8418fb1df23217bef248cc12a99f78419da9e37",
+   "optimizerRuns": 44444444
+  },
+  "RoutedShardHook": {
+   "artifact": "cache/rc/out/RoutedShardHook.sol/RoutedShardHook.json",
+   "runtimeBytes": 13001,
+   "runtimeKeccak": "0x77f43b98460e46f0883b5354cabcbfe2867fb7aa0f0d9e9356d51ef534ae0049",
+   "optimizerRuns": 44444444
+  },
+  "ShardFactory": {
+   "artifact": "cache/rc/out/ShardFactory.sol/ShardFactory.json",
+   "runtimeBytes": 5470,
+   "runtimeKeccak": "0x77a6d228fcdcab6a3a43b78a06c6012c183a6b494d724e39edabcdfbccfb849f",
+   "optimizerRuns": 44444444
+  },
+  "CapitalRouter": {
+   "artifact": "cache/rc/out/CapitalRouter.sol/CapitalRouter.json",
+   "runtimeBytes": 4509,
+   "runtimeKeccak": "0xa1a715cc5fcf95a4e4a81920bc57becc3921192d4086d05c247801f9b60a39f0",
+   "optimizerRuns": 44444444
+  }
+ },
+ "chains": {
+  "localDemo": {
+   "chainId": 31337,
+   "kind": "private anvil chain",
+   "poolManager": "deployed by the demo"
+  },
+  "vaultForkTests": {
+   "chainId": 130,
+   "kind": "local fork",
+   "block": 65368411,
+   "parentHash": "0x3a36e471d61565114bd6ac0e4d3f5b2b171190675d85222af4f2cdffa4dfbdc9",
+   "vault": "0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba (Euler EVK eUSDC-1)"
+  },
+  "forkTests": {
+   "chainId": 130,
+   "kind": "local fork (not a live mainnet transaction)",
+   "block": 64201758,
+   "parentHash": "0x41d76ec5991bbee468de35992f0949f1c94ead8f517003efb14f78ed90926e08",
+   "poolManager": "0x1F98400000000000000000000000000000000004",
+   "usdc": "0x078D782b760474a361dDA0AF3839290b0EF57AD6",
+   "weth": "0x4200000000000000000000000000000000000006",
+   "rpc": "https://mainnet.unichain.org (public endpoint)"
+  },
+  "publicDeployment": null
+ },
+ "gates": {
+  "fmt": {
+   "status": "PASS",
+   "exitCode": 0,
+   "passed": 0,
+   "failed": 0,
+   "skipped": 0,
+   "log": "data/rc1/gates/fmt.log"
+  },
+  "build_sizes": {
+   "status": "PASS",
+   "exitCode": 0,
+   "passed": 0,
+   "failed": 0,
+   "skipped": 0,
+   "log": "data/rc1/gates/build_sizes.log"
+  },
+  "rc_default": {
+   "status": "PASS",
+   "exitCode": 0,
+   "passed": 51,
+   "failed": 0,
+   "skipped": 4,
+   "log": "data/rc1/gates/rc_default.log",
+   "note": "skipped tests are not passes; see the log for which suites skipped (opt-in bench, fork, fixture)"
+  },
+  "rc_invariant_deep": {
+   "status": "PASS",
+   "exitCode": 0,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "log": "data/rc1/gates/rc_invariant_deep.log"
+  },
+  "rc_gas_bench": {
+   "status": "PASS",
+   "exitCode": 0,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "log": "data/rc1/gates/rc_gas_bench.log"
+  },
+  "rc_fork": {
+   "status": "PASS",
+   "exitCode": 0,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "log": "data/rc1/gates/rc_fork.log"
+  },
+  "demo_local": {
+   "status": "PASS",
+   "exitCode": 0,
+   "passed": 0,
+   "failed": 0,
+   "skipped": 0,
+   "log": "data/rc1/gates/demo_local.log"
+  },
+  "demo_repro": {
+   "status": "PASS",
+   "exitCode": 0,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "log": "data/rc1/gates/demo_repro.log"
+  },
+  "full_project": {
+   "status": "FAIL (pre-existing only)",
+   "exitCode": 1,
+   "passed": 1031,
+   "failed": 2,
+   "skipped": 43,
+   "log": "data/rc1/gates/full_project.log",
+   "note": "skipped tests are not passes; see the log for which suites skipped (opt-in bench, fork, fixture)",
+   "failingTests": [
+    "test_fork_sharedCoreSwapGas()",
+    "test_fork_staticModeSwapGas()"
+   ],
+   "preExistingFailures": {
+    "test_fork_sharedCoreSwapGas()": "test/fork/UnichainIntegratedSwap.t.sol forks the live latest block on this lineage (unpinned) and reverts InsufficientBacking; identical on a9665fb (data/rc1/gates/baseline_a9665fb_UnichainIntegratedSwap.log). Older share-vault generation, outside RC1 scope",
+    "test_fork_staticModeSwapGas()": "same as test_fork_sharedCoreSwapGas()"
+   }
+  }
+ },
+ "commands": {
+  "rcDefault": "sh script/rc/test_rc.sh",
+  "invariantDeep": "FOUNDRY_PROFILE=deep sh script/rc/test_rc.sh --match-contract RcInvariantTest",
+  "fork": "UNICHAIN_RPC_URL=... sh script/rc/test_rc.sh --match-contract \"RcUnichainForkTest|RcUnichainVaultForkTest\" -vv",
+  "gas": "RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh script/rc/test_rc.sh --match-contract RcGasBench --isolate -vv",
+  "demo": "MODE=local sh script/rc/demo.sh",
+  "all": "UNICHAIN_RPC_URL=... sh script/rc/release_gates.sh"
+ },
+ "gas": {
+  "file": "data/rc1/RC1_GAS.json",
+  "sha256": "db4da37d6a3189a231bec95cdf32a4b72ba8b4bbb87a8182547ab1ffefc54885",
+  "W1": [
+   {
+    "section": "W1",
+    "label": "routed sell, 1 leg, P=16, plain shard",
+    "x": 16,
+    "callGas": 947733
+   },
+   {
+    "section": "W1",
+    "label": "routed sell, 1 leg, P=16, lending shard",
+    "x": 16,
+    "callGas": 947756
+   },
+   {
+    "section": "W1",
+    "label": "routed sell, 1 leg, P=32, plain shard",
+    "x": 32,
+    "callGas": 1440344
+   },
+   {
+    "section": "W1",
+    "label": "routed sell, 1 leg, P=32, lending shard",
+    "x": 32,
+    "callGas": 1440358
+   }
+  ],
+  "accessibleCapital": [
+   {
+    "setup": "4 shards x 16 LPs x 10,000 USDC",
+    "lent": "lent ppm 0",
+    "reachUsdcRaw": 576000000000
+   },
+   {
+    "setup": "4 shards x 16 LPs x 10,000 USDC",
+    "lent": "lent ppm 200000",
+    "reachUsdcRaw": 460800000000
+   },
+   {
+    "setup": "4 shards x 16 LPs x 10,000 USDC",
+    "lent": "lent ppm 400000",
+    "reachUsdcRaw": 345600000000
+   }
+  ]
+ },
+ "demo": {
+  "fixtures": {
+   "data/rc1/demo/demo_run.json": "eb3f90d58c9a9274a97243e7345853e322a803a87906dbfe0de7745661c979ab",
+   "data/rc1/demo/demo_run_fork.json": "b83c2f0a6c4e187f1408230186a589c8168c889aee68999468a473d24d98629b"
+  },
+  "recordedAt": "8fdbc18c4df08b034879521316a78fe968423315",
+  "environment": {
+   "mode": "local",
+   "chainId": 31337,
+   "description": "Private local anvil chain (chain id 31337); PoolManager deployed by the demo",
+   "tokens": "TEST USDC (6 decimals) and TEST WETH (18 decimals): mintable test tokens with no value",
+   "lendingVault": "MockLendingVault: OpenZeppelin ERC-4626 test vault; its income is a simulated mint",
+   "pricing": "Hook price is admin-set (no oracle); the 3,000 -> 3,100 move is a scripted input",
+   "signers": "anvil public development keys (mnemonic 'test ... junk'); no real wallet",
+   "notAudited": true
+  },
+  "dashboard": {
+   "worktree": "../Piggybank-rc1-dash",
+   "branch": "product/rc1-dashboard",
+   "head": "fb0174bfabd65593f08500cb5bc7dbdeea2e230f",
+   "uncommitted": false,
+   "files": {
+    "frontend/rc1-dashboard/index.html": "d11cdee3933652a5c81e131c6cce78f5290a124becc7ea21aa525eb4f731cb4d",
+    "docs/release/RC1_DASHBOARD.md": "0aa4318eab0c42cea142cfe56d3f882b63724da0fa00e540cb6b727897e51c00"
+   }
+  }
+ },
+ "historical": {
+  "worktree": "../Piggybank-rc1-hist",
+  "branch": "research/rc1-historical",
+  "head": "ebb21d910e6735b247e5a85b9eaf465f670afb9a",
+  "uncommitted": false,
+  "files": {
+   "data/rc1/historical/dataset_manifest.json": "515bb21b855883530c34cb0bc3b3c0a65caab750faa95df42389af5de69ec3a2",
+   "data/rc1/historical/erc4626_vault_verification.json": "175d4759602bf702ebe49379be212c3fa839dc36ee58f9e66382a3d78392297b",
+   "data/rc1/historical/deployment_verification.json": "0f64b40beda7d15bd046381f695d2b7f5e1372ae25bec7c3cc68b51bfc9255bb",
+   "docs/release/RC1_HISTORICAL_DATASET.md": "67414d15b6c6228c3ad1dd683b11068274163d359ad902b4cc72e043b2dd53d8"
+  }
+ },
+ "economic": {
+  "worktree": "../Piggybank-rc1-econ",
+  "branch": "research/rc1-econ-backtest",
+  "head": "e8480f263d7923607a976fd121ed156325c62598",
+  "uncommitted": true,
+  "files": {
+   "docs/research/rc1/RC1_ECON_PREREGISTRATION.md": "433cb58889b6f1b146c356b3c6c378ea262177f9c21d1301f142d52e2927bee9",
+   "docs/research/rc1/results/RC1_ECON_SUMMARY.json": "1317ae5d3399504f83fdf15042a36f3de6ea1ad9b12f056a3f1c778287582eff",
+   "docs/research/rc1/RC1_ECONOMIC_BACKTEST_REPORT.md": "de9420144f107a50ba6806e902edd7443268e676fb1b619859f7322f1fcc6021"
+  }
+ },
+ "evidence": {
+  "verified": [
+   "RC ledger equals the frozen Rule-X model on 15,000 randomized operations and the 17,635-record fixture",
+   "Lending matrix, integration, invariant (1,000 x 256) suites on a real PoolManager (local)",
+   "Lifecycle and multi-shard funding against the canonical Unichain PoolManager, Circle USDC and WETH9 on a pinned LOCAL fork",
+   "Lend, interest accrual under the vault's own model, exit and recall against the real Euler EVK eUSDC-1 ERC-4626 vault on a pinned LOCAL fork (block 65,368,411)",
+   "Recorded demo: 51 local transactions, reconciled every stage, reproduced with identical state and hashes",
+   "Complete-call gas under --isolate and complete-transaction receipts on anvil"
+  ],
+  "simulated": [
+   "Lending income in tests and the demo (mock vault mint) and losses (mock vault transfer out)",
+   "Vault illiquidity, suspension and malicious behaviour (mock switches)",
+   "Hook price (admin-set; scripted 3,000 -> 3,100 move in the demo)",
+   "Token balances on the fork (deal), TEST tokens in the demo",
+   "Clock advances (vm.warp / anvil evm_increaseTime)"
+  ],
+  "notEvidence": [
+   "No live mainnet transaction, public deployment or broadcast was made",
+   "Economic backtest results are simulated gross contribution, not realized LP profit",
+   "Historical swap events do not reveal unobserved RFQ demand or capturable flow"
+  ]
+ },
+ "knownLimitations": [
+  "Not audited; no formal verification; no mutation campaign on src/rc",
+  "No oracle: the hook price is admin-set (test-grade hook)",
+  "Router fairness FAIL (P3B-V1.1 CE-5: the draw is public and can be steered); CE-4 slot holding unresolved",
+  "Useful capital: one quote reaches at most 4 shards (576,000 USDC at 4 x 16 x 10,000), less by u x lent",
+  "Lend and recall gas O(holders): 3.9M at 32 LPs",
+  "Controller recall credits active capital immediately and could be timed (permissioned role)",
+  "Factory admin is a single account (production would need a timelock and a guardian)",
+  "W1 at P = 32 exceeds the 1,000,000 single-quote budget"
+ ],
+ "unproven": [
+  "Real ERC-4626 vault behaviour under real illiquidity (Euler eUSDC-1 is exercised on a local fork only; maxRedeem is read, illiquidity is not forced)",
+  "Permissionless onboarding (P3B-V1.1 UNPROVEN)",
+  "Economic advantage of sharding or lending (see economic workstream; no significance claim)",
+  "Production readiness"
+ ]
+}

@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readRecording } from '../build/recording.js';
+import { dashboardLink } from '../build/links.js';
+import { renderPage } from '../src/components.js';
+
+test('the local demo contains the recorded deposits and funded hooks', () => {
+  const demo = readRecording();
+  assert.equal(demo.deposited, '100,000');
+  assert.equal(demo.providers, 3);
+  assert.equal(demo.hooks, 2);
+});
+
+test('the lending snapshot uses disjoint USDC amounts from the selected block', () => {
+  const stage = readRecording().phases.find(p => p.key === 'lend');
+  assert.equal(stage.block, '42');
+  assert.equal(stage.total, '100,000');
+  assert.deepEqual(stage.parts.map(p => [p.amount, p.share]), [
+    ['39,500', '39.50%'], ['21,000', '21.00%'], ['39,500', '39.50%'],
+  ]);
+});
+
+test('links preserve the configured dashboard location and select the local recording stage', () => {
+  const dashboard = 'https://demo.example/app/?mode=read#/old';
+  assert.equal(dashboardLink(dashboard, 0), 'https://demo.example/app/?mode=read#/monitor?stage=0');
+  const demo = readRecording();
+  const html = renderPage(demo, dashboard);
+  for (const phase of demo.phases) assert.ok(html.includes(dashboardLink(dashboard, phase.index)));
+  assert.ok(html.includes('Private local chain · Test assets'));
+  assert.ok(!html.includes('—'));
+});
+
+test('invalid dashboard configurations fail at build time', () => {
+  for (const url of ['javascript:alert(1)', 'https://user:pass@example.com/', 'bad-url']) {
+    assert.throws(() => dashboardLink(url));
+  }
+});
