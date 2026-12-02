@@ -1,0 +1,29 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  LIVE02 FUNDED pUSD, pETH 2000000000 1000000000000000000
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 11155111
+
+Estimated gas price: 0.000000015 gwei
+
+Estimated total gas used for script: 145441
+
+Estimated amount required: 0.000000000002181615 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/broadcast/Live02Deploy.s.sol/11155111/fund-latest.json
+
+Sensitive values saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/cache/Live02Deploy.s.sol/11155111/fund-latest.json
+

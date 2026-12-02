@@ -1,0 +1,64 @@
+No files changed, compilation skipped
+Traces:
+  [20902489] → new Live02Deploy@0x5b73C5498c1E3b4dbA84de0F1833c4a029d90519
+    └─ ← [Return] 104200 bytes of code
+
+  [98058] Live02Deploy::lpDepositR(10000000000 [1e10])
+    ├─ [0] VM::envString("LIVE01_NETWORK") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("LIVE01_EMIT_CALLDATA", false) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envBytes32("LIVE01_APPROVED_CONFIG") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envString("LIVE01_ENV") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::rpc("anvil_nodeInfo", "[]")
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000020db7023e216ca6021c01c611b079dca213a8f434d1aed2b1370bfbca66df7560100000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000006b10677300000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000260000000000000000000000000000000000000000000000000000000000000032000000000000000000000000000000000000000000000000000000000000003600000000000000000000000000000000000000000000000000000000000000003bb0c59000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000aa36a700000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000001080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040bebc2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000043b9aca08000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000bb0c4000000000000000000000000000000000000000000000000000000000000003e80000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000002368747470733a2f2f7365706f6c69612e676174657761792e74656e6465726c792e636f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000442706f320000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000046665657300000000000000000000000000000000000000000000000000000000
+    ├─ [0] VM::envAddress("LIVE01_SIGNER") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envString("LIVE01_MANIFEST") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::readFile("cache/live01/live02-rehearsal/manifest.json") [staticcall]
+    │   └─ ← [Return] <file>
+    ├─ [0] VM::parseJsonAddress("<stringified JSON>", ".contracts.shardImplementation.address") [staticcall]
+    │   └─ ← [Return] 0xb49F947712D7D0C376A0681aFc85fcfd09b9883F
+    ├─ [0] VM::parseJsonAddress("<stringified JSON>", ".contracts.sleeveImplementation.address") [staticcall]
+    │   └─ ← [Return] 0xF9d2E4351D917f6DB9068777A5F84098b27e8ECF
+    ├─ [0] VM::parseJsonAddress("<stringified JSON>", ".contracts.shardFactory.address") [staticcall]
+    │   └─ ← [Return] 0x92010f6212CF92aD9331da7c921b89525f1aD628
+    ├─ [0] VM::parseJsonAddress("<stringified JSON>", ".contracts.fairRouter.address") [staticcall]
+    │   └─ ← [Return] 0x0a9f15dD01430aEcC30ac51e0517962766d5EE16
+    ├─ [0] VM::parseJsonAddress("<stringified JSON>", ".contracts.priceRiskAdapter.address") [staticcall]
+    │   └─ ← [Return] 0xAD8A5D07320662894486DfeB32b2CE218077F3a4
+    ├─ [0] VM::parseJsonAddress("<stringified JSON>", ".contracts.hookA_FairShardHook.address") [staticcall]
+    │   └─ ← [Return] 0xe81e084Ffc7A57e1a20AE1246D4617638d098888
+    ├─ [0] VM::parseJsonAddress("<stringified JSON>", ".contracts.hookB_ImpactShardHook.address") [staticcall]
+    │   └─ ← [Return] 0x46286a44B21642a631a9fdC5500ef85abD768888
+    ├─ [0] VM::parseJsonAddress("<stringified JSON>", ".contracts.claimGateway.address") [staticcall]
+    │   └─ ← [Return] 0xc3e9C69dB2CB31416bd6981D127F30359c0194eb
+    ├─ [0] VM::parseJsonAddress("<stringified JSON>", ".contracts.shard.address") [staticcall]
+    │   └─ ← [Return] 0xbE99c6BB35925c4EBa90F43d2f711Ce4052f143c
+    ├─ [0] VM::parseJsonBytes32("<stringified JSON>", ".contracts.saltA") [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000000000275d
+    ├─ [0] VM::parseJsonBytes32("<stringified JSON>", ".contracts.saltB") [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000e81
+    ├─ [0] VM::envString("LIVE01_MANIFEST") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::readFile("cache/live01/live02-rehearsal/manifest.json") [staticcall]
+    │   └─ ← [Return] <file>
+    ├─ [0] VM::parseJsonAddress("<stringified JSON>", ".tokens.fundedAsset.address") [staticcall]
+    │   └─ ← [Return] 0xCC66Aa66328d11Ed170c5EA687ef2ba0aEd3fcB3
+    ├─ [0] VM::parseJsonAddress("<stringified JSON>", ".tokens.counterAsset.address") [staticcall]
+    │   └─ ← [Return] 0xF1a38678E30ffb4990ee31B522AB145711390E0c
+    ├─ [2438] 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543::balanceOf(0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 1166923637122917088913121285271712236321360837811 [1.166e48]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [5246] 0xbE99c6BB35925c4EBa90F43d2f711Ce4052f143c::idxOfLp(0x70997970C51812dc3A010C7d01b50e0d17dc79C8) [staticcall]
+    │   ├─ [2574] 0xb49F947712D7D0C376A0681aFc85fcfd09b9883F::idxOfLp(0x70997970C51812dc3A010C7d01b50e0d17dc79C8) [delegatecall]
+    │   │   └─ ← [Return] 1
+    │   └─ ← [Return] 1
+    ├─ [0] VM::envOr("LIVE02_ALLOW_REPEAT", false) [staticcall]
+    │   └─ ← [Return] <env var value>
+    └─ ← [Revert] NotApproved("LP already deposited; set LIVE02_ALLOW_REPEAT=true for another deposit")
+
+
+Error: script failed: NotApproved("LP already deposited; set LIVE02_ALLOW_REPEAT=true for another deposit")

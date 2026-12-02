@@ -1,0 +1,295 @@
+fork of Ethereum Sepolia at block 12258368
+config hash 0x8f9d548f5daffbbb3c97ac61dca778226016d756a7528a77fad27375c9a5bd61; oracle reading valid for 5400 s on the fork
+{"startBlock": 12258368, "nonces": {"deployer": 48745, "lp1": 36512, "lp2": 31558, "lp3": 32623, "trader": 30357}}
+=== deployment (deployer stages)
+deployer: nonce 48745 matches the ledger; nothing pending
+== tokens attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageTokens() 
+     LIVE02 TX pUSD create 0x0000000000000000000000000000000000000000 0xCC66Aa66328d11Ed170c5EA687ef2ba0aEd3fcB3
+     LIVE02 TX pETH create 0x0000000000000000000000000000000000000000 0xF1a38678E30ffb4990ee31B522AB145711390E0c
+     LIVE02 STAGE tokens simulated
+  pUSD                         nonce 48745  block 12258369   gas 1,006,236 status 1 0x35f86af428e2e07851e80eb7ac4cdffdc3bd5be21e0bba83a54d862519ae7981
+  pETH                         nonce 48746  block 12258370   gas 1,006,260 status 1 0x2166ccb8a6c669d463f52b8a7afdfd4a78dbc597977bfefca1d3136c79e6013e
+stage tokens: complete (2 new, 2 announced/planned, attempt 1)
+--- core: the factory transaction is made to never land
+deployer: nonce 48747 matches the ledger; nothing pending
+== core attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageCore() 
+     core plan (0 full, 1 sleeve+factory, 2 factory, 3 done) 0
+     LIVE02 TX shardImplementation create 0x0000000000000000000000000000000000000000 0xb49F947712D7D0C376A0681aFc85fcfd09b9883F
+     LIVE02 TX sleeveImplementation create 0x0000000000000000000000000000000000000000 0xF9d2E4351D917f6DB9068777A5F84098b27e8ECF
+     LIVE02 TX shardFactory create 0x0000000000000000000000000000000000000000 0x92010f6212CF92aD9331da7c921b89525f1aD628
+     LIVE02 STAGE core simulated
+  shardImplementation          nonce 48747  block 12258371   gas 4,695,199 status 1 0xaf46e55ceeca2d28aeef5e918434df993785e8a044468df04666653e0159b163
+  sleeveImplementation         nonce 48748  block 12258372   gas 3,413,172 status 1 0x00d1a08d2315df6bb6d9c684462444f93ef17bd25cd7fdc036d6015044fd2f72
+stage core: partial (2 new, 3 announced/planned, attempt 1)
+PROBLEMS:
+  tx 2 0x0adf45a84121cae16daf15a3fe539581aafa2512461500bca4b746b6abe833d0 has no receipt (not mined)
+   (failed as intended)
+--- core: re-run sends only the factory
+deployer: nonce 48749 matches the ledger; nothing pending
+== core attempt 2 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageCore() 
+     core plan (0 full, 1 sleeve+factory, 2 factory, 3 done) 2
+     LIVE02 TX shardFactory create 0x0000000000000000000000000000000000000000 0x92010f6212CF92aD9331da7c921b89525f1aD628
+     LIVE02 STAGE core simulated
+  shardFactory                 nonce 48749  block 12258373   gas 1,282,604 status 1 0x0adf45a84121cae16daf15a3fe539581aafa2512461500bca4b746b6abe833d0
+stage core: complete (1 new, 1 announced/planned, attempt 2)
+--- an unrecorded deployer transaction: the runner and the Solidity guard both refuse
+deployer: on-chain nonce 48751, ledger 48750: unrecorded transactions; sync or add them first
+   (failed as intended)
+ledger out of sync with the deployer nonce: run ledger.py sync / add first
+recorded unrelated self-transfer 0x2e9c63077dd476d006e2ff41c2f5d67e2327695cdabb30dcd5d42e72bcf0cda1 block 12258374 status 1 gas 24,956
+deployer: nonce 48751 matches the ledger; nothing pending
+== periphery attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stagePeriphery() 
+     LIVE02 TX fairRouter create 0x0000000000000000000000000000000000000000 0x0a9f15dD01430aEcC30ac51e0517962766d5EE16
+     LIVE02 TX priceRiskAdapter create 0x0000000000000000000000000000000000000000 0xAD8A5D07320662894486DfeB32b2CE218077F3a4
+     LIVE02 TX claimGateway create 0x0000000000000000000000000000000000000000 0xc3e9C69dB2CB31416bd6981D127F30359c0194eb
+     LIVE02 STAGE periphery simulated
+  fairRouter                   nonce 48751  block 12258375   gas 1,814,305 status 1 0x70e84b1a59a1e6524ea549dd40ee764a7ea1b69da5bf6e3948cd9838dab0da87
+  priceRiskAdapter             nonce 48752  block 12258376   gas 1,317,419 status 1 0x0d1875f5544fa67c5077c89119c9891dfb9f90941a22a92a0e77a7f252abb1be
+  claimGateway                 nonce 48753  block 12258377   gas   685,607 status 1 0x9b9a2e0de0fdb1613b6f6b8ac34ad0379e8060ee2275c7e184f5f4084caedbd2
+stage periphery: complete (3 new, 3 announced/planned, attempt 1)
+--- hooks: hook B's transaction is made to never land
+deployer: nonce 48754 matches the ledger; nothing pending
+== hooks attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageHooks() 
+     LIVE02 TX hookA_FairShardHook create2 0x4e59b44847b379578588920cA78FbF26c0B4956C 0xe81e084Ffc7A57e1a20AE1246D4617638d098888
+     LIVE02 TX hookB_ImpactShardHook create2 0x4e59b44847b379578588920cA78FbF26c0B4956C 0x46286a44B21642a631a9fdC5500ef85abD768888
+     LIVE02 STAGE hooks simulated
+  hookA_FairShardHook          nonce 48754  block 12258378   gas 2,260,964 status 1 0xecf9443ae9237edc04e35096d9b270273b7e3954212e2028092c185f758071fb
+stage hooks: partial (1 new, 2 announced/planned, attempt 1)
+PROBLEMS:
+  tx 1 0x9cfb8843a8d373b0b8157f4803595ab3003f4ca85e9a55b9cad95c3b51c4ed96 has no receipt (not mined)
+   (failed as intended)
+deployer: nonce 48755 matches the ledger; nothing pending
+== hooks attempt 2 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageHooks() 
+     LIVE02 NOTE found hookA_FairShardHook 0xe81e084Ffc7A57e1a20AE1246D4617638d098888
+     LIVE02 TX hookB_ImpactShardHook create2 0x4e59b44847b379578588920cA78FbF26c0B4956C 0x46286a44B21642a631a9fdC5500ef85abD768888
+     LIVE02 STAGE hooks simulated
+  hookB_ImpactShardHook        nonce 48755  block 12258379   gas 2,406,873 status 1 0x9cfb8843a8d373b0b8157f4803595ab3003f4ca85e9a55b9cad95c3b51c4ed96
+stage hooks: complete (1 new, 1 announced/planned, attempt 2)
+deployer: nonce 48756 matches the ledger; nothing pending
+== register attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageRegister() 
+     LIVE02 TX registerHook:A call 0x92010f6212CF92aD9331da7c921b89525f1aD628 0x0000000000000000000000000000000000000000
+     LIVE02 TX registerHook:B call 0x92010f6212CF92aD9331da7c921b89525f1aD628 0x0000000000000000000000000000000000000000
+     LIVE02 STAGE register simulated
+  registerHook:A               nonce 48756  block 12258380   gas    92,505 status 1 0x3d0440b47ed76fa9547f8b41a0cdf6178941504cb078c5513a8d7aa4dfaa900e
+  registerHook:B               nonce 48757  block 12258381   gas    75,405 status 1 0x5b46b4b9d863b2b117ef2e0c96b99eb5e99e9e08dd34762bcaa6144b8e64b170
+stage register: complete (2 new, 2 announced/planned, attempt 1)
+deployer: nonce 48758 matches the ledger; nothing pending
+== pools attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stagePools() 
+     LIVE02 TX initialize:A call 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543 0x0000000000000000000000000000000000000000
+     LIVE02 TX initialize:B call 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543 0x0000000000000000000000000000000000000000
+     LIVE02 STAGE pools simulated
+  initialize:A                 nonce 48758  block 12258382   gas    51,739 status 1 0xcda04385e6af0c3368579c0afffa7320032c3b9d7c24933dde9e1446cafa914d
+  initialize:B                 nonce 48759  block 12258383   gas    51,739 status 1 0x6b917b7851f5ca2c68fb0f4f18d03c0f59fb51edaa022ec4a70b9a3d3dbf0945
+stage pools: complete (2 new, 2 announced/planned, attempt 1)
+deployer: nonce 48760 matches the ledger; nothing pending
+== shard attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageShard() 
+     LIVE02 TX shard call 0x92010f6212CF92aD9331da7c921b89525f1aD628 0xbE99c6BB35925c4EBa90F43d2f711Ce4052f143c
+     LIVE02 STAGE shard simulated
+  shard                        nonce 48760  block 12258384   gas   227,574 status 1 0x9c374143cf1effec38897c521cf7e257ef7a74c6681e51a4f3cf7ad9227b8bf5
+stage shard: complete (1 new, 1 announced/planned, attempt 1)
+--- every deployer stage re-run: nothing to send
+deployer: nonce 48761 matches the ledger; nothing pending
+== tokens attempt 2 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageTokens() 
+     LIVE02 STAGE tokens simulated
+   forge sent nothing (exit 0); see cache/live01/live02-rehearsal/logs/tokens.2.log
+deployer: nonce 48761 matches the ledger; nothing pending
+== core attempt 3 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageCore() 
+     core plan (0 full, 1 sleeve+factory, 2 factory, 3 done) 3
+     LIVE02 STAGE core simulated
+   forge sent nothing (exit 0); see cache/live01/live02-rehearsal/logs/core.3.log
+deployer: nonce 48761 matches the ledger; nothing pending
+== hooks attempt 3 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageHooks() 
+     LIVE02 NOTE found hookA_FairShardHook 0xe81e084Ffc7A57e1a20AE1246D4617638d098888
+     LIVE02 NOTE found hookB_ImpactShardHook 0x46286a44B21642a631a9fdC5500ef85abD768888
+     LIVE02 STAGE hooks simulated
+   forge sent nothing (exit 0); see cache/live01/live02-rehearsal/logs/hooks.3.log
+deployer: nonce 48761 matches the ledger; nothing pending
+== register attempt 2 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageRegister() 
+     LIVE02 STAGE register simulated
+   forge sent nothing (exit 0); see cache/live01/live02-rehearsal/logs/register.2.log
+deployer: nonce 48761 matches the ledger; nothing pending
+== pools attempt 2 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stagePools() 
+     LIVE02 STAGE pools simulated
+   forge sent nothing (exit 0); see cache/live01/live02-rehearsal/logs/pools.2.log
+deployer: nonce 48761 matches the ledger; nothing pending
+== shard attempt 2 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageShard() 
+     LIVE02 NOTE found shard 0xbE99c6BB35925c4EBa90F43d2f711Ce4052f143c
+     LIVE02 STAGE shard simulated
+   forge sent nothing (exit 0); see cache/live01/live02-rehearsal/logs/shard.2.log
+  LIVE02 VERIFIED ethereum-sepolia-demo
+manifest cache/live01/live02-rehearsal/manifest.json: 16 receipts re-checked at block 12258384; 11 contracts
+valid against docs/live02/manifest.schema.v3.json
+=== session 1
+deployer: nonce 48761 matches the ledger; nothing pending
+== fund_lp1 attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) fund(address,uint256,uint256) 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 10000000000 0
+     LIVE02 FUNDED pUSD, pETH 10000000000 0
+  transfer(address,uint256)    nonce 48761  block 12258385   gas    51,138 status 1 0x04a4f8e13d6258c2c1e5475eedb40a8c632aec7e2d9543b5db2386edf2879bd5
+stage fund_lp1: complete (1 new, 1 announced/planned, attempt 1)
+deployer: nonce 48762 matches the ledger; nothing pending
+== fund_lp2 attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) fund(address,uint256,uint256) 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC 20000000000 0
+     LIVE02 FUNDED pUSD, pETH 20000000000 0
+  transfer(address,uint256)    nonce 48762  block 12258386   gas    51,126 status 1 0x6a4ec70d354862c1c86efae74f7b7009e66985c2191f43663589fcca2ef2d655
+stage fund_lp2: complete (1 new, 1 announced/planned, attempt 1)
+deployer: nonce 48763 matches the ledger; nothing pending
+== fund_lp3 attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) fund(address,uint256,uint256) 0x90F79bf6EB2c4f870365E785982E1f101E93b906 100000000000 0
+     LIVE02 FUNDED pUSD, pETH 100000000000 0
+  transfer(address,uint256)    nonce 48763  block 12258387   gas    51,138 status 1 0xf88d734b6b3a65008ff2a461164be9fc22d5c12190f726158858e9edcddce248
+stage fund_lp3: complete (1 new, 1 announced/planned, attempt 1)
+deployer: nonce 48764 matches the ledger; nothing pending
+== fund_trader attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) fund(address,uint256,uint256) 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 50000000000 5000000000000000000
+     LIVE02 FUNDED pUSD, pETH 50000000000 5000000000000000000
+  transfer(address,uint256)    nonce 48764  block 12258388   gas    51,138 status 1 0x4265196fe92c13b4943ce91339ae6729b60c2f020558312aed4911ace37eec3e
+  transfer(address,uint256)    nonce 48765  block 12258389   gas    51,162 status 1 0x37b868ea57b0dbc89fb2f20c91f2f65a649230ebb6b26787e4e3e9b44c69c58c
+stage fund_trader: complete (2 new, 2 announced/planned, attempt 1)
+--- funding re-run: already at target, nothing sent
+deployer: nonce 48766 matches the ledger; nothing pending
+== fund_lp1 attempt 2 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) fund(address,uint256,uint256) 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 10000000000 0
+     LIVE02 FUNDED pUSD, pETH 10000000000 0
+   forge sent nothing (exit 0); see cache/live01/live02-rehearsal/logs/fund_lp1.2.log
+--- LP1 deposit: the deposit transaction itself is made to never land; the re-run sends only the deposit
+lp1: nonce 36512 matches the ledger; nothing pending
+== lp1_deposit attempt 1 (lp1 0x70997970c51812dc3a010c7d01b50e0d17dc79c8) lpDepositR(uint256) 10000000000
+  approve(address,uint256)     nonce 36512  block 12258390   gas    45,867 status 1 0x02f647f3c48470b48f198d7977d9fd4612092792a00ae40c267b5301511474b1
+  mintClaims(address,uint256,address) nonce 36513  block 12258391   gas    91,256 status 1 0xe043c7f89556057a3963256ef99b8e765a3bed40310a5265442c992956ad824f
+  approve(address,uint256,uint256) nonce 36514  block 12258392   gas    46,926 status 1 0x7a6117ac25e6e642c016ed8c56dbcffe5760b2e2d77a605e988cc9f631f796fb
+stage lp1_deposit: partial (3 new, 4 announced/planned, attempt 1)
+PROBLEMS:
+  tx 3 0x85b0e7d9b69286f1e9608713ed5afdb02c50bbfab9fee2048cd68d467e184f88 has no receipt (not mined)
+   (failed as intended)
+lp1: nonce 36515 matches the ledger; nothing pending
+== lp1_deposit attempt 2 (lp1 0x70997970c51812dc3a010c7d01b50e0d17dc79c8) lpDepositR(uint256) 10000000000
+  deposit(uint256,uint256)     nonce 36515  block 12258393   gas   321,727 status 1 0x85b0e7d9b69286f1e9608713ed5afdb02c50bbfab9fee2048cd68d467e184f88
+stage lp1_deposit: complete (1 new, 1 announced/planned, attempt 2)
+--- LP1 deposit re-run after success: refused (already deposited)
+lp1: nonce 36516 matches the ledger; nothing pending
+== lp1_deposit attempt 3 (lp1 0x70997970c51812dc3a010c7d01b50e0d17dc79c8) lpDepositR(uint256) 10000000000
+   Error: script failed: NotApproved("LP already deposited; set LIVE02_ALLOW_REPEAT=true for another deposit")
+   forge sent nothing (exit 1); see cache/live01/live02-rehearsal/logs/lp1_deposit.3.log
+   (failed as intended)
+--- LP2 deposit through MetaMask route B (hex data), recorded and checked against the printed calldata
+printed: cache/live01/live02-rehearsal/calldata/lp2_deposit.1796237185.log
+recorded hexdata#0 0xe2e3cd7c9ff6e780426010d0d5a6faa23270f3b14aa2e7b85f523cc1f1c9319e block 12258394 status 1 gas 45,867
+recorded hexdata#1 0x44ea90aac88fa38cb383c8deb3687c3de8e61a2e2d0ec6e2628860c0ab98edae block 12258395 status 1 gas 74,144
+recorded hexdata#2 0x406966511b683806175f8fe198957cd1327609efed03c5f3386b19ca3f8bbecd block 12258396 status 1 gas 46,926
+recorded hexdata#3 0xbc14b187dacf2d7aad4b12781457618c875d341a69327af48212339b8337a88a block 12258397 status 1 gas 219,140
+lp3: nonce 32623 matches the ledger; nothing pending
+== lp3_deposit attempt 1 (lp3 0x90f79bf6eb2c4f870365e785982e1f101e93b906) lpDepositR(uint256) 100000000000
+  approve(address,uint256)     nonce 32623  block 12258398   gas    45,867 status 1 0xbf470b503b55bf0ba14682db45050cf4c6fb390558e84bf1b3773ad230f6f463
+  mintClaims(address,uint256,address) nonce 32624  block 12258399   gas    74,156 status 1 0xda5ad8ecb8ad16c011025a5732d0461fb5be0845867c7a3748a7f47f7ada008b
+  approve(address,uint256,uint256) nonce 32625  block 12258400   gas    46,926 status 1 0x34c8878a7cc38bf71d263c050daac9c9b75e74224659584a247ec30c1c2c8688
+  deposit(uint256,uint256)     nonce 32626  block 12258401   gas   219,140 status 1 0xca8ed9a55c63b9de48648e09e40265f163936c4e3c8657167967f37fd17c81d5
+stage lp3_deposit: complete (4 new, 4 announced/planned, attempt 1)
+--- waiting 13 s of real time for activation
+deployer: nonce 48766 matches the ledger; nothing pending
+== join_router attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) joinIfNeeded() 
+     LIVE02 ROUTER active true
+  join(address)                nonce 48766  block 12258403   gas   275,289 status 1 0x33e5a9d942531ce17d4098ce023ca9de18e5e3594414e70b4bc943c137d0236f
+stage join_router: complete (1 new, 1 announced/planned, attempt 1)
+deployer: nonce 48767 matches the ledger; nothing pending
+== join_router attempt 2 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) joinIfNeeded() 
+     LIVE02 ROUTER active true
+   forge sent nothing (exit 0); see cache/live01/live02-rehearsal/logs/join_router.2.log
+trader: nonce 30357 matches the ledger; nothing pending
+== trader_approve attempt 1 (trader 0x15d34aaf54267db7d7c367839aaf71a00a2c6a65) traderApprove(uint160,uint160,uint48) 50000000000 5000000000000000000 3600
+  approve(address,uint256)     nonce 30357  block 12258404   gas    45,807 status 1 0x12a8813838a7d55529241f031a78331ac0d6ae50ba88d448d804efb790395e6a
+  approve(address,uint256)     nonce 30358  block 12258405   gas    45,831 status 1 0x852c3fb2671b09a24bcd765c3b768e1ba4a482e6adf48bb442ad1bddc49c920e
+  approve(address,address,uint160,uint48) nonce 30359  block 12258406   gas    47,602 status 1 0xc2b42249ff627114d9727fed6cd54bd874e87a07a45fac08555d1401f4b6823c
+  approve(address,address,uint160,uint48) nonce 30360  block 12258407   gas    47,626 status 1 0x18f869e58e204f0a48f386821f0e654c3fca3dfaf89350d0fe0c193ec511396a
+stage trader_approve: complete (4 new, 4 announced/planned, attempt 1)
+trader: nonce 30361 matches the ledger; nothing pending
+== swap_hookA attempt 1 (trader 0x15d34aaf54267db7d7c367839aaf71a00a2c6a65) swapA(uint256,uint256,uint256) 500000000000000000 829561138 120
+  execute(bytes,bytes[],uint256) nonce 30361  block 12258408   gas   567,230 status 1 0x3694b03240ddf3c8a3d792921bf3b602eba5a3e05570c2a922423dee9325d9fe
+stage swap_hookA: complete (1 new, 1 announced/planned, attempt 1)
+trader: nonce 30362 matches the ledger; nothing pending
+== swap_hookB attempt 1 (trader 0x15d34aaf54267db7d7c367839aaf71a00a2c6a65) swapB(uint256,uint256,uint256) 2000000000 1205477151974962672 120
+  execute(bytes,bytes[],uint256) nonce 30362  block 12258409   gas   459,053 status 1 0xa3b1052ef800d1069208df8360306b2a0fd18de70715b115763c03edadd57ed6
+stage swap_hookB: complete (1 new, 1 announced/planned, attempt 1)
+trader: nonce 30363 matches the ledger; nothing pending
+== recycle_hookA attempt 1 (trader 0x15d34aaf54267db7d7c367839aaf71a00a2c6a65) recycle(uint256,uint256,uint256,uint256) 0 1 834891653 120
+  execute(bytes,bytes[],uint256) nonce 30363  block 12258410   gas   331,254 status 1 0x2f238f0d4d2c6fa1ac0c8a820c620c7295bbf30500f6c332b33811fb9be7a7db
+stage recycle_hookA: complete (1 new, 1 announced/planned, attempt 1)
+trader: nonce 30364 matches the ledger; nothing pending
+== recycle_hookB attempt 1 (trader 0x15d34aaf54267db7d7c367839aaf71a00a2c6a65) recycle(uint256,uint256,uint256,uint256) 1 1 2010910946 120
+  execute(bytes,bytes[],uint256) nonce 30364  block 12258411   gas   314,195 status 1 0x8ea03712f8a7a0e03d7aa54898d576cc684dedebd675d88a57da9c15a180e553
+stage recycle_hookB: complete (1 new, 1 announced/planned, attempt 1)
+--- second hook B sale through MetaMask route B; it is left open to be recovered after its TTL
+printed: cache/live01/live02-rehearsal/calldata/swap_hookB_2.1796237400.log
+recorded hexdata#0 0x168174c3b11b0093e5223657989cb45e6669722ff985323f4161d2739c72ee26 block 12258412 status 1 gas 493,712
+trader: nonce 30366 matches the ledger; nothing pending
+== recover_hookB_2 attempt 1 (trader 0x15d34aaf54267db7d7c367839aaf71a00a2c6a65) recoverDue(uint256,uint256) 1 2
+     LIVE02 QUOTE state, deadline, now 2 1796237999 1796237399
+   Error: script failed: NotApproved("quote not yet past its deadline")
+   forge sent nothing (exit 1); see cache/live01/live02-rehearsal/logs/recover_hookB_2.1.log
+   (failed as intended)
+--- waiting 640 s of real time (quote TTL 600 s + margin)
+trader: nonce 30366 matches the ledger; nothing pending
+== recover_hookB_2 attempt 1 (trader 0x15d34aaf54267db7d7c367839aaf71a00a2c6a65) recoverDue(uint256,uint256) 1 2
+     LIVE02 QUOTE state, deadline, now 2 1796237999 1796238035
+  recover(address,uint256)     nonce 30366  block 12258466   gas    90,962 status 1 0x83f31dc65cbb02a6134fb05e68c7c2a7650d2d18ed28ae3cf65c584f14b58b25
+stage recover_hookB_2: complete (1 new, 1 announced/planned, attempt 1)
+trader: nonce 30367 matches the ledger; nothing pending
+== recover_hookB_2 attempt 2 (trader 0x15d34aaf54267db7d7c367839aaf71a00a2c6a65) recoverDue(uint256,uint256) 1 2
+     LIVE02 QUOTE state, deadline, now 0 0 1796238047
+   forge sent nothing (exit 0); see cache/live01/live02-rehearsal/logs/recover_hookB_2.2.log
+=== judge path (not an operator account; not in the ledger): treasury top-up, approvals, one sale on each pool
+deployer: nonce 48767 matches the ledger; nothing pending
+== fund_judge attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) fund(address,uint256,uint256) 0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc 2000000000 1000000000000000000
+     LIVE02 FUNDED pUSD, pETH 2000000000 1000000000000000000
+  transfer(address,uint256)    nonce 48767  block 12258467   gas    51,126 status 1 0x601e06f69aad5bacfd6645a7d2642ddd127e495662ad3e02f828988c73f7f506
+  transfer(address,uint256)    nonce 48768  block 12258468   gas    51,162 status 1 0x035fe5a3e3991cd462a884dd344aff90241d4ec88e2eee5f9c21ad644f84cde9
+stage fund_judge: complete (2 new, 2 announced/planned, attempt 1)
+judge pUSD 2266078305 pETH 839786777533127559
+=== final state
+fork block 12258368; now 12258474
+shard totals (backing[2], pools[2], owed[2], open, lps):
+[128246489805 [1.282e11], 1063416075411968685 [1.063e18]]
+[0, 160213222466872441 [1.602e17]]
+[0, 0]
+2
+3
+shard capacityHint (raw pUSD): 115395232992  routerWeight: 115395232992  fundable: 115395232992
+router isActive: true  minWeight: 1000000000
+lp1 lpState (free0, free1, lock0, lock1, E, leaving): 9865114601 [9.865e9] 69477142302647698 [6.947e16] 0 0 20467562 [2.046e7] false 
+lp1 lotFloor 10000000000000000000000000000
+lp2 lpState (free0, free1, lock0, lock1, E, leaving): 19730229200 [1.973e10] 138954285207430630 [1.389e17] 0 0 40935124 [4.093e7] false 
+lp2 lotFloor 20000000000000000000000000000
+lp3 lpState (free0, free1, lock0, lock1, E, leaving): 98651146004 [9.865e10] 694771425435017916 [6.947e17] 0 0 204675619 [2.046e8] false 
+lp3 lotFloor 100000000000000000000000000000
+open quotes: A1 0, B1 0, B2 0
+pUSD balances (lp1, lp2, lp3, trader, treasury, judge, PoolManager): [0, 0, 0, 51487431890, 9818000000000, 2266078305, 128246489805]
+pETH balances: [0, 0, 0, 4096797147054903756, 3994000000000000000000, 839786777533127559, 1063416075411968685]
+supply check pUSD True  pETH True
+{
+  "core": "complete",
+  "fund_judge": "complete",
+  "fund_lp1": "complete",
+  "fund_lp2": "complete",
+  "fund_lp3": "complete",
+  "fund_trader": "complete",
+  "hooks": "complete",
+  "join_router": "complete",
+  "lp1_deposit": "complete",
+  "lp2_deposit": "complete",
+  "lp3_deposit": "complete",
+  "periphery": "complete",
+  "pools": "complete",
+  "recover_hookB_2": "complete",
+  "recycle_hookA": "complete",
+  "recycle_hookB": "complete",
+  "register": "complete",
+  "shard": "complete",
+  "stray": "complete",
+  "swap_hookA": "complete",
+  "swap_hookB": "complete",
+  "swap_hookB_2": "complete",
+  "tokens": "complete",
+  "trader_approve": "complete"
+}
+{
+  "transactions": 46,
+  "succeeded": 46,
+  "gasUsed": 24767050,
+  "feesWei": 24573800196515036
+}
+rehearsal complete: cache/live01/live02-rehearsal
+exit 0

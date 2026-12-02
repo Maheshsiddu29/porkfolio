@@ -1,0 +1,26 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 11155111
+
+Estimated gas price: 1.000000016 gwei
+
+Estimated total gas used for script: 444384
+
+Estimated amount required: 0.000444384007110144 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/broadcast/Live02Deploy.s.sol/11155111/lpDepositR-latest.json
+
+Sensitive values saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/cache/Live02Deploy.s.sol/11155111/lpDepositR-latest.json
+

@@ -1,0 +1,31 @@
+day - 0 end 12257988 baseFee max 0.000000 gwei median 0.000000008 | prio p50 median 0.000100 gwei, p90 max 3.600 gwei
+day - 1 end 12250788 baseFee max 0.000000 gwei median 0.000000008 | prio p50 median 0.000000 gwei, p90 max 4.000 gwei
+day - 2 end 12243588 baseFee max 0.000000 gwei median 0.000000008 | prio p50 median 0.000120 gwei, p90 max 6.000 gwei
+day - 3 end 12236388 baseFee max 0.000000 gwei median 0.000000015 | prio p50 median 1.000000 gwei, p90 max 2.500 gwei
+day - 4 end 12229188 baseFee max 0.000000 gwei median 0.000000013 | prio p50 median 1.000000 gwei, p90 max 2.500 gwei
+day - 5 end 12221988 baseFee max 0.039124 gwei median 0.010588109 | prio p50 median 0.972579 gwei, p90 max 1.500 gwei
+day - 6 end 12214788 baseFee max 0.000000 gwei median 0.000000017 | prio p50 median 1.000000 gwei, p90 max 1.500 gwei
+day - 7 end 12207588 baseFee max 0.000000 gwei median 0.000000015 | prio p50 median 1.000000 gwei, p90 max 2.500 gwei
+day - 8 end 12200388 baseFee max 0.000000 gwei median 0.000000015 | prio p50 median 1.000000 gwei, p90 max 2.500 gwei
+day - 9 end 12193188 baseFee max 0.000000 gwei median 0.000000017 | prio p50 median 1.000000 gwei, p90 max 1.800 gwei
+day -10 end 12185988 baseFee max 0.000000 gwei median 0.000000018 | prio p50 median 1.000000 gwei, p90 max 2.500 gwei
+day -11 end 12178788 baseFee max 0.000000 gwei median 0.000000015 | prio p50 median 1.000000 gwei, p90 max 2.160 gwei
+day -12 end 12171588 baseFee max 0.000000 gwei median 0.000000015 | prio p50 median 1.000000 gwei, p90 max 3.000 gwei
+day -13 end 12164388 baseFee max 0.000000 gwei median 0.000000015 | prio p50 median 1.000000 gwei, p90 max 2.400 gwei
+day -14 end 12157188 baseFee max 0.000000 gwei median 0.000000016 | prio p50 median 1.000000 gwei, p90 max 2.500 gwei
+day -15 end 12149988 baseFee max 0.000000 gwei median 0.000000017 | prio p50 median 1.000000 gwei, p90 max 1.500 gwei
+day -16 end 12142788 baseFee max 0.000000 gwei median 0.000000016 | prio p50 median 1.000000 gwei, p90 max 3.000 gwei
+day -17 end 12135588 baseFee max 0.000000 gwei median 0.000000015 | prio p50 median 1.000000 gwei, p90 max 2.500 gwei
+day -18 end 12128388 baseFee max 0.000000 gwei median 0.000000016 | prio p50 median 1.000000 gwei, p90 max 2.500 gwei
+day -19 end 12121188 baseFee max 0.000000 gwei median 0.000000017 | prio p50 median 1.000000 gwei, p90 max 2.500 gwei
+day -20 end 12113988 baseFee max 0.000000 gwei median 0.000000018 | prio p50 median 1.000000 gwei, p90 max 2.880 gwei
+day -21 end 12106788 baseFee max 0.000000 gwei median 0.000000017 | prio p50 median 1.000000 gwei, p90 max 2.000 gwei
+day -22 end 12099588 baseFee max 0.000000 gwei median 0.000000018 | prio p50 median 1.000000 gwei, p90 max 2.000 gwei
+day -23 end 12092388 baseFee max 0.000000 gwei median 0.000000018 | prio p50 median 1.000000 gwei, p90 max 2.500 gwei
+day -24 end 12085188 baseFee max 0.000000 gwei median 0.000000016 | prio p50 median 1.000000 gwei, p90 max 2.500 gwei
+day -25 end 12077988 baseFee max 0.000000 gwei median 0.000000016 | prio p50 median 1.000000 gwei, p90 max 15.000 gwei
+day -26 end 12070788 baseFee max 0.000000 gwei median 0.000000018 | prio p50 median 1.000000 gwei, p90 max 2.160 gwei
+day -27 end 12063588 baseFee max 0.000000 gwei median 0.000000015 | prio p50 median 1.000000 gwei, p90 max 2.500 gwei
+day -28 end 12056388 baseFee max 0.000000 gwei median 0.000000018 | prio p50 median 1.000000 gwei, p90 max 2.000 gwei
+day -29 end 12049188 baseFee max 0.000000 gwei median 0.000000015 | prio p50 median 1.000000 gwei, p90 max 4.100 gwei
+overall max base fee gwei 0.039123999 max p90 priority gwei 15.0 windows 30 x 1024 blocks

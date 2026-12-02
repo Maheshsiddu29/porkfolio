@@ -1,0 +1,33 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  LIVE02 SALT hookA_FairShardHook 0x000000000000000000000000000000000000000000000000000000000000275d
+  LIVE02 NOTE found hookA_FairShardHook 0xe81e084Ffc7A57e1a20AE1246D4617638d098888
+  LIVE02 SALT hookB_ImpactShardHook 0x0000000000000000000000000000000000000000000000000000000000000e81
+  LIVE02 TX hookB_ImpactShardHook create2 0x4e59b44847b379578588920cA78FbF26c0B4956C 0x46286a44B21642a631a9fdC5500ef85abD768888
+  LIVE02 STAGE hooks simulated
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 11155111
+
+Estimated gas price: 1.000000016 gwei
+
+Estimated total gas used for script: 3520051
+
+Estimated amount required: 0.003520051056320816 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/broadcast/Live02Deploy.s.sol/11155111/stageHooks-latest.json
+
+Sensitive values saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/cache/Live02Deploy.s.sol/11155111/stageHooks-latest.json
+

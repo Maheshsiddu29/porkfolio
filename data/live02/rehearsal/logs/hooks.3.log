@@ -1,0 +1,10 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  LIVE02 SALT hookA_FairShardHook 0x000000000000000000000000000000000000000000000000000000000000275d
+  LIVE02 NOTE found hookA_FairShardHook 0xe81e084Ffc7A57e1a20AE1246D4617638d098888
+  LIVE02 SALT hookB_ImpactShardHook 0x0000000000000000000000000000000000000000000000000000000000000e81
+  LIVE02 NOTE found hookB_ImpactShardHook 0x46286a44B21642a631a9fdC5500ef85abD768888
+  LIVE02 STAGE hooks simulated
+Warning: No transactions to broadcast.

@@ -1,0 +1,21 @@
+{
+ "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+ "events": [
+  {
+   "index": 0,
+   "nonce": 48754,
+   "hash": "0xecf9443ae9237edc04e35096d9b270273b7e3954212e2028092c185f758071fb",
+   "action": "mined"
+  },
+  {
+   "index": 1,
+   "nonce": 48755,
+   "hash": "0x9cfb8843a8d373b0b8157f4803595ab3003f4ca85e9a55b9cad95c3b51c4ed96",
+   "action": "dropped"
+  },
+  {
+   "action": "interrupted forge (SIGINT)",
+   "pattern": "Live02Deploy --sig stageHooks"
+  }
+ ]
+}

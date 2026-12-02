@@ -1,0 +1,31 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  core plan (0 full, 1 sleeve+factory, 2 factory, 3 done) 2
+  LIVE02 TX shardFactory create 0x0000000000000000000000000000000000000000 0x92010f6212CF92aD9331da7c921b89525f1aD628
+  LIVE02 STAGE core simulated
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 11155111
+
+Estimated gas price: 1.000000016 gwei
+
+Estimated total gas used for script: 1667385
+
+Estimated amount required: 0.00166738502667816 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/broadcast/Live02Deploy.s.sol/11155111/stageCore-latest.json
+
+Sensitive values saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/cache/Live02Deploy.s.sol/11155111/stageCore-latest.json
+

@@ -1,0 +1,7 @@
+# Ethereum Sepolia, read at block 12,257,964 (2026-12-02), public RPC, read-only (cast code / cast keccak / cast call)
+0xE03A1074c86CFeDd5C142C4F04F1a1536e203543 PoolManager            size 24009 codehash 0x09930125a49f5b95caf8052991cc14d1240dca8b43f42b899115b86867e4bce1
+0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3 UniversalRouter v2.1.2 size 24380 codehash 0x6959fe4bd59d006ce09ec87807835c28bb7dcc3f89854390c398e4e381638c7c
+0x000000000022D473030F116dDEE9F6B43aC78BA3 Permit2                size  9152 codehash 0x96d9f5c3f0fb0423426b7f970186235b7347027f4e5c19c40c412b7d97fc3751
+0x4e59b44847b379578588920cA78FbF26c0B4956C CREATE2 deployer       size    69 codehash 0x2fa86add0aed31f33a762c9d88e807c475bd51d0f52bd0955754b2608f7e4989
+UniversalRouter.poolManager() = 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543
+PoolManager masked runtime = pinned v4-core build: checked by preflight() (data/live02/recheck/preflight_live.log), which reverts WrongCode("PoolManager") otherwise

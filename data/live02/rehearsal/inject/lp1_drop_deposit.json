@@ -1,0 +1,33 @@
+{
+ "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+ "events": [
+  {
+   "index": 0,
+   "nonce": 36512,
+   "hash": "0x02f647f3c48470b48f198d7977d9fd4612092792a00ae40c267b5301511474b1",
+   "action": "mined"
+  },
+  {
+   "index": 1,
+   "nonce": 36513,
+   "hash": "0xe043c7f89556057a3963256ef99b8e765a3bed40310a5265442c992956ad824f",
+   "action": "mined"
+  },
+  {
+   "index": 2,
+   "nonce": 36514,
+   "hash": "0x7a6117ac25e6e642c016ed8c56dbcffe5760b2e2d77a605e988cc9f631f796fb",
+   "action": "mined"
+  },
+  {
+   "index": 3,
+   "nonce": 36515,
+   "hash": "0x85b0e7d9b69286f1e9608713ed5afdb02c50bbfab9fee2048cd68d467e184f88",
+   "action": "dropped"
+  },
+  {
+   "action": "interrupted forge (SIGINT)",
+   "pattern": "Live02Deploy --sig lpDepositR"
+  }
+ ]
+}

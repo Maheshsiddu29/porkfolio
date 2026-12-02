@@ -1,0 +1,37 @@
+Warning: Browser wallet is still in early development. Use with caution!
+Opening browser for wallet connection...
+Waiting for wallet connection...
+Wallet connected: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Chain ID: 11155111
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  LIVE02 TX fairRouter create 0x0000000000000000000000000000000000000000 0x0a9f15dD01430aEcC30ac51e0517962766d5EE16
+  LIVE02 TX priceRiskAdapter create 0x0000000000000000000000000000000000000000 0xAD8A5D07320662894486DfeB32b2CE218077F3a4
+  LIVE02 TX claimGateway create 0x0000000000000000000000000000000000000000 0xc3e9C69dB2CB31416bd6981D127F30359c0194eb
+  LIVE02 STAGE periphery simulated
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 11155111
+
+Estimated gas price: 1.000000016 gwei
+
+Estimated total gas used for script: 4962529
+
+Estimated amount required: 0.004962529079400464 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/broadcast/Live02Deploy.s.sol/11155111/stagePeriphery-latest.json
+
+Sensitive values saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/cache/Live02Deploy.s.sol/11155111/stagePeriphery-latest.json
+

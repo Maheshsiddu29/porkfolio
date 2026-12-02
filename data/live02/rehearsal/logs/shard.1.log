@@ -1,0 +1,35 @@
+Warning: Browser wallet is still in early development. Use with caution!
+Opening browser for wallet connection...
+Waiting for wallet connection...
+Wallet connected: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Chain ID: 11155111
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  LIVE02 TX shard call 0x92010f6212CF92aD9331da7c921b89525f1aD628 0xbE99c6BB35925c4EBa90F43d2f711Ce4052f143c
+  LIVE02 STAGE shard simulated
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 11155111
+
+Estimated gas price: 1.000000016 gwei
+
+Estimated total gas used for script: 314336
+
+Estimated amount required: 0.000314336005029376 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/broadcast/Live02Deploy.s.sol/11155111/stageShard-latest.json
+
+Sensitive values saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/cache/Live02Deploy.s.sol/11155111/stageShard-latest.json
+

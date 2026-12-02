@@ -1,0 +1,19 @@
+No files changed, compilation skipped
+
+Ran 9 tests for test/live02/Live02CorePlan.t.sol:Live02CorePlanTest
+[PASS] testFuzz_mineHook_equalsHookMinerOnFreshChain(bytes32) (runs: 1000, μ: 45093514, ~: 15611023)
+[PASS] testFuzz_reuseOnlyWhenFactoryLandsWhereNamed(bool,address,address,uint64,bool) (runs: 1000, μ: 13813, ~: 13759)
+Logs:
+  Bound result 255911
+
+[PASS] test_done_whenFactoryRecorded() (gas: 9891)
+[PASS] test_factoryOnly_whenBothImplsAndNonceUnmoved() (gas: 10800)
+[PASS] test_full_whenImplsNameDifferentFactories() (gas: 11225)
+[PASS] test_full_whenNonceMovedAfterImpls() (gas: 13032)
+[PASS] test_full_whenNothingRecorded() (gas: 10006)
+[PASS] test_mineHook_stableAfterDeployment_HookMinerIsNot() (gas: 41077998)
+[PASS] test_sleeveAndFactory_whenOnlyShardImplAndNonceUnmoved() (gas: 10572)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 3.78s (7.61s CPU time)
+
+Ran 1 test suite in 3.78s (3.78s CPU time): 9 tests passed, 0 failed, 0 skipped (9 total tests)
+exit=0

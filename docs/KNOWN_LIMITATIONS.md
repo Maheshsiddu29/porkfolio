@@ -7,6 +7,10 @@
 - Dormant shards can need a permissionless `poke` after deposit, lapse or recovery. The economic study assumed prompt keeper activity.
 - The Unichain sequencer uptime contract in the evaluated oracle configuration lacked provider support at the report date. The report also flagged dependence between the USDC proxy feeds.
 - The optional RC1 lending sleeve remains available. The RC2 economic study did not support automatic lending. Outcomes came from constructed demand and in-sample comparisons.
+- The shard ledger values asset 1 (WETH, or pETH in the demo) at a fixed 3,000 USD for the minimum deposit, the
+  displacement threshold and the unexpired-lot floor. Away from that price these checks are loose (below) or tight
+  (above); payouts are unaffected. Accepted for the Ethereum Sepolia testnet demonstration only; it is an open
+  production-readiness requirement (PR-1, `live02/PRODUCTION_READINESS.md`).
 - RC2 remains a release candidate. The release report records no audit, machine-checked proof or RC2 mutation campaign. The dashboard and website are RC1 test-token replays.
 
 [Evidence and open decisions](release/RC2_RELEASE_REPORT.md)
