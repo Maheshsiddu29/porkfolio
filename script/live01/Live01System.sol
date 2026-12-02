@@ -68,6 +68,12 @@ interface ILiveGateway {
     function manager() external view returns (address);
 }
 
+interface ILiveToken {
+    function symbol() external view returns (string memory);
+    function totalSupply() external view returns (uint256);
+    function initialSupply() external view returns (uint256);
+}
+
 /// @title Live01System
 /// @notice Deployment, verification and manifest writing for the two-hook Rule-X system, shared by the deployment
 ///         scripts (script/live01/) and the fork tests (test/live01/fork/), so that the tests exercise exactly the
@@ -95,6 +101,7 @@ abstract contract Live01System is CommonBase {
     string internal constant A_HOOK_B = "out/ImpactShardHook.sol/ImpactShardHook.json";
     string internal constant A_GATEWAY = "out/ClaimGateway.sol/ClaimGateway.json";
     string internal constant A_MANAGER = "out/PoolManager.sol/PoolManager.default.json";
+    string internal constant A_TOKEN = "out/PorkfolioDemoToken.sol/PorkfolioDemoToken.json";
 
     /// @notice One price-feed leg: the feed and its error bounds (see `PriceRiskAdapter.Source`).
     struct Feed {
@@ -109,8 +116,8 @@ abstract contract Live01System is CommonBase {
         string name;
         uint256 chainId;
         address manager;
-        address usdc; // currency0 on both networks (address below WETH)
-        address weth;
+        address usdc; // the funded asset U: 6-decimal USD token, priced by the USDC/USD legs (either address order)
+        address weth; // the counter asset W: 18-decimal ETH-like token, priced by the ETH/USD legs
         address universalRouter;
         address permit2;
         Feed s0u; // source 0 (Chainlink), USDC/USD
@@ -120,6 +127,17 @@ abstract contract Live01System is CommonBase {
         address sequencer; // L2 uptime feed or address(0)
         uint256 sequencerGrace;
         bool l2; // whether the chain is an L2 (a missing sequencer feed is then a policy deviation)
+        bool demo; // assets are the Porkfolio demo tokens deployed with the system (usdc/weth zero until then)
+    }
+
+    /// @notice The two fixed-supply demo assets (PorkfolioDemoToken): names, tickers, decimals and supplies.
+    struct DemoSpec {
+        string usdName;
+        string usdSymbol;
+        uint256 usdSupply; // raw units, 6 decimals
+        string ethName;
+        string ethSymbol;
+        uint256 ethSupply; // raw units, 18 decimals
     }
 
     /// @notice Protocol parameters. The RC2 values are the defaults; changing any is an owner decision.
@@ -214,6 +232,70 @@ abstract contract Live01System is CommonBase {
         p.edgeB = [uint256(10), 40, 10_000e6, 200];
     }
 
+    /// @notice The demo variant of a network: same PoolManager, routers and feeds; the assets are deployed demo tokens
+    ///         priced by the network's USDC/USD (pUSD) and ETH/USD (pETH) legs.
+    function demoOf(Net memory n) internal pure returns (Net memory d) {
+        d = n;
+        d.name = string.concat(n.name, "-demo");
+        d.usdc = address(0);
+        d.weth = address(0);
+        d.demo = true;
+    }
+
+    /// @notice pUSD (6 decimals, 10,000,000) and pETH (18 decimals, 4,000).
+    function demoSpec() internal pure returns (DemoSpec memory s) {
+        s.usdName = "Porkfolio Demo USD (test, non-redeemable)";
+        s.usdSymbol = "pUSD";
+        s.usdSupply = 10_000_000e6;
+        s.ethName = "Porkfolio Demo ETH (test, non-redeemable)";
+        s.ethSymbol = "pETH";
+        s.ethSupply = 4000e18;
+    }
+
+    /// @notice Deploys the two demo tokens from their artifact, the whole supply of each to `treasury`, and returns the
+    ///         network with them as its assets.
+    function _deployDemoTokens(Net memory n, DemoSpec memory s, address treasury) internal returns (Net memory) {
+        n.usdc = _create(A_TOKEN, abi.encode(s.usdName, s.usdSymbol, uint8(6), s.usdSupply, treasury));
+        n.weth = _create(A_TOKEN, abi.encode(s.ethName, s.ethSymbol, uint8(18), s.ethSupply, treasury));
+        return n;
+    }
+
+    /// @notice Checks deployed demo tokens: runtime equal to the artifact (immutables masked), decimals, symbols, the
+    ///         fixed supply equal to the spec and to `initialSupply`.
+    function _verifyDemoTokens(Net memory n, DemoSpec memory s) internal view {
+        _sameMaskedCode(n.usdc, A_TOKEN);
+        _sameMaskedCode(n.weth, A_TOKEN);
+        _checkDemoToken(n.usdc, s.usdSymbol, 6, s.usdSupply);
+        _checkDemoToken(n.weth, s.ethSymbol, 18, s.ethSupply);
+    }
+
+    function _checkDemoToken(address t, string memory symbol, uint8 dec, uint256 supply) internal view {
+        if (_decimals(t) != dec) revert Mismatch("demo decimals");
+        if (keccak256(bytes(ILiveToken(t).symbol())) != keccak256(bytes(symbol))) revert Mismatch("demo symbol");
+        if (ILiveToken(t).totalSupply() != supply || ILiveToken(t).initialSupply() != supply) {
+            revert Mismatch("demo supply");
+        }
+    }
+
+    /// @dev The pair in PoolKey order: currency0 < currency1, with each one's decimals and its two USD legs.
+    function _sorted(Net memory n)
+        internal
+        pure
+        returns (
+            address c0,
+            address c1,
+            uint8 d0,
+            uint8 d1,
+            Feed memory a0,
+            Feed memory a1,
+            Feed memory b0,
+            Feed memory b1
+        )
+    {
+        if (n.usdc < n.weth) return (n.usdc, n.weth, 6, 18, n.s0u, n.s0w, n.s1u, n.s1w);
+        return (n.weth, n.usdc, 18, 6, n.s0w, n.s0u, n.s1w, n.s1u);
+    }
+
     // ------------------------------------------------------------------ preflight (read-only)
     /// @notice Checks the network before anything is deployed: chain id, PoolManager runtime equal to the pinned
     ///         build (immutable masked), token decimals, every feed's decimals and freshness, Permit2, the
@@ -221,9 +303,11 @@ abstract contract Live01System is CommonBase {
     function _preflight(Net memory n) internal view {
         if (block.chainid != n.chainId) revert WrongChain(n.chainId, block.chainid);
         if (_maskedManagerHash(n.manager) != _artifactManagerHash()) revert WrongCode("PoolManager");
-        if (_decimals(n.usdc) != 6) revert Mismatch("USDC decimals");
-        if (_decimals(n.weth) != 18) revert Mismatch("WETH decimals");
-        if (n.usdc >= n.weth) revert Mismatch("USDC must be currency0");
+        // Demo assets do not exist yet; they are checked after deployment (`_verifyDemoTokens`).
+        if (!n.demo) {
+            if (_decimals(n.usdc) != 6) revert Mismatch("USDC decimals");
+            if (_decimals(n.weth) != 18) revert Mismatch("WETH decimals");
+        }
         if (CREATE2_DEPLOYER.code.length == 0) revert WrongCode("CREATE2 deployer");
         if (n.permit2.code.length == 0) revert WrongCode("Permit2");
         (bool ok, bytes memory r) = n.universalRouter.staticcall(abi.encodeWithSignature("poolManager()"));
@@ -305,35 +389,29 @@ abstract contract Live01System is CommonBase {
         d.shard = ILiveFactory(d.factory).createShard(p.lpCap, true, 0);
     }
 
+    /// @dev Source = (leg0 = currency0/USD, leg1 = currency1/USD, dev0, dev1, age0, age1, fresh tier off), for both
+    ///      sources, then the pair in PoolKey order with its decimals. The legs follow the address order of the assets.
     function _adapterArgs(Net memory n) internal pure returns (bytes memory) {
-        // Source = (leg0 = currency0/USD = USDC, leg1 = currency1/USD = ETH, dev0, dev1, age0, age1, fresh tier off).
-        return abi.encode(
-            n.s0u.feed,
-            n.s0w.feed,
-            n.s0u.deviationPips,
-            n.s0w.deviationPips,
-            n.s0u.maxAge,
-            n.s0w.maxAge,
-            uint256(0),
-            uint256(0),
-            uint256(0),
-            n.s1u.feed,
-            n.s1w.feed,
-            n.s1u.deviationPips,
-            n.s1w.deviationPips,
-            n.s1u.maxAge,
-            n.s1w.maxAge,
-            uint256(0),
-            uint256(0),
-            uint256(0),
-            n.usdc,
-            n.weth,
-            uint8(6),
-            uint8(18),
-            n.sequencer,
-            n.sequencerGrace,
-            uint256(2)
-        );
+        (address c0, address c1, uint8 d0, uint8 d1, Feed memory a0, Feed memory a1, Feed memory b0, Feed memory b1) =
+            _sorted(n);
+        return abi.encode(_source(a0, a1), _source(b0, b1), c0, c1, d0, d1, n.sequencer, n.sequencerGrace, uint256(2));
+    }
+
+    /// @dev Field-for-field mirror of `PriceRiskAdapter.Source` (all static, so it ABI-encodes inline exactly like it).
+    struct SourceArgs {
+        address leg0;
+        address leg1;
+        uint256 deviation0;
+        uint256 deviation1;
+        uint256 maxAge0;
+        uint256 maxAge1;
+        uint256 freshMaxAge;
+        uint256 freshDeviation0;
+        uint256 freshDeviation1;
+    }
+
+    function _source(Feed memory l0, Feed memory l1) internal pure returns (SourceArgs memory) {
+        return SourceArgs(l0.feed, l1.feed, l0.deviationPips, l1.deviationPips, l0.maxAge, l1.maxAge, 0, 0, 0);
     }
 
     function _hookAArgs(Net memory n, Params memory p, Deployed memory d) internal pure returns (bytes memory) {
@@ -359,7 +437,8 @@ abstract contract Live01System is CommonBase {
     }
 
     function _key(Net memory n, address hook) internal pure returns (PoolKey memory) {
-        return PoolKey(Currency.wrap(n.usdc), Currency.wrap(n.weth), 0, 60, IHooks(hook));
+        (address c0, address c1,,,,,,) = _sorted(n);
+        return PoolKey(Currency.wrap(c0), Currency.wrap(c1), 0, 60, IHooks(hook));
     }
 
     function _create(string memory artifact, bytes memory args) internal returns (address a) {
@@ -405,7 +484,8 @@ abstract contract Live01System is CommonBase {
         if (ILiveShardImpl(d.shardImpl).factory() != d.factory) revert Mismatch("shard impl factory");
         if (ILiveRouter(d.router).factory() != d.factory) revert Mismatch("router factory");
         (address c0, address c1, uint8 d0, uint8 d1) = ILiveAdapter(d.adapter).pair();
-        if (c0 != n.usdc || c1 != n.weth || d0 != 6 || d1 != 18) revert Mismatch("adapter pair");
+        (address w0, address w1, uint8 e0, uint8 e1,,,,) = _sorted(n);
+        if (c0 != w0 || c1 != w1 || d0 != e0 || d1 != e1) revert Mismatch("adapter pair");
         if (ILiveAdapter(d.adapter).minSources() != 2) revert Mismatch("adapter minSources");
         for (uint256 i; i < 2; ++i) {
             address h = i == 0 ? d.hookA : d.hookB;
@@ -435,7 +515,7 @@ abstract contract Live01System is CommonBase {
     }
 
     // ------------------------------------------------------------------ manifest
-    /// @notice Writes the deployment manifest (schema docs/live01/manifest.schema.json, version 1) to `path`.
+    /// @notice Writes the deployment manifest (schema docs/live01/manifest.schema.v2.json, version 2) to `path`.
     /// @param env "local", "fork" or "public-testnet".
     /// @param verified Whether `_verify` passed on this state.
     function _writeManifest(
@@ -448,7 +528,8 @@ abstract contract Live01System is CommonBase {
         bool verified
     ) internal {
         string memory o = "m";
-        vm.serializeUint(o, "schemaVersion", 1);
+        vm.serializeUint(o, "schemaVersion", 2);
+        vm.serializeBool(o, "demoAssets", n.demo);
         vm.serializeString(o, "environment", env);
         vm.serializeString(o, "network", n.name);
         vm.serializeUint(o, "chainId", n.chainId);
@@ -481,13 +562,22 @@ abstract contract Live01System is CommonBase {
 
     function _tokens(Net memory n) internal returns (string memory) {
         string memory t = "tokens";
-        vm.serializeString(t, "USDC", _token("usdc", n.usdc, 6));
-        return vm.serializeString(t, "WETH", _token("weth", n.weth, 18));
+        vm.serializeString(t, "fundedAsset", _token("usdc", n.usdc, 6, "USDC/USD", n.demo, n.usdc < n.weth));
+        return vm.serializeString(t, "counterAsset", _token("weth", n.weth, 18, "ETH/USD", n.demo, n.weth < n.usdc));
     }
 
-    function _token(string memory key, address a, uint256 dec) internal returns (string memory) {
+    function _token(string memory key, address a, uint256 dec, string memory ref, bool demo, bool isC0)
+        internal
+        returns (string memory)
+    {
         vm.serializeAddress(key, "address", a);
+        vm.serializeString(key, "symbol", ILiveToken(a).symbol());
         vm.serializeUint(key, "decimals", dec);
+        vm.serializeString(key, "referenceFeeds", ref);
+        vm.serializeBool(key, "demo", demo);
+        vm.serializeBool(key, "currency0", isC0);
+        vm.serializeUint(key, "totalSupply", ILiveToken(a).totalSupply());
+        vm.serializeBytes32(key, "codeHash", a.codehash);
         return vm.serializeUint(key, "claimId", uint256(uint160(a)));
     }
 

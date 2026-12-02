@@ -1,4 +1,5 @@
-"""Mutation run for the LIVE-01 contracts (src/rc2/ImpactShardHook.sol, src/periphery/ClaimGateway.sol).
+"""Mutation run for the LIVE-01 contracts (src/rc2/ImpactShardHook.sol, src/periphery/ClaimGateway.sol,
+src/demo/PorkfolioDemoToken.sol).
 
 Each mutant is one textual replacement that must occur exactly once in its file. For each: apply, run the local LIVE-01
 tests (test/live01/Live01*.t.sol; no fork tests), restore the file from its original bytes (also on interruption).
@@ -17,6 +18,7 @@ import time
 
 HOOK = "src/rc2/ImpactShardHook.sol"
 GW = "src/periphery/ClaimGateway.sol"
+TOK = "src/demo/PorkfolioDemoToken.sol"
 
 MUTANTS = [
     ("B01 sell: no maxIn check", HOOK, "if (aIn > maxIn) revert Slippage(aIn, maxIn);", ""),
@@ -45,13 +47,18 @@ MUTANTS = [
     ("G04 zero recipient allowed", GW, "if (to == address(0)) revert ZeroRecipient();", ""),
     ("G05 native allowed", GW, "if (Currency.unwrap(currency) == address(0)) revert NativeNotSupported();", ""),
     ("G06 zero amount allowed", GW, "if (amount == 0) revert ZeroAmount();", ""),
+    ("T01 zero recipient allowed", TOK, "if (recipient == address(0)) revert ZeroRecipient();", ""),
+    ("T02 zero supply allowed", TOK, "if (supply == 0) revert ZeroSupply();", ""),
+    ("T03 supply minted to the deployer", TOK, "_mint(recipient, supply);", "_mint(msg.sender, supply);"),
+    ("T04 half the supply minted", TOK, "_mint(recipient, supply);", "_mint(recipient, supply / 2);"),
+    ("T05 initialSupply not recorded", TOK, "initialSupply = supply;", "initialSupply = 0;"),
 ]
 
-CMD = ["forge", "test", "--match-path", "test/live01/Live01*.t.sol"]
+CMD = ["forge", "test", "--match-path", "test/live01/**/*.t.sol", "--no-match-path", "test/live01/fork/*"]
 
 
 def main(out: str) -> None:
-    originals = {f: open(f, "rb").read() for f in {HOOK, GW}}
+    originals = {f: open(f, "rb").read() for f in {HOOK, GW, TOK}}
     results = []
     try:
         only = sys.argv[2] if len(sys.argv) > 2 else ""

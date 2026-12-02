@@ -107,9 +107,26 @@ abstract contract Live01NetworkForkBase is Test, Live01System {
         require(blockhash(_pinBlock() - 1) == _pinParent(), "fork: parent hash differs from the pin");
         p = rc2Params();
         _preflight(n);
+        n = _assets(n);
         d = _deploy(n, p, address(this));
         _verify(n, p, d);
         live = true;
+    }
+
+    /// @dev The network's assets: the existing tokens by default; the demo suites deploy pUSD/pETH here.
+    function _assets(Net memory x) internal virtual returns (Net memory) {
+        return x;
+    }
+
+    /// @dev Gives `who` `amt` raw units of `token`: `deal` for the network's existing tokens (fork-local balance edit);
+    ///      the demo suites override it with an ordinary transfer from the treasury.
+    function _give(address token, address who, uint256 amt) internal virtual {
+        deal(token, who, amt);
+    }
+
+    /// @dev Whether W is currency0 (then selling W for U is zeroForOne).
+    function _wIs0() internal view returns (bool) {
+        return n.weth < n.usdc;
     }
 
     /// @notice Preflight, deployment and verification succeeded; the adapter reads both live sources.
@@ -121,7 +138,9 @@ abstract contract Live01NetworkForkBase is Test, Live01System {
         console2.log("LIVE01|", n.name);
         console2.log("LIVE01| uncertainty pips", r.uncertaintyPips);
         console2.log("LIVE01| valid for (s)", r.validUntil - block.timestamp);
-        console2.log("LIVE01| USD per WETH (1e6)", (uint256(1e18) << 96) / r.priceX96);
+        // priceX96 is raw currency1 per raw currency0.
+        uint256 usdPerEth6 = _wIs0() ? (r.priceX96 * 1e18) >> 96 : (uint256(1e18) << 96) / r.priceX96;
+        console2.log("LIVE01| USD per ETH-like asset (1e6)", usdPerEth6);
         console2.log("LIVE01| hookA", d.hookA);
         console2.log("LIVE01| hookB", d.hookB);
     }
@@ -246,8 +265,8 @@ abstract contract Live01NetworkForkBase is Test, Live01System {
 
     // ------------------------------------------------------------------ helpers
     function _fund(address who, uint256 u, uint256 w) internal {
-        deal(n.usdc, who, u);
-        deal(n.weth, who, w);
+        _give(n.usdc, who, u);
+        _give(n.weth, who, w);
         vm.startPrank(who);
         IERC20(n.usdc).approve(n.permit2, type(uint256).max);
         IERC20(n.weth).approve(n.permit2, type(uint256).max);
@@ -257,7 +276,7 @@ abstract contract Live01NetworkForkBase is Test, Live01System {
     }
 
     function _gatewayDeposit(address lp, uint256 a0) internal {
-        deal(n.usdc, lp, a0);
+        _give(n.usdc, lp, a0);
         vm.startPrank(lp);
         IERC20(n.usdc).approve(d.gateway, a0);
         IGatewayOps(d.gateway).mintClaims(Currency.wrap(n.usdc), a0, lp);
@@ -266,12 +285,12 @@ abstract contract Live01NetworkForkBase is Test, Live01System {
         vm.stopPrank();
     }
 
-    /// @dev Sell W for USDC, exact input (USDC is currency0, so W -> USDC is oneForZero).
+    /// @dev Sell W for USDC, exact input (zeroForOne when W is currency0).
     function _urExactIn(PoolKey memory k, uint256 aIn, uint256 minOut, bytes memory hd, uint256 deadline) internal {
         bytes memory actions =
             abi.encodePacked(uint8(Actions.SWAP_EXACT_IN_SINGLE), uint8(Actions.SETTLE_ALL), uint8(Actions.TAKE_ALL));
         bytes[] memory params = new bytes[](3);
-        params[0] = abi.encode(ExactInSingle(k, false, uint128(aIn), uint128(minOut), 0, hd));
+        params[0] = abi.encode(ExactInSingle(k, _wIs0(), uint128(aIn), uint128(minOut), 0, hd));
         params[1] = abi.encode(Currency.wrap(n.weth), aIn);
         params[2] = abi.encode(Currency.wrap(n.usdc), minOut);
         _ur(actions, params, deadline);
@@ -282,18 +301,18 @@ abstract contract Live01NetworkForkBase is Test, Live01System {
         bytes memory actions =
             abi.encodePacked(uint8(Actions.SWAP_EXACT_OUT_SINGLE), uint8(Actions.SETTLE_ALL), uint8(Actions.TAKE_ALL));
         bytes[] memory params = new bytes[](3);
-        params[0] = abi.encode(ExactOutSingle(k, false, uint128(out), uint128(maxIn), 0, hd));
+        params[0] = abi.encode(ExactOutSingle(k, _wIs0(), uint128(out), uint128(maxIn), 0, hd));
         params[1] = abi.encode(Currency.wrap(n.weth), maxIn);
         params[2] = abi.encode(Currency.wrap(n.usdc), out);
         _ur(actions, params, deadline);
     }
 
-    /// @dev Buy exactly `aOut` W with at most `maxIn` USDC (a recycle; zeroForOne).
+    /// @dev Buy exactly `aOut` W with at most `maxIn` USDC (a recycle; zeroForOne when USDC is currency0).
     function _urBuyW(PoolKey memory k, uint256 aOut, uint256 maxIn, bytes memory hd, uint256 deadline) internal {
         bytes memory actions =
             abi.encodePacked(uint8(Actions.SWAP_EXACT_OUT_SINGLE), uint8(Actions.SETTLE_ALL), uint8(Actions.TAKE_ALL));
         bytes[] memory params = new bytes[](3);
-        params[0] = abi.encode(ExactOutSingle(k, true, uint128(aOut), uint128(maxIn), 0, hd));
+        params[0] = abi.encode(ExactOutSingle(k, !_wIs0(), uint128(aOut), uint128(maxIn), 0, hd));
         params[1] = abi.encode(Currency.wrap(n.usdc), maxIn);
         params[2] = abi.encode(Currency.wrap(n.weth), aOut);
         _ur(actions, params, deadline);
