@@ -84,6 +84,22 @@ contract Gas01LifecycleTest is Rc2GasBenchTest {
         }
     }
 
+    /// @notice The hook's maximum width: 16 legs of P = 32 W1 shards (512 funding accounts), hook (16 legs, 16 visits).
+    function test_sell16Legs() public {
+        _bench();
+        _setUpRc2();
+        _addFairHook(16, 16, padapter, 0);
+        (RuleXShard[] memory sh, uint256 q) = _cellW1(32, 16, 0);
+        (uint256 k, uint256 g) = _sell(q);
+        uint256 used;
+        for (uint256 i; i < sh.length; ++i) {
+            (, uint256 f,,,,) = sh[i].commitmentOf(address(fhooks[0]), k);
+            if (f != 0) ++used;
+        }
+        require(used == 16, "legs");
+        _r("sell multi-leg", "W1 cells, first quote, hook 16 legs", 32, 16, g);
+    }
+
     /// @notice Repeated quotes on one plain shard: first quote, its buy-back (settlement to every funder), a second quote
     ///         after settlement (parts slot reused), a third quote while the second is open (fresh slot), and a quote
     ///         using half of the capacity.

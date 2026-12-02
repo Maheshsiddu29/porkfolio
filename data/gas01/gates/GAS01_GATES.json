@@ -1,0 +1,117 @@
+{
+ "commit": "16b5bf8d51c0c7351f4bfcc17c6293232929e704",
+ "gates": {
+  "fmt": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 0,
+   "failed": 0,
+   "skipped": 0,
+   "failing": []
+  },
+  "build_sizes": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 0,
+   "failed": 0,
+   "skipped": 0,
+   "failing": []
+  },
+  "rc_default": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 83,
+   "failed": 0,
+   "skipped": 31,
+   "failing": []
+  },
+  "invariant_deep": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 6,
+   "failed": 0,
+   "skipped": 0,
+   "failing": []
+  },
+  "invariant_deep_seed2": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "failing": []
+  },
+  "invariant_deep_seed3": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "failing": []
+  },
+  "adversarial_isolated": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 21,
+   "failed": 0,
+   "skipped": 0,
+   "failing": []
+  },
+  "gas_bench_rc1": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "failing": []
+  },
+  "gas_bench_rc2": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 5,
+   "failed": 0,
+   "skipped": 0,
+   "failing": []
+  },
+  "fairness": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "failing": []
+  },
+  "fork_rc": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 9,
+   "failed": 0,
+   "skipped": 5,
+   "failing": []
+  },
+  "demo_local": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 0,
+   "failed": 0,
+   "skipped": 0,
+   "failing": []
+  },
+  "demo_repro": {
+   "status": "FAIL",
+   "exit": 1,
+   "passed": 0,
+   "failed": 1,
+   "skipped": 0,
+   "failing": []
+  },
+  "full_project": {
+   "status": "PASS",
+   "exit": 0,
+   "passed": 1073,
+   "failed": 0,
+   "skipped": 100,
+   "failing": []
+  }
+ }
+}

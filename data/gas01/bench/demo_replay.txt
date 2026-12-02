@@ -1,0 +1,20 @@
+RC1 demo (MODE=local, 12 stages, 51 transactions) replayed on GAS-01 16b5bf8 against the committed recording:
+statuses equal: True; state at every stage equal: True (state digest 4c37f66ffe57c5c8 both)
+total gasUsed 27,959,757 -> 27,539,352 (-1.5%); tx digest differs (it hashes gasUsed and bytecode-dependent tx hashes)
+changed rows (stage, call, RC2, GAS-01, delta):
+00-deploy CREATE RuleXShard 4931011 4695199 -235812
+00-deploy CREATE (other) 894728 894800 72
+00-deploy createShardWithLending 434590 434553 -37
+01-deposits deposit 324348 321936 -2412
+01-deposits deposit 221748 219318 -2430 (x2)
+01-deposits join 465571 465586 15
+03-trades swap 597073 532275 -64798
+03-trades swap 470206 403461 -66745
+04-lend lend 636004 623785 -12219
+04-lend sync 114545 114560 15
+08-settle swap 352021 337226 -14795
+08-settle swap 310921 300926 -9995
+09-recall recall 301960 296936 -5024
+09-recall sync 114547 114562 15
+10-exitC redeem 97129 93289 -3840
+10-exitC sync 114545 114560 15

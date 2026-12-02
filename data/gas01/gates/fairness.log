@@ -1,0 +1,37 @@
+No files changed, compilation skipped
+
+Ran 2 tests for test/rc2/Rc2Fairness.t.sol:Rc2FairnessTest
+[PASS] test_fairness_large() (gas: 1391337807)
+Logs:
+  RC2FAIR|RC1-RO|large|probeCapTime=1992604,2103618,2372028,2512743,1974786,2185634,2352114,2495496
+  RC2FAIR|RC1-RO|large|served=236|refused=64|refusedIdle=10|meanLegsMilli=1618
+  RC2FAIR|RC1-RO|large|newcomerProbeCapTime=1171834|newcomerVolume=262232|newcomerMeanWeightPpm=72690|volumeAfterJoin=3593058
+  RC2FAIR|RC1-RH|large|probeCapTime=2377016,2263113,2470956,2426133,2126529,2228195,2430654,2436302
+  RC2FAIR|RC1-RH|large|served=239|refused=61|refusedIdle=3|meanLegsMilli=1736
+  RC2FAIR|RC1-RH|large|newcomerProbeCapTime=1134876|newcomerVolume=224812|newcomerMeanWeightPpm=105136|volumeAfterJoin=3574175
+  RC2FAIR|RC2-FP4|large|probeCapTime=2532112,2556805,2334751,2341975,2478810,2366547,2440971,2294214
+  RC2FAIR|RC2-FP4|large|served=238|refused=62|refusedIdle=8|meanLegsMilli=1827
+  RC2FAIR|RC2-FP4|large|newcomerProbeCapTime=1189722|newcomerVolume=224507|newcomerMeanWeightPpm=56730|volumeAfterJoin=3554308
+  RC2FAIR|RC2-FP8|large|probeCapTime=2601086,2479669,2410416,2383874,2555467,2487580,2473773,2307485
+  RC2FAIR|RC2-FP8|large|served=237|refused=63|refusedIdle=2|meanLegsMilli=1962
+  RC2FAIR|RC2-FP8|large|newcomerProbeCapTime=1234676|newcomerVolume=237620|newcomerMeanWeightPpm=71083|volumeAfterJoin=3549820
+
+[PASS] test_fairness_small() (gas: 1405728285)
+Logs:
+  RC2FAIR|RC1-RO|small|probeCapTime=0,0,0,939573,0,0,0,940303
+  RC2FAIR|RC1-RO|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
+  RC2FAIR|RC1-RO|small|newcomerProbeCapTime=0|newcomerVolume=0|newcomerMeanWeightPpm=75637|volumeAfterJoin=677657
+  RC2FAIR|RC1-RH|small|probeCapTime=443002,423545,367661,557131,602049,484343,467595,476993
+  RC2FAIR|RC1-RH|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
+  RC2FAIR|RC1-RH|small|newcomerProbeCapTime=281181|newcomerVolume=53649|newcomerMeanWeightPpm=60645|volumeAfterJoin=677657
+  RC2FAIR|RC2-FP4|small|probeCapTime=573790,442866,425060,488980,548956,437247,523928,488491
+  RC2FAIR|RC2-FP4|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
+  RC2FAIR|RC2-FP4|small|newcomerProbeCapTime=269151|newcomerVolume=46757|newcomerMeanWeightPpm=61223|volumeAfterJoin=677657
+  RC2FAIR|RC2-FP8|small|probeCapTime=573790,442866,425060,488980,548956,437247,523928,488491
+  RC2FAIR|RC2-FP8|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
+  RC2FAIR|RC2-FP8|small|newcomerProbeCapTime=269151|newcomerVolume=46757|newcomerMeanWeightPpm=61223|volumeAfterJoin=677657
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.25s (2.45s CPU time)
+
+Ran 1 test suite in 1.25s (1.25s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+exit=0
