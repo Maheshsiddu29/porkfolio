@@ -394,3 +394,31 @@ design with an immediate keeper, and needs no change.
 | RC1-RH | 0.145 / 0.049 | 1.31 / 0.60 | 239, 3 |
 
 See `data/rc2/RC2_FAIRNESS.json`. The RC1-RH rows equal P3B-V1.1's published values.
+
+### A-3 (2026-12-01, found by the deep invariant gate, before the final gate run and before any economic result was read)
+
+**What was observed.** The release-gate deep campaign (1,000 × 256) found a counterexample to C-F in the router after
+A-2: an active member's pass exceeded the minimum active pass by 1.22 units. It is kept in
+`data/rc2/rc2_deep_invariant_counterexample_A3.log`, and `test/rc2/Rc2InvReplay.t.sol` replays it.
+
+**Mechanism.**
+- A route found the minimum member below `minWeight` (paused), so it became dormant without a charge.
+- The route then drained the only other active member and charged it 0.94 units. It too became dormant, which emptied
+  the active set.
+- V then fell back to an older floor. A shard that had been dormant at a lower pass woke at that lower pass, while the
+  drained shard woke at its own higher pass.
+
+**Change (implementation only).** V is now the running maximum of two things: the pre-charge pass of every leg (the
+start tag of weighted fair queueing) and the minimum active pass after every `close` and `evict`. Joins and wakes are
+at max(own pass, V).
+
+**What changes and what does not.**
+- C-F now holds for every active member: every active pass lies in [V, V + 1e6].
+- The invariant asserts this.
+- The replay and the deep campaign pass.
+- Selection order, charges, thresholds and verdict rules are unchanged.
+
+**Results re-measured after this change:** gas, fork W1, fairness and useful capital.
+
+**The economic model** had the same fallback (M-FP-1). It is corrected and its FP designs are re-run after the main run
+(economic addendum, E-2).

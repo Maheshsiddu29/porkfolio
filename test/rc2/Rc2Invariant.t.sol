@@ -332,7 +332,9 @@ contract Rc2InvariantTest is Rc2Base {
         assertEq(frouter.peek(), bestS, "root is the minimum");
     }
 
-    /// @dev C-F: no fresh active member's pass exceeds the minimum active pass by more than one full capacity (1e6).
+    /// @dev C-F: no active member's pass exceeds the minimum active pass by more than one full capacity (1e6). (The
+    ///      ghost `fresh` flag is kept for the diagnostic only: with V the running maximum of the minimum active pass,
+    ///      the bound holds for every active member, including members that re-joined or woke at their own pass.)
     function invariant_passSpreadBound() public view {
         uint256 minP = type(uint256).max;
         uint256 maxFresh;
@@ -341,10 +343,35 @@ contract Rc2InvariantTest is Rc2Base {
             if (!frouter.isActive(s)) continue;
             uint256 p = frouter.passOf(s);
             if (p < minP) minP = p;
-            if (handler.fresh(s) && p > maxFresh) maxFresh = p;
+            if (p > maxFresh) maxFresh = p;
         }
         if (minP == type(uint256).max) return;
+        if (maxFresh > minP + 1e6) {
+            for (uint256 i; i < handler.shardCount(); ++i) {
+                address s = address(handler.shards(i));
+                console2.log(
+                    string.concat(
+                        "DIAG|",
+                        vm.toString(i),
+                        "|pos=",
+                        vm.toString(frouter.posOf(s)),
+                        "|active=",
+                        frouter.isActive(s) ? "1" : "0",
+                        "|fresh=",
+                        handler.fresh(s) ? "1" : "0",
+                        "|pass=",
+                        vm.toString(frouter.passOf(s)),
+                        "|w=",
+                        vm.toString(RuleXShard(s).routerWeight()),
+                        "|fundable=",
+                        vm.toString(RuleXShard(s).fundable())
+                    )
+                );
+            }
+        }
         assertLe(maxFresh, minP + 1e6, "C-F spread bound");
+        assertGe(minP, frouter.vFloor(), "active pass below the virtual time");
+        assertLe(maxFresh, frouter.vFloor() + 1e6, "active pass above virtual time + one unit");
     }
 
     function afterInvariant() external view {

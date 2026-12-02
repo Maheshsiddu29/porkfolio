@@ -31,17 +31,20 @@ interface IFairRoutable {
 ///        keeps its position and pass but is outside the selection tree. A member becomes dormant when a route finds
 ///        it below `minWeight` (no charge) or leaves it there after funding (the charge stands), or by `evict`.
 ///        Anyone can `poke` a dormant member back once its weight has recovered; the RC2 hook pokes every shard it
-///        recycles. A member joins or wakes at V, the current minimum active pass, or at its own pass if that is
-///        higher, so neither joining, sleeping nor waking moves a member ahead of the queue.
+///        recycles. A member joins or wakes at V, or at its own pass if that is higher. V is the minimum active pass,
+///        never below `vFloor`: the running maximum of the pre-charge pass of every funded leg and of the minimum
+///        active pass (the virtual time of start-time fair queueing). V never decreases, even while no member is
+///        active, so neither joining, sleeping nor waking moves a member ahead of the queue.
 ///      - Consequence: if every selected member delivers min(rem, w), then after every operation the pass of every
-///        member that joined at V exceeds the minimum pass by at most 1e6. Hence the normalised routed volume (sum of
+///        active member exceeds the minimum active pass by at most 1e6. Hence the normalised routed volume (sum of
 ///        funded USDC / weight at service) of two continuously eligible members differs by at most one full capacity
 ///        (plus the rounding above), for every sequence of quotes, sizes, timings and submitters. Proof (induction
 ///        over routed quotes): let a quote's legs go to members with passes p_1 <= ... <= p_L, every other member
 ///        having pass >= p_L. Every leg but the last funds its whole capacity with rem > w, so it is charged exactly
-///        1e6; the last is charged c <= 1e6. Afterwards the minimum is >= min(p_1 + 1e6, p_L) = p_L (as
-///        p_L <= p_1 + 1e6 by the hypothesis) and the maximum over fresh members is <= max(old max, p_L + 1e6)
-///        <= p_L + 1e6.
+///        1e6; the last is charged c <= 1e6. Afterwards vFloor >= p_L; every active member that was not used has pass
+///        >= p_L (members found below the minimum leave the active set), and every used member's pass is <= p_L +
+///        1e6. A member that joins or wakes gets max(its pass, V), and its own pass is <= (the vFloor at its last
+///        charge) + 1e6. So every active pass lies in [vFloor, vFloor + 1e6] after every operation.
 ///      - What it does not prevent: selection is a function of public state, so a submitter can always predict which
 ///        shard its next quote reaches and choose which of its own quotes to send then. Volume shares cannot be
 ///        changed that way; the composition of a shard's flow can. Removing that needs randomness unknown at
@@ -85,6 +88,8 @@ contract FairRouter {
     uint256 internal constant T_PARKS = 0x46a6;
     uint256 internal constant T_Q = 0x46a7;
     uint256 internal constant T_HID = 0x46a8;
+    /// @dev Largest pass, before its charge, of a member that funded a leg of the open route.
+    uint256 internal constant T_MAXPRE = 0x46a9;
     /// @dev T_ENT + i: pos << 192 | found-below-minimum << 191 | w (w < 2^128). T_PASS + i: the member's pass after
     ///      its charge.
     uint256 internal constant T_ENT = 0x46b0;
@@ -111,7 +116,10 @@ contract FairRouter {
     uint256 public members;
     uint256 internal hiPos;
     uint256[] internal freePos;
-    /// @notice V for a join while there is no member: the pass of the last member removed from an otherwise empty tree.
+    /// @notice Virtual time: the running maximum of (a) the pass, before its charge, of every member that funded a leg
+    ///         (legs are taken in increasing pass order, so this is the "start tag" of weighted fair queueing) and
+    ///         (b) the minimum active pass after every `close` and `evict`. V never decreases, including while no
+    ///         member is active, so a member that wakes or joins never lands below a pass at which flow was served.
     uint256 public vFloor;
 
     event Joined(address indexed shard, uint256 pos, uint256 pass);
@@ -207,7 +215,7 @@ contract FairRouter {
         delete shardAt[pos];
         freePos.push(pos);
         --members;
-        _emptied(p);
+        _bumpFloor();
         emit Evicted(shard, p);
     }
 
@@ -227,6 +235,7 @@ contract FairRouter {
         _tstore(T_HID, 0);
         _tstore(T_PENDING, 0);
         _tstore(T_PARKS, 0);
+        _tstore(T_MAXPRE, 0);
     }
 
     /// @notice Records the previous leg and returns the next shard to fund the remainder, or address(0) if nothing
@@ -275,7 +284,6 @@ contract FairRouter {
         _record();
         uint256 n = _tload(T_N);
         uint256 hid = _tload(T_HID);
-        uint256 minDormant = type(uint256).max;
         for (uint256 i; i < n; ++i) {
             uint256 e = _tload(T_ENT + i);
             uint256 pos = e >> 192;
@@ -286,13 +294,14 @@ contract FairRouter {
             if (w < minWeight) {
                 _put(pos, 0);
                 info[s] = _key(p, pos);
-                if (p < minDormant) minDormant = p;
                 emit Dormant(s, p, w);
             } else {
                 _put(pos, _key(p, pos));
             }
         }
-        if (minDormant != type(uint256).max) _emptied(minDormant);
+        uint256 pre = _tload(T_MAXPRE);
+        if (pre > vFloor) vFloor = pre;
+        _bumpFloor();
         funded = _tload(T_Q) - _tload(T_REM);
         _tstore(T_HOOK, 0);
         _tstore(T_N, 0);
@@ -306,7 +315,7 @@ contract FairRouter {
         return key == 0 ? address(0) : shardAt[key & POS_MASK];
     }
 
-    /// @notice Current minimum active pass, or `vFloor` if there is no active member.
+    /// @notice V: the current minimum active pass, never below `vFloor`.
     function minPass() external view returns (uint256) {
         return _minPass();
     }
@@ -352,7 +361,9 @@ contract FairRouter {
         // asked <= w < 2^128 and UNIT < 2^20: no overflow; the quotient is at most UNIT. asked >= 1 since rem > 0
         // whenever a leg is pending, so the charge is >= 1.
         uint256 charge = (asked * UNIT + w - 1) / w;
-        uint256 p = _tload(T_PASS + i) + charge;
+        uint256 pre = _tload(T_PASS + i);
+        if (pre > _tload(T_MAXPRE)) _tstore(T_MAXPRE, pre);
+        uint256 p = pre + charge;
         if (p > MAX_PASS) revert PassOverflow();
         _tstore(T_PASS + i, p);
         // got <= rem: a shard funds at most the amount it was asked for.
@@ -367,19 +378,23 @@ contract FairRouter {
         return pass < v ? v : pass;
     }
 
-    /// @dev When the selection tree becomes empty, V is remembered as the pass of the member that left it last (the
-    ///      minimum at that moment; the minimum active pass never decreases).
-    function _emptied(uint256 pass) internal {
-        if (_min4(grp[0]) == 0 && pass > vFloor) vFloor = pass;
+    /// @dev vFloor = max(vFloor, current minimum active pass). With joins and wakes at max(pass, V) this keeps the
+    ///      minimum active pass non-decreasing, so every member's pass stays within one unit of V: a member's pass is
+    ///      at most (the minimum when it was last charged) + 1e6, and that minimum is at most V now.
+    function _bumpFloor() internal {
+        uint256 key = _min4(grp[0]);
+        if (key != 0 && key >> POS_BITS > vFloor) vFloor = key >> POS_BITS;
     }
 
     function _key(uint256 pass, uint256 pos) internal pure returns (uint256) {
         return (pass << POS_BITS) | pos;
     }
 
+    /// @dev V: the current minimum active pass, never below vFloor (equal to vFloor while no member is active).
     function _minPass() internal view returns (uint256) {
         uint256 key = _min4(grp[0]);
-        return key == 0 ? vFloor : key >> POS_BITS;
+        uint256 m = key >> POS_BITS;
+        return key == 0 || m < vFloor ? vFloor : m;
     }
 
     /// @dev Persistent key of leaf `pos`.
