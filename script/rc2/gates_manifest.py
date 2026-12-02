@@ -8,7 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 G = ROOT / "cache/rc2/gates"
-NAMES = ["fmt", "build_sizes", "rc_default", "invariant_deep", "adversarial_isolated", "gas_bench_rc1", "gas_bench_rc2",
+NAMES = ["fmt", "build_sizes", "rc_default", "invariant_deep", "invariant_deep_seed2", "invariant_deep_seed3",
+         "adversarial_isolated", "gas_bench_rc1", "gas_bench_rc2",
          "fairness", "fork_rc", "demo_local", "demo_repro", "full_project"]
 
 

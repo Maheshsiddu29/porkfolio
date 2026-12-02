@@ -1,0 +1,52 @@
+Missing dependencies found. Installing now...
+
+No files changed, compilation skipped
+
+Ran 5 tests for test/rc2/Rc2Pricing.t.sol:Rc2PricingTest
+[PASS] test_noPriceAuthorityAndConstructorChecks() (gas: 1239331)
+[PASS] test_priceFollowsFeedsOnly() (gas: 319036)
+[PASS] test_refusesWithoutAcceptableReference() (gas: 2298230)
+[PASS] test_sellAndRecycleAtBandEdges() (gas: 1071581)
+[PASS] test_uncertaintyCap() (gas: 919959)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 8.42ms (5.53ms CPU time)
+
+Ran 16 tests for test/rc2/Rc2Router.t.sol:Rc2RouterTest
+[FAIL: EvmError: OutOfGas] test_CE5_replay_noVolumeAdvantage() (gas: 1073720760)
+[PASS] test_T2_compositionCounterexample() (gas: 5795911)
+[PASS] test_fragmentedIsAtomic() (gas: 13258036)
+[PASS] test_hookDataIsStrict() (gas: 4404781)
+[PASS] test_membershipRules() (gas: 1981591)
+[PASS] test_minPassOrderAndCharges() (gas: 7615704)
+[PASS] test_multiLegTakesWholeCapacityInPassOrder() (gas: 5478345)
+[PASS] test_pendingOnlyShardChargedAsDeclared() (gas: 14252288)
+[PASS] test_recycleSettlesFundersAndWakesDrainedShard() (gas: 4630389)
+[PASS] test_rejoinKeepsPassAndStillFundsRemainder() (gas: 5851571)
+[PASS] test_routerFull() (gas: 5185294)
+[PASS] test_selectionIndependentOfSubmitterGasAndRandomness() (gas: 32808780)
+Logs:
+  gas limits served by the minimum-pass shard: 50
+  gas limits reverted: 11
+
+[PASS] test_staleCapacityPausedParkedGrowthChargedFresh() (gas: 10540685)
+[PASS] test_sybilSplitGainsNothing() (gas: 261811498)
+Logs:
+  honest volume vs 1 curator shard (USDC): 132950
+  honest volume vs 4 sybil shards (USDC): 128086
+
+[PASS] test_twoHooksSameBlockShareOneOrder() (gas: 24873621)
+[PASS] test_unclosedRouteChangesNothingPersistent() (gas: 3076372)
+Logs:
+  next transaction: route state gone, join succeeded
+
+Suite result: FAILED. 15 passed; 1 failed; 0 skipped; finished in 585.51ms (790.85ms CPU time)
+
+Ran 2 test suites in 586.72ms (593.93ms CPU time): 20 tests passed, 1 failed, 0 skipped (21 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/rc2/Rc2Router.t.sol:Rc2RouterTest
+[FAIL: EvmError: OutOfGas] test_CE5_replay_noVolumeAdvantage() (gas: 1073720760)
+
+Encountered a total of 1 failing tests, 20 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+exit=0

@@ -1,0 +1,45 @@
+Missing dependencies found. Installing now...
+
+No files changed, compilation skipped
+
+Ran 4 tests for test/rc/RcGasBench.t.sol:RcGasBenchTest
+[PASS] test_W1_routedSell() (gas: 1009054058)
+Logs:
+  RC1GAS|W1|routed sell, 1 leg, P=16, plain shard|16|947733
+  RC1GAS|W1|routed sell, 1 leg, P=16, lending shard|16|947756
+  RC1GAS|W1|routed sell, 1 leg, P=32, plain shard|32|1440344
+  RC1GAS|W1|routed sell, 1 leg, P=32, lending shard|32|1440358
+
+[PASS] test_accessibleCapital() (gas: 180805646)
+Logs:
+  RC1CAP|4 shards x 16 LPs x 10,000 USDC|lent ppm 0|576000000000
+  RC1GAS|reach|routed sell over 4 legs of 16 LPs, lent ppm 0|576000000000|2798146
+  RC1CAP|4 shards x 16 LPs x 10,000 USDC|lent ppm 200000|460800000000
+  RC1GAS|reach|routed sell over 4 legs of 16 LPs, lent ppm 200000|460800000000|2645250
+  RC1CAP|4 shards x 16 LPs x 10,000 USDC|lent ppm 400000|345600000000
+  RC1GAS|reach|routed sell over 4 legs of 16 LPs, lent ppm 400000|345600000000|2645250
+
+[PASS] test_independence() (gas: 121219376)
+Logs:
+  RC1GAS|independence|routed sell, 8 LPs, before|0|695584
+  RC1GAS|independence|same, after +160 LPs in 10 lending shards (sleeves holding shares) and +1 hook|0|695584
+
+[PASS] test_lendingOps() (gas: 459460747)
+Logs:
+  RC1GAS|lend|lend 25% of idle USDC, first lend|3|653985
+  RC1GAS|recall|pro-rata recall of half the shares|3|329887
+  RC1GAS|exit|one LP exits its own shares (pending credit)|3|221692
+  RC1GAS|recall|pro-rata recall of all remaining shares|3|225839
+  RC1GAS|lend|lend 25% of idle USDC, first lend|16|2114741
+  RC1GAS|recall|pro-rata recall of half the shares|16|1069162
+  RC1GAS|exit|one LP exits its own shares (pending credit)|16|221702
+  RC1GAS|recall|pro-rata recall of all remaining shares|16|703106
+  RC1GAS|lend|lend 25% of idle USDC, first lend|32|3913015
+  RC1GAS|recall|pro-rata recall of half the shares|32|2045479
+  RC1GAS|exit|one LP exits its own shares (pending credit)|32|221716
+  RC1GAS|recall|pro-rata recall of all remaining shares|32|1291184
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.91s (2.35s CPU time)
+
+Ran 1 test suite in 1.91s (1.91s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+exit=0

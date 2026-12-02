@@ -1,6 +1,6 @@
 {
  "source": "test/rc2/Rc2GasBench.t.sol, --isolate",
- "gitCommit": "754e81d1d539fe3b1e1001df7b146715a4d6f4e6",
+ "gitCommit": "ff45ef6d279433591479cbe172cc93b013f37563",
  "srcOrTestDirty": false,
  "method": "call-frame gas of PoolSwapTest.swap; fill_cells add 21,000 intrinsic gas; calldata excluded",
  "rows": [
@@ -51,119 +51,119 @@
    "design": "RC2-FP fixed price",
    "P": 16,
    "legs": 1,
-   "callGas": 918870
+   "callGas": 921363
   },
   {
    "section": "E2",
    "design": "RC2-FP fixed price",
    "P": 32,
    "legs": 1,
-   "callGas": 1411470
+   "callGas": 1413963
   },
   {
    "section": "W1",
    "design": "RC2-FP G04 adapter",
    "P": 16,
    "legs": 1,
-   "callGas": 972766
+   "callGas": 975259
   },
   {
    "section": "E2",
    "design": "RC2-FP G04 adapter",
    "P": 16,
    "legs": 2,
-   "callGas": 1696033
+   "callGas": 1698628
   },
   {
    "section": "E2",
    "design": "RC2-FP G04 adapter",
    "P": 16,
    "legs": 4,
-   "callGas": 3138120
+   "callGas": 3140919
   },
   {
    "section": "E2",
    "design": "RC2-FP G04 adapter",
    "P": 16,
    "legs": 8,
-   "callGas": 6044140
+   "callGas": 6047347
   },
   {
    "section": "E2",
    "design": "RC2-FP G04 adapter",
    "P": 32,
    "legs": 1,
-   "callGas": 1465610
+   "callGas": 1468103
   },
   {
    "section": "E2",
    "design": "RC2-FP G04 adapter",
    "P": 32,
    "legs": 2,
-   "callGas": 2678967
+   "callGas": 2681562
   },
   {
    "section": "E2",
    "design": "RC2-FP G04 adapter",
    "P": 32,
    "legs": 4,
-   "callGas": 5094422
+   "callGas": 5097221
   },
   {
    "section": "E2",
    "design": "RC2-FP G04 adapter",
    "P": 32,
    "legs": 8,
-   "callGas": 9949052
+   "callGas": 9952259
   },
   {
    "section": "independence",
    "design": "RC2-FP before",
    "P": 8,
    "legs": 1,
-   "callGas": 702495
+   "callGas": 725962
   },
   {
    "section": "independence",
    "design": "RC2-FP after +160 LPs in 10 non-member shards and +1 hook",
    "P": 8,
    "legs": 1,
-   "callGas": 702495
+   "callGas": 725962
   },
   {
    "section": "occupancy",
    "design": "RC2-FP members",
    "P": 1,
    "legs": 1,
-   "callGas": 702495
+   "callGas": 725962
   },
   {
    "section": "occupancy",
    "design": "RC2-FP members",
    "P": 2,
    "legs": 1,
-   "callGas": 702609
+   "callGas": 706068
   },
   {
    "section": "occupancy",
    "design": "RC2-FP members",
    "P": 64,
    "legs": 1,
-   "callGas": 703380
+   "callGas": 706839
   },
   {
    "section": "occupancy",
    "design": "RC2-FP members",
    "P": 1024,
    "legs": 1,
-   "callGas": 704121
+   "callGas": 707580
   },
   {
    "section": "E2",
    "design": "RC2-FP recycle",
    "P": 16,
    "legs": 8,
-   "callGas": 3147171
+   "callGas": 3150387
   }
  ],
  "fill_cells": {
@@ -192,36 +192,36 @@
    "gas": 4987806
   },
   "FP|P16|L1": {
-   "callGas": 972766,
-   "gas": 993766
+   "callGas": 975259,
+   "gas": 996259
   },
   "FP|P16|L2": {
-   "callGas": 1696033,
-   "gas": 1717033
+   "callGas": 1698628,
+   "gas": 1719628
   },
   "FP|P16|L4": {
-   "callGas": 3138120,
-   "gas": 3159120
+   "callGas": 3140919,
+   "gas": 3161919
   },
   "FP|P16|L8": {
-   "callGas": 6044140,
-   "gas": 6065140
+   "callGas": 6047347,
+   "gas": 6068347
   },
   "FP|P32|L1": {
-   "callGas": 1465610,
-   "gas": 1486610
+   "callGas": 1468103,
+   "gas": 1489103
   },
   "FP|P32|L2": {
-   "callGas": 2678967,
-   "gas": 2699967
+   "callGas": 2681562,
+   "gas": 2702562
   },
   "FP|P32|L4": {
-   "callGas": 5094422,
-   "gas": 5115422
+   "callGas": 5097221,
+   "gas": 5118221
   },
   "FP|P32|L8": {
-   "callGas": 9949052,
-   "gas": 9970052
+   "callGas": 9952259,
+   "gas": 9973259
   }
  }
 }

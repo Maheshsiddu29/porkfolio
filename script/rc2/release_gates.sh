@@ -23,7 +23,9 @@ gate fmt forge fmt --check src/rc src/rc2 test/rc test/rc2 script/rc
 gate build_sizes env FOUNDRY_OUT=cache/rc/out FOUNDRY_CACHE_PATH=cache/rc/fcache forge build src/rc src/rc2 --sizes
 gate rc_default sh script/rc2/test_rc2.sh
 gate invariant_deep env FOUNDRY_PROFILE=deep sh script/rc2/test_rc2.sh --match-contract "RcInvariantTest|Rc2InvariantTest"
-gate adversarial_isolated sh script/rc2/test_rc2.sh --match-contract "Rc2RouterTest|Rc2PricingTest" --isolate -vv
+gate invariant_deep_seed2 env FOUNDRY_PROFILE=deep FOUNDRY_FUZZ_SEED=0x52c2 sh script/rc2/test_rc2.sh --match-contract Rc2InvariantTest
+gate invariant_deep_seed3 env FOUNDRY_PROFILE=deep FOUNDRY_FUZZ_SEED=0x9e3779b9 sh script/rc2/test_rc2.sh --match-contract Rc2InvariantTest
+gate adversarial_isolated env FOUNDRY_GAS_LIMIT=$BIG sh script/rc2/test_rc2.sh --match-contract "Rc2RouterTest|Rc2PricingTest" --isolate -vv
 gate gas_bench_rc1 env RC1_BENCH=true FOUNDRY_GAS_LIMIT=$BIG sh script/rc2/test_rc2.sh --match-contract RcGasBench --isolate -vv
 gate gas_bench_rc2 env RC2_BENCH=true FOUNDRY_GAS_LIMIT=$BIG sh script/rc2/test_rc2.sh --match-contract Rc2GasBench --isolate -vv
 gate fairness env RC2_BENCH=true FOUNDRY_GAS_LIMIT=$BIG sh script/rc2/test_rc2.sh --match-contract Rc2FairnessTest -vv

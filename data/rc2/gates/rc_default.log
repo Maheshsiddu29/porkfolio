@@ -1,0 +1,336 @@
+Missing dependencies found. Installing now...
+
+Compiling 68 files with Solc 0.8.26
+Compiling 16 files with Solc 0.8.26
+Solc 0.8.26 finished in 35.62s
+Solc 0.8.26 finished in 159.65s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/rc/RcLedgerModelDifferential.t.sol:453:5:
+    |
+453 |     function _same(bool okH, bool okM, bytes memory rh, bytes memory rm, bool isRedeem) internal {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 5 tests for test/rc2/Rc2ProfileW1.t.sol:Rc2ProfileW1Test
+[SKIP] test_W1_routedSell() (gas: 0)
+[SKIP] test_accessibleCapital() (gas: 0)
+[SKIP] test_independence() (gas: 0)
+[SKIP] test_lendingOps() (gas: 0)
+[SKIP] test_profileW1() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 5 skipped; finished in 1.28ms (500.04µs CPU time)
+
+Ran 5 tests for test/rc2/Rc2GasBench.t.sol:Rc2GasBenchTest
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 5 skipped; finished in 1.75ms (674.12µs CPU time)
+
+Ran 7 tests for test/rc2/P3bv11W1Recheck.t.sol:P3bv11W1RecheckTest
+[SKIP] test_0_sizes() (gas: 0)
+[SKIP] test_1_pendingMatrix() (gas: 0)
+[SKIP] test_2_W1() (gas: 0)
+[SKIP] test_3_concurrent() (gas: 0)
+[SKIP] test_3_worstRouted() (gas: 0)
+[SKIP] test_4_onboarding() (gas: 0)
+[SKIP] test_recheckW1State() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 7 skipped; finished in 1.84ms (229.00µs CPU time)
+
+Ran 2 tests for test/rc2/Rc2Useful.t.sol:Rc2UsefulTest
+[SKIP] test_useful_1000() (gas: 0)
+[SKIP] test_useful_10000() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 982.42µs (30.12µs CPU time)
+
+Ran 2 tests for test/rc2/Rc2Fairness.t.sol:Rc2FairnessTest
+[SKIP] test_fairness_large() (gas: 0)
+[SKIP] test_fairness_small() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 2.35ms (60.04µs CPU time)
+
+Ran 4 tests for test/rc/RcGasBench.t.sol:RcGasBenchTest
+[SKIP] test_W1_routedSell() (gas: 0)
+[SKIP] test_accessibleCapital() (gas: 0)
+[SKIP] test_independence() (gas: 0)
+[SKIP] test_lendingOps() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 4 skipped; finished in 714.04µs (24.42µs CPU time)
+
+Ran 5 tests for test/rc2/Rc2Pricing.t.sol:Rc2PricingTest
+[PASS] test_noPriceAuthorityAndConstructorChecks() (gas: 409483)
+[PASS] test_priceFollowsFeedsOnly() (gas: 116528)
+[PASS] test_refusesWithoutAcceptableReference() (gas: 1510646)
+[PASS] test_sellAndRecycleAtBandEdges() (gas: 710377)
+[PASS] test_uncertaintyCap() (gas: 715123)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 6.65ms (2.43ms CPU time)
+
+Ran 2 tests for test/rc/fork/RcUnichainVaultFork.t.sol:RcUnichainVaultForkTest
+[PASS] test_realVault_lendAccrueRecall() (gas: 1553192)
+[PASS] test_realVault_recallBoundedByMaxRedeem() (gas: 831456)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 585.15ms (7.08ms CPU time)
+
+Ran 2 tests for test/rc/fork/RcUnichainFork.t.sol:RcUnichainForkTest
+[PASS] test_fork_fullLifecycle() (gas: 2715435)
+[PASS] test_fork_multiShard() (gas: 871208)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 589.34ms (9.76ms CPU time)
+
+Ran 28 tests for test/rc/RcLending.t.sol:RcLendingTest
+[PASS] testFuzz_lendRecallConservation(uint256) (runs: 1000, μ: 2671574, ~: 2592308)
+[PASS] test_coarseShares_refused() (gas: 910284)
+[PASS] test_exit_ownSharesOnly_creditedAsPending() (gas: 781992)
+[PASS] test_exit_pendingCapDelaysAtMost12s() (gas: 984140)
+[PASS] test_freezeAndDisable() (gas: 1275039)
+[PASS] test_illiquid_revertsChangesNothing_tradingAndExitsContinue() (gas: 1371742)
+[PASS] test_leavingLpRetainsLendingEntitlement() (gas: 848398)
+[PASS] test_lend_splitsProRataAndLeavesBacking() (gas: 770987)
+[PASS] test_lentUsdcIsNotExecutionBacking() (gas: 1442634)
+[PASS] test_limits() (gas: 889270)
+[PASS] test_loss_fallsOnlyOnHolders() (gas: 1008647)
+[PASS] test_neverLendsCommittedOrLockedUsdc() (gas: 1339945)
+[PASS] test_newcomerCannotCaptureAccruedIncome() (gas: 1222084)
+[PASS] test_partialLiquidity_recallsOnlyAvailable() (gas: 848199)
+[PASS] test_positiveYield_attributedByShares() (gas: 793544)
+[PASS] test_reentrancy_blocked() (gas: 1183431)
+[PASS] test_roleBoundaries() (gas: 713842)
+[PASS] test_sharePriceManipulation() (gas: 898520)
+[PASS] test_simultaneousHookDemandAndExits() (gas: 2099910)
+[PASS] test_sixDecimalShares_dustLenderAccounted() (gas: 564556225)
+[PASS] test_suspendedRedeem_reverts_nothingChanges() (gas: 775805)
+[PASS] test_unexpectedReturnValues_ignored() (gas: 732227)
+[PASS] test_vacateBlockedWhileHoldingShares() (gas: 859753)
+[PASS] test_valuation_conservativeAfterLoss() (gas: 686661)
+[PASS] test_vaultBurnsMore_reverts() (gas: 808770)
+[PASS] test_vaultTakesLess_reverts() (gas: 376874)
+[PASS] test_wrongAssetVault_refused() (gas: 2308372)
+[PASS] test_zeroYield_noGainNoLossBeyondVaultRounding() (gas: 725103)
+Suite result: ok. 28 passed; 0 failed; 0 skipped; finished in 2.78s (2.84s CPU time)
+
+Ran 3 tests for test/rc2/Rc2Invariant.t.sol:Rc2InvariantTest
+[PASS] invariant_backing() (runs: 64, calls: 4096, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 722   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 399   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 361   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 368   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 370   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 378   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 365   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 744   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 389   | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+[PASS] invariant_passSpreadBound() (runs: 64, calls: 4096, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 722   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 399   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 361   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 368   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 370   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 378   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 365   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 744   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 389   | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+[PASS] invariant_treeConsistent() (runs: 64, calls: 4096, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 722   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 399   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 361   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 368   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 370   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 378   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 365   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 744   | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 389   | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 4.01s (9.06s CPU time)
+
+Ran 13 tests for test/rc/RcIntegration.t.sol:RcIntegrationTest
+[PASS] test_assetIdentityFixed() (gas: 27121)
+[PASS] test_competingRequest_refusedAtomically() (gas: 1299504)
+[PASS] test_crossShardContention() (gas: 1302640)
+[PASS] test_duplicateQuoteAndDoubleSettlement_refused() (gas: 390955)
+[PASS] test_lapseReturnsReservationToFunders() (gas: 264861)
+[PASS] test_leaverReleasesItsPart() (gas: 636766)
+[PASS] test_multiShard_routedAcrossLendingShards() (gas: 2123994)
+[PASS] test_partialWithdrawals() (gas: 168457)
+[PASS] test_permissionBoundaries() (gas: 806136)
+[PASS] test_recoverSettlesInKind() (gas: 526446)
+[PASS] test_staleHighWeight_cannotOverfund() (gas: 1112556)
+[PASS] test_staleWeightAfterLend_resyncedBySell() (gas: 1101976)
+[PASS] test_twoHooks_drawFromOneShard_exactParts() (gas: 851363)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 8.03s (13.33ms CPU time)
+
+Ran 16 tests for test/rc2/Rc2Router.t.sol:Rc2RouterTest
+[PASS] test_CE5_replay_noVolumeAdvantage() (gas: 540305674)
+[PASS] test_T2_compositionCounterexample() (gas: 2896323)
+[PASS] test_fragmentedIsAtomic() (gas: 6426832)
+[PASS] test_hookDataIsStrict() (gas: 2542065)
+[PASS] test_membershipRules() (gas: 1390251)
+[PASS] test_minPassOrderAndCharges() (gas: 3966396)
+[PASS] test_multiLegTakesWholeCapacityInPassOrder() (gas: 3377277)
+[PASS] test_pendingOnlyShardChargedAsDeclared() (gas: 5411316)
+[PASS] test_recycleSettlesFundersAndWakesDrainedShard() (gas: 2415931)
+[PASS] test_rejoinKeepsPassAndStillFundsRemainder() (gas: 2775891)
+[PASS] test_routerFull() (gas: 4016430)
+[PASS] test_selectionIndependentOfSubmitterGasAndRandomness() (gas: 22800648)
+[PASS] test_staleCapacityPausedParkedGrowthChargedFresh() (gas: 4924369)
+[PASS] test_sybilSplitGainsNothing() (gas: 93559274)
+[PASS] test_twoHooksSameBlockShareOneOrder() (gas: 8511497)
+[PASS] test_unclosedRouteChangesNothingPersistent() (gas: 1897295)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 8.02s (1.40s CPU time)
+
+Ran 3 tests for test/rc/RcLedgerModelDifferential.t.sol:RcLedgerModelDifferentialTest
+[PASS] test_randomizedDifferential() (gas: 3191)
+[PASS] test_replayDetectsOneUnitChange() (gas: 170157408)
+[PASS] test_replayResearchFixture() (gas: 3455)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 35.60s (18.75s CPU time)
+
+Ran 10 tests for test/rc2/fork/Rc2UnichainFork.t.sol:Rc2UnichainForkTest
+[PASS] test_fork_W1_fixedPrice() (gas: 82048057)
+[PASS] test_fork_W1_liveAdapter() (gas: 83373503)
+[PASS] test_fork_W1_rc1() (gas: 82111196)
+[PASS] test_fork_liveReferenceAndQuotes() (gas: 467853)
+[PASS] test_fork_routedSellAndRecycle() (gas: 4203547)
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+Suite result: ok. 5 passed; 0 failed; 5 skipped; finished in 35.60s (102.22s CPU time)
+
+Ran 3 tests for test/rc/RcInvariant.t.sol:RcInvariantTest
+[PASS] invariant_lentNotBacking() (runs: 64, calls: 4096, reverts: 0)
+
+╭-----------+--------------------+-------+---------+----------╮
+| Contract  | Selector           | Calls | Reverts | Discards |
++=============================================================+
+| RcHandler | buyBack            | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | deposit            | 300   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | exitOwn            | 288   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | lend               | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recall             | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recoverExpired     | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | redeem             | 287   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | requestAndComplete | 275   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | routedSell         | 615   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultIncome        | 245   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLiquidity     | 317   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLoss          | 291   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | warp               | 308   | 0       | 0        |
+╰-----------+--------------------+-------+---------+----------╯
+
+[PASS] invariant_shardBackingAndAccountIdentity() (runs: 64, calls: 4096, reverts: 0)
+
+╭-----------+--------------------+-------+---------+----------╮
+| Contract  | Selector           | Calls | Reverts | Discards |
++=============================================================+
+| RcHandler | buyBack            | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | deposit            | 300   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | exitOwn            | 288   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | lend               | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recall             | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recoverExpired     | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | redeem             | 287   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | requestAndComplete | 275   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | routedSell         | 615   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultIncome        | 245   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLiquidity     | 317   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLoss          | 291   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | warp               | 308   | 0       | 0        |
+╰-----------+--------------------+-------+---------+----------╯
+
+[PASS] invariant_sleeveLedger() (runs: 64, calls: 4096, reverts: 0)
+
+╭-----------+--------------------+-------+---------+----------╮
+| Contract  | Selector           | Calls | Reverts | Discards |
++=============================================================+
+| RcHandler | buyBack            | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | deposit            | 300   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | exitOwn            | 288   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | lend               | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recall             | 284   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recoverExpired     | 301   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | redeem             | 287   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | requestAndComplete | 275   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | routedSell         | 615   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultIncome        | 245   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLiquidity     | 317   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLoss          | 291   | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | warp               | 308   | 0       | 0        |
+╰-----------+--------------------+-------+---------+----------╯
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 35.61s (8.76s CPU time)
+
+Ran 16 test suites in 35.61s (130.84s CPU time): 80 tests passed, 0 failed, 30 skipped (110 total tests)
+exit=0
