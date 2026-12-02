@@ -1,0 +1,128 @@
+{
+  "capabilities": "routedExactInputSellA,routedExactOutputSellB,recycleA,recycleB,recoverAfterTtl,lapseAfterTtl,instantRedeem,queuedExit,claimGateway,universalRouterLimits,hookBLimits",
+  "chainId": 1301,
+  "compiler": "solc 0.8.26, via-IR, cancun, bytecode_hash none",
+  "contracts": {
+    "adapterConfigVersion": "0x92b0be6b54e7fdf88d2a97ff1c999e9c4a5f4d00393b3cefc4b374ae1892260d",
+    "claimGateway": {
+      "address": "0x276C216D241856199A83bf27b2286659e5b877D3",
+      "codeHash": "0x1c1bbaebf7a9a26149cccf46d94e122aa3a9ce935f109ad5b192ad51c25a15c1",
+      "codeSize": 2942
+    },
+    "fairRouter": {
+      "address": "0xA7c59f010700930003b33aB25a7a0679C860f29c",
+      "codeHash": "0xbafd5680dbd6fe11d8c902205c697735088174e7e5e59fb3a609a042b0d3d1aa",
+      "codeSize": 8192
+    },
+    "hookA_FairShardHook": {
+      "address": "0xCe664D17714c9E5f30497eA9b17336D57ADfc888",
+      "codeHash": "0x22544dc3be9d3142a232da6e78e612ca9f0489dd509a80d6d319db03ca483660",
+      "codeSize": 10165
+    },
+    "hookB_ImpactShardHook": {
+      "address": "0x2a0f1C59341A2b87E86D5CF1B9CE42f5897D8888",
+      "codeHash": "0xf1ce62b00c00c5a929eaedbae1641839e08af48ae4e3ef45aa75c0dfc7294187",
+      "codeSize": 10820
+    },
+    "priceRiskAdapter": {
+      "address": "0xfaAddC93baf78e89DCf37bA67943E1bE8F37Bb8c",
+      "codeHash": "0xc79cf5e6cbd24f4bbda5f8aafda5328dbb9be65c6d6c93c57982e69f25c59bd8",
+      "codeSize": 5581
+    },
+    "saltA": "0x00000000000000000000000000000000000000000000000000000000000023ef",
+    "saltB": "0x000000000000000000000000000000000000000000000000000000000000072c",
+    "shard": {
+      "address": "0xA6265BC58092b32d11068d00674c553bC5595AE1",
+      "codeHash": "0x2a0b642bb8b2388bdcd02b5359a1cdbd4487315caae7e97e538640ec908df30c",
+      "codeSize": 45
+    },
+    "shardFactory": {
+      "address": "0x22753E4264FDDc6181dc7cce468904A80a363E44",
+      "codeHash": "0xbcb6915086f231c8b1038fb91bf1a3cde7fe2111c4eb229eaa6de5a27d119f07",
+      "codeSize": 5470
+    },
+    "shardImplementation": {
+      "address": "0xD0141E899a65C95a556fE2B27e5982A6DE7fDD7A",
+      "codeHash": "0xa196c0223305b8806ae781bd7ce1497dfb8998514318d4518ad43bc90c5352a9",
+      "codeSize": 21366
+    },
+    "sleeveImplementation": {
+      "address": "0x07882Ae1ecB7429a84f1D53048d35c4bB2056877",
+      "codeHash": "0x786831b8da052c846b096c5a7d9a89f278c2edeb5e7ab96c13b9c5298668c503",
+      "codeSize": 15553
+    }
+  },
+  "environment": "local-fork",
+  "eventStartBlock": 69343252,
+  "feeds": {
+    "sequencer": "0x0000000000000000000000000000000000000000",
+    "sequencerGrace": 0,
+    "source0_ETH_USD": {
+      "address": "0xd9c93081210dFc33326B2af4C2c11848095E6a9a",
+      "deviationPips": 5100,
+      "maxAge": 88200
+    },
+    "source0_USDC_USD": {
+      "address": "0x25DdD2fEd0d51fe79d292Da47dd9f10AbdB4b3EC",
+      "deviationPips": 3100,
+      "maxAge": 88200
+    },
+    "source1_ETH_USD": {
+      "address": "0x67F6838e58859d612E4ddF04dA396d6DABB66Dc4",
+      "deviationPips": 5100,
+      "maxAge": 23400
+    },
+    "source1_USDC_USD": {
+      "address": "0xAB7f623fb2F6fea6601D4350FA0E2290663C28Fc",
+      "deviationPips": 5100,
+      "maxAge": 23400
+    }
+  },
+  "l2": true,
+  "network": "unichain-sepolia",
+  "params": {
+    "edgeA": 0,
+    "edgeB": [
+      10,
+      40,
+      10000000000,
+      200
+    ],
+    "lpCap": 32,
+    "maxLegs": 8,
+    "maxUncertaintyPips": 20000,
+    "maxVisits": 12,
+    "minValue": "1000000000000000000000000000",
+    "minWeight": 1000000000,
+    "pendCap": 2,
+    "routerDepth": 12
+  },
+  "poolManager": {
+    "address": "0x00B036B58a818B1BC34d502D3fE730Db729e62AC",
+    "codeHash": "0x7c5e10e0bd8580e13b48751e4cd7db6315577488d0f76b20bc6c8bcbe2646dc0",
+    "codeSize": 24009
+  },
+  "pools": {
+    "fee": 0,
+    "hookPermissionBits": 2184,
+    "poolIdA": "0x45bc0f7f0f71b5272919e355eea00d4462a1ae265d33b95ecf1ee25ae5b30ec8",
+    "poolIdB": "0x7174e5e4786de921aecb034d794ad13ab6571a81d56a5e8fd8c36d864c2503cb",
+    "tickSpacing": 60
+  },
+  "schemaVersion": 1,
+  "sequencerFeedConfigured": false,
+  "sourceCommit": "4dacd674ccbd169263d8890e9cc1e076a7ac5ded",
+  "tokens": {
+    "USDC": {
+      "address": "0x31d0220469e10c4E71834a79b1f276d740d3768F",
+      "claimId": "284382066091251109787432268375055660645145081487",
+      "decimals": 6
+    },
+    "WETH": {
+      "address": "0x4200000000000000000000000000000000000006",
+      "claimId": "376793390874373408599387495934666716005045108742",
+      "decimals": 18
+    }
+  },
+  "verified": true
+}

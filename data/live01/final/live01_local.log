@@ -1,0 +1,50 @@
+Compiling 5 files with Solc 0.8.26
+Solc 0.8.26 finished in 45.84s
+Compiler run successful!
+
+Ran 20 tests for test/live01/Live01Adversarial.t.sol:Live01AdversarialTest
+[PASS] test_A_minOutEnforcedByV4Router() (gas: 896674)
+[PASS] test_B_maxInEnforcedByV4RouterToo() (gas: 882431)
+[PASS] test_B_pricingIsSizeDependent() (gas: 96350)
+[PASS] test_B_recycleLimitsAndAtomicity() (gas: 1071254)
+[PASS] test_B_refusesQuotesAboveItsSizeLimit() (gas: 195227)
+[PASS] test_B_sellRefusesAboveMaxIn() (gas: 672113)
+[PASS] test_B_sellRefusesAfterDeadline() (gas: 118803)
+[PASS] test_bothRefuseDivergentSources() (gas: 370639)
+[PASS] test_bothRefuseStaleFeeds() (gas: 370637)
+[PASS] test_bothRefuseUnusableAnswer() (gas: 287212)
+[PASS] test_bothRefuseWhileSequencerDownOrInGrace() (gas: 500159)
+[PASS] test_callerCannotNameShardsOrCrossHookData() (gas: 564153)
+[PASS] test_gatewayActsOnlyForTheCaller() (gas: 142492)
+[PASS] test_hookEntryPointsRefuseOutsiders() (gas: 60693)
+[PASS] test_maskedShardIsNotRoutableAndRefusesB() (gas: 601577)
+[PASS] test_noLiquidityAndWrongPool() (gas: 874059)
+[PASS] test_pausedShardsAreSkippedNotCharged() (gas: 713947)
+[PASS] test_recycleCannotTouchForeignLegs() (gas: 1860855)
+[PASS] test_routerFairnessHoldsAcrossHooks() (gas: 8250532)
+[PASS] test_unregisteredHookCannotRoute() (gas: 300372)
+Suite result: ok. 20 passed; 0 failed; 0 skipped; finished in 16.24ms (24.63ms CPU time)
+
+Ran 8 tests for test/live01/Live01Gaps.t.sol:Live01GapsTest
+[PASS] test_B_gasLimitCannotSkipTheMinimumPassShard() (gas: 22899864)
+[PASS] test_B_recycleChargeUsesEdgeAtOriginalSize() (gas: 779564)
+[PASS] test_B_recycleOutputMustEqualTheLegs() (gas: 655747)
+[PASS] test_B_recyclePokesDormantShard() (gas: 767127)
+[PASS] test_B_recycleRefusesDuplicateAndNonFactoryShards() (gas: 931080)
+[PASS] test_B_sellChargeEqualsTheStatedFormula() (gas: 634879)
+[PASS] test_B_sellModeRefusesUsdcInput() (gas: 118829)
+[PASS] test_gatewayHonoursRecipientsAndRefusesZero() (gas: 176484)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 21.61ms (25.06ms CPU time)
+
+Ran 8 tests for test/live01/Live01TwoHook.t.sol:Live01TwoHookTest
+[PASS] testFuzz_interleavedTwoHooksConserve(uint256) (runs: 1000, μ: 5407467, ~: 5376091)
+[PASS] test_bothHooksFundFromTheSameShard_exactAttribution() (gas: 1926635)
+[PASS] test_crossHookContentionCannotExceedCapacity() (gas: 2083309)
+[PASS] test_hooksAreDistinctImplementationsOnDistinctPools() (gas: 58701)
+[PASS] test_quoteIdsDoNotCollideAcrossHooks() (gas: 1831055)
+[PASS] test_recoverAfterTtlInKind_eitherHook() (gas: 598682)
+[PASS] test_recycleBothHooksSettlesToOriginalFunders() (gas: 1953273)
+[PASS] test_withdrawAfterTenure_claimsToTokens() (gas: 815919)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 1.10s (1.11s CPU time)
+
+Ran 3 test suites in 1.10s (1.14s CPU time): 36 tests passed, 0 failed, 0 skipped (36 total tests)

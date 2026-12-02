@@ -1,0 +1,14 @@
+[deploy] block 23 txs 23 reconciliation OK
+[deposits] block 36 txs 13 reconciliation OK
+[clock] block 37 txs 0 reconciliation OK
+[trades] block 40 txs 3 reconciliation OK
+[lend] block 42 txs 2 reconciliation OK
+[clock] block 43 txs 0 reconciliation OK
+[accrue] block 44 txs 1 reconciliation OK
+[reprice] block 46 txs 2 reconciliation OK
+[settle] block 49 txs 3 reconciliation OK
+[recall] block 51 txs 2 reconciliation OK
+[exitC] block 53 txs 2 reconciliation OK
+[finalize] block 53 txs 0 reconciliation OK
+demo complete: cache/demo/run/demo_run.json
+exit=0

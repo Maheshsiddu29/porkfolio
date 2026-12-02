@@ -1,0 +1,10 @@
+| ClaimGateway (src/periphery/ClaimGateway.sol)                                                                 | 2,123            | 2,270             | 22,453             | 46,882              |
+| FairRouter (src/rc2/FairRouter.sol)                                                                           | 5,803            | 6,134             | 18,773             | 43,018              |
+| FairShardHook (src/rc2/FairShardHook.sol)                                                                     | 7,187            | 8,378             | 17,389             | 40,774              |
+| ImpactShardHook                                                                                               | 10,820           | 12,280            | 13,756             | 36,872              |
+| LendingSleeve (src/rc/LendingSleeve.sol)                                                                      | 11,392           | 11,761            | 13,184             | 37,391              |
+| PriceRiskAdapter                                                                                              | 5,581            | 7,735             | 18,995             | 41,417              |
+| RuleXShard (src/rc/RuleXShard.sol)                                                                            | 21,366           | 21,811            | 3,210              | 27,341              |
+| RuleXShard (test/p3bv1/RuleXShard.sol)                                                                        | 22,403           | 22,750            | 2,173              | 26,402              |
+| ShardFactory (src/rc/ShardFactory.sol)                                                                        | 3,651            | 4,772             | 20,925             | 44,380              |
+| ShardFactory (test/p3bv1/ShardFactory.sol)                                                                    | 2,493            | 25,515            | 22,083             | 23,637              |

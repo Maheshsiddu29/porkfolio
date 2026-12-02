@@ -1,0 +1,10 @@
+Compiling 2 files with Solc 0.8.26
+Solc 0.8.26 finished in 3.09s
+Compiler run successful!
+Script ran successfully.
+
+== Logs ==
+  network unichain-sepolia chain 1301
+  sequencer feed configured false l2 true
+  CONFIG HASH
+  0x08f2ad4710a52013d970255edf66cf21fc45bf63a3d13e7ea5e819517502a8ec

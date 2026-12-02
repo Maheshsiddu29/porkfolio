@@ -1,0 +1,261 @@
+{
+ "command": "forge test --match-path test/live01/Live01*.t.sol",
+ "killed": 15,
+ "valid": 26,
+ "results": [
+  {
+   "mutant": "B01 sell: no maxIn check",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: assertion failed] test_B_sellRefusesAboveMaxIn() (gas: 517774)",
+    "[FAIL: assertion failed] test_B_sellRefusesAboveMaxIn() (gas: 517774)"
+   ],
+   "seconds": 37.2
+  },
+  {
+   "mutant": "B02 deadline never expires",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: assertion failed] test_B_recycleLimitsAndAtomicity() (gas: 1202605)",
+    "[FAIL: assertion failed] test_B_sellRefusesAfterDeadline() (gas: 500209)",
+    "[FAIL: assertion failed] test_B_recycleLimitsAndAtomicity() (gas: 1202605)",
+    "[FAIL: assertion failed] test_B_sellRefusesAfterDeadline() (gas: 500209)"
+   ],
+   "seconds": 37.7
+  },
+  {
+   "mutant": "B03 edge rounds down",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: assertion failed] test_B_refusesQuotesAboveItsSizeLimit() (gas: 766516)",
+    "[FAIL: assertion failed] test_B_refusesQuotesAboveItsSizeLimit() (gas: 766516)"
+   ],
+   "seconds": 38.1
+  },
+  {
+   "mutant": "B04 no size cap",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: assertion failed] test_B_refusesQuotesAboveItsSizeLimit() (gas: 766825)",
+    "[FAIL: assertion failed] test_B_refusesQuotesAboveItsSizeLimit() (gas: 766825)"
+   ],
+   "seconds": 38.0
+  },
+  {
+   "mutant": "B05 edge dropped from price",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: per-USDC price rises with size: 13444135558193601950000000000 <= 13444135558193602000000000000] test_B_pricingIsSizeDependent() (gas: 94270)",
+    "[FAIL: per-USDC price rises with size: 13444135558193601950000000000 <= 13444135558193602000000000000] test_B_pricingIsSizeDependent() (gas: 94270)"
+   ],
+   "seconds": 37.2
+  },
+  {
+   "mutant": "B06 uncertainty dropped from price",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "SURVIVED",
+   "compileError": false,
+   "failing": [],
+   "seconds": 36.9
+  },
+  {
+   "mutant": "B07 sell price rounds down",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "SURVIVED",
+   "compileError": false,
+   "failing": [],
+   "seconds": 36.7
+  },
+  {
+   "mutant": "B08 sell data may carry extra words",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: accepted] test_callerCannotNameShardsOrCrossHookData() (gas: 619772)",
+    "[FAIL: accepted] test_callerCannotNameShardsOrCrossHookData() (gas: 619772)"
+   ],
+   "seconds": 38.2
+  },
+  {
+   "mutant": "B09 sell accepts W output",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "SURVIVED",
+   "compileError": false,
+   "failing": [],
+   "seconds": 37.3
+  },
+  {
+   "mutant": "B10 recycle: no maxIn check",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: assertion failed] test_B_recycleLimitsAndAtomicity() (gas: 985516)",
+    "[FAIL: assertion failed] test_B_recycleLimitsAndAtomicity() (gas: 985516)"
+   ],
+   "seconds": 36.6
+  },
+  {
+   "mutant": "B11 recycle edge ignores size",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "SURVIVED",
+   "compileError": false,
+   "failing": [],
+   "seconds": 38.0
+  },
+  {
+   "mutant": "B12 recycle: duplicate shards allowed",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "SURVIVED",
+   "compileError": false,
+   "failing": [],
+   "seconds": 37.5
+  },
+  {
+   "mutant": "B13 recycle: non-factory shards allowed",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "SURVIVED",
+   "compileError": false,
+   "failing": [],
+   "seconds": 36.9
+  },
+  {
+   "mutant": "B14 any reserve failure skipped",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "SURVIVED",
+   "compileError": false,
+   "failing": [],
+   "seconds": 37.2
+  },
+  {
+   "mutant": "B15 split loses a unit",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: CurrencyNotSettled()] test_B_recycleLimitsAndAtomicity() (gas: 761885)",
+    "[FAIL: CurrencyNotSettled()] test_B_recycleLimitsAndAtomicity() (gas: 761885)"
+   ],
+   "seconds": 37.4
+  },
+  {
+   "mutant": "B16 caller check removed",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: Error != expected error: ManagerLocked() != NotManager()] test_hookEntryPointsRefuseOutsiders() (gas: 289732)",
+    "[FAIL: Error != expected error: ManagerLocked() != NotManager()] test_hookEntryPointsRefuseOutsiders() (gas: 289732)"
+   ],
+   "seconds": 36.8
+  },
+  {
+   "mutant": "B17 pool check removed",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: assertion failed] test_noLiquidityAndWrongPool() (gas: 907171)",
+    "[FAIL: assertion failed] test_noLiquidityAndWrongPool() (gas: 907171)"
+   ],
+   "seconds": 37.9
+  },
+  {
+   "mutant": "B18 recycle output not matched",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "KILLED",
+   "compileError": true,
+   "failing": [],
+   "seconds": 13.6
+  },
+  {
+   "mutant": "B19 no poke after recycle",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "SURVIVED",
+   "compileError": false,
+   "failing": [],
+   "seconds": 37.4
+  },
+  {
+   "mutant": "B20 partial quote accepted",
+   "file": "src/rc2/ImpactShardHook.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: assertion failed] test_pausedShardsAreSkippedNotCharged() (gas: 779092)",
+    "[FAIL: Fragmented] test_crossHookContentionCannotExceedCapacity() (gas: 1880848)",
+    "[FAIL: assertion failed] test_pausedShardsAreSkippedNotCharged() (gas: 779092)",
+    "[FAIL: Fragmented] test_crossHookContentionCannotExceedCapacity() (gas: 1880848)"
+   ],
+   "seconds": 36.8
+  },
+  {
+   "mutant": "G01 callback from anyone",
+   "file": "src/periphery/ClaimGateway.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: Error != expected error: ManagerLocked() != NotManager()] test_gatewayActsOnlyForTheCaller() (gas: 167429)",
+    "[FAIL: Error != expected error: ManagerLocked() != NotManager()] test_gatewayActsOnlyForTheCaller() (gas: 167429)"
+   ],
+   "seconds": 37.6
+  },
+  {
+   "mutant": "G02 claims minted to the payer",
+   "file": "src/periphery/ClaimGateway.sol",
+   "status": "SURVIVED",
+   "compileError": false,
+   "failing": [],
+   "seconds": 37.2
+  },
+  {
+   "mutant": "G03 tokens sent to the owner",
+   "file": "src/periphery/ClaimGateway.sol",
+   "status": "SURVIVED",
+   "compileError": false,
+   "failing": [],
+   "seconds": 38.7
+  },
+  {
+   "mutant": "G04 zero recipient allowed",
+   "file": "src/periphery/ClaimGateway.sol",
+   "status": "SURVIVED",
+   "compileError": false,
+   "failing": [],
+   "seconds": 39.4
+  },
+  {
+   "mutant": "G05 native allowed",
+   "file": "src/periphery/ClaimGateway.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: Error != expected error: AddressEmptyCode(0x0000000000000000000000000000000000000000) != NativeNotSupported()] test_gatewayActsOnlyForTheCaller() (gas: 184654)",
+    "[FAIL: Error != expected error: AddressEmptyCode(0x0000000000000000000000000000000000000000) != NativeNotSupported()] test_gatewayActsOnlyForTheCaller() (gas: 184654)"
+   ],
+   "seconds": 39.4
+  },
+  {
+   "mutant": "G06 zero amount allowed",
+   "file": "src/periphery/ClaimGateway.sol",
+   "status": "KILLED",
+   "compileError": false,
+   "failing": [
+    "[FAIL: next call did not revert as expected] test_gatewayActsOnlyForTheCaller() (gas: 205534)",
+    "[FAIL: next call did not revert as expected] test_gatewayActsOnlyForTheCaller() (gas: 205534)"
+   ],
+   "seconds": 38.4
+  }
+ ]
+}

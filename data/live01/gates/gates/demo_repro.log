@@ -1,0 +1,8 @@
+[PASS] baseline provenance matches its recording: data/gas01/demo recorded at 7ddfe74b18ba
+[PASS] every stage's state equals the baseline: 12/12 stages, state 4c37f66ffe57c5c8 vs 4c37f66ffe57c5c8
+[PASS] every transaction succeeded with the baseline's status: 51 transactions, 0 failed
+[PASS] gasUsed and hashes equal the baseline: tx 8499bb2ea9a60af6 vs 8499bb2ea9a60af6; gas 27,539,352 vs 27,539,352
+[PASS] every stage's state equals data/rc1/demo: state 4c37f66ffe57c5c8
+[PASS] committed recordings unchanged in the working tree
+Suite result: ok. 6 passed; 0 failed; 0 skipped
+exit=0

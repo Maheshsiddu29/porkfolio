@@ -1,0 +1,5 @@
+wrong config hash -> NotApproved("LIVE01_APPROVED_CONFIG") ; deployer nonce 110
+public-testnet on an anvil node -> NotApproved("public-testnet on an anvil node") ; deployer nonce 110
+unknown environment -> NotApproved("LIVE01_ENV") ; deployer nonce 110
+wrong network for the chain -> WrongChain(11155111 ; deployer nonce 110
+correct local-fork approval (control) -> Script ran successfully ; deployer nonce 123
