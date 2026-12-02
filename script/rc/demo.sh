@@ -1,7 +1,14 @@
 #!/bin/sh
 # Porkfolio RC1 demo driver. Starts a private anvil chain, runs the DemoRC1 stages as real local transactions signed by
 # anvil's public development keys, advances the anvil clock between stages, and records receipts and contract state
-# after every stage into data/rc1/demo/demo_run.json (read by the dashboard).
+# after every stage into $DEMO_OUT/demo_run.json.
+#
+# DEMO_OUT (default cache/demo/run, not tracked) is the run directory. A run never writes into a committed recording:
+# the script refuses a DEMO_OUT that holds a tracked demo_run.json (for example data/rc1/demo, the RC1 recording read
+# by the dashboard). Versioned recordings are made from a finished run with
+#   python3 -I script/rc/demo_repro.py record --version <name>        # writes data/<name>/demo, refuses to overwrite
+# and checked with
+#   python3 -I script/rc/demo_repro.py check --baseline data/<name>/demo --state-reference data/rc1/demo
 #
 #   MODE=local sh script/rc/demo.sh            # fresh chain (chain id 31337), PoolManager deployed by the demo
 #   MODE=fork UNICHAIN_RPC_URL=... sh script/rc/demo.sh
@@ -14,7 +21,11 @@ cd "$(dirname "$0")/../.."
 MODE=${MODE:-local}
 PORT=${DEMO_PORT:-8547}
 RPC=http://127.0.0.1:$PORT
-OUT=data/rc1/demo
+OUT=${DEMO_OUT:-cache/demo/run}
+if git ls-files --error-unmatch "$OUT/demo_run.json" >/dev/null 2>&1; then
+  echo "refusing to run into $OUT: it holds a committed recording (set DEMO_OUT to a scratch directory)"; exit 1
+fi
+export DEMO_OUT=$OUT
 PIN_BLOCK=${UNICHAIN_DEMO_BLOCK:-64201758}  # the repository pin (test/rc/fork/RcForkPin.sol)
 PIN_PARENT=0x41d76ec5991bbee468de35992f0949f1c94ead8f517003efb14f78ed90926e08
 UNICHAIN_POOL_MANAGER=0x1F98400000000000000000000000000000000004

@@ -38,7 +38,8 @@ contract DemoRC1 is Script {
     using stdJson for string;
     using PoolIdLibrary for PoolKey;
 
-    string internal constant OUT = "data/rc1/demo/addresses.json";
+    /// @dev Run directory (`DEMO_OUT`, set by script/rc/demo.sh; never a committed recording).
+    string internal constant DEFAULT_OUT = "cache/demo/run";
     string internal constant MNEMONIC = "test test test test test test test test test test test junk";
     uint160 internal constant HOOK_FLAGS =
         Hooks.BEFORE_SWAP_FLAG | Hooks.BEFORE_SWAP_RETURNS_DELTA_FLAG | Hooks.BEFORE_ADD_LIQUIDITY_FLAG;
@@ -170,7 +171,7 @@ contract DemoRC1 is Script {
         j.serialize("controller", _addr(4));
         j.serialize("seller", _addr(5));
         string memory out = j.serialize("buyer", _addr(6));
-        vm.writeJson(out, OUT);
+        vm.writeJson(out, _out());
     }
 
     // ------------------------------------------------------------------ stage 2: LP deposits
@@ -271,12 +272,20 @@ contract DemoRC1 is Script {
             j.serialize("illiquidRecallRevertData", ret2);
         }
         string memory out = j.serialize("block", block.number);
-        vm.writeJson(out, string.concat("data/rc1/demo/verify_", vm.envOr("VERIFY_TAG", string("x")), ".json"));
+        vm.writeJson(out, string.concat(_dir(), "/verify_", vm.envOr("VERIFY_TAG", string("x")), ".json"));
     }
 
     // ------------------------------------------------------------------ helpers
+    function _dir() internal view returns (string memory) {
+        return vm.envOr("DEMO_OUT", string(DEFAULT_OUT));
+    }
+
+    function _out() internal view returns (string memory) {
+        return string.concat(_dir(), "/addresses.json");
+    }
+
     function _a(string memory k) internal view returns (address) {
-        return vm.readFile(OUT).readAddress(string.concat(".", k));
+        return vm.readFile(_out()).readAddress(string.concat(".", k));
     }
 
     function _depositAs(uint256 who, uint256 amt) internal {

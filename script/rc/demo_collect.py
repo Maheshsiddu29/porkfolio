@@ -1,7 +1,7 @@
 """Records one Porkfolio RC1 demo stage: its local transactions (from Foundry's broadcast file, with receipts read back
 from anvil) and a snapshot of contract state read with `cast call` at the latest block. Appends to
-data/rc1/demo/demo_run.json. Every value written here is read from the local chain; nothing is computed or estimated
-except the labelled reconciliation sums.
+$DEMO_OUT/demo_run.json (default cache/demo/run; set by script/rc/demo.sh). Every value written here is read from the
+local chain; nothing is computed or estimated except the labelled reconciliation sums.
 
 Usage: python3 -I script/rc/demo_collect.py <stage> <label> [--no-tx]
 """
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "data/rc1/demo"
+OUT = ROOT / os.environ.get("DEMO_OUT", "cache/demo/run")
 RPC = os.environ.get("DEMO_RPC", "http://127.0.0.1:8547")
 MODE = os.environ.get("DEMO_MODE", "local")
 NUM = re.compile(r"-?\d+")

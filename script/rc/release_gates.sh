@@ -26,11 +26,13 @@ gate rc_gas_bench env RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh sc
 if [ -n "${UNICHAIN_RPC_URL:-}" ]; then
   gate rc_fork sh script/rc/test_rc.sh --match-contract "RcUnichainForkTest|RcUnichainVaultForkTest" -vv
 fi
-gate demo_local env MODE=local sh script/rc/demo.sh
-gate demo_repro python3 -I script/rc/demo_repro.py
-cp data/rc1/demo/demo_run.json "$G/demo_run_fresh.json"
-git checkout -- data/rc1/demo/demo_run.json data/rc1/demo/addresses.json data/rc1/demo/verify_after_trades.json \
-  data/rc1/demo/verify_after_accrue.json # keep the committed recording; the fresh run stays in the gate directory
+# The demo runs into a scratch directory; it is checked against DEMO_BASELINE (the versioned recording of the current
+# implementation) and, stage by stage, against the RC1 recording's state. No recording is written.
+DEMO_BASELINE=${DEMO_BASELINE:-data/gas01/demo}
+gate demo_local env MODE=local DEMO_OUT=cache/demo/run sh script/rc/demo.sh
+gate demo_repro python3 -I script/rc/demo_repro.py check --baseline "$DEMO_BASELINE" --state-reference data/rc1/demo \
+  --run cache/demo/run
+cp cache/demo/run/demo_run.json "$G/demo_run_fresh.json"
 if [ "${FULL_SUITE:-1}" = 1 ]; then
   gate full_project forge test
 fi

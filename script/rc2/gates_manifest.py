@@ -1,7 +1,9 @@
 """Builds data/rc2/RC2_GATES.json from cache/rc2/gates/*.log (written by script/rc2/release_gates.sh). Counts are parsed
 from the logs. A gate is PASS only if it exited 0 and no test failed; NOT RUN if it has no log. Failing tests are listed
-by name. Gate logs are copied to data/rc2/gates/."""
+by name. Gate logs are copied to $GATES_DATA/gates/ and the manifest written to $GATES_DATA/$GATES_JSON (defaults
+data/rc2 and RC2_GATES.json)."""
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -34,11 +36,12 @@ def parse(name):
 def main():
     out = {"commit": (G / "commit.txt").read_text().strip() if (G / "commit.txt").exists() else None,
            "gates": {n: parse(n) for n in NAMES}}
-    dst = ROOT / "data/rc2/gates"
+    data = ROOT / os.environ.get("GATES_DATA", "data/rc2")
+    dst = data / "gates"
     dst.mkdir(parents=True, exist_ok=True)
     for f in G.glob("*.log"):
         shutil.copy(f, dst / f.name)
-    (ROOT / "data/rc2/RC2_GATES.json").write_text(json.dumps(out, indent=1) + "\n")
+    (data / os.environ.get("GATES_JSON", "RC2_GATES.json")).write_text(json.dumps(out, indent=1) + "\n")
     for n, g in out["gates"].items():
         print(f"{n:22} {g['status']:8} {g.get('passed', '')}/{g.get('failed', '')}/{g.get('skipped', '')} "
               f"{' '.join(g.get('failing', []))}")

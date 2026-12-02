@@ -2,6 +2,8 @@
 # Runs the RC2 release gates (docs/release/RC2_PREREGISTRATION.md section 9) and writes one log per gate to
 # cache/rc2/gates/, then data/rc2/RC2_GATES.json (script/rc2/gates_manifest.py: counts parsed from the logs, never typed
 # in; a gate is PASS only if it exited 0 with 0 failures; a gate without a log is NOT RUN; a skipped test is not a pass).
+# GATES_DATA (default data/rc2, the RC2 release evidence) and GATES_JSON (default RC2_GATES.json) choose where the
+# manifest and the copied logs go, so that a later run need not overwrite the RC2 evidence.
 # Fork gates need UNICHAIN_RPC_URL (a public read-only RPC; nothing is broadcast). The whole-project suite forks at
 # UNICHAIN_FORK_BLOCK (default: the repository pin 64,201,758). FULL_SUITE=0 skips it.
 set -u
@@ -32,10 +34,13 @@ gate fairness env RC2_BENCH=true FOUNDRY_GAS_LIMIT=$BIG sh script/rc2/test_rc2.s
 if [ -n "${UNICHAIN_RPC_URL:-}" ]; then
   gate fork_rc sh script/rc2/test_rc2.sh --match-contract "RcUnichainForkTest|RcUnichainVaultForkTest|Rc2UnichainForkTest" --isolate -vv
 fi
-gate demo_local env MODE=local sh script/rc/demo.sh
-gate demo_repro python3 -I script/rc/demo_repro.py
-git checkout -- data/rc1/demo/demo_run.json data/rc1/demo/addresses.json data/rc1/demo/verify_after_trades.json \
-  data/rc1/demo/verify_after_accrue.json 2>/dev/null # keep the committed recording
+# The demo runs into a scratch directory and is checked against the explicitly versioned recording of the current
+# implementation (DEMO_BASELINE); every stage's state must also equal the original RC1 recording. Neither recording is
+# written (script/rc/demo_repro.py).
+DEMO_BASELINE=${DEMO_BASELINE:-data/gas01/demo}
+gate demo_local env MODE=local DEMO_OUT=cache/demo/run sh script/rc/demo.sh
+gate demo_repro python3 -I script/rc/demo_repro.py check --baseline "$DEMO_BASELINE" --state-reference data/rc1/demo \
+  --run cache/demo/run
 if [ "${FULL_SUITE:-1}" = 1 ]; then
   gate full_project env UNICHAIN_FORK_BLOCK=${UNICHAIN_FORK_BLOCK:-64201758} forge test
 fi

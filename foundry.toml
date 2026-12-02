@@ -21,12 +21,13 @@ ffi = false
 # writes (test/pricing/ checks the Solidity against them), and the P3A claims-book fixtures (test/model/ClaimsBookDifferential.t.sol;
 # the committed prefix and, on demand, the full log in cache/p3a/) and the P3B-0 adversarial trace logs
 # (test/model/P3B0Counterexamples.t.sol) and the P3B-0b B-E model fixtures (test/model/P3B0bEpochLedger.t.sol).
-# Read-only; nothing else.
+# Read-only; nothing else. The demo script (script/rc/DemoRC1.s.sol) writes only its run directory, cache/demo; the
+# committed demo recordings (data/rc1, data/gas01) are not writable by Foundry.
 fs_permissions = [{ access = "read", path = "./out" }, { access = "read", path = "./simulations/mm/vectors" },
                   { access = "read", path = "./test/fixtures/p3a" }, { access = "read", path = "./cache/p3a" },
                   { access = "read", path = "./test/fixtures/p3b0" }, { access = "read", path = "./test/fixtures/p3b0b" },
                   { access = "read", path = "./test/fixtures/p3b0c" },
-                  { access = "read-write", path = "./data/rc1" }]
+                  { access = "read", path = "./data/rc1" }, { access = "read-write", path = "./cache/demo" }]
 
 # The vault alone is compiled with optimizer_runs = 200. With the market-risk boundary its runtime is 22,249 bytes
 # at 200 runs, 2,327 bytes under the EIP-170 limit (24,576); at 2,000 runs the same source is over the limit. The cost
