@@ -1,0 +1,94 @@
+{
+ "accounts": {
+  "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "lp1": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "lp2": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "lp3": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "trader": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+ },
+ "chainId": 11155111,
+ "configHash": "0x8f9d548f5daffbbb3c97ac61dca778226016d756a7528a77fad27375c9a5bd61",
+ "contracts": {
+  "pETH": {
+   "address": "0xf1a38678e30ffb4990ee31b522ab145711390e0c",
+   "block": 12259504,
+   "deployTx": "0x6503c08b88879659cec1edb24d3f30b64339c41223cd8615facc43d738785a57"
+  },
+  "pUSD": {
+   "address": "0xcc66aa66328d11ed170c5ea687ef2ba0aed3fcb3",
+   "block": 12259503,
+   "deployTx": "0xd43fbaba11e2a11a52a73d3909571e5930a1ba59bcc378f1d81742f9eaab2f24"
+  }
+ },
+ "environment": "local-fork",
+ "network": "ethereum-sepolia-demo",
+ "nonces": {
+  "deployer": 48747,
+  "lp1": 48745,
+  "lp2": 48745,
+  "lp3": 48745,
+  "trader": 48745
+ },
+ "schema": "live02-ledger/1",
+ "stages": {
+  "core": {
+   "attempts": 1,
+   "status": "partial",
+   "transactions": []
+  },
+  "tokens": {
+   "attempts": 1,
+   "status": "complete",
+   "transactions": [
+    "0x6503c08b88879659cec1edb24d3f30b64339c41223cd8615facc43d738785a57",
+    "0xd43fbaba11e2a11a52a73d3909571e5930a1ba59bcc378f1d81742f9eaab2f24"
+   ]
+  }
+ },
+ "startBlock": 12259502,
+ "superseded": [],
+ "transactions": [
+  {
+   "blockHash": "0x0b4f907c0413e10f4fe76e0a9a5f08b1fc197f816e3fc3901f247ef06f728881",
+   "blockNumber": 12259503,
+   "contractAddress": "0xcc66aa66328d11ed170c5ea687ef2ba0aed3fcb3",
+   "effectiveGasPrice": 10000008,
+   "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+   "gasUsed": 1006236,
+   "hash": "0xd43fbaba11e2a11a52a73d3909571e5930a1ba59bcc378f1d81742f9eaab2f24",
+   "inputHash": "0x2c4450ac200f7491e81061af1580a1b114cf470ab4eb410e45ceeb13ba4c7f60",
+   "label": "pUSD",
+   "logs": 1,
+   "nonce": 48745,
+   "role": "deployer",
+   "selector": "create",
+   "selfAuthNonces": [],
+   "source": "forge-broadcast",
+   "stage": "tokens",
+   "status": 1,
+   "to": null,
+   "type": 2
+  },
+  {
+   "blockHash": "0xb65f65119782375952017e716ea1ad9cecdbbd6406f0d77eab7e95086449bcc2",
+   "blockNumber": 12259504,
+   "contractAddress": "0xf1a38678e30ffb4990ee31b522ab145711390e0c",
+   "effectiveGasPrice": 10000008,
+   "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+   "gasUsed": 1006260,
+   "hash": "0x6503c08b88879659cec1edb24d3f30b64339c41223cd8615facc43d738785a57",
+   "inputHash": "0xab92853e8085b08ddacb6f4f524a603d37cb6e832ac73e2eb1202ba6251f2dad",
+   "label": "pETH",
+   "logs": 1,
+   "nonce": 48746,
+   "role": "deployer",
+   "selector": "create",
+   "selfAuthNonces": [],
+   "source": "forge-broadcast",
+   "stage": "tokens",
+   "status": 1,
+   "to": null,
+   "type": 2
+  }
+ ]
+}

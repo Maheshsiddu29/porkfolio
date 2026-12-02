@@ -80,6 +80,7 @@ def main(node, account, want, log):
             time.sleep(1)  # nothing for the wallet yet (forge answers other shapes while it prepares)
             continue
         tx = dict(item["request"])
+        asked = {k: tx.get(k) for k in ("gas", "maxFeePerGas", "maxPriorityFeePerGas", "nonce", "value")}
         # forge's request (forge 1.7.1): from, to (absent for a creation), input, value, gas, nonce, chainId and the
         # EIP-1559 fee fields forge estimated. The page hands them to the wallet; MetaMask may replace the fees with
         # its own suggestion, which the node here does not.
@@ -99,7 +100,8 @@ def main(node, account, want, log):
         try:
             h = rpc(node, "eth_sendTransaction", [tx])
             call(API + "/api/transaction/response", "POST", {"id": item["id"], "hash": h, "error": None})
-            sent.append({"id": item["id"], "hash": h, "to": tx.get("to"), "nonce": tx.get("nonce"), "selector": (tx.get("data") or "0x")[:10]})
+            sent.append({"id": item["id"], "hash": h, "to": tx.get("to"), "nonce": tx.get("nonce"),
+                         "selector": (tx.get("data") or "0x")[:10], "forgeRequest": asked})
         except Exception as e:  # report the failure to forge, as the page does
             call(API + "/api/transaction/response", "POST", {"id": item["id"], "hash": None, "error": str(e)})
             sent.append({"id": item["id"], "error": str(e)})

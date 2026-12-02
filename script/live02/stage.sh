@@ -14,6 +14,12 @@
 #   LIVE01_NETWORK, LIVE01_ENV, LIVE01_APPROVED_CONFIG, LIVE01_PUBLIC_BROADCAST_APPROVED (public only),
 #   LIVE01_MANIFEST (operator stages), LIVE01_SOURCE_COMMIT: as for Live01Deploy
 #   LIVE02_FORGE_EXTRA  extra forge flags (rehearsals use --timeout)
+#   LIVE02_GAS=rpc   gas limits from the network, not from forge's local EVM: forge is run with --skip-simulation, so
+#                    with --slow it asks the RPC (eth_estimateGas) for each transaction just before sending it, after
+#                    the previous one is mined, and multiplies by LIVE02_GAS_MARGIN percent (default 125, minimum 125).
+#                    An estimate that fails stops forge before anything is sent. Required on public-testnet: forge
+#                    1.7.1 simulates Cancun gas rules and under-estimates networks with newer gas schedules.
+#   LIVE02_MAX_FEE_WEI, LIVE02_PRIORITY_FEE_WEI  EIP-1559 max fee and priority fee per gas (required with LIVE02_GAS=rpc)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 label=$1; role=$2; sig=$3; shift 3
@@ -37,6 +43,17 @@ case $LIVE02_SIGNING in
     wallet=(--unlocked) ;;
   *) echo "LIVE02_SIGNING must be keystore:<name>, browser or unlocked" >&2; exit 1 ;;
 esac
+gas=()
+if [ "${LIVE01_ENV:-}" = public-testnet ] && [ "${LIVE02_GAS:-}" != rpc ]; then
+  echo "public-testnet requires LIVE02_GAS=rpc (network gas estimates)" >&2; exit 1
+fi
+if [ "${LIVE02_GAS:-}" = rpc ]; then
+  margin=${LIVE02_GAS_MARGIN:-125}
+  [ "$margin" -ge 125 ] || { echo "LIVE02_GAS_MARGIN must be at least 125" >&2; exit 1; }
+  : "${LIVE02_MAX_FEE_WEI:?LIVE02_GAS=rpc needs LIVE02_MAX_FEE_WEI}" "${LIVE02_PRIORITY_FEE_WEI:?LIVE02_GAS=rpc needs LIVE02_PRIORITY_FEE_WEI}"
+  gas=(--skip-simulation --gas-estimate-multiplier "$margin" --with-gas-price "$LIVE02_MAX_FEE_WEI" \
+    --priority-gas-price "$LIVE02_PRIORITY_FEE_WEI")
+fi
 chain=$(cast chain-id --rpc-url "$LIVE02_RPC")
 bfile=broadcast/Live02Deploy.s.sol/$chain/${sig%%(*}-latest.json
 t0=$(python3 -I -c 'import time; print(time.time())')
@@ -44,7 +61,8 @@ echo "== $label attempt $attempt ($role $signer) $sig $*"
 set +e
 # shellcheck disable=SC2086
 LIVE01_SIGNER=$signer forge script script/live02/Live02Deploy.s.sol:Live02Deploy --sig "$sig" "$@" \
-  --rpc-url "$LIVE02_RPC" --broadcast --slow "${wallet[@]}" --sender "$signer" ${LIVE02_FORGE_EXTRA:-} > "$log" 2>&1
+  --rpc-url "$LIVE02_RPC" --broadcast --slow "${wallet[@]}" ${gas[@]+"${gas[@]}"} --sender "$signer" ${LIVE02_FORGE_EXTRA:-} \
+  > "$log" 2>&1
 rc=$?
 set -e
 grep -E "^ +(LIVE02 (TX|NOTE|STAGE|FUNDED|REDEEMED|ROUTER|QUOTE)|core plan)|^Error" "$log" | sed 's/^/   /' || true

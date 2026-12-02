@@ -1,0 +1,9 @@
+deployer: nonce 48747 matches the ledger; nothing pending
+== core attempt 1 (deployer 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266) stageCore() 
+     core plan (0 full, 1 sleeve+factory, 2 factory, 3 done) 0
+     LIVE02 TX shardImplementation create 0x0000000000000000000000000000000000000000 0xb49F947712D7D0C376A0681aFc85fcfd09b9883F
+     LIVE02 TX sleeveImplementation create 0x0000000000000000000000000000000000000000 0xF9d2E4351D917f6DB9068777A5F84098b27e8ECF
+     LIVE02 TX shardFactory create 0x0000000000000000000000000000000000000000 0x92010f6212CF92aD9331da7c921b89525f1aD628
+     LIVE02 STAGE core simulated
+   Error: Failed to send transaction after 4 attempts Err(Failed to estimate gas for tx
+stage core: partial (0 new, 3 announced/planned, attempt 1)

@@ -3,15 +3,42 @@ chain, target (or contract creation and the address it will create), decoded fun
 limit and the most the transaction can cost at a given max fee per gas. Read-only; nothing is sent. Calldata is decoded
 locally from the compiled ABIs in out/ (no external signature service).
 
+With LIVE02_GAS=rpc (the public run) it also asks the RPC for eth_estimateGas on each exact transaction (sender,
+target or creation code, calldata, value) at the latest confirmed state, and, if LIVE02_XRPC is set, an independent
+RPC for the same. The first transaction must estimate: it is what forge will send next. Later transactions of the same
+stage may depend on earlier ones and are re-previewed after those confirm; their figures here are provisional.
+Proposed gas limit = node estimate x LIVE02_GAS_MARGIN / 100 (what forge sets with --skip-simulation), affordability is
+checked as gas limit x max fee against the sender's balance.
+
 Usage: python3 -I script/live02/preview.py <forge dry-run json> <forge log> <chain id> <max fee per gas, wei>
        (normally through script/live02/preview.sh)
 """
 
 import glob
 import json
+import os
 import re
 import subprocess
 import sys
+import urllib.request
+
+
+def rpc_call(url, method, params):
+    req = urllib.request.Request(url, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": method,
+                                 "params": params}).encode(), headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        out = json.loads(r.read())
+    if "error" in out:
+        return None, str(out["error"].get("message", out["error"]))[:160]
+    return out["result"], None
+
+
+def estimate(url, t, data):
+    call = {"from": t["from"], "data": data, "value": t.get("value") or "0x0"}
+    if t.get("to"):
+        call["to"] = t["to"]
+    res, err = rpc_call(url, "eth_estimateGas", [call, "latest"])
+    return (int(res, 16), None) if res else (None, err)
 
 ARTIFACTS = [
     "out/PorkfolioDemoToken.sol/PorkfolioDemoToken.json",
@@ -83,6 +110,18 @@ def main():
     plan = re.findall(r"LIVE02 TX (\S+) (create2|create|call) (0x[0-9a-fA-F]{40}) (0x[0-9a-fA-F]{40})", open(log).read())
     sels = selectors()
     total_gas = total_cost = 0
+    rpc_mode = os.environ.get("LIVE02_GAS") == "rpc"
+    url, xurl = os.environ.get("LIVE02_RPC"), os.environ.get("LIVE02_XRPC")
+    margin = int(os.environ.get("LIVE02_GAS_MARGIN", "125"))
+    prio = int(os.environ.get("LIVE02_PRIORITY_FEE_WEI", "0"))
+    first_failed = False
+    if rpc_mode:
+        signer = txs[0]["transaction"]["from"]
+        bal = int(rpc_call(url, "eth_getBalance", [signer, "latest"])[0], 16)
+        nonce0 = int(rpc_call(url, "eth_getTransactionCount", [signer, "latest"])[0], 16)
+        base = int(rpc_call(url, "eth_getBlockByNumber", ["latest", False])[0]["baseFeePerGas"], 16)
+        print(f"signer balance {bal / 1e18:.9f} ETH, confirmed nonce {nonce0}; base fee {base} wei; max fee "
+              f"{maxfee} wei ({maxfee / 1e9:g} gwei), priority fee {prio} wei; margin {margin}%")
     for i, x in enumerate(txs):
         t = x["transaction"]
         gas = int(t["gas"], 16)
@@ -114,11 +153,40 @@ def main():
             else:
                 print(f"  function      selector {sel} (not in the local ABIs; data {(len(data) - 2) // 2} bytes)")
         print(f"  value         {value} wei")
-        print(f"  gas limit     {gas:,}  (forge estimate x 1.3)")
-        print(f"  max cost      {gas * maxfee / 1e18:.6f} ETH at max fee {maxfee / 1e9:g} gwei")
-        total_gas += gas
-        total_cost += gas * maxfee
-    print(f"=== {len(txs)} transaction(s); gas limits {total_gas:,}; at most {total_cost / 1e18:.6f} ETH at {maxfee / 1e9:g} gwei")
+        if not rpc_mode:
+            print(f"  forge estimate {gas:,}  (local EVM; a broadcast without LIVE02_GAS=rpc sets x 1.3)")
+            print(f"  max cost      {gas * maxfee / 1e18:.6f} ETH at max fee {maxfee / 1e9:g} gwei")
+            total_gas += gas
+            total_cost += gas * maxfee
+            continue
+        print(f"  nonce         {nonce0 + i}" + ("" if i == 0 else "  (after the transactions above confirm)"))
+        print(f"  forge estimate {gas:,}  (local EVM, Cancun rules: informational only)")
+        est, err = estimate(url, t, data)
+        xest, xerr = estimate(xurl, t, data) if xurl else (None, "not configured")
+        if est is None:
+            print(f"  RPC estimate  FAILED: {err}")
+            if i == 0:
+                first_failed = True
+            else:
+                print("                (expected if it depends on an earlier transaction of this stage; re-preview then)")
+            continue
+        limit = est * margin // 100
+        print(f"  RPC estimate  {est:,}" + ("  PROVISIONAL" if i else ""))
+        print(f"  cross-check   {f'{xest:,}' if xest else 'n/a (' + str(xerr) + ')'}" +
+              ("" if not xest else ("  (equal)" if xest == est else f"  (differs by {xest - est:+,})")))
+        print(f"  gas limit     {limit:,}  (RPC estimate x {margin}%)")
+        print(f"  expected cost {est * min(maxfee, base + prio) / 1e18:.9f} ETH  (estimate x (base fee + priority))")
+        print(f"  max cost      {limit * maxfee / 1e18:.9f} ETH  (gas limit x max fee {maxfee / 1e9:g} gwei)")
+        total_gas += limit
+        total_cost += limit * maxfee
+        print(f"  balance after {(bal - total_cost) / 1e18:.9f} ETH  (worst case, cumulative)")
+        if total_cost > bal:
+            print("  UNAFFORDABLE at this max fee: stop")
+            first_failed = True
+    print(f"=== {len(txs)} transaction(s); gas limits {total_gas:,}; at most {total_cost / 1e18:.9f} ETH at {maxfee / 1e9:g} gwei")
+    if first_failed:
+        print("=== STOP: the next transaction cannot be estimated or afforded; nothing may be sent")
+        sys.exit(2)
 
 
 if __name__ == "__main__":

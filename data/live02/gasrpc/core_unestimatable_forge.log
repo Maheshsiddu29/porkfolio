@@ -1,0 +1,28 @@
+Warning: Browser wallet is still in early development. Use with caution!
+Opening browser for wallet connection...
+Waiting for wallet connection...
+Wallet connected: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Chain ID: 11155111
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  core plan (0 full, 1 sleeve+factory, 2 factory, 3 done) 0
+  LIVE02 TX shardImplementation create 0x0000000000000000000000000000000000000000 0xb49F947712D7D0C376A0681aFc85fcfd09b9883F
+  LIVE02 TX sleeveImplementation create 0x0000000000000000000000000000000000000000 0xF9d2E4351D917f6DB9068777A5F84098b27e8ECF
+  LIVE02 TX shardFactory create 0x0000000000000000000000000000000000000000 0x92010f6212CF92aD9331da7c921b89525f1aD628
+  LIVE02 STAGE core simulated
+
+SKIPPING ON CHAIN SIMULATION.
+
+Transactions saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/broadcast/Live02Deploy.s.sol/11155111/stageCore-latest.json
+
+Sensitive values saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/cache/Live02Deploy.s.sol/11155111/stageCore-latest.json
+
+Error: Failed to send transaction after 4 attempts Err(Failed to estimate gas for tx
+
+Context:
+- server returned an error response: error code -32003: Out of gas: gas required exceeds allowance: 0)
+
+Context:
+- Transaction request timed out

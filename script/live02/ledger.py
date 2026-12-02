@@ -113,7 +113,20 @@ def fetch(h):
         "effectiveGasPrice": h2i(rc["effectiveGasPrice"]),
         "contractAddress": low(rc.get("contractAddress")) if rc.get("contractAddress") else None,
         "logs": len(rc.get("logs") or []),
+        "type": h2i(tx.get("type") or "0x0"),
+        # EIP-7702: an authorization signed by the sender itself consumes one more of the sender's nonces (the
+        # transaction takes n, the authorization n + 1). The authority is recovered from the signature, never assumed.
+        "selfAuthNonces": [
+            h2i(au["nonce"]) for au in (tx.get("authorizationList") or []) if authority(au) == low(tx["from"])
+        ],
     }
+
+
+def authority(au):
+    """Signer of an EIP-7702 authorization tuple (cast recover-authority), lowercased."""
+    out = subprocess.run(["cast", "recover-authority", json.dumps({k: au[k] for k in ("chainId", "address", "nonce",
+                          "yParity", "r", "s")})], capture_output=True, text=True, check=True).stdout.strip()
+    return low(out)
 
 
 # ---------------------------------------------------------------- ledger file
@@ -137,6 +150,9 @@ def advance_nonce(led, role):
     """Moves the role's nonce over every contiguous recorded nonce; returns the on-chain nonce."""
     addr = led["accounts"][role]
     mine = {t["nonce"] for t in led["transactions"] if t["from"] == addr}
+    # Nonces consumed by the sender's own EIP-7702 authorizations. If one was in fact invalid on chain, the on-chain
+    # nonce stays behind the ledger's and `check` refuses, so counting it here cannot hide a transaction.
+    mine |= {n for t in led["transactions"] if t["from"] == addr for n in t.get("selfAuthNonces", [])}
     n = led["nonces"][role]
     while n in mine:
         n += 1

@@ -1,0 +1,9 @@
+PASS tx 0: gas limit 1,257,795 vs floor(node estimate 1,006,236 at block 12259502 x 125%) = 1,257,795
+PASS tx 0: maxFeePerGas 2000000000, maxPriorityFeePerGas 10000000
+PASS tx 0: forge handed the wallet {'gas': '0x133143', 'maxFeePerGas': '0x77359400', 'maxPriorityFeePerGas': '0x989680', 'nonce': '0xbe69', 'value': '0x0'}
+PASS tx 1: gas limit 1,257,825 vs floor(node estimate 1,006,260 at block 12259503 x 125%) = 1,257,825
+PASS tx 1: maxFeePerGas 2000000000, maxPriorityFeePerGas 10000000
+PASS tx 1: forge handed the wallet {'gas': '0x133161', 'maxFeePerGas': '0x77359400', 'maxPriorityFeePerGas': '0x989680', 'nonce': '0xbe6a', 'value': '0x0'}
+PASS RPC order: estimate before each send; the second estimate after the first receipt
+PASS unestimatable: nothing sent, nonce unchanged (48747), nothing pending (forge hung: yes, interrupted by the watchdog; stage exit 1)
+failed: 0
