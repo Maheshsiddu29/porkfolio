@@ -1,0 +1,465 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "porkfolio/live01/manifest.schema.v2.json",
+  "title": "Porkfolio two-hook deployment manifest, schema version 2",
+  "description": "Written by script/live01/Live01System.sol `_writeManifest` after a deployment whose `_verify` passed. A manifest with environment 'local' or 'fork' describes a simulation and must never be presented as a public deployment. Addresses absent from a public-testnet manifest have not been deployed. Version 2 adds demo assets (pUSD/pETH deployed with the system) and names the assets by role (fundedAsset = 6-decimal USD asset, counterAsset = 18-decimal ETH-like asset), in either address order.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "environment",
+    "network",
+    "chainId",
+    "sourceCommit",
+    "compiler",
+    "eventStartBlock",
+    "verified",
+    "sequencerFeedConfigured",
+    "l2",
+    "poolManager",
+    "tokens",
+    "feeds",
+    "contracts",
+    "pools",
+    "params",
+    "capabilities",
+    "demoAssets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "environment": {
+      "enum": [
+        "local",
+        "local-fork",
+        "fork",
+        "public-testnet"
+      ],
+      "description": "local-fork: anvil fork of a public network (rehearsal). public-testnet: broadcast to the named network."
+    },
+    "network": {
+      "enum": [
+        "unichain-sepolia",
+        "ethereum-sepolia",
+        "unichain-sepolia-demo",
+        "ethereum-sepolia-demo"
+      ]
+    },
+    "chainId": {
+      "enum": [
+        1301,
+        11155111
+      ]
+    },
+    "sourceCommit": {
+      "type": "string",
+      "description": "git commit of the contract sources deployed (LIVE01_SOURCE_COMMIT)."
+    },
+    "compiler": {
+      "type": "string"
+    },
+    "eventStartBlock": {
+      "description": "Block at which the deploy stage started; index events from here.",
+      "$ref": "#/$defs/uint"
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "Live01System._verify passed against this state (code equal to artifact twins or masked artifact, immutables, hook bits, registration, pools, shard)."
+    },
+    "sequencerFeedConfigured": {
+      "type": "boolean"
+    },
+    "l2": {
+      "type": "boolean",
+      "description": "true with sequencerFeedConfigured false = the documented sequencer-feed deviation (owner decision D-1)."
+    },
+    "poolManager": {
+      "$ref": "#/$defs/codeRef"
+    },
+    "tokens": {
+      "type": "object",
+      "required": [
+        "fundedAsset",
+        "counterAsset"
+      ],
+      "properties": {
+        "fundedAsset": {
+          "type": "object",
+          "required": [
+            "address",
+            "symbol",
+            "decimals",
+            "referenceFeeds",
+            "demo",
+            "currency0",
+            "totalSupply",
+            "codeHash",
+            "claimId"
+          ],
+          "properties": {
+            "address": {
+              "$ref": "#/$defs/address"
+            },
+            "symbol": {
+              "type": "string"
+            },
+            "decimals": {
+              "$ref": "#/$defs/uint"
+            },
+            "referenceFeeds": {
+              "enum": [
+                "USDC/USD",
+                "ETH/USD"
+              ]
+            },
+            "demo": {
+              "type": "boolean"
+            },
+            "currency0": {
+              "type": "boolean"
+            },
+            "totalSupply": {
+              "$ref": "#/$defs/uint"
+            },
+            "codeHash": {
+              "$ref": "#/$defs/bytes32"
+            },
+            "claimId": {
+              "$ref": "#/$defs/uint"
+            }
+          }
+        },
+        "counterAsset": {
+          "type": "object",
+          "required": [
+            "address",
+            "symbol",
+            "decimals",
+            "referenceFeeds",
+            "demo",
+            "currency0",
+            "totalSupply",
+            "codeHash",
+            "claimId"
+          ],
+          "properties": {
+            "address": {
+              "$ref": "#/$defs/address"
+            },
+            "symbol": {
+              "type": "string"
+            },
+            "decimals": {
+              "$ref": "#/$defs/uint"
+            },
+            "referenceFeeds": {
+              "enum": [
+                "USDC/USD",
+                "ETH/USD"
+              ]
+            },
+            "demo": {
+              "type": "boolean"
+            },
+            "currency0": {
+              "type": "boolean"
+            },
+            "totalSupply": {
+              "$ref": "#/$defs/uint"
+            },
+            "codeHash": {
+              "$ref": "#/$defs/bytes32"
+            },
+            "claimId": {
+              "$ref": "#/$defs/uint"
+            }
+          }
+        }
+      }
+    },
+    "feeds": {
+      "type": "object",
+      "required": [
+        "source0_USDC_USD",
+        "source0_ETH_USD",
+        "source1_USDC_USD",
+        "source1_ETH_USD",
+        "sequencer",
+        "sequencerGrace"
+      ],
+      "properties": {
+        "source0_USDC_USD": {
+          "$ref": "#/$defs/feed"
+        },
+        "source0_ETH_USD": {
+          "$ref": "#/$defs/feed"
+        },
+        "source1_USDC_USD": {
+          "$ref": "#/$defs/feed"
+        },
+        "source1_ETH_USD": {
+          "$ref": "#/$defs/feed"
+        },
+        "sequencer": {
+          "$ref": "#/$defs/address"
+        },
+        "sequencerGrace": {
+          "$ref": "#/$defs/uint"
+        }
+      }
+    },
+    "contracts": {
+      "type": "object",
+      "required": [
+        "shardImplementation",
+        "sleeveImplementation",
+        "shardFactory",
+        "fairRouter",
+        "priceRiskAdapter",
+        "adapterConfigVersion",
+        "hookA_FairShardHook",
+        "hookB_ImpactShardHook",
+        "saltA",
+        "saltB",
+        "claimGateway",
+        "shard"
+      ],
+      "properties": {
+        "shardImplementation": {
+          "$ref": "#/$defs/codeRef"
+        },
+        "sleeveImplementation": {
+          "$ref": "#/$defs/codeRef"
+        },
+        "shardFactory": {
+          "$ref": "#/$defs/codeRef"
+        },
+        "fairRouter": {
+          "$ref": "#/$defs/codeRef"
+        },
+        "priceRiskAdapter": {
+          "$ref": "#/$defs/codeRef"
+        },
+        "adapterConfigVersion": {
+          "$ref": "#/$defs/bytes32"
+        },
+        "hookA_FairShardHook": {
+          "$ref": "#/$defs/codeRef"
+        },
+        "hookB_ImpactShardHook": {
+          "$ref": "#/$defs/codeRef"
+        },
+        "saltA": {
+          "$ref": "#/$defs/bytes32"
+        },
+        "saltB": {
+          "$ref": "#/$defs/bytes32"
+        },
+        "claimGateway": {
+          "$ref": "#/$defs/codeRef"
+        },
+        "shard": {
+          "$ref": "#/$defs/codeRef"
+        }
+      }
+    },
+    "pools": {
+      "type": "object",
+      "required": [
+        "hookPermissionBits",
+        "poolIdA",
+        "poolIdB",
+        "fee",
+        "tickSpacing"
+      ],
+      "properties": {
+        "hookPermissionBits": {
+          "const": 2184,
+          "description": "BEFORE_SWAP | BEFORE_SWAP_RETURNS_DELTA | BEFORE_ADD_LIQUIDITY = 0x888 in the low 14 bits of both hook addresses."
+        },
+        "poolIdA": {
+          "$ref": "#/$defs/bytes32"
+        },
+        "poolIdB": {
+          "$ref": "#/$defs/bytes32"
+        },
+        "fee": {
+          "const": 0
+        },
+        "tickSpacing": {
+          "const": 60
+        }
+      }
+    },
+    "params": {
+      "type": "object",
+      "required": [
+        "pendCap",
+        "minValue",
+        "routerDepth",
+        "minWeight",
+        "lpCap",
+        "maxLegs",
+        "maxVisits",
+        "maxUncertaintyPips",
+        "edgeA",
+        "edgeB"
+      ],
+      "properties": {
+        "pendCap": {
+          "$ref": "#/$defs/uint"
+        },
+        "minValue": {
+          "description": "value units, 1e27 = 1,000 USD at the ledger reference price",
+          "$ref": "#/$defs/uint"
+        },
+        "routerDepth": {
+          "$ref": "#/$defs/uint"
+        },
+        "minWeight": {
+          "description": "raw USDC",
+          "$ref": "#/$defs/uint"
+        },
+        "lpCap": {
+          "$ref": "#/$defs/uint"
+        },
+        "maxLegs": {
+          "$ref": "#/$defs/uint"
+        },
+        "maxVisits": {
+          "$ref": "#/$defs/uint"
+        },
+        "maxUncertaintyPips": {
+          "$ref": "#/$defs/uint"
+        },
+        "edgeA": {
+          "$ref": "#/$defs/uint"
+        },
+        "edgeB": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uint"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "[base pips, impact pips, impact size raw USDC, max pips]"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "string",
+      "description": "Comma-separated feature flags."
+    },
+    "transactions": {
+      "type": "array",
+      "description": "Public-testnet only, added after a broadcast: one entry per transaction hash, from the broadcast receipts.",
+      "items": {
+        "type": "object",
+        "required": [
+          "hash",
+          "block",
+          "stage"
+        ],
+        "properties": {
+          "hash": {
+            "$ref": "#/$defs/bytes32"
+          },
+          "block": {
+            "$ref": "#/$defs/uint"
+          },
+          "stage": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "explorer": {
+      "type": "string",
+      "description": "Public-testnet only: explorer base URL (https://sepolia.uniscan.xyz/ or https://sepolia.etherscan.io/)."
+    },
+    "demoAssets": {
+      "type": "boolean",
+      "description": "true: the assets are PorkfolioDemoTokens deployed by this deployment (fixed supply, no value, not redeemable)."
+    }
+  },
+  "$defs": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "bytes32": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$"
+    },
+    "codeRef": {
+      "type": "object",
+      "required": [
+        "address",
+        "codeSize",
+        "codeHash"
+      ],
+      "properties": {
+        "address": {
+          "$ref": "#/$defs/address"
+        },
+        "codeSize": {
+          "$ref": "#/$defs/uint"
+        },
+        "codeHash": {
+          "$ref": "#/$defs/bytes32"
+        }
+      }
+    },
+    "token": {
+      "type": "object",
+      "required": [
+        "address",
+        "decimals",
+        "claimId"
+      ],
+      "properties": {
+        "address": {
+          "$ref": "#/$defs/address"
+        },
+        "decimals": {
+          "$ref": "#/$defs/uint"
+        },
+        "claimId": {
+          "$ref": "#/$defs/uint"
+        }
+      }
+    },
+    "feed": {
+      "type": "object",
+      "required": [
+        "address",
+        "deviationPips",
+        "maxAge"
+      ],
+      "properties": {
+        "address": {
+          "$ref": "#/$defs/address"
+        },
+        "deviationPips": {
+          "$ref": "#/$defs/uint"
+        },
+        "maxAge": {
+          "$ref": "#/$defs/uint"
+        }
+      }
+    },
+    "uint": {
+      "description": "Unsigned integer; Foundry writes values above 2^53 as decimal strings.",
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      ]
+    }
+  }
+}

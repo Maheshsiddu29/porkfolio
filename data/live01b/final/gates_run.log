@@ -1,0 +1,53 @@
+== fmt: forge fmt --check src/rc src/rc2 test/rc test/rc2 script/rc
+exit=0
+== build_sizes: env FOUNDRY_OUT=cache/rc/out FOUNDRY_CACHE_PATH=cache/rc/fcache forge build src/rc src/rc2 --sizes
+exit=0
+== rc_default: sh script/rc2/test_rc2.sh
+Ran 17 test suites in 7.62s (23.67s CPU time): 83 tests passed, 0 failed, 31 skipped (114 total tests)
+exit=0
+== invariant_deep: env FOUNDRY_PROFILE=deep sh script/rc2/test_rc2.sh --match-contract RcInvariantTest|Rc2InvariantTest
+Ran 2 test suites in 140.94s (261.44s CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+exit=0
+== invariant_deep_seed2: env FOUNDRY_PROFILE=deep FOUNDRY_FUZZ_SEED=0x52c2 sh script/rc2/test_rc2.sh --match-contract Rc2InvariantTest
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 107.80s (287.73s CPU time)
+exit=0
+== invariant_deep_seed3: env FOUNDRY_PROFILE=deep FOUNDRY_FUZZ_SEED=0x9e3779b9 sh script/rc2/test_rc2.sh --match-contract Rc2InvariantTest
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 103.04s (266.97s CPU time)
+exit=0
+== adversarial_isolated: env FOUNDRY_GAS_LIMIT=9223372036854775807 sh script/rc2/test_rc2.sh --match-contract Rc2RouterTest|Rc2PricingTest --isolate -vv
+Ran 2 test suites in 747.95ms (757.73ms CPU time): 21 tests passed, 0 failed, 0 skipped (21 total tests)
+exit=0
+== gas_bench_rc1: env RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh script/rc2/test_rc2.sh --match-contract RcGasBench --isolate -vv
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.86s (2.33s CPU time)
+exit=0
+== gas_bench_rc2: env RC2_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh script/rc2/test_rc2.sh --match-contract Rc2GasBench --isolate -vv
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 103.44s (141.83s CPU time)
+exit=0
+== fairness: env RC2_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 sh script/rc2/test_rc2.sh --match-contract Rc2FairnessTest -vv
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.21s (2.38s CPU time)
+exit=0
+== fork_rc: sh script/rc2/test_rc2.sh --match-contract RcUnichainForkTest|RcUnichainVaultForkTest|Rc2UnichainForkTest --isolate -vv
+Ran 3 test suites in 625.74ms (1.49s CPU time): 9 tests passed, 0 failed, 5 skipped (14 total tests)
+exit=0
+== demo_local: env MODE=local DEMO_OUT=cache/demo/run sh script/rc/demo.sh
+exit=0
+== demo_repro: python3 -I script/rc/demo_repro.py check --baseline data/gas01/demo --state-reference data/rc1/demo --run cache/demo/run
+Suite result: ok. 6 passed; 0 failed; 0 skipped
+exit=0
+== full_project: env UNICHAIN_FORK_BLOCK=64201758 forge test
+Ran 144 test suites in 49.43s (474.24s CPU time): 1142 tests passed, 0 failed, 101 skipped (1243 total tests)
+exit=0
+fmt                    PASS     0/0/0 
+build_sizes            PASS     0/0/0 
+rc_default             PASS     83/0/31 
+invariant_deep         PASS     6/0/0 
+invariant_deep_seed2   PASS     3/0/0 
+invariant_deep_seed3   PASS     3/0/0 
+adversarial_isolated   PASS     21/0/0 
+gas_bench_rc1          PASS     4/0/0 
+gas_bench_rc2          PASS     5/0/0 
+fairness               PASS     2/0/0 
+fork_rc                PASS     9/0/5 
+demo_local             PASS     0/0/0 
+demo_repro             PASS     6/0/0 
+full_project           PASS     1142/0/101 

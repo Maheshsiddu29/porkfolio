@@ -1,0 +1,135 @@
+No files changed, compilation skipped
+
+Ran 3 tests for test/live01/fork/Live01DemoFork.t.sol:Live01DemoUnichainSepoliaForkTest
+[PASS] test_fork_demoSupplyFixedAndOrder() (gas: 3491839)
+Logs:
+  LIVE01| UR sell via hook A, call gas 376626
+  LIVE01| UR sell via hook B, call gas 252616
+  LIVE01| UR recycle via hook A, call gas 145871
+  LIVE01| LP 0 9757827455 151692400214673337
+  LIVE01| LP 1 19515654909 303384800429346673
+  LIVE01| LP 2 29273482364 455077200644020010
+
+[PASS] test_fork_deployVerifyAndLiveReference() (gas: 112325)
+Logs:
+  LIVE01| unichain-sepolia-demo
+  LIVE01| uncertainty pips 8268
+  LIVE01| valid for (s) 13946
+  LIVE01| USD per ETH-like asset (1e6) 1661724863
+  LIVE01| hookA 0xA8f0EEB11D23D1a91ab143b2A297Ac0340a00888
+  LIVE01| hookB 0x70F2AFe88047622e040D2176E7c7E0e2bEAb0888
+
+[PASS] test_fork_twoHooksOneShard_lifecycle() (gas: 3480139)
+Logs:
+  LIVE01| UR sell via hook A, call gas 376622
+  LIVE01| UR sell via hook B, call gas 252612
+  LIVE01| UR recycle via hook A, call gas 145865
+  LIVE01| LP 0 9757827455 151692400214673337
+  LIVE01| LP 1 19515654909 303384800429346673
+  LIVE01| LP 2 29273482364 455077200644020010
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 529.49ms (11.18ms CPU time)
+
+Ran 3 tests for test/live01/fork/Live01DemoFork.t.sol:Live01DemoEthereumSepoliaForkTest
+[PASS] test_fork_demoSupplyFixedAndOrder() (gas: 3504773)
+Logs:
+  LIVE01| UR sell via hook A, call gas 379387
+  LIVE01| UR sell via hook B, call gas 253467
+  LIVE01| UR recycle via hook A, call gas 146722
+  LIVE01| LP 0 9752094555 150565918422040273
+  LIVE01| LP 1 19504189109 301131836844080546
+  LIVE01| LP 2 29256283664 451697755266120819
+
+[PASS] test_fork_deployVerifyAndLiveReference() (gas: 113176)
+Logs:
+  LIVE01| ethereum-sepolia-demo
+  LIVE01| uncertainty pips 2205
+  LIVE01| valid for (s) 5160
+  LIVE01| USD per ETH-like asset (1e6) 1664090130
+  LIVE01| hookA 0x4f21e2Fa0943da56FC2800eD7c6d9C15EF248888
+  LIVE01| hookB 0xf6a5D980f3eE86B951c7cFb25c4ad2C99e674888
+
+[PASS] test_fork_twoHooksOneShard_lifecycle() (gas: 3492773)
+Logs:
+  LIVE01| UR sell via hook A, call gas 379383
+  LIVE01| UR sell via hook B, call gas 253463
+  LIVE01| UR recycle via hook A, call gas 146716
+  LIVE01| LP 0 9752094555 150565918422040273
+  LIVE01| LP 1 19504189109 301131836844080546
+  LIVE01| LP 2 29256283664 451697755266120819
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 700.41ms (7.64ms CPU time)
+
+Ran 2 tests for test/live01/fork/Live01NetworkFork.t.sol:Live01UnichainSepoliaForkTest
+[PASS] test_fork_deployVerifyAndLiveReference() (gas: 112303)
+Logs:
+  LIVE01| unichain-sepolia
+  LIVE01| uncertainty pips 8268
+  LIVE01| valid for (s) 13946
+  LIVE01| USD per ETH-like asset (1e6) 1661724863
+  LIVE01| hookA 0xF9C480934F7F9F75091271808F233Cc9cf724888
+  LIVE01| hookB 0x2d9340424bfAbA2Ddfd92b499F8d0cEF21e90888
+
+[PASS] test_fork_twoHooksOneShard_lifecycle() (gas: 4196062)
+Logs:
+  LIVE01| UR sell via hook A, call gas 362909
+  LIVE01| UR sell via hook B, call gas 256004
+  LIVE01| UR recycle via hook A, call gas 153492
+  LIVE01| LP 0 9757827455 151692400214673337
+  LIVE01| LP 1 19515654909 303384800429346673
+  LIVE01| LP 2 29273482364 455077200644020010
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 754.57ms (5.03ms CPU time)
+
+Ran 3 tests for test/live01/fork/Live01DemoFork.t.sol:Live01DemoEthereumSepoliaReversedForkTest
+[PASS] test_fork_demoSupplyFixedAndOrder() (gas: 3514332)
+Logs:
+  LIVE01| UR sell via hook A, call gas 380141
+  LIVE01| UR sell via hook B, call gas 253801
+  LIVE01| UR recycle via hook A, call gas 147109
+  LIVE01| LP 0 9752094558 150565189684758656
+  LIVE01| LP 1 19504189115 301130379369517311
+  LIVE01| LP 2 29256283673 451695569054275966
+
+[PASS] test_fork_deployVerifyAndLiveReference() (gas: 113520)
+Logs:
+  LIVE01| ethereum-sepolia-demo
+  LIVE01| uncertainty pips 2205
+  LIVE01| valid for (s) 5160
+  LIVE01| USD per ETH-like asset (1e6) 1664098184
+  LIVE01| hookA 0xb5A2e0F97edf9c1fA2E5312de9287FFD0e090888
+  LIVE01| hookB 0x3A6D28Dc09243aCAec15522625A6741b3C3A0888
+
+[PASS] test_fork_twoHooksOneShard_lifecycle() (gas: 3502332)
+Logs:
+  LIVE01| UR sell via hook A, call gas 380137
+  LIVE01| UR sell via hook B, call gas 253797
+  LIVE01| UR recycle via hook A, call gas 147103
+  LIVE01| LP 0 9752094558 150565189684758656
+  LIVE01| LP 1 19504189115 301130379369517311
+  LIVE01| LP 2 29256283673 451695569054275966
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 839.61ms (6.88ms CPU time)
+
+Ran 2 tests for test/live01/fork/Live01NetworkFork.t.sol:Live01EthereumSepoliaForkTest
+[PASS] test_fork_deployVerifyAndLiveReference() (gas: 113154)
+Logs:
+  LIVE01| ethereum-sepolia
+  LIVE01| uncertainty pips 2205
+  LIVE01| valid for (s) 5160
+  LIVE01| USD per ETH-like asset (1e6) 1664090130
+  LIVE01| hookA 0x71E79cC6aE92CBbf1195E7A519Af9f0F236BC888
+  LIVE01| hookB 0x026476002A0C0eBA62E9c59a7Ac5B2cADA338888
+
+[PASS] test_fork_twoHooksOneShard_lifecycle() (gas: 4204696)
+Logs:
+  LIVE01| UR sell via hook A, call gas 365444
+  LIVE01| UR sell via hook B, call gas 256629
+  LIVE01| UR recycle via hook A, call gas 154299
+  LIVE01| LP 0 9752094555 150565918422040273
+  LIVE01| LP 1 19504189109 301131836844080546
+  LIVE01| LP 2 29256283664 451697755266120819
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.03s (4.55ms CPU time)
+
+Ran 5 test suites in 1.04s (3.86s CPU time): 13 tests passed, 0 failed, 0 skipped (13 total tests)

@@ -1,0 +1,68 @@
+config hash 0x8f9d548f5daffbbb3c97ac61dca778226016d756a7528a77fad27375c9a5bd61
+== 01_deploy (0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266) deploy() 
+== 02_fund_lp1 (0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266) distribute(address,uint256,uint256) 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 10000000000 0
+== 03_fund_lp2 (0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266) distribute(address,uint256,uint256) 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC 20000000000 0
+== 04_fund_lp3 (0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266) distribute(address,uint256,uint256) 0x90F79bf6EB2c4f870365E785982E1f101E93b906 30000000000 0
+== 05_fund_trader (0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266) distribute(address,uint256,uint256) 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 50000000000 5000000000000000000
+== 06_lp1_deposit (0x70997970C51812dc3A010C7d01b50e0d17dc79C8) lpDeposit(uint256) 10000000000
+== 07_lp2_deposit (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC) lpDeposit(uint256) 20000000000
+== 08_lp3_deposit (0x90F79bf6EB2c4f870365E785982E1f101E93b906) lpDeposit(uint256) 30000000000
+== fork-local time +13 s
+== 09_join_router (0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266) joinRouter() 
+== 10_trader_approve (0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65) traderApprove(uint160,uint160,uint48) 50000000000 5000000000000000000 3600
+== 11_swap_hookA (0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65) swapA(uint256,uint256,uint256) 500000000000000000 829384227 120
+== 12_swap_hookB (0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65) swapB(uint256,uint256,uint256) 2000000000 1205734286148865150 120
+== 13_recycle_hookA (0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65) recycle(uint256,uint256,uint256,uint256) 0 1 50000000000 120
+== 14_recycle_hookB (0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65) recycle(uint256,uint256,uint256,uint256) 1 1 50000000000 120
+== 15_swap_hookB_2 (0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65) swapB(uint256,uint256,uint256) 1500000000 904298906042773879 120
+== 16_metamask_raw_send to 0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3 (2442 hex chars)
+   status ok, gasUsed 423356
+== fork-local time +601 s
+== 16_recover_hookB_2 (0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65) recover(uint256,uint256) 1 2
+== 17_recover_hookB_3 (0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65) recover(uint256,uint256) 1 3
+== fork-local time +86400 s
+== 18_lp1_exit (0x70997970C51812dc3A010C7d01b50e0d17dc79C8) lpRedeem(uint256) 1000000
+== 19_lp2_exit (0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC) lpRedeem(uint256) 1000000
+== 20_lp3_exit (0x90F79bf6EB2c4f870365E785982E1f101E93b906) lpRedeem(uint256) 1000000
+== verify (simulation)
+== reconcile
+pUSD 0xCC66Aa66328d11Ed170c5EA687ef2ba0aEd3fcB3  pETH 0xF1a38678E30ffb4990ee31B522AB145711390E0c  (currency0: true for pUSD)
+shard totals (backing[2], pools[2], owed[2], open, lps):
+[0, 0]
+[0, 0]
+[0, 0]
+0
+3
+shard pUSD claims: 0
+shard pETH claims: 0
+LP 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 pUSD 9668761222 pETH 200754356943954068
+LP 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC pUSD 19337522442 pETH 401508714490169401
+LP 0x90F79bf6EB2c4f870365E785982E1f101E93b906 pUSD 29006283664 pETH 602263071434123468
+trader pUSD 51987432672 pETH 3795473857131753063
+treasury pUSD 9890000000000 pETH 3995000000000000000000
+PoolManager pUSD 0 pETH 0
+supply check pUSD 10000000000000 == 10,000,000e6: True
+supply check pETH 4000000000000000000000 == 4,000e18: True
+| stage | receipt gas |
+| --- | ---: |
+| 01_deploy | 20,387,601 |
+| 02_fund_lp1 | 51,138 |
+| 03_fund_lp2 | 51,126 |
+| 04_fund_lp3 | 51,138 |
+| 05_fund_trader | 102,300 |
+| 06_lp1_deposit | 505,776 |
+| 07_lp2_deposit | 386,077 |
+| 08_lp3_deposit | 386,089 |
+| 09_join_router | 275,289 |
+| 10_trader_approve | 186,866 |
+| 11_swap_hookA | 566,426 |
+| 12_swap_hookB | 457,594 |
+| 13_recycle_hookA | 329,544 |
+| 14_recycle_hookB | 312,982 |
+| 15_swap_hookB_2 | 489,393 |
+| 16_recover_hookB_2 | 92,639 |
+| 17_recover_hookB_3 | 91,661 |
+| 18_lp1_exit | 367,824 |
+| 19_lp2_exit | 367,800 |
+| 20_lp3_exit | 334,224 |
+rehearsal complete: cache/live01/rehearsal-demo

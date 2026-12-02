@@ -1,0 +1,45 @@
+No files changed, compilation skipped
+
+Ran 5 tests for test/rc2/Rc2GasBench.t.sol:Rc2GasBenchTest
+[PASS] test_rc1Cells() (gas: 2943644701)
+Logs:
+  RC2GAS|W1|RC1-RH|16|1|658013
+  RC2GAS|E2|RC1-RH|16|2|1056892
+  RC2GAS|E2|RC1-RH|16|4|1860057
+  RC2GAS|E2|RC1-RH|32|1|887211
+  RC2GAS|E2|RC1-RH|32|2|1515622
+  RC2GAS|E2|RC1-RH|32|4|2777446
+
+[PASS] test_rc2Cells() (gas: 6431394075)
+Logs:
+  RC2GAS|W1|RC2-FP fixed price|16|1|631217
+  RC2GAS|E2|RC2-FP fixed price|32|1|860559
+  RC2GAS|W1|RC2-FP G04 adapter|16|1|685113
+  RC2GAS|E2|RC2-FP G04 adapter|16|2|1122096
+  RC2GAS|E2|RC2-FP G04 adapter|16|4|1991615
+  RC2GAS|E2|RC2-FP G04 adapter|16|8|3752499
+  RC2GAS|E2|RC2-FP G04 adapter|32|1|914699
+  RC2GAS|E2|RC2-FP G04 adapter|32|2|1582274
+  RC2GAS|E2|RC2-FP G04 adapter|32|4|2906165
+  RC2GAS|E2|RC2-FP G04 adapter|32|8|5577667
+
+[PASS] test_rc2Independence() (gas: 95691782)
+Logs:
+  RC2GAS|independence|RC2-FP before|8|1|612534
+  RC2GAS|independence|RC2-FP after +160 LPs in 10 non-member shards and +1 hook|8|1|612534
+
+[PASS] test_rc2Occupancy() (gas: 954530672)
+Logs:
+  RC2GAS|occupancy|RC2-FP members|1|1|612534
+  RC2GAS|occupancy|RC2-FP members|2|1|592640
+  RC2GAS|occupancy|RC2-FP members|64|1|593411
+  RC2GAS|occupancy|RC2-FP members|1024|1|594152
+
+[PASS] test_rc2Recycle8() (gas: 1013004043)
+Logs:
+  RC2GAS|E2|RC2-FP recycle|16|8|2654203
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 103.44s (141.83s CPU time)
+
+Ran 1 test suite in 103.46s (103.44s CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)
+exit=0

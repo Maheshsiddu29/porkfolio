@@ -1,0 +1,48 @@
+No files changed, compilation skipped
+
+Ran 5 tests for test/rc2/Rc2Pricing.t.sol:Rc2PricingTest
+[PASS] test_noPriceAuthorityAndConstructorChecks() (gas: 1239331)
+[PASS] test_priceFollowsFeedsOnly() (gas: 319036)
+[PASS] test_refusesWithoutAcceptableReference() (gas: 2267486)
+[PASS] test_sellAndRecycleAtBandEdges() (gas: 1061999)
+[PASS] test_uncertaintyCap() (gas: 919959)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 10.97ms (2.52ms CPU time)
+
+Ran 16 tests for test/rc2/Rc2Router.t.sol:Rc2RouterTest
+[PASS] test_CE5_replay_noVolumeAdvantage() (gas: 1524250140)
+Logs:
+  attack quotes landing whole in the own shard (of 20): 20
+  burn swaps needed: 760
+  own-shard share of all routed volume, ppm: 344827
+  total routed volume (USDC): 1160000
+
+[PASS] test_T2_compositionCounterexample() (gas: 5814386)
+[PASS] test_fragmentedIsAtomic() (gas: 13088557)
+[PASS] test_hookDataIsStrict() (gas: 4397152)
+[PASS] test_membershipRules() (gas: 1976773)
+[PASS] test_minPassOrderAndCharges() (gas: 7599902)
+[PASS] test_multiLegTakesWholeCapacityInPassOrder() (gas: 5474850)
+[PASS] test_pendingOnlyShardChargedAsDeclared() (gas: 14296971)
+[PASS] test_recycleSettlesFundersAndWakesDrainedShard() (gas: 4648988)
+[PASS] test_rejoinKeepsPassAndStillFundsRemainder() (gas: 5878076)
+[PASS] test_routerFull() (gas: 5188538)
+[PASS] test_selectionIndependentOfSubmitterGasAndRandomness() (gas: 32903430)
+Logs:
+  gas limits served by the minimum-pass shard: 54
+  gas limits reverted: 17
+
+[PASS] test_staleCapacityPausedParkedGrowthChargedFresh() (gas: 10466752)
+[PASS] test_sybilSplitGainsNothing() (gas: 249210883)
+Logs:
+  honest volume vs 1 curator shard (USDC): 132950
+  honest volume vs 4 sybil shards (USDC): 128086
+
+[PASS] test_twoHooksSameBlockShareOneOrder() (gas: 24896394)
+[PASS] test_unclosedRouteChangesNothingPersistent() (gas: 3068863)
+Logs:
+  next transaction: route state gone, join succeeded
+
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 746.76ms (925.40ms CPU time)
+
+Ran 2 test suites in 747.95ms (757.73ms CPU time): 21 tests passed, 0 failed, 0 skipped (21 total tests)
+exit=0
