@@ -1,5 +1,10 @@
 # LIVE-02 — Five-wallet Sepolia ETH funding plan
 
+> **Superseded gas figures (2026-12-02, LIVE-02R).** Every gas figure below comes from forge/anvil 1.7.1 under the
+> older (Cancun-rule) schedule. Ethereum Sepolia now runs the Glamsterdam repricing (EIP-8037/8038): contract creation
+> costs about 6.6–7.2× more and the first public creation ran out of gas. Budgets, per-transaction gas limits and the
+> public procedure are in `GLAMSTERDAM_RECOVERY.md`; the transaction set, accounts and amounts below are unchanged.
+
 **Proposed; no account has been funded by this work.** Gas figures are receipt gas from the LIVE-02 rehearsal on an
 anvil fork of Ethereum Sepolia (`data/live02/rehearsal/gas_summary.md`), except the session-2 exits, which LIVE-02 did
 not rehearse (they need 24 h of real time) and are taken from the LIVE-01B rehearsal's exit receipts

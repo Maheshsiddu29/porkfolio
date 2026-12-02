@@ -95,6 +95,13 @@ alone (identical to `HookMiner.find` on a fresh chain, stable afterwards); the s
 different hook address. Unit tests: `test/live02/Live02CorePlan.t.sol` (`test_mineHook_stableAfterDeployment_HookMinerIsNot`,
 `testFuzz_mineHook_equalsHookMinerOnFreshChain`, and the `corePlan` cases).
 
+## 5a. Gas limits on the public network
+
+On `public-testnet`, `stage.sh` requires `LIVE02_GAS=rpc`: forge then takes each gas limit from the RPC's
+`eth_estimateGas` for the exact transaction, just before sending it (`--skip-simulation`, margin ≥ 125%), with the max
+fee and priority fee set explicitly. forge's local EVM uses an older gas schedule and under-estimates Sepolia's current
+one (`GLAMSTERDAM_RECOVERY.md`). Preview each transaction with `preview.sh` in the same mode before it is signed.
+
 ## 6. Recovering from a failure on the public network
 
 1. If forge is still waiting for a receipt, check the transaction on the explorer. If it is pending, wait. If it is

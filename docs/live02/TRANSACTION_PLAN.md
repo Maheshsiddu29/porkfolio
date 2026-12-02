@@ -1,5 +1,10 @@
 # LIVE-02 — Final transaction plan, Ethereum Sepolia (for owner approval)
 
+> **Superseded gas figures (2026-12-02, LIVE-02R).** Every gas figure below comes from forge/anvil 1.7.1 under the
+> older (Cancun-rule) schedule. Ethereum Sepolia now runs the Glamsterdam repricing (EIP-8037/8038): contract creation
+> costs about 6.6–7.2× more and the first public creation ran out of gas. Budgets, per-transaction gas limits and the
+> public procedure are in `GLAMSTERDAM_RECOVERY.md`; the transaction set, accounts and amounts below are unchanged.
+
 **Status: proposed. Nothing has been sent to Ethereum Sepolia or any other public network. Every step below waits for
 the owner's explicit approval (`APPROVAL_PACKAGE.md`).**
 
