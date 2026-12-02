@@ -1,0 +1,9 @@
+deployer: nonce 2 matches the ledger; nothing pending
+== core attempt 1 (deployer 0x89cf4fea6c5cb85c20fe58aea18c510a27977dbf) stageCore() 
+     core plan (0 full, 1 sleeve+factory, 2 factory, 3 done) 0
+     LIVE02 TX shardImplementation create 0x0000000000000000000000000000000000000000 0xD381Cf99E266C2B5fdDef3C38BEF426e2eaB3511
+     LIVE02 TX sleeveImplementation create 0x0000000000000000000000000000000000000000 0xed473488Aa322f2128271A535Eec23cEBB34bbd0
+     LIVE02 TX shardFactory create 0x0000000000000000000000000000000000000000 0xe1a426C5454baB06115628eD39c2ECe32E9dF542
+     LIVE02 STAGE core simulated
+  shardImplementation          nonce 2      block 12259119   gas 4,695,199 status 1 0x89eae517a2dceae5bdfd3dce0c5e5bad356b8a166515a401d641bc04b1bea4d7
+stage core: partial (1 new, 3 announced/planned, attempt 1)

@@ -1,0 +1,34 @@
+Warning: Browser wallet is still in early development. Use with caution!
+Opening browser for wallet connection...
+Waiting for wallet connection...
+Wallet connected: 0x89CF4fEa6C5cB85C20fe58AEa18c510A27977dbf
+Chain ID: 11155111
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  LIVE02 FUNDED pUSD, pETH 10000000000 0
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 11155111
+
+Estimated gas price: 0.000000015 gwei
+
+Estimated total gas used for script: 74789
+
+Estimated amount required: 0.000000000001121835 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/broadcast/Live02Deploy.s.sol/11155111/fund-latest.json
+
+Sensitive values saved to: /Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/cache/Live02Deploy.s.sol/11155111/fund-latest.json
+

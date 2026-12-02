@@ -1,0 +1,5 @@
+deployer: nonce 15 matches the ledger; nothing pending
+== fund_lp1 attempt 1 (deployer 0x89cf4fea6c5cb85c20fe58aea18c510a27977dbf) fund(address,uint256,uint256) 0x5D4D53FbCd24E9b5Db7790f028D4b33D585311A1 10000000000 0
+     LIVE02 FUNDED pUSD, pETH 10000000000 0
+  transfer(address,uint256)    nonce 15     block 12259251   gas    51,138 status 1 0xda38c9b22f7b9d9893dbd9bc4115cd202b9b1e4b3e64033a179096ef6e2124ff
+stage fund_lp1: complete (1 new, 1 announced/planned, attempt 1)

@@ -60,7 +60,7 @@ pushed, merged, published or verified on an explorer.**
 | --- | --- |
 | R-1 | PR-1: fixed 3,000 USD/ETH valuation in the ledger (open; demonstration mitigations only) |
 | R-2 | Sepolia feeds: if either provider stops updating, both hooks refuse to trade until it resumes (fail closed). Chainlink ETH/USD updates hourly, allowed 5,400 s |
-| R-3 | MetaMask's confirmation screen was not exercised; forge's browser wallet is marked "early development" by forge and its page only works on port 9545 |
+| R-3 | forge's browser wallet is marked "early development" by forge and its page only works on port 9545. MetaMask's confirmation screen has since been exercised by the owner on a local fork with disposable accounts (`METAMASK_WORKFLOW.md` §4a): routes A and B work; a MetaMask rejection does not stop forge (operator interrupts); MetaMask must have the owner's Sepolia RPC as the network's default |
 | R-4 | forge `--slow` waits indefinitely for a transaction that never lands; the operator must interrupt it (nothing is lost; `RESUMABLE_DEPLOYMENT.md` §6) |
 | R-5 | Session 2 (exits after 24 h) and the post-exit capacity were not rehearsed in LIVE-02 (no clock manipulation); exit gas and mechanics come from LIVE-01B's rehearsal and the fork tests; post-exit capacity is a projection |
 | R-6 | D is factory admin, curator and treasury in one testnet EOA (LIVE-01B B-5) |
