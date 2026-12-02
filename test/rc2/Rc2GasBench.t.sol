@@ -20,7 +20,7 @@ import {IMarketRiskAdapter} from "../../src/interfaces/IMarketRiskAdapter.sol";
 contract Rc2GasBenchTest is Rc2Base {
     uint256 internal constant BASE = 10_000e6;
     uint256 internal constant TOP = 1000e6;
-    uint256 internal constant SLOT_ACCT = 0;
+    uint256 internal constant SLOT_ACCT2 = 1;
     uint256 internal constant SLOT_LOTS = 4;
 
     function _benchOnly() internal {
@@ -47,22 +47,23 @@ contract Rc2GasBenchTest is Rc2Base {
     }
 
     /// @dev Unexpired lots of `lp` in shard `s` at time t, read from storage: count, distinct expiries, and whether
-    ///      every expiry lies in (t, t + 86,400].
+    ///      every expiry lies in (t, t + 86,400]. GAS-01 layout: the lot cursors are bits 192..197 (head) and 198..203
+    ///      (length) of the second account word (`acct2`, slot 1), ring positions mod 64, ring slot = position mod 32.
     function lotAudit(address s, address lp, uint256 t)
         public
         view
         returns (uint256 n, uint256 distinct, bool inWindow)
     {
         uint256 idx = RuleXShard(s).idxOfLp(lp);
-        uint256 a = uint256(vm.load(s, keccak256(abi.encode(idx, SLOT_ACCT))));
-        uint16 head = uint16(a >> 224);
-        uint16 len = uint16(a >> 240);
+        uint256 b = uint256(vm.load(s, keccak256(abi.encode(idx, SLOT_ACCT2))));
+        uint256 head = (b >> 192) & 63;
+        uint256 len = (b >> 198) & 63;
         bytes32 base = keccak256(abi.encode(idx, SLOT_LOTS));
         uint256 prev;
         inWindow = true;
         unchecked {
-            for (uint16 k = head; k != len; ++k) {
-                uint256 e = uint256(vm.load(s, keccak256(abi.encode(uint256(k % 32), base))));
+            for (uint256 k = head; k != len; k = (k + 1) & 63) {
+                uint256 e = uint256(vm.load(s, keccak256(abi.encode(k & 31, base))));
                 uint256 exp = e >> 192;
                 if (exp <= t) continue;
                 ++n;

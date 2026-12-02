@@ -158,12 +158,10 @@ contract RuleXShard is RuleXLedger {
         if (liveCount < lpCap) revert NotDisplaceable();
         uint256 v = _lp(victim);
         _noLending(victim);
-        Acct memory a = acct[v];
-        Acct2 memory b = acct2[v];
-        if (
-            a.E != 0 || b.lock0 != 0 || lock1Of[v] != 0 || _floorValue(v, block.timestamp) != 0
-                || _V(a.free0, b.free1) >= minValue
-        ) revert NotDisplaceable();
+        (uint256 f0, uint256 f1, uint256 l0, uint256 l1, uint256 e,) = _lpView(v);
+        if (e != 0 || l0 != 0 || l1 != 0 || _floorValue(v, block.timestamp) != 0 || _V(f0, f1) >= minValue) {
+            revert NotDisplaceable();
+        }
         (p0, p1) = _redeem(v, PPM, block.timestamp);
         _vacate(v, block.timestamp);
         delete idxOfLp[victim];
@@ -342,9 +340,7 @@ contract RuleXShard is RuleXLedger {
     {
         uint256 idx = idxOfLp[lp];
         if (idx == 0) return (0, 0, 0, 0, 0, false);
-        Acct memory a = acct[idx];
-        Acct2 memory b = acct2[idx];
-        return (a.free0, b.free1, b.lock0, lock1Of[idx], a.E, b.leaving);
+        return _lpView(idx);
     }
 
     /// @notice Unexpired lot value of an LP now, value units.
@@ -357,9 +353,7 @@ contract RuleXShard is RuleXLedger {
     function pendingTranches(address lp) external view returns (uint256 cnt) {
         uint256 idx = idxOfLp[lp];
         if (idx == 0) return 0;
-        Acct memory a = acct[idx];
-        _pruneTr(idx, a, block.timestamp);
-        return uint16(a.trLen - a.trHead);
+        return _pendingCount(idx, block.timestamp);
     }
 
     function commitmentOf(address hook, uint256 k)

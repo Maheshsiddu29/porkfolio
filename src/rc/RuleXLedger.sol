@@ -27,6 +27,19 @@ pragma solidity 0.8.26;
 ///      Lent USDC is outside `backing`, every account's capacity and `capSum` until it is credited back.
 ///      Units: raw token units (index 0: funded asset, index 1: counter asset); value units 1e-24 USD at the research's
 ///      constant reference price (PX0, PX1); capacity shares in ppm; times in seconds.
+///
+///      GAS-01 storage layout (same values as RC2; only where they are stored changed). A funding and a settlement read
+///      and write exactly one word per account (`acct`), written once:
+///        acct[idx]  bits   0.. 95 un = free0 - lock0 (unlocked free USDC; free0 itself is un + lock0)
+///                   bits  96..191 E (committed USDC)
+///                   bits 192..223 seq
+///                   bits 224..239 pb: a rounded-up upper bound on the USDC in the tranche ring (16-bit float,
+///                                 mantissa bits 0..8, exponent bits 9..15; see `_pbEnc`)
+///                   bits 240..245 trHead, 246..251 trLen (ring positions mod 64; ring slot = position mod 32)
+///                   bit 252 live, bit 253 leaving, bit 254 mayLock (set whenever lock0 may be non-zero)
+///        acct2[idx] bits   0.. 95 lock0, 96..191 free1, 192..197 lotHead, 198..203 lotLen
+///      Pending tranches limit a funding only when pend > un - cap. Since pend <= pb, a funding reads the tranche ring
+///      only when pb > un - cap; otherwise the active capacity is cap exactly, as the model computes it.
 abstract contract RuleXLedger {
     uint256 internal constant PPM = 1_000_000;
     uint256 internal constant U_PPM = 900_000;
@@ -38,29 +51,26 @@ abstract contract RuleXLedger {
     uint256 internal constant RING = 32;
     uint256 internal constant MAX_LPS = 32;
     uint256 internal constant LIM = 1 << 96;
+    uint256 internal constant M96 = LIM - 1;
+
+    // acct word fields
+    uint256 internal constant A_E = 96;
+    uint256 internal constant A_SEQ = 192;
+    uint256 internal constant A_PB = 224;
+    uint256 internal constant A_TRH = 240;
+    uint256 internal constant A_TRL = 246;
+    uint256 internal constant A_LIVE = 1 << 252;
+    uint256 internal constant A_LEAVING = 1 << 253;
+    uint256 internal constant A_MAYLOCK = 1 << 254;
+    /// @dev Bits 0..191 (un, E).
+    uint256 internal constant A_UNE = (1 << 192) - 1;
+    // acct2 word fields
+    uint256 internal constant B_F1 = 96;
+    uint256 internal constant B_LOH = 192;
+    uint256 internal constant B_LOL = 198;
 
     /// @dev Maximum pending (not yet active) tranches per account; 1 to 32.
     uint256 internal immutable pendCap;
-
-    /// @dev Hot account word, read by every funding: free and committed USDC and the ring cursors (uint16 counters;
-    ///      only their difference, at most 32, is used, so wrapping is harmless).
-    struct Acct {
-        uint96 free0;
-        uint96 E;
-        uint16 trHead;
-        uint16 trLen;
-        uint16 lotHead;
-        uint16 lotLen;
-    }
-
-    /// @dev Second account word: locked USDC, free counter asset, tie-break sequence, flags.
-    struct Acct2 {
-        uint96 lock0;
-        uint96 free1;
-        uint32 seq;
-        bool leaving;
-        bool live;
-    }
 
     /// @dev state 0 none, 1 reserved, 2 filled. n = number of funder entries; entries are packed two per slot as
     ///      (idx << 96 | part) in 128 bits.
@@ -76,8 +86,10 @@ abstract contract RuleXLedger {
         uint96 p1;
     }
 
-    mapping(uint256 => Acct) internal acct;
-    mapping(uint256 => Acct2) internal acct2;
+    /// @dev Hot account word (layout in the contract notes).
+    mapping(uint256 => uint256) internal acct;
+    /// @dev Second account word (layout in the contract notes).
+    mapping(uint256 => uint256) internal acct2;
     mapping(uint256 => uint256) internal lock1Of;
     /// @dev (idx, position mod 32) -> t << 96 | usdc
     mapping(uint256 => mapping(uint256 => uint256)) internal trRing;
@@ -115,6 +127,85 @@ abstract contract RuleXLedger {
         pendCap = pendCap_;
     }
 
+    // ------------------------------------------------------------------ account words
+    function _trH(uint256 a) internal pure returns (uint256) {
+        return (a >> A_TRH) & 63;
+    }
+
+    function _trL(uint256 a) internal pure returns (uint256) {
+        return (a >> A_TRL) & 63;
+    }
+
+    function _withTr(uint256 a, uint256 h, uint256 l) internal pure returns (uint256) {
+        return (a & ~(uint256(4095) << A_TRH)) | (h << A_TRH) | (l << A_TRL);
+    }
+
+    function _withPb(uint256 a, uint256 bound) internal pure returns (uint256) {
+        return (a & ~(uint256(0xffff) << A_PB)) | (_pbEnc(bound) << A_PB);
+    }
+
+    /// @dev Smallest 16-bit float m << e (m < 512, e < 128) that is >= x. x < 2^133 here (at most 32 ring entries
+    ///      below 2^96 each, plus one more amount below 2^96).
+    function _pbEnc(uint256 x) internal pure returns (uint256) {
+        if (x < 512) return x;
+        uint256 e;
+        uint256 y = x;
+        unchecked {
+            if (y >> 128 != 0) {
+                y >>= 128;
+                e += 128;
+            }
+            if (y >> 64 != 0) {
+                y >>= 64;
+                e += 64;
+            }
+            if (y >> 32 != 0) {
+                y >>= 32;
+                e += 32;
+            }
+            if (y >> 16 != 0) {
+                y >>= 16;
+                e += 16;
+            }
+            if (y >> 8 != 0) {
+                y >>= 8;
+                e += 8;
+            }
+            if (y >> 4 != 0) {
+                y >>= 4;
+                e += 4;
+            }
+            if (y >> 2 != 0) {
+                y >>= 2;
+                e += 2;
+            }
+            if (y >> 1 != 0) e += 1;
+            // e = floor(log2 x) >= 9; keep 9 significant bits, rounded up
+            e -= 8;
+            uint256 m = x >> e;
+            if (m << e != x) {
+                ++m;
+                if (m == 512) {
+                    m = 256;
+                    ++e;
+                }
+            }
+            return (e << 9) | m;
+        }
+    }
+
+    function _pbDec(uint256 p) internal pure returns (uint256) {
+        return (p & 511) << (p >> 9);
+    }
+
+    function _pb(uint256 a) internal pure returns (uint256) {
+        return _pbDec((a >> A_PB) & 0xffff);
+    }
+
+    function _isLive(uint256 idx) internal view returns (bool) {
+        return acct[idx] & A_LIVE != 0;
+    }
+
     // ------------------------------------------------------------------ admission
     /// @dev Assigns a slot (a vacated one first, else the next unused one up to lpCap) with tie-break sequence `seq`.
     function _admit(uint32 seq) internal returns (uint256 idx) {
@@ -127,23 +218,23 @@ abstract contract RuleXLedger {
             if (idx > lpCap) revert ShardFull();
             hiIdx = idx;
         }
-        delete acct[idx];
-        acct2[idx] = Acct2(0, 0, seq, false, true);
+        acct[idx] = (uint256(seq) << A_SEQ) | A_LIVE;
+        acct2[idx] = 0;
         ++liveCount;
     }
 
     /// @dev Frees an account with no tokens, no commitments, no locks and no unexpired lot, so that nothing it could
     ///      ever be owed or limited by is lost. A returning LP is admitted as a new account (new seq, fresh lots).
     function _vacate(uint256 idx, uint256 t) internal {
-        Acct memory a = acct[idx];
-        Acct2 memory b = acct2[idx];
+        uint256 a = acct[idx];
+        uint256 b = acct2[idx];
         if (
-            !b.live || a.free0 != 0 || a.E != 0 || b.free1 != 0 || b.lock0 != 0 || lock1Of[idx] != 0
+            a & A_LIVE == 0 || a & A_UNE != 0 || b & ((1 << 192) - 1) != 0 || lock1Of[idx] != 0
                 || _floorValue(idx, t) != 0
         ) {
             revert NotEmpty();
         }
-        acct2[idx].live = false;
+        acct[idx] = a & ~A_LIVE;
         vacant.push(idx);
         --liveCount;
     }
@@ -171,37 +262,33 @@ abstract contract RuleXLedger {
 
     /// @dev Unexpired lot value at t (expiry > t), the model's floorValue.
     function _floorValue(uint256 idx, uint256 t) internal view returns (uint256 v) {
-        Acct memory a = acct[idx];
+        uint256 b = acct2[idx];
+        uint256 l = (b >> B_LOL) & 63;
         unchecked {
-            for (uint16 k = a.lotHead; k != a.lotLen; ++k) {
-                uint256 e = lotRing[idx][k % RING];
-                if ((e >> 192) > t) v += _V((e >> 96) & (LIM - 1), e & (LIM - 1));
+            for (uint256 k = (b >> B_LOH) & 63; k != l; k = (k + 1) & 63) {
+                uint256 e = lotRing[idx][k & 31];
+                if ((e >> 192) > t) v += _V((e >> 96) & M96, e & M96);
             }
         }
     }
 
     /// @dev Pending (not yet active) USDC at t: tranches younger than ACT_DELAY.
-    function _pending(uint256 idx, Acct memory a, uint256 t) internal view returns (uint256 p) {
+    function _pending(uint256 idx, uint256 a, uint256 t) internal view returns (uint256 p) {
+        uint256 l = _trL(a);
         unchecked {
-            for (uint16 k = a.trHead; k != a.trLen; ++k) {
-                uint256 e = trRing[idx][k % RING];
-                if ((e >> 96) + ACT_DELAY > t) p += e & (LIM - 1);
+            for (uint256 k = _trH(a); k != l; k = (k + 1) & 63) {
+                uint256 e = trRing[idx][k & 31];
+                if ((e >> 96) + ACT_DELAY > t) p += e & M96;
             }
         }
     }
 
     /// @dev Active and pending capacity (the model's caps): a = floor((u un - (1 - u) E) / 1e6), active part limited by
     ///      the active (non-pending) unlocked USDC.
-    function _caps(uint256 idx, Acct memory a, uint256 lock0, uint256 t)
-        internal
-        view
-        returns (uint256 ac, uint256 pc)
-    {
-        uint256 un = a.free0 - lock0;
+    function _caps(uint256 idx, uint256 a, uint256 t) internal view returns (uint256 ac, uint256 pc) {
+        uint256 un = a & M96;
         if (un == 0) return (0, 0);
-        int256 num = int256(U_PPM * un) - int256((PPM - U_PPM) * uint256(a.E));
-        if (num <= 0) return (0, 0);
-        uint256 cap = uint256(num) / PPM;
+        uint256 cap = _ecap(un, (a >> A_E) & M96);
         if (cap == 0) return (0, 0);
         uint256 pend = _min(_pending(idx, a, t), un);
         ac = _min(cap, un - pend);
@@ -209,22 +296,42 @@ abstract contract RuleXLedger {
     }
 
     function _headroom(uint256 idx, uint256 t) internal view returns (int256) {
-        Acct memory a = acct[idx];
-        Acct2 memory b = acct2[idx];
-        uint256 u0 = a.free0 - b.lock0;
-        uint256 u1 = b.free1 - lock1Of[idx];
-        return int256(_V(u0, u1) + uint256(a.E) * PX0) - int256(_floorValue(idx, t));
+        uint256 a = acct[idx];
+        uint256 u0 = a & M96;
+        uint256 u1 = ((acct2[idx] >> B_F1) & M96) - lock1Of[idx];
+        return int256(_V(u0, u1) + ((a >> A_E) & M96) * PX0) - int256(_floorValue(idx, t));
     }
 
     /// @dev Total active capacity (the model's fundable): O(slots). For off-chain previews and tests only.
     function _fundable(uint256 t) internal view returns (uint256 A) {
         for (uint256 i = 1; i <= hiIdx; ++i) {
-            Acct2 memory b = acct2[i];
-            if (!b.live) continue;
-            Acct memory a = acct[i];
-            (uint256 ac,) = _caps(i, a, b.lock0, t);
+            uint256 a = acct[i];
+            if (a & A_LIVE == 0) continue;
+            (uint256 ac,) = _caps(i, a, t);
             A += ac;
         }
+    }
+
+    /// @dev An account as the RC2 ledger exposed it: free and locked balances, committed USDC, leaver status.
+    function _lpView(uint256 idx)
+        internal
+        view
+        returns (uint256 free0, uint256 free1, uint256 lock0, uint256 lock1, uint256 E, bool leaving)
+    {
+        uint256 a = acct[idx];
+        uint256 b = acct2[idx];
+        lock0 = b & M96;
+        free0 = (a & M96) + lock0;
+        free1 = (b >> B_F1) & M96;
+        lock1 = lock1Of[idx];
+        E = (a >> A_E) & M96;
+        leaving = a & A_LEAVING != 0;
+    }
+
+    /// @dev Pending tranche entries of an account at t (after dropping activated ones).
+    function _pendingCount(uint256 idx, uint256 t) internal view returns (uint256) {
+        (uint256 a,) = _pruneTr(idx, acct[idx], t);
+        return (_trL(a) - _trH(a)) & 63;
     }
 
     // ------------------------------------------------------------------ LP flows
@@ -234,67 +341,80 @@ abstract contract RuleXLedger {
     ///      tranches (both counted after dropping expired lots and activated tranches from the ring heads).
     function _deposit(uint256 idx, uint256 a0, uint256 a1, uint256 t) internal {
         if (a0 >= LIM || a1 >= LIM) revert TooLarge();
-        Acct memory a = acct[idx];
-        Acct2 storage b = acct2[idx];
-        uint256 un0 = uint256(a.free0) - b.lock0;
-        _pruneTr(idx, a, t);
-        _pruneLots(idx, a, t);
+        uint256 b = _pruneLots(idx, acct2[idx], t);
+        (uint256 a, uint256 bound) = _pruneTr(idx, acct[idx], t);
+        uint256 un0 = a & M96;
+        uint256 lock0 = b & M96;
         if (a0 != 0 || a1 != 0) {
             unchecked {
-                uint256 last = a.lotLen != a.lotHead ? lotRing[idx][uint16(a.lotLen - 1) % RING] : 0;
+                uint256 lh = (b >> B_LOH) & 63;
+                uint256 ll = (b >> B_LOL) & 63;
+                uint256 last = ll != lh ? lotRing[idx][(ll + 63) & 31] : 0;
                 if (last != 0 && (last >> 192) == t + TENURE) {
-                    uint256 l0 = ((last >> 96) & (LIM - 1)) + a0;
-                    uint256 l1 = (last & (LIM - 1)) + a1;
+                    uint256 l0 = ((last >> 96) & M96) + a0;
+                    uint256 l1 = (last & M96) + a1;
                     if (l0 >= LIM || l1 >= LIM) revert TooLarge();
-                    lotRing[idx][uint16(a.lotLen - 1) % RING] = ((t + TENURE) << 192) | (l0 << 96) | l1;
+                    lotRing[idx][(ll + 63) & 31] = ((t + TENURE) << 192) | (l0 << 96) | l1;
                 } else {
-                    if (uint16(a.lotLen - a.lotHead) >= RING) revert LotCap();
-                    lotRing[idx][a.lotLen % RING] = ((t + TENURE) << 192) | (a0 << 96) | a1;
-                    ++a.lotLen;
+                    if (((ll - lh) & 63) >= RING) revert LotCap();
+                    lotRing[idx][ll & 31] = ((t + TENURE) << 192) | (a0 << 96) | a1;
+                    b = (b & ~(uint256(63) << B_LOL)) | (((ll + 1) & 63) << B_LOL);
                 }
             }
         }
-        if (a0 != 0) {
-            unchecked {
-                uint256 last = a.trLen != a.trHead ? trRing[idx][uint16(a.trLen - 1) % RING] : 0;
-                if (last != 0 && (last >> 96) == t) {
-                    uint256 s = (last & (LIM - 1)) + a0;
-                    if (s >= LIM) revert TooLarge();
-                    trRing[idx][uint16(a.trLen - 1) % RING] = (t << 96) | s;
-                } else {
-                    if (uint16(a.trLen - a.trHead) >= pendCap) revert PendingCap();
-                    trRing[idx][a.trLen % RING] = (t << 96) | a0;
-                    ++a.trLen;
-                }
-            }
-        }
-        uint256 f0 = uint256(a.free0) + a0;
-        uint256 f1 = uint256(b.free1) + a1;
+        if (a0 != 0) a = _addTranche(idx, a, bound, a0, t);
+        uint256 f0 = un0 + lock0 + a0;
+        uint256 f1 = ((b >> B_F1) & M96) + a1;
         if (f0 >= LIM || f1 >= LIM) revert TooLarge();
-        a.free0 = uint96(f0);
+        uint256 E = (a >> A_E) & M96;
+        a = (a & ~(A_LEAVING | A_MAYLOCK | M96)) | (un0 + a0);
+        if (lock0 != 0) a |= A_MAYLOCK;
         acct[idx] = a;
-        b.free1 = uint96(f1);
-        b.leaving = false;
+        acct2[idx] = (b & ~(M96 << B_F1)) | (f1 << B_F1);
         backing[0] += a0;
         backing[1] += a1;
-        _adj(un0, a.E, un0 + a0, a.E);
+        _adj(un0, E, un0 + a0, E);
+    }
+
+    /// @dev Appends x USDC as a tranche at t (or adds it to a tranche of the same second); `bound` is an upper bound on
+    ///      the ring's USDC before the change (0 for an empty ring). Reverts `TooLarge` or `PendingCap` as a deposit.
+    function _addTranche(uint256 idx, uint256 a, uint256 bound, uint256 x, uint256 t) internal returns (uint256) {
+        unchecked {
+            uint256 h = _trH(a);
+            uint256 l = _trL(a);
+            uint256 last = l != h ? trRing[idx][(l + 63) & 31] : 0;
+            if (last != 0 && (last >> 96) == t) {
+                uint256 s = (last & M96) + x;
+                if (s >= LIM) revert TooLarge();
+                trRing[idx][(l + 63) & 31] = (t << 96) | s;
+            } else {
+                if (((l - h) & 63) >= pendCap) revert PendingCap();
+                trRing[idx][l & 31] = (t << 96) | x;
+                a = _withTr(a, h, (l + 1) & 63);
+            }
+            return _withPb(a, bound + x);
+        }
     }
 
     /// @dev Research seeding (genesis capital without a lot or tranche). Used only by the replay harness.
     function _seed(uint256 idx, uint256 a0, uint256 a1) internal {
-        Acct storage a = acct[idx];
-        Acct2 storage b = acct2[idx];
-        uint256 un0 = uint256(a.free0) - b.lock0;
-        a.free0 = uint96(uint256(a.free0) + a0);
-        b.free1 = uint96(uint256(b.free1) + a1);
+        uint256 a = acct[idx];
+        uint256 b = acct2[idx];
+        uint256 lock0 = b & M96;
+        uint256 un0 = a & M96;
+        uint256 f0 = uint96(un0 + lock0 + a0);
+        uint256 f1 = uint96(((b >> B_F1) & M96) + a1);
+        acct[idx] = (a & ~M96) | (f0 - lock0);
+        acct2[idx] = (b & ~(M96 << B_F1)) | (f1 << B_F1);
         backing[0] += a0;
         backing[1] += a1;
-        _adj(un0, a.E, un0 + a0, a.E);
+        uint256 e = (a >> A_E) & M96;
+        _adj(un0, e, un0 + a0, e);
     }
 
     function _want(uint256 idx, uint256 frac) internal view returns (uint256 w0, uint256 w1, uint256 u0) {
-        u0 = acct[idx].free0 - acct2[idx].lock0;
-        uint256 u1 = acct2[idx].free1 - lock1Of[idx];
+        u0 = acct[idx] & M96;
+        uint256 u1 = ((acct2[idx] >> B_F1) & M96) - lock1Of[idx];
         (w0, w1) = frac >= PPM ? (u0, u1) : (u0 * frac / PPM, u1 * frac / PPM);
     }
 
@@ -304,14 +424,10 @@ abstract contract RuleXLedger {
         (uint256 w0, uint256 w1, uint256 u0) = _want(idx, frac);
         (p0, p1) = _limit(idx, w0, w1, t);
         if (p0 == 0 && p1 == 0) return (0, 0);
-        acct[idx].free0 -= uint96(p0);
-        acct2[idx].free1 -= uint96(p1);
+        if (p1 != 0) acct2[idx] -= p1 << B_F1;
         backing[0] -= p0;
         backing[1] -= p1;
-        uint256 e = acct[idx].E;
-        _adj(u0, e, u0 - p0, e);
-        _shrinkPending(idx, u0 - p0, t);
-        if (frac >= PPM && _floorValue(idx, t) == 0) acct2[idx].leaving = true;
+        _exitTail(idx, u0, p0, frac, t);
     }
 
     /// @dev Queued exit: locks the limited amounts now; `_complete` pays exactly them from maturity (model `request`).
@@ -323,12 +439,23 @@ abstract contract RuleXLedger {
         rid = ++ridCounter;
         reqA[rid] = (idx << 160) | ((t + EXIT_MATURITY) << 96) | p0;
         reqB[rid] = p1;
-        acct2[idx].lock0 += uint96(p0);
+        // lock0 + p0 <= free0 < 2^96: no carry into free1
+        if (p0 != 0) acct2[idx] += p0;
         lock1Of[idx] += p1;
-        uint256 e = acct[idx].E;
+        if (p0 != 0) acct[idx] |= A_MAYLOCK;
+        _exitTail(idx, u0, p0, frac, t);
+    }
+
+    /// @dev Shared end of an exit: unlocked USDC u0 falls by p0, capSum follows, pending tranches are trimmed newest
+    ///      first to the new unlocked USDC, and a full exit with no unexpired lot makes the account a leaver.
+    function _exitTail(uint256 idx, uint256 u0, uint256 p0, uint256 frac, uint256 t) internal {
+        uint256 a = acct[idx];
+        uint256 e = (a >> A_E) & M96;
+        a -= p0;
         _adj(u0, e, u0 - p0, e);
-        _shrinkPending(idx, u0 - p0, t);
-        if (frac >= PPM && _floorValue(idx, t) == 0) acct2[idx].leaving = true;
+        a = _shrinkPending(idx, a, u0 - p0, t);
+        if (frac >= PPM && _floorValue(idx, t) == 0) a |= A_LEAVING;
+        acct[idx] = a;
     }
 
     /// @dev Pays a matured request. Locked and free USDC fall together, so unlocked USDC and capSum are unchanged.
@@ -337,14 +464,13 @@ abstract contract RuleXLedger {
         uint256 maturity = (ra >> 96) & type(uint64).max;
         if (maturity == 0 || t < maturity) revert BadState();
         idx = ra >> 160;
-        p0 = ra & (LIM - 1);
+        p0 = ra & M96;
         p1 = reqB[rid];
         delete reqA[rid];
         delete reqB[rid];
-        acct2[idx].lock0 -= uint96(p0);
+        // lock0 >= p0 and free1 >= lock1 >= p1
+        acct2[idx] -= p0 | (p1 << B_F1);
         lock1Of[idx] -= p1;
-        acct[idx].free0 -= uint96(p0);
-        acct2[idx].free1 -= uint96(p1);
         backing[0] -= p0;
         backing[1] -= p1;
     }
@@ -365,9 +491,9 @@ abstract contract RuleXLedger {
         uint256 W;
         for (uint256 i; i < n; ++i) {
             order[i] = i + 1;
-            Acct2 memory b = acct2[i + 1];
-            if (!b.live) continue;
-            w[i] = uint256(acct[i + 1].free0) - b.lock0;
+            uint256 a = acct[i + 1];
+            if (a & A_LIVE == 0) continue;
+            w[i] = a & M96;
             W += w[i];
         }
         if (x == 0 || x > W) revert Infeasible();
@@ -384,10 +510,11 @@ abstract contract RuleXLedger {
             if (xi == 0) continue;
             uint256 idx = i + 1;
             if (xi > w[i]) revert Infeasible();
-            uint256 e = acct[idx].E;
-            acct[idx].free0 -= uint96(xi);
+            uint256 a = acct[idx];
+            uint256 e = (a >> A_E) & M96;
+            a -= xi;
             _adj(w[i], e, w[i] - xi, e);
-            _shrinkPending(idx, w[i] - xi, t);
+            acct[idx] = _shrinkPending(idx, a, w[i] - xi, t);
             idxs[m] = idx;
             xs[m++] = xi;
         }
@@ -400,38 +527,29 @@ abstract contract RuleXLedger {
     ///      already deposited capital, and the lots of the original deposit still bound instant exits. Clears `leaving`,
     ///      as a deposit does, so the account's later settlements return to its free balance.
     function _lendCredit(uint256 idx, uint256 x, bool pending, uint256 t) internal {
-        Acct memory a = acct[idx];
-        Acct2 storage b = acct2[idx];
-        uint256 un0 = uint256(a.free0) - b.lock0;
-        uint256 f0 = uint256(a.free0) + x;
+        uint256 a = acct[idx];
+        uint256 lock0 = acct2[idx] & M96;
+        uint256 un0 = a & M96;
+        uint256 f0 = un0 + lock0 + x;
         if (f0 >= LIM) revert TooLarge();
         if (pending) {
-            _pruneTr(idx, a, t);
-            unchecked {
-                uint256 last = a.trLen != a.trHead ? trRing[idx][uint16(a.trLen - 1) % RING] : 0;
-                if (last != 0 && (last >> 96) == t) {
-                    uint256 s = (last & (LIM - 1)) + x;
-                    if (s >= LIM) revert TooLarge();
-                    trRing[idx][uint16(a.trLen - 1) % RING] = (t << 96) | s;
-                } else {
-                    if (uint16(a.trLen - a.trHead) >= pendCap) revert PendingCap();
-                    trRing[idx][a.trLen % RING] = (t << 96) | x;
-                    ++a.trLen;
-                }
-            }
+            uint256 bound;
+            (a, bound) = _pruneTr(idx, a, t);
+            a = _addTranche(idx, a, bound, x, t);
         }
-        a.free0 = uint96(f0);
+        uint256 E = (a >> A_E) & M96;
+        a = (a & ~(A_LEAVING | A_MAYLOCK | M96)) | (un0 + x);
+        if (lock0 != 0) a |= A_MAYLOCK;
         acct[idx] = a;
-        b.leaving = false;
         backing[0] += x;
-        _adj(un0, a.E, un0 + x, a.E);
+        _adj(un0, E, un0 + x, E);
     }
 
     /// @dev Sum of unlocked free USDC over live accounts (raw): the most `_lendDebit` can take.
     function _lendableSum() internal view returns (uint256 U) {
         for (uint256 i = 1; i <= hiIdx; ++i) {
-            Acct2 memory b = acct2[i];
-            if (b.live) U += uint256(acct[i].free0) - b.lock0;
+            uint256 a = acct[i];
+            if (a & A_LIVE != 0) U += a & M96;
         }
     }
 
@@ -449,9 +567,36 @@ abstract contract RuleXLedger {
         return _fundCore(key, qMax, true, t, deadline);
     }
 
+    /// @dev Active capacity of account word `a` (un > 0) whose pending tranches may bind: the model's caps, read from
+    ///      the ring. Returns the word with activated tranches dropped and pb set to the remaining ring USDC, and
+    ///      whether the tranche cursor moved.
+    function _acSlow(uint256 idx, uint256 a, uint256 un, uint256 cap, uint256 t)
+        internal
+        view
+        returns (uint256 ac, uint256 a2, bool moved)
+    {
+        uint256 h0 = _trH(a);
+        (a2,) = _pruneTr(idx, a, t);
+        moved = _trH(a2) != h0;
+        uint256 l = _trL(a2);
+        uint256 pend;
+        uint256 tot;
+        unchecked {
+            for (uint256 k = _trH(a2); k != l; k = (k + 1) & 63) {
+                uint256 e = trRing[idx][k & 31];
+                tot += e & M96;
+                if ((e >> 96) + ACT_DELAY > t) pend += e & M96;
+            }
+        }
+        a2 = _withPb(a2, tot);
+        if (pend > un) pend = un;
+        ac = _min(cap, un - pend);
+    }
+
     /// @dev Shared funding loop. q split over every live account's active capacity w_i, floor plus largest remainder;
     ///      rejected unless every part fits the account's unlocked USDC and E + f <= u (un + E). With `upTo`, q is first
-    ///      lowered to A. capSum changes by the sum of the funders' capacity changes, written once.
+    ///      lowered to A. capSum changes by the sum of the funders' capacity changes, written once. Each account word
+    ///      is read once and each funder's word written once.
     function _fundCore(bytes32 key, uint256 q, bool upTo, uint256 t, uint256 deadline) internal returns (uint256) {
         Com storage c = com[key];
         if (c.state != 0) revert BadState();
@@ -459,22 +604,27 @@ abstract contract RuleXLedger {
         uint256 n = hiIdx;
         uint256[] memory w = new uint256[](n);
         uint256[] memory seqs = new uint256[](n);
-        uint256[] memory un = new uint256[](n);
-        Acct[] memory as_ = new Acct[](n);
-        uint16[] memory head0 = new uint16[](n);
+        uint256[] memory aw = new uint256[](n);
         uint256 A;
         for (uint256 i; i < n; ++i) {
-            uint256 idx = i + 1;
-            Acct2 memory b = acct2[idx];
-            if (!b.live) continue;
-            Acct memory a = acct[idx];
-            head0[i] = a.trHead;
-            _pruneTr(idx, a, t);
-            (w[i],) = _caps(idx, a, b.lock0, t);
-            A += w[i];
-            seqs[i] = b.seq;
-            un[i] = a.free0 - b.lock0;
-            as_[i] = a;
+            uint256 a = acct[i + 1];
+            uint256 un = a & M96;
+            // un = 0 for every vacated or never-used slot: no capacity
+            if (un == 0) continue;
+            uint256 cap = _ecap(un, (a >> A_E) & M96);
+            if (cap == 0) continue;
+            uint256 ub = _pb(a);
+            if (ub > un || cap > un - ub) {
+                bool moved;
+                (cap, a, moved) = _acSlow(i + 1, a, un, cap, t);
+                // Bit 255 marks a moved tranche cursor, persisted below if the account does not fund.
+                if (moved) a |= 1 << 255;
+            }
+            aw[i] = a;
+            if (cap == 0) continue;
+            w[i] = cap;
+            seqs[i] = (a >> A_SEQ) & 0xffffffff;
+            A += cap;
         }
         if (upTo && q > A) q = A;
         if (q == 0 && upTo) return 0;
@@ -486,14 +636,22 @@ abstract contract RuleXLedger {
         uint256 capNew;
         for (uint256 i; i < n; ++i) {
             uint256 xi = x[i];
-            if (xi == 0) continue;
-            Acct memory a = as_[i];
-            if (xi > un[i] || (uint256(a.E) + xi) * PPM > U_PPM * (un[i] + a.E)) revert Infeasible();
-            capOld += _ecap(un[i], a.E);
-            capNew += _ecap(un[i] - xi, uint256(a.E) + xi);
-            a.free0 -= uint96(xi);
-            a.E += uint96(xi);
-            acct[i + 1] = a;
+            uint256 a = aw[i];
+            if (xi == 0) {
+                // Persist the advanced tranche cursor of an account that did not fund. The cursor changes no result
+                // (pending is computed with the age condition), but leaving it behind would make every later funding
+                // re-read the same activated tranches.
+                if (a >> 255 != 0) acct[i + 1] = a & ((1 << 255) - 1);
+                continue;
+            }
+            uint256 un = a & M96;
+            uint256 E = (a >> A_E) & M96;
+            if (xi > un || (E + xi) * PPM > U_PPM * (un + E)) revert Infeasible();
+            capOld += _ecap(un, E);
+            // E + xi < 2^96 (checked like the RC2 uint96 field)
+            uint256 e1 = _add96(E, xi);
+            capNew += _ecap(un - xi, e1);
+            acct[i + 1] = (a & ~((1 << 255) | A_UNE)) | (e1 << A_E) | (un - xi);
             uint256 entry = ((i + 1) << 96) | xi;
             if (m & 1 == 0) {
                 word = entry;
@@ -503,12 +661,6 @@ abstract contract RuleXLedger {
             ++m;
         }
         if (m & 1 == 1) parts[key][m >> 1] = word;
-        // Persist the advanced tranche cursor of accounts that did not fund (funders' words were written above). The
-        // cursor changes no result (pending is computed with the age condition), but leaving it behind would make every
-        // later funding re-read the same activated tranches.
-        for (uint256 i; i < n; ++i) {
-            if (x[i] == 0 && as_[i].trHead != head0[i]) acct[i + 1].trHead = as_[i].trHead;
-        }
         // Each funder's capacity falls (un down, E up), so capNew <= capOld <= capSum.
         capSum = capSum + capNew - capOld;
         com[key] = Com(1, uint64(deadline), uint96(q), uint16(m));
@@ -560,7 +712,8 @@ abstract contract RuleXLedger {
     ///      its funding leaves the commitment and the floor remainders stay with the others.
     function _release(bytes32 key, uint256 idx) internal returns (uint256 r0, uint256 r1) {
         Com memory c = com[key];
-        if (c.state != 2 || !acct2[idx].leaving) revert BadState();
+        uint256 a = acct[idx];
+        if (c.state != 2 || a & A_LEAVING == 0) revert BadState();
         uint256 n = c.n;
         uint256 pos = type(uint256).max;
         uint256 f;
@@ -568,7 +721,7 @@ abstract contract RuleXLedger {
             uint256 e = _entry(key, j);
             if (e >> 96 == idx) {
                 pos = j;
-                f = e & (LIM - 1);
+                f = e & M96;
                 break;
             }
         }
@@ -585,9 +738,9 @@ abstract contract RuleXLedger {
         _setEntry(key, n - 1, 0);
         c.q -= uint96(f);
         c.n = uint16(n - 1);
-        uint256 e0 = acct[idx].E;
-        uint256 un = uint256(acct[idx].free0) - acct2[idx].lock0;
-        acct[idx].E -= uint96(f);
+        uint256 e0 = (a >> A_E) & M96;
+        uint256 un = a & M96;
+        acct[idx] = a - (f << A_E);
         _adj(un, e0, un, e0 - f);
         backing[0] -= r0;
         backing[1] -= r1;
@@ -602,7 +755,8 @@ abstract contract RuleXLedger {
 
     /// @dev Splits the pool over the recorded funders by their parts (largest remainder, ties to the smaller seq). A
     ///      leaver's part leaves the vault (`_payLeaver`); everyone else's returns to its free tokens. capSum changes by
-    ///      the sum of the funders' capacity changes (each rises: E falls, free USDC may rise), written once.
+    ///      the sum of the funders' capacity changes (each rises: E falls, free USDC may rise), written once. Each
+    ///      funder's account word is read once and written once.
     function _settle(bytes32 key) internal {
         Com memory c = com[key];
         Pool memory p = pool[key];
@@ -610,11 +764,14 @@ abstract contract RuleXLedger {
         uint256[] memory idxs = new uint256[](n);
         uint256[] memory f = new uint256[](n);
         uint256[] memory seqs = new uint256[](n);
+        uint256[] memory aw = new uint256[](n);
         for (uint256 j; j < n; ++j) {
             uint256 e = _entry(key, j);
             idxs[j] = e >> 96;
-            f[j] = e & (LIM - 1);
-            seqs[j] = acct2[idxs[j]].seq;
+            f[j] = e & M96;
+            uint256 a = acct[idxs[j]];
+            aw[j] = a;
+            seqs[j] = (a >> A_SEQ) & 0xffffffff;
         }
         uint256[] memory s0 = _lr(p.p0, f, seqs);
         uint256[] memory s1 = _lr(p.p1, f, seqs);
@@ -622,29 +779,39 @@ abstract contract RuleXLedger {
         uint256 capNew;
         for (uint256 j; j < n; ++j) {
             uint256 idx = idxs[j];
-            Acct memory a = acct[idx];
-            Acct2 storage b = acct2[idx];
-            uint256 un = uint256(a.free0) - b.lock0;
-            capOld += _ecap(un, a.E);
-            a.E -= uint96(f[j]);
+            uint256 a = aw[j];
+            uint256 un = a & M96;
+            uint256 E = (a >> A_E) & M96;
+            capOld += _ecap(un, E);
+            E -= f[j];
+            a = (a & ~(M96 << A_E)) | (E << A_E);
             if (s0[j] == 0 && s1[j] == 0) {
                 acct[idx] = a;
-                capNew += _ecap(un, a.E);
+                capNew += _ecap(un, E);
                 _settled(idx, 0, 0, false);
                 continue;
             }
-            if (b.leaving) {
+            if (a & A_LEAVING != 0) {
                 acct[idx] = a;
-                capNew += _ecap(un, a.E);
+                capNew += _ecap(un, E);
                 backing[0] -= s0[j];
                 backing[1] -= s1[j];
                 _payLeaver(idx, s0[j], s1[j]);
                 _settled(idx, s0[j], s1[j], true);
             } else {
-                a.free0 += uint96(s0[j]);
+                if (s0[j] != 0) {
+                    // free0 + s0 < 2^96, checked like the RC2 uint96 field (free0 = un + lock0)
+                    uint256 lock0 = a & A_MAYLOCK != 0 ? acct2[idx] & M96 : 0;
+                    _add96(un + lock0, s0[j]);
+                    a += s0[j];
+                }
                 acct[idx] = a;
-                capNew += _ecap(un + s0[j], a.E);
-                if (s1[j] != 0) b.free1 += uint96(s1[j]);
+                capNew += _ecap(un + s0[j], E);
+                if (s1[j] != 0) {
+                    uint256 b = acct2[idx];
+                    uint256 f1 = _add96((b >> B_F1) & M96, s1[j]);
+                    acct2[idx] = (b & ~(M96 << B_F1)) | (f1 << B_F1);
+                }
                 _settled(idx, s0[j], s1[j], false);
             }
         }
@@ -673,61 +840,78 @@ abstract contract RuleXLedger {
         return (w0 * uint256(h) / need, w1 * uint256(h) / need);
     }
 
-    function _pruneTr(uint256 idx, Acct memory a, uint256 t) internal view {
+    /// @dev Drops activated tranches from the ring head of account word `a`; returns the new word (pb lowered by the
+    ///      dropped USDC, or 0 for an empty ring) and that upper bound on the remaining ring USDC.
+    function _pruneTr(uint256 idx, uint256 a, uint256 t) internal view returns (uint256, uint256 bound) {
+        uint256 h = _trH(a);
+        uint256 l = _trL(a);
+        if (h == l) return (a, 0);
+        uint256 dropped;
         unchecked {
-            while (a.trHead != a.trLen && (trRing[idx][a.trHead % RING] >> 96) + ACT_DELAY <= t) {
-                ++a.trHead;
+            while (h != l) {
+                uint256 e = trRing[idx][h & 31];
+                if ((e >> 96) + ACT_DELAY > t) break;
+                dropped += e & M96;
+                h = (h + 1) & 63;
             }
         }
+        if (dropped == 0) return (a, _pb(a));
+        uint256 pb = _pb(a);
+        bound = h == l ? 0 : (pb > dropped ? pb - dropped : 0);
+        return (_withPb(_withTr(a, h, l), bound), bound);
     }
 
-    function _pruneLots(uint256 idx, Acct memory a, uint256 t) internal view {
+    /// @dev Drops expired lots from the ring head of account word `b`.
+    function _pruneLots(uint256 idx, uint256 b, uint256 t) internal view returns (uint256) {
+        uint256 h = (b >> B_LOH) & 63;
+        uint256 l = (b >> B_LOL) & 63;
         unchecked {
-            while (a.lotHead != a.lotLen && (lotRing[idx][a.lotHead % RING] >> 192) <= t) {
-                ++a.lotHead;
+            while (h != l && (lotRing[idx][h & 31] >> 192) <= t) {
+                h = (h + 1) & 63;
             }
         }
+        return (b & ~(uint256(63) << B_LOH)) | (h << B_LOH);
     }
 
     function _pruneLotsStore(uint256 idx, uint256 t) internal {
-        Acct memory a = acct[idx];
-        uint16 h = a.lotHead;
-        _pruneLots(idx, a, t);
-        if (a.lotHead != h) acct[idx].lotHead = a.lotHead;
+        uint256 b = acct2[idx];
+        uint256 b2 = _pruneLots(idx, b, t);
+        if (b2 != b) acct2[idx] = b2;
     }
 
     /// @dev Model `_shrink_pending`: after unlocked USDC fell to `keep`, pending tranches are trimmed newest first.
-    function _shrinkPending(uint256 idx, uint256 keep, uint256 t) internal {
-        Acct memory a = acct[idx];
-        _pruneTr(idx, a, t);
+    ///      Takes and returns the account word (cursors and pb, which becomes the exact remaining ring USDC).
+    function _shrinkPending(uint256 idx, uint256 a, uint256 keep, uint256 t) internal returns (uint256) {
+        (a,) = _pruneTr(idx, a, t);
+        uint256 h = _trH(a);
+        uint256 l = _trL(a);
         uint256 tot;
         unchecked {
-            for (uint16 k = a.trHead; k != a.trLen; ++k) {
-                tot += trRing[idx][k % RING] & (LIM - 1);
+            for (uint256 k = h; k != l; k = (k + 1) & 63) {
+                tot += trRing[idx][k & 31] & M96;
             }
         }
         if (tot > keep) {
             uint256 over = tot - keep;
             unchecked {
-                while (over > 0 && a.trLen != a.trHead) {
-                    uint256 slot = uint16(a.trLen - 1) % RING;
+                while (over > 0 && l != h) {
+                    uint256 slot = (l + 63) & 31;
                     uint256 e = trRing[idx][slot];
-                    uint256 amt = e & (LIM - 1);
+                    uint256 amt = e & M96;
                     uint256 take = _min(over, amt);
                     amt -= take;
                     over -= take;
                     if (amt == 0) {
                         delete trRing[idx][slot];
-                        --a.trLen;
+                        l = (l + 63) & 63;
                     } else {
                         trRing[idx][slot] = ((e >> 96) << 96) | amt;
                     }
                 }
             }
+            tot = keep;
         }
-        Acct storage s = acct[idx];
-        if (s.trHead != a.trHead) s.trHead = a.trHead;
-        if (s.trLen != a.trLen) s.trLen = a.trLen;
+        return _withPb(_withTr(a, h, l), h == l ? 0 : tot);
     }
 
     /// @dev Largest-remainder split (model `_splitIdx`): floor(x w_i / W), then +1 to the `short` largest remainders,
@@ -786,6 +970,19 @@ abstract contract RuleXLedger {
         uint256 wd = parts[key][j >> 1];
         wd = j & 1 == 0 ? (wd & ~uint256(type(uint128).max)) | e : (wd & type(uint128).max) | (e << 128);
         parts[key][j >> 1] = wd;
+    }
+
+    /// @dev x + y for x, y < 2^96, reverting with Panic(0x11) at 2^96 or above exactly like the RC2 ledger's checked
+    ///      uint96 fields.
+    function _add96(uint256 x, uint256 y) internal pure returns (uint256 z) {
+        z = x + y;
+        if (z > M96) {
+            assembly ("memory-safe") {
+                mstore(0x00, shl(224, 0x4e487b71))
+                mstore(0x04, 0x11)
+                revert(0x00, 0x24)
+            }
+        }
     }
 
     function _min(uint256 a, uint256 b) internal pure returns (uint256) {

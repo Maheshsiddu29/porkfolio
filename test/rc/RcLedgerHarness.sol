@@ -30,7 +30,7 @@ contract RcLedgerHarness is RuleXLedger {
 
     function _idx(uint32 id) internal returns (uint256 idx) {
         idx = idxOf[id];
-        if (idx == 0 || !acct2[idx].live) {
+        if (idx == 0 || !_isLive(idx)) {
             idx = _admit(id);
             idxOf[id] = idx;
             idOf[idx] = id;
@@ -114,22 +114,20 @@ contract RcLedgerHarness is RuleXLedger {
         returns (uint256 f0, uint256 f1, uint256 l0, uint256 l1, uint256 e, bool leaving)
     {
         uint256 idx = idxOf[o];
-        if (idx == 0 || !acct2[idx].live) return (0, 0, 0, 0, 0, false);
-        Acct memory a = acct[idx];
-        Acct2 memory b = acct2[idx];
-        return (a.free0, b.free1, b.lock0, lock1Of[idx], a.E, b.leaving);
+        if (idx == 0 || !_isLive(idx)) return (0, 0, 0, 0, 0, false);
+        return _lpView(idx);
     }
 
     function floorValue(uint32 o, uint256 t) external view returns (uint256) {
         uint256 idx = idxOf[o];
-        if (idx == 0 || !acct2[idx].live) return 0;
+        if (idx == 0 || !_isLive(idx)) return 0;
         return _floorValue(idx, t);
     }
 
     function caps(uint32 o, uint256 t) external view returns (uint256 ac, uint256 pc) {
         uint256 idx = idxOf[o];
-        if (idx == 0 || !acct2[idx].live) return (0, 0);
-        return _caps(idx, acct[idx], acct2[idx].lock0, t);
+        if (idx == 0 || !_isLive(idx)) return (0, 0);
+        return _caps(idx, acct[idx], t);
     }
 
     function commitment(uint256 k) external view returns (uint8 state, uint256 q, uint256 p0, uint256 p1, uint256 n) {
@@ -152,8 +150,8 @@ contract RcLedgerHarness is RuleXLedger {
     function capSums() external view returns (uint256 maintained, uint256 recomputed) {
         maintained = capSum;
         for (uint256 i = 1; i <= hiIdx; ++i) {
-            if (!acct2[i].live) continue;
-            recomputed += _ecap(acct[i].free0 - acct2[i].lock0, acct[i].E);
+            if (!_isLive(i)) continue;
+            recomputed += _ecap(acct[i] & M96, (acct[i] >> A_E) & M96);
         }
     }
 

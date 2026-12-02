@@ -1,0 +1,202 @@
+{
+ "frame_gas_excl_child_calls": 257167,
+ "segments": 2,
+ "child_calls": 1,
+ "refund_delta": 4800,
+ "by_class": {
+  "SSTORE": {
+   "gas": 194600,
+   "ops": 18
+  },
+  "SLOAD": {
+   "gas": 27800,
+   "ops": 18
+  },
+  "control flow": {
+   "gas": 10630,
+   "ops": 1838
+  },
+  "PUSH": {
+   "gas": 5997,
+   "ops": 2039
+  },
+  "DUP": {
+   "gas": 4281,
+   "ops": 1427
+  },
+  "SWAP": {
+   "gas": 4137,
+   "ops": 1379
+  },
+  "compare/bitwise": {
+   "gas": 3075,
+   "ops": 1025
+  },
+  "arithmetic": {
+   "gas": 2323,
+   "ops": 657
+  },
+  "LOG": {
+   "gas": 1756,
+   "ops": 1
+  },
+  "SHA3": {
+   "gas": 1176,
+   "ops": 28
+  },
+  "memory": {
+   "gas": 848,
+   "ops": 262
+  },
+  "calldata": {
+   "gas": 272,
+   "ops": 9
+  },
+  "POP": {
+   "gas": 238,
+   "ops": 119
+  },
+  "other": {
+   "gas": 34,
+   "ops": 17
+  },
+  "RETURN": {
+   "gas": 0,
+   "ops": 1
+  }
+ },
+ "sload": {
+  "warm": 5,
+  "cold": 13
+ },
+ "sstore": {
+  "2900 warm x->y": 9,
+  "22100 cold 0->x": 4,
+  "20000 warm 0->x": 4,
+  "100 dirty/no-op": 1
+ },
+ "by_function": {
+  "RuleXShard.sol:(top)": {
+   "gas": 176538,
+   "ops": 4172,
+   "SLOAD warm": 3,
+   "SHA3": 27,
+   "SLOAD cold": 12,
+   "SSTORE 2900 warm x->y": 9,
+   "SSTORE 22100 cold 0->x": 4,
+   "SSTORE 20000 warm 0->x": 1
+  },
+  "RuleXLedger.sol:(top)": {
+   "gas": 65384,
+   "ops": 819,
+   "SLOAD warm": 2,
+   "SSTORE 20000 warm 0->x": 3,
+   "SSTORE 100 dirty/no-op": 1,
+   "SLOAD cold": 1
+  },
+  "RuleXLedger.sol:_fundCore": {
+   "gas": 7028,
+   "ops": 2027
+  },
+  "RuleXLedger.sol:_lr": {
+   "gas": 2775,
+   "ops": 792
+  },
+  "RuleXShard.sol:reserveUpTo": {
+   "gas": 1821,
+   "ops": 19
+  },
+  "RuleXLedger.sol:_ecap": {
+   "gas": 1264,
+   "ops": 336
+  },
+  "(compiler)": {
+   "gas": 872,
+   "ops": 299
+  },
+  "RuleXLedger.sol:_add96": {
+   "gas": 416,
+   "ops": 104
+  },
+  "RuleXLedger.sol:_fundUpTo": {
+   "gas": 269,
+   "ops": 70
+  },
+  "RuleXLedger.sol:_lendDebit": {
+   "gas": 240,
+   "ops": 64
+  },
+  "RuleXShard.sol:_accept": {
+   "gas": 231,
+   "ops": 62,
+   "calls": 1
+  },
+  "RuleXLedger.sol:_pb": {
+   "gas": 88,
+   "ops": 16
+  },
+  "RuleXShard.sol:_key": {
+   "gas": 87,
+   "ops": 14,
+   "SHA3": 1
+  },
+  "RuleXShard.sol:_checkDeadline": {
+   "gas": 75,
+   "ops": 21
+  },
+  "RuleXLedger.sol:_pbDec": {
+   "gas": 48,
+   "ops": 16
+  },
+  "RuleXShard.sol:_acceptNew": {
+   "gas": 31,
+   "ops": 7
+  }
+ },
+ "by_variable": {
+  "parts[i][k]": {
+   "SSTORE 22100 cold 0->x": 4,
+   "gas": 88400
+  },
+  "acct[i]": {
+   "SLOAD cold": 8,
+   "gas": 40000,
+   "SSTORE 2900 warm x->y": 8
+  },
+  "com[i]": {
+   "SLOAD cold": 1,
+   "gas": 22400,
+   "SLOAD warm": 2,
+   "SSTORE 20000 warm 0->x": 1,
+   "SSTORE 100 dirty/no-op": 1
+  },
+  "pool[i]": {
+   "SLOAD cold": 1,
+   "gas": 22100,
+   "SSTORE 20000 warm 0->x": 1
+  },
+  "poolSum": {
+   "SLOAD cold": 1,
+   "gas": 22100,
+   "SSTORE 20000 warm 0->x": 1
+  },
+  "openCommitments": {
+   "SLOAD cold": 1,
+   "gas": 22100,
+   "SSTORE 20000 warm 0->x": 1
+  },
+  "capSum": {
+   "SLOAD warm": 1,
+   "gas": 3000,
+   "SSTORE 2900 warm x->y": 1
+  },
+  "hiIdx": {
+   "SLOAD cold": 1,
+   "gas": 2100
+  },
+  "sleeve|flags": {
+   "SLOAD warm": 2,
+   "gas": 200
+  }
+ }
+}
