@@ -115,7 +115,10 @@ create contracts.
 | 58 | L3 | `lp3_exit` | PoolManager | `approve` | 46,974 | ok |
 | 59 | L3 | `lp3_exit` | claimGateway | `redeemClaims` | 68,606 | ok |
 
-59 forge-signed transactions plus 1 raw hex-data send, all succeeded; total receipt gas **26,216,843**.
+60 transactions, all succeeded: 59 signed by forge plus 1 raw hex-data send; total receipt gas **26,216,843**. The
+hex-data sale (row —, hook B quote 3) and row 44 (`recover_hookB_3`, which settles that quote) are an optional pair: the
+plan without the hex-data demonstration is 58 transactions and 25,701,826 receipt gas. (Erratum: an earlier version of
+the approval package said 59, or 60 with the optional send; row 44 depends on the optional send.)
 
 Preconditions and checks by stage:
 
@@ -157,4 +160,5 @@ reconciliation.
 | T | 2,950,461 | 0.0030 ETH | 0.0295 ETH | 0.0885 ETH | 0.15 ETH |
 | **total** | **26,216,843** | **0.0262 ETH** | **0.2622 ETH** | **0.787 ETH** | **1.05 ETH** |
 
-Ethereum Sepolia's base fee read on 2026-12-02 was 9 wei (gas price 11 wei), which would make the whole demonstration cost far below 0.001 ETH; Sepolia fees are volatile, so the recommendation covers 30 gwei with margin. Gas per account comes from the rehearsal's receipts (deployment includes both demo tokens, the 13 system transactions, four `distribute` transfers and `joinRouter` for D). Faucet limits were not verified.
+Ethereum Sepolia's base fee read on 2026-12-02 was 9 wei (gas price 11 wei), which would make the whole demonstration cost far below 0.001 ETH; Sepolia fees are volatile, so the recommendation covers 30 gwei with margin. Gas per account comes from the rehearsal's receipts (deployment includes both demo tokens, the 13 system transactions, four `distribute` transfers and `joinRouter` for D). T's figure and the total include the optional hex-data pair (423,356 + 91,661 = 515,017 gas).
+Faucet limits were not verified.

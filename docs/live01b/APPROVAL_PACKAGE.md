@@ -39,7 +39,10 @@ configuration structure gained the demo flag):
 
 ## 3. Transactions requiring approval
 
-As rehearsed (`METAMASK_RUNBOOK.md` §2): **59 transactions** (60 with the optional raw hex-data demonstration).
+As rehearsed (`METAMASK_RUNBOOK.md` §2): **60 transactions**, 59 signed by forge and 1 sent as raw hex data. The
+hex-data sale (hook B quote 3) and its later `recover(1, 3)` are a dependent pair: without the optional hex-data
+demonstration the plan is **58 transactions**, not 59. (Erratum: an earlier version said "59 transactions (60 with the
+optional raw hex-data demonstration)", which counted the recovery of quote 3 but not the sale that creates it.)
 
 | Session | Account | Transactions |
 | --- | --- | --- |
@@ -47,7 +50,7 @@ As rehearsed (`METAMASK_RUNBOOK.md` §2): **59 transactions** (60 with the optio
 | 1 | D | `distribute`: 5 transfers (pUSD to L1–L3; pUSD and pETH to T) |
 | 1 | L1–L3 | `lpDeposit`: 4 each (approve, mintClaims, claim approval, deposit) |
 | 1 | D | `joinRouter`: 1 |
-| 1 | T | `traderApprove`: 4; `swapA`, `swapB`, `recycle` ×2, `swapB`: 5; `recover` ×2 (after 600 s): 2 |
+| 1 | T | `traderApprove`: 4; `swapA`, `swapB`, `recycle` ×2, `swapB`: 5; `recover(1, 2)` (after 600 s): 1. Optional pair: hex-data `swapB` (quote 3) and `recover(1, 3)`: 2 |
 | 2 (≥ 24 h later) | L1–L3 | `lpRedeem`: 5 each (redeem, 2 × claim approval + redeemClaims) |
 
 Funding: **≈ 1.05 Sepolia ETH** in total (D 0.75, each LP 0.05, T 0.15), covering 30 gwei with margin; at the observed
@@ -72,7 +75,7 @@ base fee the real cost is far lower. No test USDC or WETH is needed.
 | LIVE-01 + LIVE-01B local tests | 46 passed (token 6, valuation 4, two-hook 8, adversarial 20, gaps 8) | `data/live01b/final/live01_local.log` |
 | Fork suites (real PoolManager, feeds, UniversalRouter v2.1.2) | 13 passed: USDC/WETH on both networks; demo assets on Ethereum Sepolia in both address orders and on Unichain Sepolia | `data/live01b/final/live01_fork.log` |
 | Mutation of the new code (hook B, gateway, demo token) | **30/31 killed**; B14 equivalent on reachable states | `data/live01b/mutants_live01b.json` |
-| Demo rehearsal, Ethereum Sepolia anvil fork | 59 + 1 transactions, all succeeded; ordinary transfers only (no balance writes); supplies conserved exactly; shard empty at the end; `verify()` passed | `data/live01b/rehearsal-ethereum-sepolia-demo/` |
+| Demo rehearsal, Ethereum Sepolia anvil fork | 60 transactions (59 forge + 1 hex data; 58 without the optional pair), all succeeded; ordinary transfers only (no balance writes); supplies conserved exactly; shard empty at the end; `verify()` passed | `data/live01b/rehearsal-ethereum-sepolia-demo/` |
 | USDC/WETH rehearsal (refactor regression) | 51/51 succeeded | `data/live01b/final/rehearsal_usdc.log` |
 | Authorization gates | wrong hash, public-on-anvil, unknown environment, wrong network refused before any transaction | `data/live01b/final/auth_gates.log` |
 | Live preflights (read-only) | pass for all four configurations | `data/live01b/final/preflight_hashes.txt` |
