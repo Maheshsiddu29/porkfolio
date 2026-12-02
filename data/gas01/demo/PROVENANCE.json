@@ -1,0 +1,48 @@
+{
+ "version": "gas01",
+ "recordedAtCommit": "7ddfe74b18babec67c56bdb894e45095cac578ec",
+ "mode": "local",
+ "command": "MODE=local DEMO_OUT=cache/demo/run sh script/rc/demo.sh && python3 -I script/rc/demo_repro.py record --version gas01 --run cache/demo/run",
+ "tools": {
+  "forge": "forge Version: 1.7.1",
+  "anvil": "anvil Version: 1.7.1",
+  "python": "3.11.8"
+ },
+ "files": {
+  "demo_run.json": "e4347ebf7fd8823420ee0e7ae4ca755aa4d34ccd36281f5047a304782a78e0ca",
+  "addresses.json": "49f824a67cc6b0fa30153bcfb86069ad3ca0aee527bb56aae4a92957d7604654",
+  "verify_after_accrue.json": "ef77734d8293a9aff2edf3c4779ce19e13e3ba06cab61bad492eccf754f23d5b",
+  "verify_after_trades.json": "6aed13d03b8925ca171ed42f8d7d28ed563315fb72256a8d2ccc152aae989eb6"
+ },
+ "digests": {
+  "stateDigest": "4c37f66ffe57c5c8abcec03dc7214650f202d3140cb830bf4f97a36be1c593fc",
+  "txDigest": "8499bb2ea9a60af65c1158a497d9b4abbef7d7e1eef5641d43002574a6111a33",
+  "stageStateDigests": {
+   "00-deploy": "6c4a3973789941f9629dc7a22c8ee0acdfe2f8cec147929df19478fd98f0409e",
+   "01-deposits": "c4fb2a9aa47e7bd16b6278ff841e6ba1a9532437c2e8de07dfbc98ef00db5163",
+   "02-clock": "6e96d93dda6fdd5ae63b4e1ccacb24e0926e7bdb80c75e48a8f9851f8a9ff0c1",
+   "03-trades": "89faec2d3f652f2b2ce84485a3a66252b6e535f9296db200164c0abb7a91691b",
+   "04-lend": "7233915b8acc125bfaf6b410f0d0aebf2424df628df79406dbdeb987befdce28",
+   "05-clock": "79f5a7b659a5d09a7ed981784deee47db5443b3a2016593372dd92370d64e6cb",
+   "06-accrue": "b160a38c04434bf238a68f42205409b1a3bedc5d78302538e03d84b066c02fbb",
+   "07-reprice": "de28464e6afbb2135989d3d4ad8f3f3d7dffd1c73aa6a87234a281bd914b7977",
+   "08-settle": "25afe222015070a28cfb61a53156399e18e7182725a815ffeafff5ab3c2b1106",
+   "09-recall": "255033a2e31b4d8629f37a1b36c3c1cae43218493441a8c574b7c651bd8678b7",
+   "10-exitC": "af0c68f02cf8526f4fb0e45bd59c393c1ae7d9c6d18ef49f166781abc6cf3ee7",
+   "11-finalize": "f08854deb53eca36e8fbd8b5be71ad6e2476c32076b235dd10e28049ba9c2037"
+  },
+  "stages": 12,
+  "transactions": 51,
+  "totalGasUsed": 27539352
+ },
+ "runtimeCodeKeccak": {
+  "factory": "0xb0efd13b70773c11aa07f5fb4ebb886a3e48ca288071e8d110db7049e92187fd",
+  "router": "0x697d7f44aeb9647885dd46f03355e66d5d37d4eeb35252f6abf9f5e73ee26738",
+  "vault": "0x2eaadb6ab867868218f156a6661a135acb485422352752ef3b3d97ba06179851",
+  "hookA": "0x04c6ff98eb9155827be694cdb951ea427d1389a695a5ca027c0a8e962a6f7ad0",
+  "hookB": "0x04c6ff98eb9155827be694cdb951ea427d1389a695a5ca027c0a8e962a6f7ad0",
+  "shard": "0x2545d3864448c1cfa03d423e5fc83b36c1cbae5cb32d946f1ff0b6a69d22342e",
+  "sleeve": "0x7e72d26ed515360186a2321612b2c10706a676126f7d71504b1523258a84c9c0"
+ },
+ "note": "Recorded from the implementation at recordedAtCommit. Earlier recordings are kept unchanged in their own directories (the RC1 recording is data/rc1/demo)."
+}
