@@ -3,6 +3,8 @@
 # Usage: script/gas01/profile_sweep.sh OUTDIR [P ...]   (default P = 1 4 8 16 32)
 # Each run: forge test --isolate --debug --dump (one transaction), then opcode_profile.py on reserveUpTo
 # (0x0b1ce7a2) and fillReserved (0x50628a12). The dumps are large (about 50 MB per LP) and are deleted after use.
+# GAS01_LAYOUT (name:slot,...) names the storage slots; default: the RC2 layout (opcode_profile.py). For the GAS-01
+# ledger use GAS01_LAYOUT=$(cat script/gas01/layout_gas01.txt).
 OUT=${1:?outdir}; shift
 PS=${*:-"1 4 8 16 32"}
 mkdir -p "$OUT"

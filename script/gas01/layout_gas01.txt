@@ -1,0 +1,1 @@
+acct:0,acct2:1,lock1Of:2,trRing:3,lotRing:4,com:5,parts:6,sparts:7,reqA:8,reqB:9,hiIdx:10,lpCap:11,liveCount:12,vacant:13,ridCounter:14,backing:15,backing[1]:16,cq(open|freelist|poolSum0):17,poolSum1:18,capSum:19,curator:20,sleeve|flags:21,acceptMask:22,seqCounter:23,idxOfLp:24,lpOf:25,owedOf:26,owedTotal:27,owedTotal[1]:28

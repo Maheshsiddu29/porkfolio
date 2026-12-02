@@ -61,6 +61,7 @@ contract RcLedgerModelDifferentialTest is Test {
     /// recorded output (the same digests P3A checks for the model). The model runs alongside, and the full state of
     /// both is compared every 250 records and at the end.
     function test_replayResearchFixture() public {
+        if (_variant()) vm.skip(true);
         vm.pauseGasMetering();
         bytes memory data = vm.readFileBinary(FIXTURE);
         m = new ClaimsBookModel(900_000, 12, 86_400);
@@ -153,6 +154,7 @@ contract RcLedgerModelDifferentialTest is Test {
 
     /// Negative control: a one-unit change to a recorded exit is caught by the shard ledger's replay.
     function test_replayDetectsOneUnitChange() public {
+        if (_variant()) vm.skip(true);
         bytes memory data = vm.readFileBinary(FIXTURE);
         bytes memory bad = bytes.concat(data);
         uint256 n = bad.length / 128;
@@ -234,6 +236,7 @@ contract RcLedgerModelDifferentialTest is Test {
         uint256 vacated;
         uint256 pendRefused;
         uint256 upTo;
+        uint256 tooLarge;
     }
 
     /// 60 sequences of 250 operations over up to 10 LPs, with pending caps 1, 2 and 32 in rotation: deposits (1 raw to
@@ -264,15 +267,29 @@ contract RcLedgerModelDifferentialTest is Test {
         assertGt(lotRef, 0);
         assertGt(pendRefusedTotal, 0);
         assertGt(upToTotal, 0);
-        assertGt(vac, 0);
+        if (!_variant()) assertGt(vac, 0);
         vm.resumeGasMetering();
+    }
+
+    /// @dev GAS-01 variants (test/gas01/Gas01Differential.t.sol) scale USDC deposits, so that quotes reach every entry
+    ///      packing, or start from an exhausted parts-slot range. The defaults leave this test exactly as in RC2.
+    function _scale() internal view virtual returns (uint256) {
+        return 1;
+    }
+
+    function _newHarness(uint256 cap, uint256 pc) internal virtual returns (RcLedgerHarness) {
+        return new RcLedgerHarness(cap, pc);
+    }
+
+    function _variant() internal view virtual returns (bool) {
+        return false;
     }
 
     function _sequence(uint256 s) internal returns (uint256, uint256, uint256, uint256) {
         rng = uint256(keccak256(abi.encode("p3bv11", s)));
         m = new ClaimsBookModel(900_000, 12, 86_400);
         pendCapOf = s % 3 == 0 ? 1 : (s % 3 == 1 ? 2 : 32);
-        h = new RcLedgerHarness(16, pendCapOf);
+        h = _newHarness(16, pendCapOf);
         delete ids;
         Ctx memory x;
         x.t = 100_000;
@@ -296,7 +313,7 @@ contract RcLedgerModelDifferentialTest is Test {
         uint32 o = uint32(1 + _r(nLp));
         ++x.ops;
         if (r < 18) {
-            uint256 a0 = _r(4) == 0 ? 1 + _r(10) : 1 + _r(1e9);
+            uint256 a0 = (_r(4) == 0 ? 1 + _r(10) : 1 + _r(1e9)) * _scale();
             uint256 a1 = _r(3) == 0 ? _r(1e18) : 0;
             // burst kinds: same second (merges into one lot and tranche), 1 s apart (reaches the pending cap) and 13 s
             // apart (each tranche activates before the next; reaches the 32-lot cap)
@@ -312,6 +329,9 @@ contract RcLedgerModelDifferentialTest is Test {
                         ++x.lotRefused;
                     } else if (sel == RuleXLedger.PendingCap.selector) {
                         ++x.pendRefused;
+                    } else if (sel == RuleXLedger.TooLarge.selector && _scale() != 1) {
+                        // scaled GAS-01 variants only: the 2^96 packed-storage bound (the model has none)
+                        ++x.tooLarge;
                     } else {
                         revert("unexpected deposit refusal");
                     }
@@ -388,6 +408,8 @@ contract RcLedgerModelDifferentialTest is Test {
             uint256 k = x.reserved[j];
             (, uint256 q,) = m.poolOf(k);
             uint256 a = _r(6) == 0 ? 0 : q * (1 + _r(5e8)) / 1000;
+            // scaled variants only (q below 2^96 / 5e5 without scaling): keep the counter asset below 2^96
+            if (a >> 96 != 0) a >>= 32;
             h.fill(k, a);
             m.fill(k, a);
             x.reserved = _drop(x.reserved, j);

@@ -229,8 +229,9 @@ contract RuleXShard is RuleXLedger {
     function fillReserved(uint256 k, uint256 a) external returns (uint256 q) {
         _accept();
         bytes32 key = _key(msg.sender, k);
-        q = pool[key].p0;
-        if (block.timestamp > com[key].deadline) revert Deadline();
+        uint256 dl;
+        (,, q,,, dl) = _comView(key);
+        if (block.timestamp > dl) revert Deadline();
         _fill(key, a);
         manager.transfer(msg.sender, id0, q);
         _reconcile();
@@ -300,14 +301,14 @@ contract RuleXShard is RuleXLedger {
     /// @notice An unfilled reservation after its deadline returns to its funders.
     function lapse(address hook, uint256 k) external {
         bytes32 key = _key(hook, k);
-        if (block.timestamp <= com[key].deadline) revert Deadline();
+        if (block.timestamp <= _deadlineOf(key)) revert Deadline();
         _lapse(key);
     }
 
     /// @notice A filled pool after its deadline is settled in kind to its funders.
     function recover(address hook, uint256 k) external {
         bytes32 key = _key(hook, k);
-        if (block.timestamp <= com[key].deadline) revert Deadline();
+        if (block.timestamp <= _deadlineOf(key)) revert Deadline();
         _recover(key);
     }
 
@@ -361,21 +362,13 @@ contract RuleXShard is RuleXLedger {
         view
         returns (uint8 state, uint256 q, uint256 p0, uint256 p1, uint256 funders, uint256 deadline)
     {
-        bytes32 key = _key(hook, k);
-        Com memory c = com[key];
-        Pool memory p = pool[key];
-        return (c.state, c.q, p.p0, p.p1, c.n, c.deadline);
+        uint256 st;
+        (st, q, p0, p1, funders, deadline) = _comView(_key(hook, k));
+        state = uint8(st);
     }
 
     function partOf(address hook, uint256 k, address lp) external view returns (uint256) {
-        bytes32 key = _key(hook, k);
-        uint256 idx = idxOfLp[lp];
-        uint256 n = com[key].n;
-        for (uint256 j; j < n; ++j) {
-            uint256 e = _entry(key, j);
-            if (e >> 96 == idx) return e & (LIM - 1);
-        }
-        return 0;
+        return _partOf(_key(hook, k), idxOfLp[lp]);
     }
 
     function totals()
@@ -383,7 +376,7 @@ contract RuleXShard is RuleXLedger {
         view
         returns (uint256[2] memory backing_, uint256[2] memory pools, uint256[2] memory owed, uint256 open, uint256 lps)
     {
-        return (backing, poolSum, owedTotal, openCommitments, liveCount);
+        return (backing, _poolSums(), owedTotal, _openCount(), liveCount);
     }
 
     function owedTo(address lp) external view returns (uint256[2] memory) {

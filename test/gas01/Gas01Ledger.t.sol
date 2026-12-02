@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.26;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, stdError} from "forge-std/Test.sol";
 import {ClaimsBookModel} from "../model/ClaimsBookModel.sol";
 import {RcLedgerHarness} from "../rc/RcLedgerHarness.sol";
 
@@ -146,5 +146,28 @@ contract Gas01LedgerTest is Test {
         m.deposit(1, [T, 0], t, 0);
         uint256 A = m.fundable(t);
         assertEq(h.fundUpTo(1, type(uint96).max, t), A, "fund up to");
+    }
+
+    /// RC2 parity at the 2^96 packed-storage bound: a settlement that would take free0 = un + lock0 to 2^96 or above
+    /// reverts with Panic(0x11), as RC2's checked uint96 `free0 += s0` did, also when part of free0 is locked (the
+    /// account word holds only un, so the ledger must read lock0 for this check).
+    function test_settleOverflowParityWithLockedUsdc() public {
+        RcLedgerHarness h = new RcLedgerHarness(4, 2);
+        uint256 t = 1_000_000;
+        uint256 D = (1 << 96) - 1e6;
+        h.deposit(1, D, 0, t);
+        t += 86_401; // lot expired: exits allowed
+        (, uint256 l0,) = h.request(1, 500_000, t);
+        assertGt(l0, 0);
+        uint256 q = h.fundUpTo(1, type(uint96).max, t);
+        assertGt(q, 0);
+        h.fill(1, 1e18);
+        // free0 = D - q (un + lock0); back = q + 2e6 takes it above 2^96 - 1
+        vm.expectRevert(stdError.arithmeticError);
+        h.recycle(1, q + 2e6);
+        // just below the bound succeeds
+        h.recycle(1, q + 1e6 - 1);
+        (uint256 f0,,,,,) = h.lp(1);
+        assertEq(f0, (1 << 96) - 1);
     }
 }

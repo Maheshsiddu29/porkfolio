@@ -1,0 +1,52 @@
+frame RuleXShard 0x0b1ce7a2: 284592 gas in 2 segments (child calls 1)
+refund counter delta 4800
+
+-- by opcode class --
+SSTORE               177,700 gas      23 ops
+SLOAD                 40,200 gas      22 ops
+control flow          21,858 gas   3,779 ops
+PUSH                  11,095 gas   3,763 ops
+SWAP                   8,811 gas   2,937 ops
+DUP                    8,631 gas   2,877 ops
+compare/bitwise        5,883 gas   1,961 ops
+arithmetic             4,703 gas   1,287 ops
+LOG                    1,756 gas       1 ops
+SHA3                   1,638 gas      39 ops
+memory                 1,339 gas     428 ops
+calldata                 524 gas       9 ops
+POP                      420 gas     210 ops
+other                     34 gas      17 ops
+RETURN                     0 gas       1 ops
+
+SLOAD {'warm': 3, 'cold': 19} 
+SSTORE {'2900 warm x->y': 17, '22100 cold 0->x': 4, '20000 warm 0->x': 2}
+
+-- by function --
+RuleXShard.sol:(top)                       252,069   8,685 {'SLOAD warm': 3, 'SHA3': 38, 'SLOAD cold': 19, 'SSTORE 2900 warm x->y': 17, 'SSTORE 22100 cold 0->x': 4, 'SSTORE 20000 warm 0->x': 2}
+RuleXLedger.sol:_fundCore                   15,284   4,401 {}
+RuleXLedger.sol:_lr                          5,541   1,591 {}
+RuleXLedger.sol:(top)                        3,712     955 {}
+RuleXLedger.sol:_ecap                        2,528     672 {}
+RuleXShard.sol:reserveUpTo                   1,821      19 {}
+(compiler)                                     987     348 {}
+RuleXLedger.sol:_add96                         832     208 {}
+RuleXLedger.sol:_lendDebit                     480     128 {}
+RuleXShard.sol:_accept                         243      62 {'calls': 1}
+RuleXLedger.sol:_fundUpTo                      213      70 {}
+RuleXLedger.sol:_settle                        204      51 {}
+RuleXLedger.sol:_pb                            176      32 {}
+RuleXLedger.sol:_putWord                       164      44 {}
+RuleXLedger.sol:_pbDec                          96      32 {}
+RuleXShard.sol:_key                             87      14 {'SHA3': 1}
+RuleXShard.sol:_checkDeadline                   75      21 {}
+RuleXLedger.sol:_packing                        49      14 {}
+RuleXShard.sol:_acceptNew                       31       7 {}
+
+-- by storage variable --
+sparts[i]                   88,400 {'SSTORE 22100 cold 0->x': 4}
+acct[i]                     80,000 {'SLOAD cold': 16, 'SSTORE 2900 warm x->y': 16}
+com[i]                      22,100 {'SLOAD cold': 1, 'SSTORE 20000 warm 0->x': 1}
+cq(open|freelist|poolSum0)    22,100 {'SLOAD cold': 1, 'SSTORE 20000 warm 0->x': 1}
+capSum                       3,000 {'SLOAD warm': 1, 'SSTORE 2900 warm x->y': 1}
+hiIdx                        2,100 {'SLOAD cold': 1}
+sleeve|flags                   200 {'SLOAD warm': 2}

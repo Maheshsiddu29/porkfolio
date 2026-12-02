@@ -13,6 +13,7 @@ and classifies storage costs: SLOAD cold (2,100) / warm (100); SSTORE 22,100 (co
 no-op), and the refund counter's change. Child calls are reported separately (their gas is in the CALL step's cost).
 """
 import argparse
+import os
 import bisect
 import collections
 import json
@@ -104,7 +105,7 @@ def main():
     ap.add_argument("--selector", default="0x0b1ce7a2")
     ap.add_argument("--contract", default="RuleXShard")
     ap.add_argument("--json")
-    ap.add_argument("--layout", default="acct:0,acct2:1,lock1Of:2,trRing:3,lotRing:4,com:5,pool:6,parts:7,reqA:8,"
+    ap.add_argument("--layout", default=os.environ.get("GAS01_LAYOUT") or "acct:0,acct2:1,lock1Of:2,trRing:3,lotRing:4,com:5,pool:6,parts:7,reqA:8,"
                     "reqB:9,hiIdx:10,lpCap:11,liveCount:12,vacant:13,ridCounter:14,backing:15,backing[1]:16,"
                     "poolSum:17,poolSum[1]:18,openCommitments:19,capSum:20,curator:21,sleeve|flags:22,acceptMask:23,"
                     "seqCounter:24,idxOfLp:25,lpOf:26,owedOf:27,owedTotal:28,owedTotal[1]:29")
@@ -173,7 +174,8 @@ def main():
                     return bn.split("]")[0] + "][k]"
                 if bn in ("trRing", "lotRing", "parts"):
                     return f"{bn}[i]"
-                if bn in ("acct", "acct2", "lock1Of", "idxOfLp", "lpOf", "com", "pool", "owedOf", "reqA", "reqB"):
+                if bn in ("acct", "acct2", "lock1Of", "idxOfLp", "lpOf", "com", "pool", "owedOf", "reqA", "reqB",
+                          "sparts"):
                     return f"{bn}[i]"
                 return f"map({bn})"
             if len(data) == 64:

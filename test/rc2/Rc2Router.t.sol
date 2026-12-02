@@ -171,8 +171,10 @@ contract Rc2RouterTest is Rc2Base {
     }
 
     /// @notice The shard a quote reaches does not depend on who submits it, the gas limit, prevrandao or the block:
-    ///         four submitters on the same state reach the same shard. Gas limits from 300k to 1.5M either revert
-    ///         or are served by the minimum-pass shard; none is served by any other shard.
+    ///         four submitters on the same state reach the same shard. Gas limits from 100k to 1.5M either revert
+    ///         or are served by the minimum-pass shard; none is served by any other shard. (GAS-01: the range started
+    ///         at 300k in RC2; the cheaper ledger serves every limit from 300k, so the sweep now starts lower to keep
+    ///         reverting limits in it.)
     function test_selectionIndependentOfSubmitterGasAndRandomness() public {
         RuleXShard a = _mk(2, L);
         RuleXShard b = _mk(2, L);
@@ -188,7 +190,7 @@ contract Rc2RouterTest is Rc2Base {
         uint256 k = fhooks[0].nonce() + 1;
         uint256 served;
         uint256 reverted;
-        for (uint256 g = 300_000; g <= 1_500_000; g += 20_000) {
+        for (uint256 g = 100_000; g <= 1_500_000; g += 20_000) {
             uint256 snap = vm.snapshotState();
             vm.prevrandao(bytes32(g));
             vm.roll(block.number + g);

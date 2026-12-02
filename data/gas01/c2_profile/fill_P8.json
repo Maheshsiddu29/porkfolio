@@ -1,0 +1,171 @@
+{
+ "frame_gas_excl_child_calls": 59617,
+ "segments": 5,
+ "child_calls": 4,
+ "refund_delta": 0,
+ "by_class": {
+  "SSTORE": {
+   "gas": 43100,
+   "ops": 5
+  },
+  "SLOAD": {
+   "gas": 11100,
+   "ops": 11
+  },
+  "LOG": {
+   "gas": 2012,
+   "ops": 1
+  },
+  "control flow": {
+   "gas": 973,
+   "ops": 155
+  },
+  "PUSH": {
+   "gas": 786,
+   "ops": 266
+  },
+  "DUP": {
+   "gas": 414,
+   "ops": 138
+  },
+  "compare/bitwise": {
+   "gas": 345,
+   "ops": 115
+  },
+  "SWAP": {
+   "gas": 321,
+   "ops": 107
+  },
+  "memory": {
+   "gas": 177,
+   "ops": 42
+  },
+  "SHA3": {
+   "gas": 168,
+   "ops": 4
+  },
+  "arithmetic": {
+   "gas": 138,
+   "ops": 46
+  },
+  "POP": {
+   "gas": 38,
+   "ops": 19
+  },
+  "other": {
+   "gas": 36,
+   "ops": 18
+  },
+  "calldata": {
+   "gas": 9,
+   "ops": 3
+  },
+  "RETURN": {
+   "gas": 0,
+   "ops": 1
+  }
+ },
+ "sload": {
+  "warm": 6,
+  "cold": 5
+ },
+ "sstore": {
+  "2900 warm x->y": 1,
+  "20000 warm 0->x": 2,
+  "100 dirty/no-op": 2
+ },
+ "by_function": {
+  "RuleXShard.sol:(top)": {
+   "gas": 33217,
+   "ops": 509,
+   "SLOAD warm": 6,
+   "SHA3": 3,
+   "SLOAD cold": 5,
+   "SSTORE 100 dirty/no-op": 2,
+   "SSTORE 20000 warm 0->x": 1
+  },
+  "RuleXLedger.sol:(top)": {
+   "gas": 22942,
+   "ops": 16,
+   "SSTORE 2900 warm x->y": 1,
+   "SSTORE 20000 warm 0->x": 1
+  },
+  "RuleXShard.sol:fillReserved": {
+   "gas": 2256,
+   "ops": 70,
+   "calls": 1
+  },
+  "RuleXShard.sol:_reconcile": {
+   "gas": 391,
+   "ops": 111,
+   "calls": 2
+  },
+  "RuleXShard.sol:_accept": {
+   "gas": 243,
+   "ops": 62,
+   "calls": 1
+  },
+  "RuleXLedger.sol:_fill": {
+   "gas": 176,
+   "ops": 50
+  },
+  "(compiler)": {
+   "gas": 168,
+   "ops": 59
+  },
+  "RuleXLedger.sol:_comView": {
+   "gas": 116,
+   "ops": 34
+  },
+  "RuleXShard.sol:_key": {
+   "gas": 87,
+   "ops": 14,
+   "SHA3": 1
+  },
+  "RuleXShard.sol:lendOut": {
+   "gas": 21,
+   "ops": 6
+  }
+ },
+ "by_variable": {
+  "backing[1]": {
+   "SLOAD cold": 1,
+   "gas": 22200,
+   "SSTORE 20000 warm 0->x": 1,
+   "SLOAD warm": 1
+  },
+  "poolSum1": {
+   "SLOAD cold": 1,
+   "gas": 22100,
+   "SSTORE 20000 warm 0->x": 1
+  },
+  "backing": {
+   "SLOAD cold": 1,
+   "gas": 5100,
+   "SSTORE 2900 warm x->y": 1,
+   "SLOAD warm": 1
+  },
+  "owedTotal": {
+   "SLOAD cold": 1,
+   "gas": 2100
+  },
+  "owedTotal[1]": {
+   "SLOAD cold": 1,
+   "gas": 2100
+  },
+  "com[i]": {
+   "SLOAD warm": 2,
+   "gas": 300,
+   "SSTORE 100 dirty/no-op": 1
+  },
+  "cq(open|freelist|poolSum0)": {
+   "SLOAD warm": 1,
+   "gas": 200,
+   "SSTORE 100 dirty/no-op": 1
+  },
+  "sleeve|flags": {
+   "SLOAD warm": 1,
+   "gas": 100
+  }
+ }
+}

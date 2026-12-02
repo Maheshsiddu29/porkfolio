@@ -131,19 +131,13 @@ contract RcLedgerHarness is RuleXLedger {
     }
 
     function commitment(uint256 k) external view returns (uint8 state, uint256 q, uint256 p0, uint256 p1, uint256 n) {
-        Com memory c = com[bytes32(k)];
-        Pool memory p = pool[bytes32(k)];
-        return (c.state, c.q, p.p0, p.p1, c.n);
+        uint256 st;
+        (st, q, p0, p1, n,) = _comView(bytes32(k));
+        state = uint8(st);
     }
 
     function fundOf(uint256 k, uint32 o) external view returns (uint256) {
-        Com memory c = com[bytes32(k)];
-        uint256 idx = idxOf[o];
-        for (uint256 j; j < c.n; ++j) {
-            uint256 e = _entry(bytes32(k), j);
-            if (e >> 96 == idx) return e & (LIM - 1);
-        }
-        return 0;
+        return _partOf(bytes32(k), idxOf[o]);
     }
 
     /// @dev The O(1) maintained capacity sum, and the same sum recomputed over every live account.
@@ -156,6 +150,6 @@ contract RcLedgerHarness is RuleXLedger {
     }
 
     function totals() external view returns (uint256[2] memory b, uint256[2] memory ps, uint256 open) {
-        return (backing, poolSum, openCommitments);
+        return (backing, _poolSums(), _openCount());
     }
 }

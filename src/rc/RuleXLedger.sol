@@ -38,6 +38,11 @@ pragma solidity 0.8.26;
 ///                   bits 240..245 trHead, 246..251 trLen (ring positions mod 64; ring slot = position mod 32)
 ///                   bit 252 live, bit 253 leaving, bit 254 mayLock (set whenever lock0 may be non-zero)
 ///        acct2[idx] bits   0.. 95 lock0, 96..191 free1, 192..197 lotHead, 198..203 lotLen
+///        com[key]   bits 0..1 state (0 none, 1 reserved, 2 filled), 2..3 parts packing pk, 4..11 n (funder entries),
+///                   12..51 deadline (< 2^40), 52..147 q, 148..243 counter asset of a filled pool (the RC2 pool's p1;
+///                   its p0 is q while reserved and 0 once filled), 244..255 parts slot sid (0: entries stored by key)
+///      Funder entries are idx << b | part, packed 4 (q < 2^56, b = 56), 3 (q < 2^77, b = 77) or 2 (b = 96) per word, in
+///      a parts slot reused after settlement (free list in `cq`; 4,095 slots, then entries are stored by key).
 ///      Pending tranches limit a funding only when pend > un - cap. Since pend <= pb, a funding reads the tranche ring
 ///      only when pb > un - cap; otherwise the active capacity is cap exactly, as the model computes it.
 abstract contract RuleXLedger {
@@ -64,6 +69,14 @@ abstract contract RuleXLedger {
     uint256 internal constant A_MAYLOCK = 1 << 254;
     /// @dev Bits 0..191 (un, E).
     uint256 internal constant A_UNE = (1 << 192) - 1;
+    // com word fields
+    uint256 internal constant C_PK = 2;
+    uint256 internal constant C_N = 4;
+    uint256 internal constant C_DL = 12;
+    uint256 internal constant C_Q = 52;
+    uint256 internal constant C_AMT = 148;
+    uint256 internal constant C_SID = 244;
+    uint256 internal constant MAX_SID = 4095;
     // acct2 word fields
     uint256 internal constant B_F1 = 96;
     uint256 internal constant B_LOH = 192;
@@ -71,20 +84,6 @@ abstract contract RuleXLedger {
 
     /// @dev Maximum pending (not yet active) tranches per account; 1 to 32.
     uint256 internal immutable pendCap;
-
-    /// @dev state 0 none, 1 reserved, 2 filled. n = number of funder entries; entries are packed two per slot as
-    ///      (idx << 96 | part) in 128 bits.
-    struct Com {
-        uint8 state;
-        uint64 deadline;
-        uint96 q;
-        uint16 n;
-    }
-
-    struct Pool {
-        uint96 p0;
-        uint96 p1;
-    }
 
     /// @dev Hot account word (layout in the contract notes).
     mapping(uint256 => uint256) internal acct;
@@ -95,9 +94,13 @@ abstract contract RuleXLedger {
     mapping(uint256 => mapping(uint256 => uint256)) internal trRing;
     /// @dev (idx, position mod 32) -> expiry << 192 | a0 << 96 | a1
     mapping(uint256 => mapping(uint256 => uint256)) internal lotRing;
-    mapping(bytes32 => Com) internal com;
-    mapping(bytes32 => Pool) internal pool;
+    /// @dev Commitment word (layout in the contract notes).
+    mapping(bytes32 => uint256) internal com;
+    /// @dev Funder entries of a commitment without a parts slot (sid 0), by key and word index.
     mapping(bytes32 => mapping(uint256 => uint256)) internal parts;
+    /// @dev Funder entries of a commitment with parts slot sid: word w at key sid << 8 | w. A free slot's word 0 holds
+    ///      1 << 255 | next free slot.
+    mapping(uint256 => uint256) internal sparts;
     /// @dev rid -> idx << 160 | maturity << 96 | a0, and rid -> a1
     mapping(uint256 => uint256) internal reqA;
     mapping(uint256 => uint256) internal reqB;
@@ -109,8 +112,11 @@ abstract contract RuleXLedger {
     uint256[] internal vacant;
     uint256 internal ridCounter;
     uint256[2] internal backing;
-    uint256[2] internal poolSum;
-    uint256 internal openCommitments;
+    /// @dev Open-commitment word: bits 0..63 open commitments, 64..75 free parts-slot list head, 76..87 parts slots
+    ///      ever allocated, 128..255 USDC in pools (the RC2 poolSum[0]).
+    uint256 internal cq;
+    /// @dev Counter asset in pools (the RC2 poolSum[1]).
+    uint256 internal poolSum1;
     /// @dev Sum of every live account's capacity ignoring pending tranches (raw USDC); see the contract notes.
     uint256 internal capSum;
 
@@ -215,7 +221,8 @@ abstract contract RuleXLedger {
             vacant.pop();
         } else {
             idx = hiIdx + 1;
-            if (idx > lpCap) revert ShardFull();
+            // packed funder entries hold idx in 8 bits
+            if (idx > lpCap || idx > 255) revert ShardFull();
             hiIdx = idx;
         }
         acct[idx] = (uint256(seq) << A_SEQ) | A_LIVE;
@@ -332,6 +339,44 @@ abstract contract RuleXLedger {
     function _pendingCount(uint256 idx, uint256 t) internal view returns (uint256) {
         (uint256 a,) = _pruneTr(idx, acct[idx], t);
         return (_trL(a) - _trH(a)) & 63;
+    }
+
+    /// @dev A commitment as the RC2 ledger exposed it (`Com` and `Pool`).
+    function _comView(bytes32 key)
+        internal
+        view
+        returns (uint256 state, uint256 q, uint256 p0, uint256 p1, uint256 n, uint256 deadline)
+    {
+        uint256 c = com[key];
+        state = c & 3;
+        q = (c >> C_Q) & M96;
+        p0 = state == 1 ? q : 0;
+        p1 = state == 2 ? (c >> C_AMT) & M96 : 0;
+        n = (c >> C_N) & 255;
+        deadline = (c >> C_DL) & ((1 << 40) - 1);
+    }
+
+    /// @dev Part of account idx in a commitment (0 if none).
+    function _partOf(bytes32 key, uint256 idx) internal view returns (uint256) {
+        uint256 c = com[key];
+        uint256 n = (c >> C_N) & 255;
+        for (uint256 j; j < n; ++j) {
+            (uint256 i, uint256 f) = _entry(key, c, j);
+            if (i == idx) return f;
+        }
+        return 0;
+    }
+
+    function _deadlineOf(bytes32 key) internal view returns (uint256) {
+        return (com[key] >> C_DL) & ((1 << 40) - 1);
+    }
+
+    function _poolSums() internal view returns (uint256[2] memory) {
+        return [cq >> 128, poolSum1];
+    }
+
+    function _openCount() internal view returns (uint256) {
+        return cq & type(uint64).max;
     }
 
     // ------------------------------------------------------------------ LP flows
@@ -598,8 +643,7 @@ abstract contract RuleXLedger {
     ///      lowered to A. capSum changes by the sum of the funders' capacity changes, written once. Each account word
     ///      is read once and each funder's word written once.
     function _fundCore(bytes32 key, uint256 q, bool upTo, uint256 t, uint256 deadline) internal returns (uint256) {
-        Com storage c = com[key];
-        if (c.state != 0) revert BadState();
+        if (com[key] & 3 != 0) revert BadState();
         if (q >= LIM) revert TooLarge();
         uint256 n = hiIdx;
         uint256[] memory w = new uint256[](n);
@@ -629,7 +673,23 @@ abstract contract RuleXLedger {
         if (upTo && q > A) q = A;
         if (q == 0 && upTo) return 0;
         if (q == 0 || q > A) revert Infeasible();
+        if (deadline >> 40 != 0) revert TooLarge();
         uint256[] memory x = _lr(q, w, seqs);
+        // Parts slot: the newest freed one, else a new one, else none (entries by key).
+        uint256 Q = cq;
+        uint256 sid = (Q >> 64) & MAX_SID;
+        if (sid != 0) {
+            Q = (Q & ~(MAX_SID << 64)) | ((sparts[sid << 8] & MAX_SID) << 64);
+        } else {
+            sid = (Q >> 76) & MAX_SID;
+            if (sid < MAX_SID) {
+                ++sid;
+                Q = (Q & ~(MAX_SID << 76)) | (sid << 76);
+            } else {
+                sid = 0;
+            }
+        }
+        (uint256 pk, uint256 per, uint256 pb) = _packing(q);
         uint256 m;
         uint256 word;
         uint256 capOld;
@@ -652,129 +712,186 @@ abstract contract RuleXLedger {
             uint256 e1 = _add96(E, xi);
             capNew += _ecap(un - xi, e1);
             acct[i + 1] = (a & ~((1 << 255) | A_UNE)) | (e1 << A_E) | (un - xi);
-            uint256 entry = ((i + 1) << 96) | xi;
-            if (m & 1 == 0) {
-                word = entry;
-            } else {
-                parts[key][m >> 1] = word | (entry << 128);
+            uint256 r = m % per;
+            word |= (((i + 1) << pb) | xi) << (r * (256 / per));
+            if (r == per - 1) {
+                _putWord(key, sid, m / per, word);
+                word = 0;
             }
             ++m;
         }
-        if (m & 1 == 1) parts[key][m >> 1] = word;
+        if (m % per != 0) _putWord(key, sid, m / per, word);
         // Each funder's capacity falls (un down, E up), so capNew <= capOld <= capSum.
         capSum = capSum + capNew - capOld;
-        com[key] = Com(1, uint64(deadline), uint96(q), uint16(m));
-        pool[key] = Pool(uint96(q), 0);
-        poolSum[0] += q;
-        ++openCommitments;
+        com[key] = 1 | (pk << C_PK) | (m << C_N) | (deadline << C_DL) | (q << C_Q) | (sid << C_SID);
+        // open + 1 and pool USDC + q (both far below their fields: q < 2^96 per open commitment, at most the
+        // committed USDC of the accounts, below 2^101)
+        cq = Q + 1 + (q << 128);
         return q;
+    }
+
+    /// @dev Entry packing for a commitment of q: pk, entries per word, part bits (every part is at most q).
+    function _packing(uint256 q) internal pure returns (uint256 pk, uint256 per, uint256 pb) {
+        if (q >> 56 == 0) return (2, 4, 56);
+        if (q >> 77 == 0) return (1, 3, 77);
+        return (0, 2, 96);
+    }
+
+    function _putWord(bytes32 key, uint256 sid, uint256 wi, uint256 word) internal {
+        if (sid != 0) sparts[(sid << 8) | wi] = word;
+        else parts[key][wi] = word;
+    }
+
+    function _getWord(bytes32 key, uint256 sid, uint256 wi) internal view returns (uint256) {
+        return sid != 0 ? sparts[(sid << 8) | wi] : parts[key][wi];
+    }
+
+    /// @dev Entry j of commitment word c: (idx, part).
+    function _entry(bytes32 key, uint256 c, uint256 j) internal view returns (uint256 idx, uint256 f) {
+        uint256 pk = (c >> C_PK) & 3;
+        uint256 per = 2 + pk;
+        uint256 pb = pk == 2 ? 56 : (pk == 1 ? 77 : 96);
+        uint256 e = _getWord(key, c >> C_SID, j / per) >> ((j % per) * (256 / per));
+        e &= (1 << (256 / per)) - 1;
+        return (e >> pb, e & ((1 << pb) - 1));
+    }
+
+    /// @dev Sets entry j of commitment word c to (idx, part).
+    function _setEntry(bytes32 key, uint256 c, uint256 j, uint256 idx, uint256 f) internal {
+        uint256 pk = (c >> C_PK) & 3;
+        uint256 per = 2 + pk;
+        uint256 pb = pk == 2 ? 56 : (pk == 1 ? 77 : 96);
+        uint256 sid = c >> C_SID;
+        uint256 sh = (j % per) * (256 / per);
+        uint256 wd = _getWord(key, sid, j / per);
+        wd = (wd & ~(((1 << (256 / per)) - 1) << sh)) | (((idx << pb) | f) << sh);
+        _putWord(key, sid, j / per, wd);
+    }
+
+    /// @dev Returns parts slot sid to the free list held in the open-commitment word Q (returned updated).
+    function _freeSid(uint256 Q, uint256 sid) internal returns (uint256) {
+        if (sid == 0) return Q;
+        sparts[sid << 8] = (1 << 255) | ((Q >> 64) & MAX_SID);
+        return (Q & ~(MAX_SID << 64)) | (sid << 64);
     }
 
     /// @dev The fill turns the pool's USDC into `a` of the counter asset (fully filled).
     function _fill(bytes32 key, uint256 a) internal {
-        Com storage c = com[key];
-        if (c.state != 1) revert BadState();
+        uint256 c = com[key];
+        if (c & 3 != 1) revert BadState();
         if (a >= LIM) revert TooLarge();
-        Pool memory p = pool[key];
-        backing[0] -= p.p0;
+        uint256 q = (c >> C_Q) & M96;
+        backing[0] -= q;
         backing[1] += a;
-        poolSum[0] -= p.p0;
-        poolSum[1] += a;
-        pool[key] = Pool(0, uint96(a));
-        c.state = 2;
+        cq -= q << 128;
+        poolSum1 += a;
+        com[key] = (c & ~(uint256(3) | (M96 << C_AMT))) | 2 | (a << C_AMT);
     }
 
     /// @dev Sells exactly the pool's counter asset for `back` USDC, then settles to the funders.
     function _recycle(bytes32 key, uint256 back) internal returns (uint256 sold) {
-        Com storage c = com[key];
-        if (c.state != 2) revert BadState();
+        uint256 c = com[key];
+        if (c & 3 != 2) revert BadState();
         if (back >= LIM) revert TooLarge();
-        sold = pool[key].p1;
+        sold = (c >> C_AMT) & M96;
         backing[1] -= sold;
         backing[0] += back;
-        poolSum[1] -= sold;
-        poolSum[0] += back;
-        pool[key] = Pool(uint96(back), 0);
-        _settle(key);
+        // The pool becomes (back, 0) and is settled at once: the pool sums return to their values without it.
+        poolSum1 -= sold;
+        _settle(key, c, back, 0);
     }
 
     function _lapse(bytes32 key) internal {
-        if (com[key].state != 1) revert BadState();
-        _settle(key);
+        uint256 c = com[key];
+        if (c & 3 != 1) revert BadState();
+        cq -= ((c >> C_Q) & M96) << 128;
+        _settle(key, c, (c >> C_Q) & M96, 0);
     }
 
     function _recover(bytes32 key) internal {
-        if (com[key].state != 2) revert BadState();
-        _settle(key);
+        uint256 c = com[key];
+        if (c & 3 != 2) revert BadState();
+        uint256 p1 = (c >> C_AMT) & M96;
+        poolSum1 -= p1;
+        _settle(key, c, 0, p1);
     }
 
     /// @dev Leaver release (model `release`): idx, which left entirely, takes floor(pool_i f / q) of a filled pool now;
-    ///      its funding leaves the commitment and the floor remainders stay with the others.
+    ///      its funding leaves the commitment and the floor remainders stay with the others. A filled pool holds no
+    ///      USDC, so only the counter asset is paid (the RC2 r0 = 0 * f / q).
     function _release(bytes32 key, uint256 idx) internal returns (uint256 r0, uint256 r1) {
-        Com memory c = com[key];
+        uint256 c = com[key];
         uint256 a = acct[idx];
-        if (c.state != 2 || a & A_LEAVING == 0) revert BadState();
-        uint256 n = c.n;
+        if (c & 3 != 2 || a & A_LEAVING == 0) revert BadState();
+        uint256 n = (c >> C_N) & 255;
         uint256 pos = type(uint256).max;
         uint256 f;
         for (uint256 j; j < n; ++j) {
-            uint256 e = _entry(key, j);
-            if (e >> 96 == idx) {
+            (uint256 i, uint256 fj) = _entry(key, c, j);
+            if (i == idx) {
                 pos = j;
-                f = e & M96;
+                f = fj;
                 break;
             }
         }
         if (pos == type(uint256).max || f == 0) revert BadState();
-        Pool memory p = pool[key];
-        r0 = uint256(p.p0) * f / c.q;
-        r1 = uint256(p.p1) * f / c.q;
-        p.p0 -= uint96(r0);
-        p.p1 -= uint96(r1);
-        pool[key] = p;
-        poolSum[0] -= r0;
-        poolSum[1] -= r1;
-        _setEntry(key, pos, _entry(key, n - 1));
-        _setEntry(key, n - 1, 0);
-        c.q -= uint96(f);
-        c.n = uint16(n - 1);
+        uint256 q = (c >> C_Q) & M96;
+        uint256 p1 = (c >> C_AMT) & M96;
+        r1 = p1 * f / q;
+        p1 -= r1;
+        poolSum1 -= r1;
+        (uint256 li, uint256 lf) = _entry(key, c, n - 1);
+        _setEntry(key, c, pos, li, lf);
+        _setEntry(key, c, n - 1, 0, 0);
+        q -= f;
+        --n;
         uint256 e0 = (a >> A_E) & M96;
         uint256 un = a & M96;
         acct[idx] = a - (f << A_E);
         _adj(un, e0, un, e0 - f);
-        backing[0] -= r0;
         backing[1] -= r1;
         _payLeaver(idx, r0, r1);
-        if (c.n == 0) {
-            if (p.p0 != 0 || p.p1 != 0 || c.q != 0) revert BadState();
-            c.state = 0;
-            --openCommitments;
+        // q, n and the pool shrink in place (pk is unchanged: every remaining part is still below the original q)
+        c = (c & ~((uint256(255) << C_N) | (M96 << C_Q) | (M96 << C_AMT))) | (n << C_N) | (q << C_Q) | (p1 << C_AMT);
+        if (n == 0) {
+            if (p1 != 0 || q != 0) revert BadState();
+            // state 0; the deadline stays (as in RC2); the parts slot is freed
+            cq = _freeSid(cq, c >> C_SID) - 1;
+            c &= ~(uint256(3) | (MAX_SID << C_SID));
         }
         com[key] = c;
     }
 
-    /// @dev Splits the pool over the recorded funders by their parts (largest remainder, ties to the smaller seq). A
-    ///      leaver's part leaves the vault (`_payLeaver`); everyone else's returns to its free tokens. capSum changes by
-    ///      the sum of the funders' capacity changes (each rises: E falls, free USDC may rise), written once. Each
-    ///      funder's account word is read once and written once.
-    function _settle(bytes32 key) internal {
-        Com memory c = com[key];
-        Pool memory p = pool[key];
-        uint256 n = c.n;
+    /// @dev Splits the pool (p0, p1) over the recorded funders by their parts (largest remainder, ties to the smaller
+    ///      seq). A leaver's part leaves the vault (`_payLeaver`); everyone else's returns to its free tokens. capSum
+    ///      changes by the sum of the funders' capacity changes (each rises: E falls, free USDC may rise), written once.
+    ///      Each funder's account word is read once and written once. The callers have already removed the pool from
+    ///      the pool sums.
+    function _settle(bytes32 key, uint256 c, uint256 p0, uint256 p1) internal {
+        uint256 n = (c >> C_N) & 255;
         uint256[] memory idxs = new uint256[](n);
         uint256[] memory f = new uint256[](n);
         uint256[] memory seqs = new uint256[](n);
         uint256[] memory aw = new uint256[](n);
-        for (uint256 j; j < n; ++j) {
-            uint256 e = _entry(key, j);
-            idxs[j] = e >> 96;
-            f[j] = e & M96;
-            uint256 a = acct[idxs[j]];
-            aw[j] = a;
-            seqs[j] = (a >> A_SEQ) & 0xffffffff;
+        {
+            uint256 per = 2 + ((c >> C_PK) & 3);
+            uint256 pb = per == 4 ? 56 : (per == 3 ? 77 : 96);
+            uint256 wbits = 256 / per;
+            uint256 sid = c >> C_SID;
+            uint256 wd;
+            for (uint256 j; j < n; ++j) {
+                uint256 r = j % per;
+                if (r == 0) wd = _getWord(key, sid, j / per);
+                uint256 e = (wd >> (r * wbits)) & ((1 << wbits) - 1);
+                idxs[j] = e >> pb;
+                f[j] = e & ((1 << pb) - 1);
+                uint256 a = acct[idxs[j]];
+                aw[j] = a;
+                seqs[j] = (a >> A_SEQ) & 0xffffffff;
+            }
         }
-        uint256[] memory s0 = _lr(p.p0, f, seqs);
-        uint256[] memory s1 = _lr(p.p1, f, seqs);
+        uint256[] memory s0 = _lr(p0, f, seqs);
+        uint256[] memory s1 = _lr(p1, f, seqs);
         uint256 capOld;
         uint256 capNew;
         for (uint256 j; j < n; ++j) {
@@ -816,11 +933,8 @@ abstract contract RuleXLedger {
             }
         }
         if (capNew != capOld) capSum = capSum + capNew - capOld;
-        poolSum[0] -= p.p0;
-        poolSum[1] -= p.p1;
-        delete pool[key];
-        com[key] = Com(0, 0, 0, 0);
-        --openCommitments;
+        cq = _freeSid(cq, c >> C_SID) - 1;
+        com[key] = 0;
     }
 
     /// @dev Called with every leaver payment; the shard credits the leaver's claimable balance.
@@ -959,17 +1073,6 @@ abstract contract RuleXLedger {
             (h[i], h[c]) = (h[c], h[i]);
             i = c;
         }
-    }
-
-    function _entry(bytes32 key, uint256 j) internal view returns (uint256) {
-        uint256 wd = parts[key][j >> 1];
-        return j & 1 == 0 ? wd & type(uint128).max : wd >> 128;
-    }
-
-    function _setEntry(bytes32 key, uint256 j, uint256 e) internal {
-        uint256 wd = parts[key][j >> 1];
-        wd = j & 1 == 0 ? (wd & ~uint256(type(uint128).max)) | e : (wd & type(uint128).max) | (e << 128);
-        parts[key][j >> 1] = wd;
     }
 
     /// @dev x + y for x, y < 2^96, reverting with Panic(0x11) at 2^96 or above exactly like the RC2 ledger's checked

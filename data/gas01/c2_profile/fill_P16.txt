@@ -1,0 +1,44 @@
+frame RuleXShard 0x50628a12: 59617 gas in 5 segments (child calls 4)
+refund counter delta 0
+
+-- by opcode class --
+SSTORE                43,100 gas       5 ops
+SLOAD                 11,100 gas      11 ops
+LOG                    2,012 gas       1 ops
+control flow             973 gas     155 ops
+PUSH                     786 gas     266 ops
+DUP                      414 gas     138 ops
+compare/bitwise          345 gas     115 ops
+SWAP                     321 gas     107 ops
+memory                   177 gas      42 ops
+SHA3                     168 gas       4 ops
+arithmetic               138 gas      46 ops
+POP                       38 gas      19 ops
+other                     36 gas      18 ops
+calldata                   9 gas       3 ops
+RETURN                     0 gas       1 ops
+
+SLOAD {'warm': 6, 'cold': 5} 
+SSTORE {'2900 warm x->y': 1, '20000 warm 0->x': 2, '100 dirty/no-op': 2}
+
+-- by function --
+RuleXShard.sol:(top)                        33,217     509 {'SLOAD warm': 6, 'SHA3': 3, 'SLOAD cold': 5, 'SSTORE 100 dirty/no-op': 2, 'SSTORE 20000 warm 0->x': 1}
+RuleXLedger.sol:(top)                       22,942      16 {'SSTORE 2900 warm x->y': 1, 'SSTORE 20000 warm 0->x': 1}
+RuleXShard.sol:fillReserved                  2,256      70 {'calls': 1}
+RuleXShard.sol:_reconcile                      391     111 {'calls': 2}
+RuleXShard.sol:_accept                         243      62 {'calls': 1}
+RuleXLedger.sol:_fill                          176      50 {}
+(compiler)                                     168      59 {}
+RuleXLedger.sol:_comView                       116      34 {}
+RuleXShard.sol:_key                             87      14 {'SHA3': 1}
+RuleXShard.sol:lendOut                          21       6 {}
+
+-- by storage variable --
+backing[1]                  22,200 {'SLOAD cold': 1, 'SSTORE 20000 warm 0->x': 1, 'SLOAD warm': 1}
+poolSum1                    22,100 {'SLOAD cold': 1, 'SSTORE 20000 warm 0->x': 1}
+backing                      5,100 {'SLOAD cold': 1, 'SSTORE 2900 warm x->y': 1, 'SLOAD warm': 1}
+owedTotal                    2,100 {'SLOAD cold': 1}
+owedTotal[1]                 2,100 {'SLOAD cold': 1}
+com[i]                         300 {'SLOAD warm': 2, 'SSTORE 100 dirty/no-op': 1}
+cq(open|freelist|poolSum0)       200 {'SLOAD warm': 1, 'SSTORE 100 dirty/no-op': 1}
+sleeve|flags                   100 {'SLOAD warm': 1}
