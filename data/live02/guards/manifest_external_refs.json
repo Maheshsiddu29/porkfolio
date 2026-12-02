@@ -1,0 +1,14 @@
+{
+  "universalRouter": {
+    "address": "0x7e4f6c5e954da5c61b3423d81e2277431ac043f3",
+    "codeSize": 24380,
+    "codeHash": "0x6959fe4bd59d006ce09ec87807835c28bb7dcc3f89854390c398e4e381638c7c",
+    "version": "2.1.2",
+    "poolManager": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543"
+  },
+  "permit2": {
+    "address": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "codeSize": 9152,
+    "codeHash": "0x96d9f5c3f0fb0423426b7f970186235b7347027f4e5c19c40c412b7d97fc3751"
+  }
+}

@@ -333,6 +333,10 @@ contract Live02Deploy is Live01Deploy {
             vm.parseJsonUint(j, ".startBlock"),
             true
         );
+        // The configured (hash-covered) external contracts a client needs to trade: `ledger.py manifest` re-reads
+        // their code and adds them to the receipt-backed manifest.
+        console2.log(string.concat("LIVE02 EXTERNAL universalRouter ", vm.toString(n.universalRouter)));
+        console2.log(string.concat("LIVE02 EXTERNAL permit2 ", vm.toString(n.permit2)));
         console2.log("LIVE02 VERIFIED", n.name);
     }
 

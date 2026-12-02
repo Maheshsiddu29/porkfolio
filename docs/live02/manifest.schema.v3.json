@@ -23,7 +23,9 @@
     "params",
     "capabilities",
     "demoAssets",
-    "receiptBacked"
+    "receiptBacked",
+    "universalRouter",
+    "permit2"
   ],
   "properties": {
     "schemaVersion": {
@@ -513,6 +515,34 @@
           ]
         }
       }
+    },
+    "universalRouter": {
+      "description": "UniversalRouter v2.1.2 used for every trade (configured, hash-covered address; code re-read and checked against the pinned code hash when the manifest is written)",
+      "allOf": [
+        {
+          "$ref": "#/$defs/codeRef"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "address",
+        "codeSize",
+        "codeHash",
+        "version",
+        "poolManager"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "poolManager": {
+          "$ref": "#/$defs/address"
+        }
+      }
+    },
+    "permit2": {
+      "description": "Canonical Permit2 (configured, hash-covered address; code re-read and checked against the pinned code hash)",
+      "$ref": "#/$defs/codeRef"
     }
   },
   "$defs": {

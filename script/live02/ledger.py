@@ -24,9 +24,11 @@ Commands (the RPC URL comes from the environment variable LIVE02_RPC and is neve
             Exit 1 if stage S is complete and SIG is not idempotent (LIVE02_RERUN_COMPLETE=true overrides); otherwise
             prints true if S already holds a successful shard `redeem`, else false (stage.sh and calldata.sh pass it
             to `lpRedeemR` as LIVE02_REDEEM_RECORDED). Needs no RPC.
-  manifest  --ledger L --core C --out O
+  manifest  --ledger L --core C --out O [--finalize-log F]
             Re-fetches every receipt and every contract's code, then writes the schema-3 manifest: the core written by
-            `Live02Deploy.finalize` (schema 2 fields) plus the deployment and demonstration transactions.
+            `Live02Deploy.finalize` (schema 2 fields) plus the deployment and demonstration transactions. With
+            --finalize-log, also `universalRouter` and `permit2` (addresses announced by finalize from the configured
+            network, code re-read, code hashes checked against EXTERNAL_PINS, router's poolManager() checked).
   validate  --manifest M --schema S
   summary   --ledger L
             Receipt gas and fees per stage and per role (from the recorded receipts; no RPC needed).
@@ -332,6 +334,45 @@ def cmd_add(a):
 
 
 DEPLOY_STAGES = ("tokens", "core", "periphery", "hooks", "register", "pools", "shard")
+# Runtime code hashes of the external contracts a trading client needs, pinned per chain from the read-only recheck
+# (docs/live02/RECHECK.md §2). `manifest` refuses to write if the chain's code differs.
+EXTERNAL_PINS = {
+    11155111: {
+        "universalRouter": ("0x7e4f6c5e954da5c61b3423d81e2277431ac043f3",
+                            "0x6959fe4bd59d006ce09ec87807835c28bb7dcc3f89854390c398e4e381638c7c"),
+        "permit2": ("0x000000000022d473030f116ddee9f6b43ac78ba3",
+                    "0x96d9f5c3f0fb0423426b7f970186235b7347027f4e5c19c40c412b7d97fc3751"),
+    },
+}
+EXTERNAL_RE = re.compile(r"LIVE02 EXTERNAL (universalRouter|permit2) (0x[0-9a-fA-F]{40})")
+
+
+def external_refs(finalize_log, chain_id, pool_manager):
+    """UniversalRouter and Permit2 as announced by `finalize` (from the hash-covered network configuration), with
+    code re-read now. Returns (refs, problems)."""
+    found = {k: low(v) for k, v in EXTERNAL_RE.findall(open(finalize_log).read())}
+    pins = EXTERNAL_PINS.get(chain_id, {})
+    refs, problems = {}, []
+    for key in ("universalRouter", "permit2"):
+        addr = found.get(key)
+        if not addr:
+            problems.append(f"{key}: not announced by finalize")
+            continue
+        code = code_of(addr)
+        if code in ("0x", "0x0"):
+            problems.append(f"{key}: no code at {addr}")
+            continue
+        h = keccak(code)
+        if key in pins and (addr != pins[key][0] or h != pins[key][1]):
+            problems.append(f"{key}: {addr} code hash {h} differs from the pinned {pins[key][0]} {pins[key][1]}")
+        refs[key] = {"address": addr, "codeSize": (len(code) - 2) // 2, "codeHash": h}
+    if "universalRouter" in refs:
+        out = rpc("eth_call", [{"to": refs["universalRouter"]["address"], "data": "0xdc4c90d3"}, "latest"])
+        if low("0x" + out[-40:]) != low(pool_manager):
+            problems.append("universalRouter.poolManager() is not the manifest's PoolManager")
+        refs["universalRouter"]["version"] = "2.1.2"
+        refs["universalRouter"]["poolManager"] = low(pool_manager)
+    return refs, problems
 
 
 def cmd_manifest(a):
@@ -380,10 +421,15 @@ def cmd_manifest(a):
             problems.append(f"{label}: ledger and core disagree")
             continue
         deploy_tx[label] = {"deployTx": led_c.get("deployTx"), "block": led_c.get("block"), "found": False}
+    ext = {}
+    if a.finalize_log:
+        ext, more = external_refs(a.finalize_log, led["chainId"], core["poolManager"]["address"])
+        problems += more
     if problems:
         sys.exit("refusing to write the manifest:\n  " + "\n  ".join(problems))
     m = dict(core)
     m["schemaVersion"] = 3
+    m.update(ext)
     m["receiptBacked"] = {
         "ledgerSchema": led["schema"],
         "configHash": led["configHash"],
@@ -470,6 +516,7 @@ def main():
     s.add_argument("--ledger", required=True)
     s.add_argument("--core", required=True)
     s.add_argument("--out", required=True)
+    s.add_argument("--finalize-log", help="forge output of Live02Deploy.finalize (LIVE02 EXTERNAL lines)")
     s = sub.add_parser("summary")
     s.add_argument("--ledger", required=True)
     s = sub.add_parser("validate")

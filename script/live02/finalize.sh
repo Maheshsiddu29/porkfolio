@@ -13,6 +13,6 @@ forge script script/live02/Live02Deploy.s.sol:Live02Deploy --sig "finalize()" --
   > "$LIVE02_DIR/logs/finalize.log" 2>&1 || { tail -20 "$LIVE02_DIR/logs/finalize.log"; exit 1; }
 grep "LIVE02 VERIFIED" "$LIVE02_DIR/logs/finalize.log"
 python3 -I script/live02/ledger.py manifest --ledger "$LIVE02_LEDGER" --core "$LIVE02_MANIFEST_CORE" \
-  --out "$LIVE02_DIR/manifest.json"
+  --out "$LIVE02_DIR/manifest.json" --finalize-log "$LIVE02_DIR/logs/finalize.log"
 python3 -I script/live02/ledger.py validate --manifest "$LIVE02_DIR/manifest.json" \
   --schema docs/live02/manifest.schema.v3.json
