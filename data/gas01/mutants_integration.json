@@ -1,0 +1,274 @@
+[
+ {
+  "mutant": "fast path never reads ring",
+  "killed": true,
+  "failing": [
+   "[FAIL: fund up to: 1 != 0] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: fund up to: 1 != 0] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: fund up to: 1 != 0] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: part: 1645 != 240; counterexample: calldata=0x755a096a0000000000000000000000000000000000000000000000000000000000000bbd8523b629ffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000000004d5600000000000000000000000000000000000000000000000000000000000044e3000000000000000000000000000000000000000000000000000000000000237600000000000000000000000000000000000000000000000000000000000044e30000000000000000000000000000000000000000000000000000000085226c800000000000000000000000000000000000000000000000000000000000001de7 args=[3005, 60220705758994549008123713219402459848404968051804721706715787944416721764351 [6.022e76], 19798 [1.979e4], 17635 [1.763e4], 9078, 17635 [1.763e4], 2233625728 [2.233e9], 7655]] testFuzz_fastPathMatchesModel(uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256) (runs: 0, \u03bc: 0, ~: 0)",
+   "[FAIL: fund up to: 205057973514119 != 205057973514028; counterexample: calldata=0xac3ee984000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc8523b629ffffffffffffffffffffffffffffffffffffffffffffffffffffffff args=[28269553036454149273332760011886696253239742350009903329945699220681916412 [2.826e73], -55571383478321646415447271789285448004865016613835842332741796063496407875585 [-5.557e76]]] testFuzz_nearBoundary(uint256,int256) (runs: 0, \u03bc: 0, ~: 0)",
+   "[FAIL: ledger fund-up-to: 4608 != 4607] test_boundary_pendingBindsByOneUnit() (gas: 7794453)"
+  ]
+ },
+ {
+  "mutant": "pb rounded down",
+  "killed": true,
+  "failing": [
+   "[FAIL: and is tighter than the pruned bound: 700 >= 698] test_boundAfterPruneAndSlowPath() (gas: 13489986)",
+   "[FAIL: fund up to: 205057973514119 != 205057973514028; counterexample: calldata=0xac3ee984000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc8523b629ffffffffffffffffffffffffffffffffffffffffffffffffffffffff args=[28269553036454149273332760011886696253239742350009903329945699220681916412 [2.826e73], -55571383478321646415447271789285448004865016613835842332741796063496407875585 [-5.557e76]]] testFuzz_nearBoundary(uint256,int256) (runs: 0, \u03bc: 0, ~: 0)",
+   "[FAIL: upper bound: 17152 < 17187; counterexample: calldata=0x534fb2680000000000000000000000000000000000000000000000000000000000004323 args=[17187 [1.718e4]]] testFuzz_pbEncIsTightUpperBound(uint256) (runs: 0, \u03bc: 0, ~: 0)",
+   "[FAIL: ledger fund-up-to: 4608 != 4607] test_boundary_pendingBindsByOneUnit() (gas: 7945740)",
+   "[FAIL: and is tighter than the pruned bound: 700 >= 698] test_boundAfterPruneAndSlowPath() (gas: 13489986)",
+   "[FAIL: fund up to: 205057973514119 != 205057973514028; counterexample: calldata=0xac3ee984000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc8523b629ffffffffffffffffffffffffffffffffffffffffffffffffffffffff args=[28269553036454149273332760011886696253239742350009903329945699220681916412 [2.826e73], -55571383478321646415447271789285448004865016613835842332741796063496407875585 [-5.557e76]]] testFuzz_nearBoundary(uint256,int256) (runs: 0, \u03bc: 0, ~: 0)"
+  ]
+ },
+ {
+  "mutant": "4-per-word part bits 55",
+  "killed": true,
+  "failing": [
+   "[FAIL: part: 0 != 578915450] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: part: 1 != 0] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: part: 1 != 0] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: part: 0 != 578915450] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: funders: 5 != 11 at record 11] test_replayResearchFixture() (gas: 3175)",
+   "[FAIL: panic: arithmetic underflow or overflow (0x11)] test_freedSlotsAllReused() (gas: 8307354)"
+  ]
+ },
+ {
+  "mutant": "3-per-word part bits 76",
+  "killed": true,
+  "failing": [
+   "[FAIL: part: 0 != 636524268774175539200] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: part: 4902895627323184738388 != 13727284593296904949397] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: part: 8006399337547549 != 8006399337547548] test_packingThresholds() (gas: 25160339)",
+   "[FAIL: part: 8006399337547549 != 8006399337547548] test_packingThresholds() (gas: 25160339)",
+   "[FAIL: part: 0 != 636524268774175539200] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: part: 4902895627323184738388 != 13727284593296904949397] test_randomizedDifferential() (gas: 2911)"
+  ]
+ },
+ {
+  "mutant": "2-per-word part bits 95",
+  "killed": true,
+  "failing": [
+   "[FAIL: part: 0 != 651800851224755752140800] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: panic: arithmetic underflow or overflow (0x11)] test_settleOverflowParityWithLockedUsdc() (gas: 5067586)",
+   "[FAIL: part: 16790636383536516315034 != 16790636383536516314924] test_packingThresholds() (gas: 51602729)",
+   "[FAIL: part: 16790636383536516315034 != 16790636383536516314924] test_packingThresholds() (gas: 51602729)",
+   "[FAIL: part: 0 != 651800851224755752140800] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: panic: arithmetic underflow or overflow (0x11)] test_settleOverflowParityWithLockedUsdc() (gas: 5067586)"
+  ]
+ },
+ {
+  "mutant": "free list not popped",
+  "killed": true,
+  "failing": [
+   "[FAIL: state of owner 2 at record 62] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: state of owner 2 at record 62] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: state of owner 2 at record 62] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: settlement split at record 32] test_replayResearchFixture() (gas: 3175)",
+   "[FAIL: all five freed slots reused: 16 != 31] test_freedSlotsAllReused() (gas: 8562473)",
+   "[FAIL: all five freed slots reused: 16 != 31] test_freedSlotsAllReused() (gas: 8562473)"
+  ]
+ },
+ {
+  "mutant": "by-key fallback reads slot area",
+  "killed": true,
+  "failing": [
+   "[FAIL: part: 0 != 578915450] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: part: 0 != 578915450] test_randomizedDifferential() (gas: 2911)"
+  ]
+ },
+ {
+  "mutant": "settle skips mayLock read",
+  "killed": true,
+  "failing": [
+   "[FAIL: next call did not revert as expected] test_settleOverflowParityWithLockedUsdc() (gas: 4960364)",
+   "[FAIL: next call did not revert as expected] test_settleOverflowParityWithLockedUsdc() (gas: 4960364)"
+  ]
+ },
+ {
+  "mutant": "non-funder cursor not persisted",
+  "killed": true,
+  "failing": [
+   "[FAIL: exact path stored the remaining ring: 1004 != 702] test_boundAfterPruneAndSlowPath() (gas: 13662963)",
+   "[FAIL: head persisted: 0 != 1] test_nonFunderCursorPersisted() (gas: 8858059)",
+   "[FAIL: exact path stored the remaining ring: 1004 != 702] test_boundAfterPruneAndSlowPath() (gas: 13662963)",
+   "[FAIL: head persisted: 0 != 1] test_nonFunderCursorPersisted() (gas: 8858059)"
+  ]
+ },
+ {
+  "mutant": "release keeps sid",
+  "killed": true,
+  "failing": [
+   "[FAIL: no parts slot: 1 != 0] test_fullReleaseClearsSlot() (gas: 8504646)",
+   "[FAIL: no parts slot: 1 != 0] test_fullReleaseClearsSlot() (gas: 8504646)"
+  ]
+ },
+ {
+  "mutant": "tranche cursor mod 32",
+  "killed": true,
+  "failing": [
+   "[FAIL: fund up to: 12862175938876361501772054 != 13009810202501641297519119] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: caps at record 184] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: fund up to: 12546991056883806893101 != 12690630002594561372471] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: PendingCap()] test_ringCursorRollover() (gas: 27200468)",
+   "[FAIL: caps at record 184] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: PendingCap()] test_ringCursorRollover() (gas: 27200468)"
+  ]
+ },
+ {
+  "mutant": "lot cursor mod 32 when pruning",
+  "killed": true,
+  "failing": [
+   "[FAIL: floor value at record 115] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: floor value at record 115] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: floor value at record 115] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: LotCap()] test_ringCursorRollover() (gas: 41942969)",
+   "[FAIL: floor value at record 115] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: LotCap()] test_ringCursorRollover() (gas: 41942969)"
+  ]
+ },
+ {
+  "mutant": "request does not set mayLock",
+  "killed": true,
+  "failing": [
+   "[FAIL: next call did not revert as expected] test_settleOverflowParityWithLockedUsdc() (gas: 5132797)",
+   "[FAIL: next call did not revert as expected] test_settleOverflowParityWithLockedUsdc() (gas: 5132797)"
+  ]
+ },
+ {
+  "mutant": "deposit keeps leaving",
+  "killed": true,
+  "failing": [
+   "[FAIL: leaving flag at record 217] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: leaving flag at record 217] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: leaving flag at record 196] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: leaving flag at record 217] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: settlement split at record 9822] test_replayResearchFixture() (gas: 3175)",
+   "[FAIL: leaving flag at record 217] test_randomizedDifferential() (gas: 2911)"
+  ]
+ },
+ {
+  "mutant": "lendCredit keeps leaving",
+  "killed": true,
+  "failing": [
+   "[FAIL: credit ends leaver status] test_lendCreditEndsLeaverStatus() (gas: 7978143)",
+   "[FAIL: credit ends leaver status] test_lendCreditEndsLeaverStatus() (gas: 7978143)"
+  ]
+ },
+ {
+  "mutant": "exit never sets leaving",
+  "killed": true,
+  "failing": [
+   "[FAIL: leaving flag at record 178] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: leaving flag at record 178] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: leaving flag at record 178] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: BadState()] test_fullReleaseClearsSlot() (gas: 8450633)",
+   "[FAIL: leaver after a full exit] test_lendCreditEndsLeaverStatus() (gas: 7958200)",
+   "[FAIL: BadState()] test_packingThresholds() (gas: 12148975)"
+  ]
+ },
+ {
+  "mutant": "prune keeps the old bound",
+  "killed": true,
+  "failing": [
+   "[FAIL: prune lowered the bound by exactly the dropped USDC: 2008 != 1004] test_boundAfterPruneAndSlowPath() (gas: 13329722)",
+   "[FAIL: prune lowered the bound by exactly the dropped USDC: 2008 != 1004] test_boundAfterPruneAndSlowPath() (gas: 13329722)"
+  ]
+ },
+ {
+  "mutant": "slow path keeps the old bound",
+  "killed": true,
+  "failing": [
+   "[FAIL: exact path stored the remaining ring: 704 != 702] test_boundAfterPruneAndSlowPath() (gas: 13207568)",
+   "[FAIL: exact path stored the remaining ring: 704 != 702] test_boundAfterPruneAndSlowPath() (gas: 13207568)"
+  ]
+ },
+ {
+  "mutant": "shrink keeps the old bound",
+  "killed": true,
+  "failing": [
+   "[FAIL: shrink stored the remaining ring: 8016 != 4000] test_boundAfterShrink() (gas: 13317468)",
+   "[FAIL: shrink stored the remaining ring: 8016 != 4000] test_boundAfterShrink() (gas: 13317468)"
+  ]
+ },
+ {
+  "mutant": "tranche add ignores the old bound",
+  "killed": true,
+  "failing": [
+   "[FAIL: fund up to: 546087396091692067896 != 546087396091692067895] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: fund up to: 417173422126412187439765 != 417173422126412187439764] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: fund up to: 788272331 != 788272330] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: part: 1645 != 240; counterexample: calldata=0x755a096a0000000000000000000000000000000000000000000000000000000000000bbd8523b629ffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000000004d5600000000000000000000000000000000000000000000000000000000000044e3000000000000000000000000000000000000000000000000000000000000237600000000000000000000000000000000000000000000000000000000000044e30000000000000000000000000000000000000000000000000000000085226c800000000000000000000000000000000000000000000000000000000000001de7 args=[3005, 60220705758994549008123713219402459848404968051804721706715787944416721764351 [6.022e76], 19798 [1.979e4], 17635 [1.763e4], 9078, 17635 [1.763e4], 2233625728 [2.233e9], 7655]] testFuzz_fastPathMatchesModel(uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256) (runs: 0, \u03bc: 0, ~: 0)",
+   "[FAIL: assertion failed: 301 != 1304] test_boundAfterPruneAndSlowPath() (gas: 13181714)",
+   "[FAIL: fund up to: 788272331 != 788272330] test_randomizedDifferential() (gas: 2911)"
+  ]
+ },
+ {
+  "mutant": "freed slot drops the list tail",
+  "killed": true,
+  "failing": [
+   "[FAIL: all five freed slots reused: 16 != 31] test_freedSlotsAllReused() (gas: 8676091)",
+   "[FAIL: all five freed slots reused: 16 != 31] test_freedSlotsAllReused() (gas: 8676091)"
+  ]
+ },
+ {
+  "mutant": "settle keeps open count",
+  "killed": true,
+  "failing": [
+   "[FAIL: open commitments at record 37] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: open commitments at record 37] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: open commitments at record 37] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: assertion failed: 1 != 0] test_packingThresholds() (gas: 13209102)",
+   "[FAIL: assertion failed: 1 != 0] test_ringCursorRollover() (gas: 9164979)",
+   "[FAIL: assertion failed: 3 != 2] test_slotReuseManyCycles() (gas: 17457805)"
+  ]
+ },
+ {
+  "mutant": "4-per-word threshold 2^57",
+  "killed": true,
+  "failing": [
+   "[FAIL: part: 0 != 72171022255589676] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: part: 4644099493968141 != 76701693531896077] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: packing mode: 2 != 1] test_packingThresholds() (gas: 25138877)",
+   "[FAIL: packing mode: 2 != 1] test_packingThresholds() (gas: 25138877)",
+   "[FAIL: part: 4644099493968141 != 76701693531896077] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: part: 0 != 72171022255589676] test_randomizedDifferential() (gas: 2911)"
+  ]
+ },
+ {
+  "mutant": "release keeps the pool amount",
+  "killed": true,
+  "failing": [
+   "[FAIL: BadState()] test_fullReleaseClearsSlot() (gas: 8234566)",
+   "[FAIL: panic: arithmetic underflow or overflow (0x11)] test_packingThresholds() (gas: 12019096)",
+   "[FAIL: settle1: 230570439482713406583423721 != 230570439482712515716250924] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: panic: arithmetic underflow or overflow (0x11)] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: panic: arithmetic underflow or overflow (0x11)] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: panic: arithmetic underflow or overflow (0x11)] test_randomizedDifferential() (gas: 2911)"
+  ]
+ },
+ {
+  "mutant": "lapse keeps pool USDC",
+  "killed": true,
+  "failing": [
+   "[FAIL: pool sum at record 64] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: pool sum at record 64] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: pool sum at record 64] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: assertion failed: 2079123252197 != 1288563252197] test_slotReuseManyCycles() (gas: 23250089)",
+   "[FAIL: pool sum at record 64] test_randomizedDifferential() (gas: 2911)",
+   "[FAIL: pool sum at record 250] test_replayResearchFixture() (gas: 3175)"
+  ]
+ },
+ {
+  "mutant": "seq field shifted",
+  "killed": true,
+  "failing": [
+   "[FAIL: open part: 42240714820 != 42240714821] test_slotReuseManyCycles() (gas: 296578550)",
+   "[FAIL: funding split at record 24] test_replayResearchFixture() (gas: 3175)",
+   "[FAIL: open part: 42240714820 != 42240714821] test_slotReuseManyCycles() (gas: 296578550)",
+   "[FAIL: funding split at record 24] test_replayResearchFixture() (gas: 3175)"
+  ]
+ }
+]
