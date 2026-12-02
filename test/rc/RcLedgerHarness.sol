@@ -152,4 +152,26 @@ contract RcLedgerHarness is RuleXLedger {
     function totals() external view returns (uint256[2] memory b, uint256[2] memory ps, uint256 open) {
         return (backing, _poolSums(), _openCount());
     }
+
+    /// @dev GAS-01 storage-level checks: the raw account word, the raw commitment word, and funding with an explicit
+    ///      deadline.
+    function acctWord(uint32 o) external view returns (uint256) {
+        return acct[idxOf[o]];
+    }
+
+    function comWord(uint256 k) external view returns (uint256) {
+        return com[bytes32(k)];
+    }
+
+    function fundWithDeadline(uint256 k, uint256 q, uint256 t, uint256 deadline) external {
+        _fund(bytes32(k), q, t, deadline);
+    }
+
+    function lendDebit(uint256 x, uint256 t) external returns (uint256[] memory, uint256[] memory) {
+        return _lendDebit(x, t);
+    }
+
+    function lendCredit(uint32 o, uint256 x, bool pending, uint256 t) external {
+        _lendCredit(idxOf[o], x, pending, t);
+    }
 }
