@@ -111,19 +111,30 @@ export function banner(m) {
   <ul class="env-list">${items.map((t) => `<li>${esc(t)}</li>`).join('')}<li>${esc(audit)}</li></ul></div></details>`;
 }
 
-const pig = `<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+export const pig = `<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <path d="M5.5 15C6 10 11 7.5 17 8l5-3 .1 5.3c2 .9 3.2 2.5 3.9 4.7h2v5l-3.8 1.3-2.4 4.2h-3l-.5-2.2c-2 .5-4.3.5-6.5 0l-1 2.2H8L7 21c-1.3-1.3-1.8-3.3-1.5-6Z"/><path d="M5.5 16c-2 1-3.7-.3-3.3-2M11.5 11.5c1.6-.6 3.2-.8 5-.6"/><circle cx="22" cy="14.4" r="1" fill="currentColor" stroke="none"/></svg>`;
 
-function header(ui) {
-  const link = ([r, label]) => `<a href="${r === 'walkthrough' ? frameHref(ui, ui.frame || 0) : href(ui, r)}" ${ui.route === r ? 'aria-current="page"' : ''}>${esc(label)}</a>`;
-  const primary = NAV.filter(([r]) => !['walkthrough', 'security'].includes(r));
-  const utility = NAV.filter(([r]) => ['walkthrough', 'security'].includes(r));
+export function renderHeader({ overview, primary, utility }) {
+  const link = ([url, label, current]) => `<li><a href="${esc(url)}"${current ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`;
   return `<header class="site-header"><div class="header-inner">
-    <a class="wordmark" href="${href(ui, 'overview')}" aria-label="Porkfolio overview"><span class="wm-pig">${pig}</span>Porkfolio</a>
+    <a class="wordmark" href="${esc(overview)}" aria-label="Porkfolio overview"><span class="wm-pig">${pig}</span>Porkfolio</a>
     <button class="menu-btn" type="button" data-action="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" class="site-nav" aria-label="Main"><ul class="primary-nav">${primary.map((n) => `<li>${link(n)}</li>`).join('')}</ul>
-    <ul class="utility-nav">${utility.map((n) => `<li>${link(n)}</li>`).join('')}</ul></nav>
+    <nav id="site-nav" class="site-nav" aria-label="Main"><ul class="primary-nav">${primary.map(link).join('')}</ul>
+    <ul class="utility-nav">${utility.map(link).join('')}</ul></nav>
   </div></header>`;
+}
+
+function header(ui) {
+  const link = ([route, label]) => [
+    route === 'walkthrough' ? frameHref(ui, ui.frame || 0) : href(ui, route),
+    label, ui.route === route,
+  ];
+  const utility = (route) => ['walkthrough', 'security'].includes(route);
+  return renderHeader({
+    overview: href(ui, 'overview'),
+    primary: NAV.filter(([route]) => !utility(route)).map(link),
+    utility: [...NAV.filter(([route]) => utility(route)).map(link), ['live/index.html', 'Live Sepolia']],
+  });
 }
 
 function walletSelect(m, ui) {

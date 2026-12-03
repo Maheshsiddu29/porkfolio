@@ -14,6 +14,30 @@ python3 -m http.server 8000    # then open http://127.0.0.1:8000/
 
 The page must be served over HTTP (it fetches `data/demo_run.json`); opening `index.html` from disk does not work.
 
+## Live Sepolia
+
+The dashboard's **Live Sepolia** link opens the validated LIVE-02 deployment view. Use the Vite app to serve both pages with the shared style and navigation. From the repository root:
+
+```sh
+npm --prefix sdk ci
+npm --prefix frontend/rc1-dashboard/live ci
+npm --prefix frontend/rc1-dashboard/live run dev
+```
+
+Open the local server's `/live/` route. The live page uses public Sepolia RPC reads through SDK-03. Its **Wallet** section lists injected Ethereum wallets such as MetaMask. Connecting displays balances and allowances. An approval requires a separate preview and confirmation in the wallet. The **RC1 Replay** link returns to the recorded dashboard.
+
+Use **Trade** for Hook A exact-input and Hook B exact-output sales. Get a quote, set the relevant token allowances in **Wallet**, then review and simulate before requesting wallet confirmation. To recycle, select the original hook and enter its quote ID. A cleared commitment can be classified by checking its settlement transaction hash.
+
+The live app imports the SDK's TypeScript sources directly, so `npm --prefix sdk ci` must run first. Checks and production build, from the repository root:
+
+```sh
+npm --prefix frontend/rc1-dashboard/live test
+npm --prefix frontend/rc1-dashboard/live run abi:check   # needs `forge build` artifacts
+npm --prefix frontend/rc1-dashboard/live run build       # writes frontend/rc1-dashboard/live/dist (replay and live pages)
+```
+
+The live app signs only from a direct account (no smart account or EIP-7702 delegation) and verifies trades against the single manifest shard. Its limitations are listed in [known limitations](../../docs/KNOWN_LIMITATIONS.md).
+
 ## Check
 
 ```sh
@@ -59,7 +83,8 @@ second recording.
 - The hook price is admin-set. The 3,000 → 3,100 move is a scripted input, so the trading result is produced by the
   script, not by a market.
 - The clock advances (stages `clock`) are `evm_increaseTime` calls.
-- The contracts are release-candidate code: not audited, not deployed to a public network.
+- The recorded contracts are RC1 release-candidate code: not audited, and that version was never deployed to a public
+  network. The later LIVE-02 code is deployed on Ethereum Sepolia and is shown by the separate Live Sepolia page.
 
 ## Files
 

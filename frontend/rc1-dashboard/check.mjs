@@ -123,7 +123,8 @@ const files = [];
 (function walk(d) {
   for (const f of readdirSync(d)) {
     const p = join(d, f);
-    if (statSync(p).isDirectory()) { if (!['data', 'node_modules', 'screenshots'].includes(f)) walk(p); continue; }
+    // The live app has its own contract-backed checks, build artifacts and tooling.
+    if (statSync(p).isDirectory()) { if (!['data', 'node_modules', 'screenshots', 'live'].includes(f)) walk(p); continue; }
     if (/\.(html|css|js|mjs)$/.test(f) && f !== 'check.mjs') files.push(p);
   }
 })(HERE);

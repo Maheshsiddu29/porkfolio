@@ -1,0 +1,15 @@
+{
+  "name": "porkfolio-live-dashboard",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "vite --config vite.config.js --host 127.0.0.1",
+    "build": "vite build --config vite.config.js",
+    "test": "node --test",
+    "abi": "npm --prefix ../../../sdk run abi",
+    "abi:check": "npm --prefix ../../../sdk run abi:check"
+  },
+  "dependencies": { "viem": "2.57.13" },
+  "devDependencies": { "vite": "7.3.6" }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@porkfolio/sdk",
+  "version": "0.3.0-rc2",
+  "private": true,
+  "description": "Viem client for Porkfolio LIVE-02 and legacy RC1 Rule-X reserves.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.6" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "abi": "node scripts/gen-live02.mjs",
+    "abi:check": "node scripts/gen-live02.mjs --check",
+    "abi:rc1": "node scripts/gen-abi.mjs",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/offline.test.ts test/live02.test.ts",
+    "test:anvil": "bash scripts/test-anvil.sh"
+  },
+  "dependencies": { "viem": "2.57.13" },
+  "devDependencies": { "@types/node": "22.20.5", "typescript": "5.9.3" }
+}

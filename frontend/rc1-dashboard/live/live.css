@@ -1,0 +1,75 @@
+.live-page { padding-block: clamp(1.4rem, 3vw, 2.75rem) 3rem; }
+#live-header .site-nav a[aria-current="location"] { background: #3b3634; color: white; box-shadow: inset 0 1px 0 #ffffff29; }
+.live-heading, .live-section-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.live-heading .eyebrow { margin: 0; }
+.live-heading .page-title { margin: .25rem 0 .8rem; }
+.live-heading .btn { flex-shrink: 0; font-family: inherit; cursor: pointer; }
+.live-heading .btn[aria-disabled="true"] { cursor: default; }
+.live-status {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem;
+  padding: .75rem 1rem; margin: .45rem 0 1.3rem; min-height: 3.5rem;
+  background: #201a1c; border: 1px solid var(--divider); border-radius: var(--radius-c);
+  color: var(--text-2); font-size: .86rem;
+}
+.live-meta { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; margin: 0; }
+.live-meta > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem; }
+.live-meta dd { margin: 0; color: var(--text); }
+.live-reserve .balance-card { min-width: 0; }
+.live-reserve .balance-amount { font-size: clamp(1.8rem, 3.1vw, 3.35rem); overflow-wrap: anywhere; }
+.live-reserve .balance-amount .na { color: #66424e; font-size: .7em; }
+.live-physical { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.2rem; margin-bottom: 0; }
+.live-physical dt { margin-bottom: .2rem; }
+.live-physical dd { margin: 0; font-weight: 620; color: #381a23; overflow-wrap: anywhere; }
+.live-physical .sym, .live-physical .na { color: #66424e; }
+.live-reserve .snapshot-grid { margin-bottom: .5rem; }
+.live-reserve .snapshot-grid dd { margin: 0; overflow-wrap: anywhere; }
+.live-locks { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .7rem; }
+.live-locks > span { color: var(--text); }
+.live-section-title { margin: 1.35rem 0 .65rem; }
+.live-section-heading > h2, .live-section-heading > h3 { margin: 0; }
+.live-section-heading .tag { white-space: normal; text-align: center; }
+.live-hook .lede-s { margin-top: .2rem; }
+.live-identities .kv-row { display: grid; grid-template-columns: minmax(7rem, .45fr) minmax(0, 1fr); }
+.live-identities .kv-row dd { display: block; overflow-wrap: anywhere; }
+.live-address, .live-identities code { overflow-wrap: anywhere; }
+.live-bottom { margin-top: 1.15rem; }
+.live-page section { scroll-margin-top: 1rem; }
+@media (max-width: 760px) {
+  .live-heading { align-items: flex-start; }
+  .live-heading .btn { margin-top: .28rem; }
+  .live-physical { grid-template-columns: 1fr; }
+  .live-meta { flex-direction: column; }
+  .live-identities .kv-row { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .live-section-title { align-items: baseline; }
+}
+@media (max-width: 520px) {
+  .live-reserve .snapshot-grid .tile-value { font-size: clamp(.9rem, 4.2vw, 1.35rem); line-height: 1.25; }
+}
+.live-wallet { margin-top: 24px; }
+.live-wallet h2, .live-wallet h3 { margin-top: 0; }
+.live-wallet [hidden] { display: none; }
+.wallet-connection, .wallet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.wallet-connection > div { min-width: 0; }
+.wallet-connection .live-address { margin-inline: 6px; }
+.wallet-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.wallet-form h3, .wallet-form button { grid-column: 1 / -1; }
+.wallet-form button { justify-self: start; }
+.wallet-form label { display: grid; gap: 5px; font-size: .88rem; }
+.wallet-form input, .wallet-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid #5c4a48;
+  background: #201919;
+  color: inherit;
+  color-scheme: dark;
+  font: inherit;
+}
+.wallet-transaction { border-top: 1px solid #5c4a48; padding-top: 12px; margin-top: 16px; }
+.wallet-transaction dd { min-width: 0; overflow-wrap: anywhere; }
+.trade-values dd, .trade-values dt { overflow-wrap: anywhere; min-width: 0; }
+[data-trade-review]:disabled { opacity: .55; cursor: default; }
+@media (max-width: 540px) {
+  .wallet-form { grid-template-columns: minmax(0, 1fr); }
+}

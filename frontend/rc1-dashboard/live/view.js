@@ -1,0 +1,152 @@
+import { esc, pig, renderHeader } from '../lib/render.js';
+import { int, units, utc } from '../lib/num.js';
+import { valueLive02Reserve } from '../../../sdk/src/live02-reads.ts';
+import { deployment, explorer } from './deployments.js';
+import { freshness } from './read.js';
+
+export const NAV = [
+  ['overview', 'Overview'], ['liquidity', 'Liquidity'], ['hooks', 'Hooks & Curators'],
+  ['lending', 'Lending & Earnings'], ['network', 'Network'], ['trade', 'Trade'], ['wallet', 'Wallet'],
+];
+
+const unavailable = '<span class="na">Unavailable</span>';
+const toAddress = (address) => `${explorer}/address/${address}`;
+const toBlock = (block) => `${explorer}/block/${block}`;
+const link = (url, label, css = '') =>
+  `<a class="${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+const address = (value) => link(toAddress(value), value, 'mono live-address');
+const block = (value) => value == null ? unavailable : link(toBlock(value), int(value), 'mono');
+const token = (raw, asset, metric = '') => raw == null ? unavailable :
+  `<span class="amt"${metric ? ` data-metric="${metric}" data-raw="${raw}"` : ''}>${units(raw, asset.decimals)}</span>
+  <span class="sym">${esc(asset.symbol)}</span>`;
+const count = (raw, name) => raw == null ? unavailable :
+  `<span class="amt" data-metric="${name}" data-raw="${raw}">${int(raw)}</span>`;
+const row = (name, value) => `<div class="kv-row"><dt>${name}</dt><dd><span>${value}</span></dd></div>`;
+const tile = (name, value) => `<div class="tile"><dt class="tile-label">${name}</dt><dd class="tile-value">${value}</dd></div>`;
+
+export function liveHeader() {
+  return renderHeader({
+    overview: '#overview',
+    primary: NAV.map(([key, label]) => [`#${key}`, label, key === 'overview']),
+    utility: [['../index.html', 'RC1 Replay']],
+  });
+}
+
+export function currentOracle(snapshot, status, now) {
+  const oracle = snapshot?.oracle;
+  return status === 'live' && oracle?.validAtBlock && oracle.withinHookLimit &&
+    oracle.priceX96 > 0n && BigInt(Math.floor(now / 1000)) <= oracle.validUntil ? oracle : null;
+}
+
+function execution(reserve, status, oracle) {
+  if (status !== 'live') return ['tag-warn', status === 'stale' ? 'Refresh required' : 'Unavailable'];
+  if (reserve.paused) return ['tag-warn', 'Shard paused'];
+  if (!reserve.router.active || reserve.router.weight < BigInt(deployment.params.minWeight)) {
+    return ['tag-warn', 'Shard inactive'];
+  }
+  if (reserve.active === 0n) return ['tag-warn', 'No fundable capacity'];
+  if (!oracle) return ['tag-warn', 'Pricing unavailable'];
+  return ['tag-ok', 'Funding path available'];
+}
+
+function hookCard(hook, status) {
+  const first = hook === 'A';
+  const contract = deployment.contracts[first ? 'hookA' : 'hookB'].address;
+  const pool = deployment.pools[first ? 'poolIdA' : 'poolIdB'];
+  return `<article class="panel live-hook">
+    <div class="live-section-heading"><h3>Hook ${hook}</h3><span class="tag ${status[0]}">${status[1]}</span></div>
+    <p class="lede-s">${first ? 'Exact-input sell' : 'Exact-output sell · size-dependent edge'}</p>
+    <dl class="kv live-identities">
+      ${row('Hook address', address(contract))}
+      ${row('Pool ID', `<code class="mono" data-pool="${hook}">${esc(pool)}</code>`)}
+      ${row('Shared shard', address(deployment.contracts.shard.address))}
+    </dl>
+  </article>`;
+}
+
+export function renderLive(state, now) {
+  const status = freshness(state, now);
+  const snapshot = state.snapshot;
+  const reserve = snapshot?.reserve;
+  const capital = snapshot?.capital;
+  const lending = snapshot?.lending;
+  const oracle = currentOracle(snapshot, status, now);
+  const u = deployment.tokens.funded;
+  const w = deployment.tokens.counter;
+  const value = oracle ? valueLive02Reserve(deployment, reserve.physical, oracle) : null;
+  const availability = execution(reserve, status, oracle);
+  const retryScheduled = state.error || snapshot?.rateLimited;
+  const refreshLabel = state.busy ? 'Refreshing…' : retryScheduled ? 'Retry scheduled' : 'Refresh';
+  const notices = {
+    loading: ['tag-warn', 'Loading', 'Verifying the Sepolia deployment and reading its contracts.'],
+    live: ['tag-ok', 'Live', ''],
+    stale: ['tag-warn', 'Stale', state.error || 'The last verified snapshot is more than two minutes old.'],
+    unavailable: ['tag-bad', 'Unavailable', state.error || 'The live deployment could not be verified.'],
+  };
+  const [tag, label, note] = notices[status];
+  const metadata = snapshot ? `<dl class="live-meta">
+    <div><dt>Snapshot block</dt><dd data-metric="block">${block(reserve.blockNumber)}</dd></div>
+    <div><dt>Last deployment verification</dt><dd>${block(snapshot.deploymentVerifiedAt.blockNumber)}</dd></div>
+    <div><dt>Last refreshed</dt><dd>${esc(utc(BigInt(Math.floor(snapshot.refreshedAt / 1000))))}</dd></div>
+  </dl>` : '';
+  return `<section id="overview" class="live-overview" aria-labelledby="live-title">
+    <div class="live-heading">
+      <div><p class="eyebrow">Ethereum Sepolia · LIVE-02</p><h1 id="live-title" class="page-title">Live overview</h1></div>
+      <button id="refresh-live" class="btn btn-secondary" type="button"${(state.busy || retryScheduled) ? ' aria-disabled="true"' : ''}>${refreshLabel}</button>
+    </div>
+    <div class="live-status" data-status="${status}" role="status"><span class="tag ${tag}">${label}</span>
+      ${note ? `<span>${esc(note)}</span>` : ''}${metadata}
+    </div>
+    <section id="liquidity" aria-labelledby="liquidity-title" class="overview-grid live-reserve">
+      <article class="balance-card">
+        <div class="coin-art" aria-hidden="true"><div class="coin-face">${pig}</div></div>
+        <div class="balance-copy">
+          <h2 id="liquidity-title">Shared reserve</h2>
+          <p class="balance-amount">${value == null ? unavailable :
+            `<span data-metric="reserve-value" data-raw="${value}">${units(value, u.decimals)}</span><span class="sym">pUSD equiv.</span>`}</p>
+          <p class="balance-caption">Testnet-equivalent value at the oracle mid. The demo tokens have no redemption value.</p>
+        </div>
+        <dl class="balance-foot live-physical">
+          <div><dt>Physical pUSD backing</dt><dd>${token(reserve?.physical[0], u, 'physical-pusd')}</dd></div>
+          <div><dt>Physical pETH backing</dt><dd>${token(reserve?.physical[1], w, 'physical-peth')}</dd></div>
+        </dl>
+      </article>
+      <article class="panel snapshot">
+        <h2>Capital snapshot</h2>
+        <dl class="snapshot-grid">
+          ${tile('Fundable now', token(reserve?.active, u, 'fundable'))}
+          ${tile('Open commitments', count(reserve?.openCommitments, 'open'))}
+          ${tile('Committed pUSD', token(capital?.committedFunded, u, 'committed'))}
+          ${tile('Active LP accounts', count(reserve?.lpCount, 'lp-count'))}
+        </dl>
+        <p class="note live-locks">Queued exit locks
+          <span>${token(capital?.lockedFunded, u, 'locked-pusd')}</span>
+          <span>${token(capital?.lockedCounter, w, 'locked-peth')}</span></p>
+      </article>
+    </section>
+  </section>
+  <section id="hooks" aria-labelledby="hooks-title">
+    <div class="live-section-heading live-section-title"><h2 id="hooks-title">Hooks &amp; Curators</h2>
+      ${link(toAddress(deployment.contracts.shard.address), 'View shared shard', 'text-link')}</div>
+    <div class="grid2">${hookCard('A', availability)}${hookCard('B', availability)}</div>
+    <p class="note">Both hooks use the same reserve. Funding depends on the quote size, route limits and trader approvals.</p>
+  </section>
+  <div class="grid2 live-bottom">
+    <section id="lending" class="panel" aria-labelledby="lending-title">
+      <h2 id="lending-title">Lending &amp; Earnings</h2>
+      <dl class="kv">
+        ${row('Lending sleeve', lending ? '<span class="tag">Not enabled</span>' : unavailable)}
+        ${row('Lent capital', token(lending?.lentCapital, u, 'lent'))}
+        ${row('Live lending income', token(lending?.realizedLendingIncome, u, 'lending-income'))}
+      </dl>
+    </section>
+    <section id="network" class="panel" aria-labelledby="network-title">
+      <h2 id="network-title">Network</h2>
+      <dl class="kv">
+        ${row('Chain', `Ethereum Sepolia · ${deployment.chainId}`)}
+        ${row('Oracle reference', oracle ? `<span class="tag tag-ok">Valid · ${int(oracle.uncertaintyPips)} pips</span>` : unavailable)}
+        ${row('PoolManager', address(deployment.poolManager.address))}
+      </dl>
+    </section>
+  </div>`;
+}
