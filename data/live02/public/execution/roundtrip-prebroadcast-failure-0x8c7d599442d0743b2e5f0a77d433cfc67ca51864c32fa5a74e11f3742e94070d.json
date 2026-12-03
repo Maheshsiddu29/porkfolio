@@ -1,0 +1,7 @@
+{
+  "signedHash": "0x8c7d599442d0743b2e5f0a77d433cfc67ca51864c32fa5a74e11f3742e94070d",
+  "stage": "roundtrip_50bps_recycle_hookB",
+  "atPacific": "2026-12-03T02:33:32.872341-08:00",
+  "broadcastAttempted": false,
+  "error": "Signed gas limit falls below the final 125% margin. signed_gas_limit=622630, minimum_gas_limit=622649, estimates={'primary': 498119, 'independent': 498119}"
+}

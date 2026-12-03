@@ -1,0 +1,22 @@
+   LIVE02 STAGE tokens simulated
+base fee now 8 wei; node priority suggestion 0x2 wei
+signer balance 2.549934255 ETH, confirmed nonce 2; base fee 8 wei; max fee 2000000000 wei (2 gwei), priority fee 10000000 wei; margin 125%
+--- tx 1 of 1  [pETH]
+  signer        0xa5b709025224ba08b8efff1b0d1d28e970a34cf3
+  network       chain id 11155111
+  destination   CONTRACT CREATION of PorkfolioDemoToken at 0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1
+     ctor arg   name_ = "Porkfolio Demo ETH (test, non-redeemable)"
+     ctor arg   symbol_ = "pETH"
+     ctor arg   decimals_ = 18
+     ctor arg   supply = 4000000000000000000000 [4e21]
+     ctor arg   recipient = 0xA5B709025224bA08B8eFfF1b0D1d28E970A34Cf3
+  value         0 wei
+  nonce         2
+  forge estimate 1,006,260  (local EVM, Cancun rules: informational only)
+  RPC estimate  6,627,906
+  cross-check   6,627,906  (equal)
+  gas limit     8,284,882  (RPC estimate x 125%)
+  expected cost 0.000066279 ETH  (estimate x (base fee + priority))
+  max cost      0.016569764 ETH  (gas limit x max fee 2 gwei)
+  balance after 2.533364491 ETH  (worst case, cumulative)
+=== 1 transaction(s); gas limits 8,284,882; at most 0.016569764 ETH at 2 gwei

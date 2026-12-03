@@ -1,10 +1,15 @@
-# LIVE-02 evidence (Ethereum Sepolia deployment readiness)
+# LIVE-02 evidence (Ethereum Sepolia)
 
-Nothing here records a public-network transaction. Read-only checks read public Ethereum Sepolia RPCs; the rehearsal
-ran on a private anvil fork whose addresses and receipts existed only on that discarded fork.
+**The public deployment and demonstration are recorded in [`public/`](public/README.md):** 57 transactions on Ethereum
+Sepolia, 54 successful. The readiness material below predates them.
+
+The paths below are readiness evidence. They contain no public-network transaction: read-only checks read public
+Ethereum Sepolia RPCs, and the rehearsal ran on a private anvil fork whose addresses and receipts existed only on that
+discarded fork.
 
 | Path | Contents |
 | --- | --- |
+| `public/` | The public deployment and demonstration: receipt-backed manifest, ledger, per-stage deployment verifications, settlement and acceptance records ([index](public/README.md)) |
 | `recheck/preflight_live.log` | `preflight()` on live Sepolia: configuration hash `0x8f9d548f…bd61` |
 | `recheck/live_reading_1.log` | `liveReading()` on live Sepolia: adapter reading, feed answers and ages, provider disagreement |
 | `recheck/canonical_contracts.md` | Uniswap `deployments.json` records for the Sepolia PoolManager, UniversalRouter v2.1.2 and Permit2 |

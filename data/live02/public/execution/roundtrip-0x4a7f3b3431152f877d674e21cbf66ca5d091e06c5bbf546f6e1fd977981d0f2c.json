@@ -1,0 +1,15 @@
+{
+  "transactionHash": "0x4a7f3b3431152f877d674e21cbf66ca5d091e06c5bbf546f6e1fd977981d0f2c",
+  "status": 0,
+  "block": 12262346,
+  "gasUsed": 375996,
+  "effectiveGasPriceWei": 10000068,
+  "feeWei": 3759985567728,
+  "ledgerTraderNonce": 22,
+  "hook": "A",
+  "stage": "roundtrip_recycle_hookA",
+  "action": "recycle",
+  "physicalPUSDRaw": 126442360786,
+  "physicalPETHRaw": 2272942921196593689,
+  "fundablePUSDRaw": 113721075190
+}

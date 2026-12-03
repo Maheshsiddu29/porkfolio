@@ -1,0 +1,224 @@
+{
+  "startingNonce": 23,
+  "block": 12262406,
+  "blockHash": "0x2391a6b2b5ac99dd59630466be0c549ebbf0b5d10cbc51211052ef8e830b52ae",
+  "timestamp": "2026-12-03T02:01:24-08:00",
+  "historical10bpEvidenceSHA256": {
+    "failed-hook-a-recycle-diagnosis.json": "ce0869115177470eaa5020355c9aeee8dbff13fc39527723ce4c2cefcf577d69",
+    "receipt-0x4a7f3b3431152f877d674e21cbf66ca5d091e06c5bbf546f6e1fd977981d0f2c-primary.json": "0ebb0417ddcaf5bd4b34630a667b6f82213365ae15fb15fef6e5c9ae660a9e8c",
+    "receipt-0x4a7f3b3431152f877d674e21cbf66ca5d091e06c5bbf546f6e1fd977981d0f2c-independent.json": "3078f0c5ce4a8d15bfeef873bc1e8683952fcd6d3b194c3782fa612d5ccdb7c9",
+    "roundtrip-prebroadcast-failure-0x3f5d05e6607c3f15f96e4630fec3640b4c9eee9bf29c8762d5048fc652c198e5.json": "13d7d2a3c2c4cc97ae0ee6601c6f27831884f2a7137bff3df7d327c54f3189fe"
+  },
+  "recoveryLedgerEntry": {
+    "blockHash": "0x6539bea620ef6d18db5dcd83b759972eaf05bcc5a75a45df55060bc7f8cc3c69",
+    "blockNumber": 12262384,
+    "contractAddress": null,
+    "effectiveGasPrice": 10000139,
+    "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+    "gasUsed": 151629,
+    "hash": "0x9854cb364348eb7c8d0184718d419572b44e0906b25b45ccb722b63bb55b0cf4",
+    "inputHash": "0xa6fc8fa95c937c17e257520657aabff3392dc826e6081f9fd01d771a9574051e",
+    "label": "roundtrip_recover_hookA_2",
+    "logs": 0,
+    "nonce": 22,
+    "role": "trader",
+    "selector": "0x5705ae43",
+    "selfAuthNonces": [],
+    "source": "manual",
+    "stage": "roundtrip_recover_hookA_2",
+    "status": 1,
+    "to": "0xefe420a72f39a365f1583fff8539674f8f08be06",
+    "type": 2
+  },
+  "failedRecycleLedgerEntry": {
+    "blockHash": "0x382d79ebe5ef88b39f123c52720cf3232b4a69ce79dbed553c307e188886b681",
+    "blockNumber": 12262346,
+    "contractAddress": null,
+    "effectiveGasPrice": 10000068,
+    "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+    "gasUsed": 375996,
+    "hash": "0x4a7f3b3431152f877d674e21cbf66ca5d091e06c5bbf546f6e1fd977981d0f2c",
+    "inputHash": "0x62c8acf1e2091c044a958513d629872796c2a81dd7ee8f2f89d46c4d9801f7e5",
+    "label": "roundtrip_recycle_hookA",
+    "logs": 0,
+    "nonce": 21,
+    "role": "trader",
+    "selector": "0x3593564c",
+    "selfAuthNonces": [],
+    "source": "manual",
+    "stage": "roundtrip_recycle_hookA",
+    "status": 0,
+    "to": "0x7e4f6c5e954da5c61b3423d81e2277431ac043f3",
+    "type": 2
+  },
+  "recoveryAccounting": {
+    "transactionHash": "0x9854cb364348eb7c8d0184718d419572b44e0906b25b45ccb722b63bb55b0cf4",
+    "status": 1,
+    "block": 12262384,
+    "gasUsed": 151629,
+    "effectiveGasPriceWei": 10000139,
+    "feeWei": 1516311076431,
+    "ledgerTraderNonce": 23,
+    "action": "recover",
+    "hook": "A",
+    "closedCommitmentId": 2,
+    "originalFunders": {
+      "lp1": {
+        "address": "0xac0a549a286bb3b1037e66a026847c35fc1d6e36",
+        "originalFundingPUSDRaw": 59268859,
+        "creditedPUSDRaw": 0,
+        "creditedPETHRaw": 38461538561374360,
+        "remainingCommitmentPUSDRaw": 0
+      },
+      "lp2": {
+        "address": "0x17c86fc823d1dfc04905214c40ab048cfdd263dd",
+        "originalFundingPUSDRaw": 118537718,
+        "creditedPUSDRaw": 0,
+        "creditedPETHRaw": 76923077122748720,
+        "remainingCommitmentPUSDRaw": 0
+      },
+      "lp3": {
+        "address": "0x7a2dc5e677e6e15364fde967a878ac3ed2586192",
+        "originalFundingPUSDRaw": 592688588,
+        "creditedPUSDRaw": 0,
+        "creditedPETHRaw": 384615384315876920,
+        "remainingCommitmentPUSDRaw": 0
+      }
+    },
+    "physicalPUSDRaw": 126442360786,
+    "physicalPETHRaw": 2272942921196593689,
+    "fundablePUSDRaw": 113798124706,
+    "openCommitments": 0,
+    "traderPUSDPaidRaw": 0,
+    "traderPETHReceivedRaw": 0
+  },
+  "state": {
+    "claim_pUSD": [
+      126442360786
+    ],
+    "claim_pETH": [
+      2272942921196593689
+    ],
+    "totals": [
+      [
+        126442360786,
+        2272942921196593689
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      0,
+      3
+    ],
+    "fundable": [
+      113798124706
+    ],
+    "state_lp1": [
+      9726335445,
+      174841763220136926,
+      0,
+      0,
+      0,
+      false
+    ],
+    "state_lp2": [
+      19452670889,
+      349683527075481602,
+      0,
+      0,
+      0,
+      false
+    ],
+    "state_lp3": [
+      97263354452,
+      1748417630900975161,
+      0,
+      0,
+      0,
+      false
+    ],
+    "nonce_A": [
+      2
+    ],
+    "nonce_B": [
+      1
+    ],
+    "commit_A": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "commit_B": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "active": [
+      true
+    ],
+    "peek": [
+      "0xefe420a72f39a365f1583fff8539674f8f08be06"
+    ],
+    "registered_A": [
+      1
+    ],
+    "registered_B": [
+      2
+    ],
+    "slot0_A": [
+      79228162514264337593543950336
+    ],
+    "slot0_B": [
+      79228162514264337593543950336
+    ],
+    "trader_eth": [
+      2727057078803406311
+    ],
+    "trader_usd": [
+      53557639214
+    ],
+    "allowance_pETH": [
+      2727057078803406311
+    ],
+    "allowance_pUSD": [
+      50000000000
+    ],
+    "permit_pETH": [
+      1500000000000000000,
+      1796294340,
+      0
+    ],
+    "permit_pUSD": [
+      3000000000,
+      1796294376,
+      0
+    ],
+    "parts_A": [
+      0,
+      0,
+      0
+    ],
+    "parts_B": [
+      0,
+      0,
+      0
+    ]
+  },
+  "oracle": {
+    "priceX96": 121088481738004607750,
+    "uncertaintyPips": 2205,
+    "validUntil": 1796297064,
+    "liveSources": 2
+  }
+}

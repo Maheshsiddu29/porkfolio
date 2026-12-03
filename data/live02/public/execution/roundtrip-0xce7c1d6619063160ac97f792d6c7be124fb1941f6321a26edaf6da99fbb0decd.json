@@ -1,0 +1,32 @@
+{
+  "transactionHash": "0xce7c1d6619063160ac97f792d6c7be124fb1941f6321a26edaf6da99fbb0decd",
+  "status": 1,
+  "block": 12262317,
+  "gasUsed": 791514,
+  "effectiveGasPriceWei": 10000039,
+  "feeWei": 7915170869046,
+  "ledgerTraderNonce": 21,
+  "hook": "A",
+  "stage": "roundtrip_swap_hookA",
+  "action": "swap",
+  "commitment": [
+    2,
+    770495165,
+    0,
+    500000000000000000,
+    3,
+    1796291460
+  ],
+  "fundingPartsRaw": [
+    59268859,
+    118537718,
+    592688588
+  ],
+  "commitmentKey": "0xe8e2cd4b09f5dc0b7d184979d787b9ace2e15fd63a5f230a35596ef7d2e1d59d",
+  "commitmentDeadlinePacific": "2026-12-03T01:51:00-08:00",
+  "traderPUSDRaw": 770495165,
+  "traderPETHRaw": -500000000000000000,
+  "physicalPUSDRaw": 126442360786,
+  "physicalPETHRaw": 2272942921196593689,
+  "fundablePUSDRaw": 113721075190
+}

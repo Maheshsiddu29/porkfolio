@@ -1,5 +1,9 @@
 # LIVE-02R — Glamsterdam gas recovery (Ethereum Sepolia)
 
+> **Superseded status (2026-12-03).** The deployment resumed under the procedure in §7 and was completed. The public
+> run recorded 57 transactions, 54 successful ([public evidence](../../data/live02/public/README.md)). The status line
+> below is the record as of 2026-12-02.
+
 **Status: tooling recovery complete and validated; the public deployment is paused after one failed transaction and
 resumes only transaction by transaction with the owner's confirmation.** No core contract, compiler setting,
 dependency, configuration hash (`0x8f9d548f…bd61`) or LP/trading parameter changed. Everything below was observed on

@@ -1,0 +1,78 @@
+{
+  "action": "recover",
+  "which": "A",
+  "quoteId": 2,
+  "nonce": 22,
+  "stage": "roundtrip_recover_hookA_2",
+  "block": 12262382,
+  "blockHash": "0xe28ec39b6da1a125ad093936a76632d060d353e5b8db76715a8cab61b0c640d5",
+  "chainId": 11155111,
+  "anchorPacific": "2026-12-03T01:56:12-08:00",
+  "commitmentExpiry": 1796291460,
+  "commitmentExpiryPacific": "2026-12-03T01:51:00-08:00",
+  "originalFundingRaw": [
+    59268859,
+    118537718,
+    592688588
+  ],
+  "recoveryPETHCreditRaw": 500000000000000000,
+  "expectedLPPETHCreditsRaw": [
+    38461538561374360,
+    76923077122748720,
+    384615384315876920
+  ],
+  "deadlineUnix": 1796291892,
+  "deadlinePacific": "2026-12-03T01:58:12-08:00",
+  "localReviewDeadlineOnly": true,
+  "gasLimit": 222752,
+  "estimates": {
+    "primary": 178201,
+    "independent": 178201
+  },
+  "maxFeePerGasWei": 2000000000,
+  "maxPriorityFeePerGasWei": 10000000,
+  "preflightCheck": {
+    "action": "recover",
+    "which": "A",
+    "quoteId": 2,
+    "nonce": 22,
+    "stage": "roundtrip_recover_hookA_2",
+    "block": 12262382,
+    "blockHash": "0xe28ec39b6da1a125ad093936a76632d060d353e5b8db76715a8cab61b0c640d5",
+    "chainId": 11155111,
+    "anchorPacific": "2026-12-03T01:56:12-08:00",
+    "commitmentExpiry": 1796291460,
+    "commitmentExpiryPacific": "2026-12-03T01:51:00-08:00",
+    "originalFundingRaw": [
+      59268859,
+      118537718,
+      592688588
+    ],
+    "recoveryPETHCreditRaw": 500000000000000000,
+    "expectedLPPETHCreditsRaw": [
+      38461538561374360,
+      76923077122748720,
+      384615384315876920
+    ],
+    "deadlineUnix": 1796291892,
+    "deadlinePacific": "2026-12-03T01:58:12-08:00",
+    "localReviewDeadlineOnly": true,
+    "estimates": {
+      "primary": 178201,
+      "independent": 178201
+    }
+  },
+  "unsignedEnvelope": {
+    "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+    "to": "0xefe420a72f39a365f1583fff8539674f8f08be06",
+    "value": "0x0",
+    "maxFeePerGas": "0x77359400",
+    "maxPriorityFeePerGas": "0x989680",
+    "accessList": [],
+    "data": "0x5705ae43000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000002",
+    "gas": "0x36620",
+    "chainId": "0xaa36a7",
+    "type": "0x2",
+    "nonce": "0x16"
+  }
+}

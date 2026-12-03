@@ -1,0 +1,11 @@
+deployer: nonce 0 matches the ledger; nothing pending
+== tokens attempt 1 (deployer 0xa5b709025224ba08b8efff1b0d1d28e970a34cf3) stageTokens() 
+     LIVE02 TX pUSD create 0x0000000000000000000000000000000000000000 0x4F946Cca7f8da191168f76Fe12fbD6cfa1CAA26e
+     LIVE02 TX pETH create 0x0000000000000000000000000000000000000000 0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39
+     LIVE02 STAGE tokens simulated
+   Error: Transaction Failure: 0x13f8db929e86f897ba7e3902c74f8686a008aaf3bd22528ffc4d168a4faa6267
+  pUSD                         nonce 0      block 12259363   gas 1,308,106 status 0 0x13f8db929e86f897ba7e3902c74f8686a008aaf3bd22528ffc4d168a4faa6267
+stage tokens: partial (1 new, 2 announced/planned, attempt 1)
+PROBLEMS:
+  pUSD: reverted on chain (status 0) in block 12259363
+exit 1

@@ -1,0 +1,141 @@
+{
+  "capabilities": "routedExactInputSellA,routedExactOutputSellB,recycleA,recycleB,recoverAfterTtl,lapseAfterTtl,instantRedeem,queuedExit,claimGateway,universalRouterLimits,hookBLimits",
+  "chainId": 11155111,
+  "compiler": "solc 0.8.26, via-IR, cancun, bytecode_hash none",
+  "contracts": {
+    "adapterConfigVersion": "0xc3a8a41ad1bab6aa917f61c5db37e60fba9af0b6161ddd08933cb85876ffa2aa",
+    "claimGateway": {
+      "address": "0x4B293c106efaDFF1eA599b625ee872093a53F1b4",
+      "codeHash": "0x5725a671bb4aa4920a198b414a020f1fab468d613eeb2b04fe03daa220a19506",
+      "codeSize": 2942
+    },
+    "fairRouter": {
+      "address": "0x27E50cFb75CF66eA57623814efeA0a824123fD1c",
+      "codeHash": "0xaab09f3bb719b675d1ee645292ae6a82ff5ced249c43cf9f28df8c5db0e3f99b",
+      "codeSize": 8192
+    },
+    "hookA_FairShardHook": {
+      "address": "0xcac2f07af4687660513483ef4dF6AD38611f4888",
+      "codeHash": "0x5fa430fefa7fa53a0c337e08d778867063399d91d4a9e7e8db08666180dc1736",
+      "codeSize": 10165
+    },
+    "hookB_ImpactShardHook": {
+      "address": "0x586768A703150915cf8065f0fCb21f9978750888",
+      "codeHash": "0x673e04986fc9de52ffe46981b4dd95d5177542d9810deb24e1410fbe0a3c716f",
+      "codeSize": 10820
+    },
+    "priceRiskAdapter": {
+      "address": "0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629",
+      "codeHash": "0x9522fa8da0b142dd309d1582d82f05a7f91d09d447a979f6e235141c83812d27",
+      "codeSize": 5581
+    },
+    "saltA": "0x00000000000000000000000000000000000000000000000000000000000071cc",
+    "saltB": "0x0000000000000000000000000000000000000000000000000000000000005453",
+    "shard": {
+      "address": "0xEfE420a72F39A365f1583Fff8539674F8f08be06",
+      "codeHash": "0xccf5a45d4de4430ff1023377d2bafe458cead7fe7831bb23b591aac0ab4b5564",
+      "codeSize": 45
+    },
+    "shardFactory": {
+      "address": "0xf581662414Da28C6f6857412264bA61A42103CA8",
+      "codeHash": "0x064f7f341205dc2f91d3458e82dde2437bc7548105d32264a15784e358bb2c4b",
+      "codeSize": 5470
+    },
+    "shardImplementation": {
+      "address": "0xC712f21218411780F2649EfA7C3EB63691Def403",
+      "codeHash": "0x26c3e3804d9b4aa29a878a5d59f36469373777808f6ae8f7f57345265bc6c612",
+      "codeSize": 21366
+    },
+    "sleeveImplementation": {
+      "address": "0xD15d86A5CBc06eA83649b0e34cda30f42A519F4D",
+      "codeHash": "0xc4081cdacbb6d6a117e68b429e0730f04349226534678a2045f7288af3798550",
+      "codeSize": 15553
+    }
+  },
+  "demoAssets": true,
+  "environment": "public-testnet",
+  "eventStartBlock": 12259313,
+  "feeds": {
+    "sequencer": "0x0000000000000000000000000000000000000000",
+    "sequencerGrace": 0,
+    "source0_ETH_USD": {
+      "address": "0x694AA1769357215DE4FAC081bf1f309aDC325306",
+      "deviationPips": 10100,
+      "maxAge": 5400
+    },
+    "source0_USDC_USD": {
+      "address": "0xA2F78ab2355fe2f984D808B5CeE7FD0A93D5270E",
+      "deviationPips": 10100,
+      "maxAge": 88200
+    },
+    "source1_ETH_USD": {
+      "address": "0xefe76D1C11F267d8735D240f53317F238D8C77c9",
+      "deviationPips": 1100,
+      "maxAge": 23400
+    },
+    "source1_USDC_USD": {
+      "address": "0xAd1A270a3F7FF685B90445d9da3EE7Eb22F8A1Ec",
+      "deviationPips": 1100,
+      "maxAge": 23400
+    }
+  },
+  "l2": false,
+  "network": "ethereum-sepolia-demo",
+  "params": {
+    "edgeA": 0,
+    "edgeB": [
+      10,
+      40,
+      10000000000,
+      200
+    ],
+    "lpCap": 32,
+    "maxLegs": 8,
+    "maxUncertaintyPips": 20000,
+    "maxVisits": 12,
+    "minValue": "1000000000000000000000000000",
+    "minWeight": 1000000000,
+    "pendCap": 2,
+    "routerDepth": 12
+  },
+  "poolManager": {
+    "address": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "codeHash": "0x09930125a49f5b95caf8052991cc14d1240dca8b43f42b899115b86867e4bce1",
+    "codeSize": 24009
+  },
+  "pools": {
+    "fee": 0,
+    "hookPermissionBits": 2184,
+    "poolIdA": "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb",
+    "poolIdB": "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356",
+    "tickSpacing": 60
+  },
+  "schemaVersion": 2,
+  "sequencerFeedConfigured": false,
+  "sourceCommit": "161f8b405c8dcca6371c63f9ba8c96af8db7b338",
+  "tokens": {
+    "counterAsset": {
+      "address": "0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1",
+      "claimId": "320622898062256501113868921879142322061929000129",
+      "codeHash": "0xb3470028c3eedb94795bb8276ba55617b32785b30698f5cf2ea66c8c935af248",
+      "currency0": true,
+      "decimals": 18,
+      "demo": true,
+      "referenceFeeds": "ETH/USD",
+      "symbol": "pETH",
+      "totalSupply": "4000000000000000000000"
+    },
+    "fundedAsset": {
+      "address": "0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39",
+      "claimId": "421526420894810164461371794068639526172042579001",
+      "codeHash": "0x9d25e8195c5c8a490230a51728c411967fbe9e904666f9419c6374e89ed291ec",
+      "currency0": false,
+      "decimals": 6,
+      "demo": true,
+      "referenceFeeds": "USDC/USD",
+      "symbol": "pUSD",
+      "totalSupply": 10000000000000
+    }
+  },
+  "verified": true
+}

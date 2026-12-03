@@ -1,0 +1,37 @@
+{
+  "previousSignedHash": "0xa4f7df92567e51526fb22ecd5f921c4624ef3ec11d4b6a8bd655540f019bed3e",
+  "previousTransaction": {
+    "primary": null,
+    "independent": null
+  },
+  "previousReceipt": {
+    "primary": null,
+    "independent": null
+  },
+  "nonces": {
+    "latest": {
+      "primary": 23,
+      "independent": 23
+    },
+    "pending": {
+      "primary": 23,
+      "independent": 23
+    }
+  },
+  "localSubmissionAttemptRecord": false,
+  "ledgerNonce": 23,
+  "block": 12262474,
+  "timestamp": "2026-12-03T02:17:24-08:00",
+  "allowances": {
+    "pETH": [
+      1500000000000000000,
+      1796294340,
+      0
+    ],
+    "pUSD": [
+      3000000000,
+      1796294376,
+      0
+    ]
+  }
+}

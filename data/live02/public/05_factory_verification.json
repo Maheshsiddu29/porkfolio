@@ -1,0 +1,42 @@
+{
+  "hash": "0x06e982bc39c9d0825d79bd65a72894766bf8f60902e6e93bd032fcba7c4b5fd1",
+  "block": 12260182,
+  "blockHash": "0xe568c155e310e57bde940074d827545c89367d0fe9086728e6488e09681c51ce",
+  "status": 1,
+  "contractAddress": "0xf581662414da28c6f6857412264ba61a42103ca8",
+  "runtimeKeccak256": "0x064f7f341205dc2f91d3458e82dde2437bc7548105d32264a15784e358bb2c4b",
+  "immutables": {
+    "manager()": "1280108809421795837050906595823487056427517752643",
+    "asset()": "421526420894810164461371794068639526172042579001",
+    "implementation()": "1136511664138035155001809546208199235047320908803",
+    "sleeveImplementation()": "1195264769869383654878152601947418019647221505869"
+  },
+  "initialConfiguration": {
+    "admin()": "0xa5b709025224ba08b8efff1b0d1d28e970a34cf3",
+    "shardCount()": 0,
+    "hookCount()": 0,
+    "maxLendPpmCap()": 500000,
+    "nonceOf(address)": 0,
+    "exposureCap(address)": 0,
+    "exposure(address)": 0,
+    "hookIdOf(address)": 0,
+    "isShard(address)": 0,
+    "isSleeve(address)": 0,
+    "sleeveOf(address)": 0,
+    "frozen(address)": 0
+  },
+  "confirmationsAtLeast": 2,
+  "gasUsed": 8802138,
+  "effectiveGasPriceWei": 10000014,
+  "feeWei": 88021503229932,
+  "nonceBefore": 5,
+  "nonceAfter": 6,
+  "initCodeKeccak256": "0x40650f54a89b639d8026f592d50e60a2224c7b9aee39ffe9d90d8a15c858b8c9",
+  "approval": {
+    "nonce": "0x5",
+    "gas": "0xa93dfd",
+    "maxFeePerGas": "0x77359400",
+    "maxPriorityFeePerGas": "0x989680",
+    "value": "0x0"
+  }
+}

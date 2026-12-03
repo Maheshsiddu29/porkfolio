@@ -1,0 +1,126 @@
+{
+  "A": {
+    "ledgerEntry": {
+      "blockHash": "0xee4155b99a7dab4d5a642a754a67293d11d1e0a7419a3fa0d7ae5e91359ce406",
+      "blockNumber": 12261857,
+      "contractAddress": null,
+      "effectiveGasPrice": 10000043,
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "gasUsed": 162546,
+      "hash": "0x591e3612c118aa6b457baffb8d7446270449a42e3db8bfe4509b8ef1a9f438cc",
+      "inputHash": "0x05086352997fc81a7866fdff4b08146f1a2d672aec447f5bb1d8f68a549c0460",
+      "label": "recover_hookA",
+      "logs": 0,
+      "nonce": 16,
+      "role": "trader",
+      "selector": "0x5705ae43",
+      "selfAuthNonces": [],
+      "source": "manual",
+      "stage": "recover_hookA",
+      "status": 1,
+      "to": "0xefe420a72f39a365f1583fff8539674f8f08be06",
+      "type": 2
+    },
+    "confirmedPacific": "2026-12-02T23:53:24-08:00",
+    "accounting": {
+      "action": "recover",
+      "hook": "A",
+      "closedCommitmentId": 1,
+      "originalFunders": {
+        "lp1": {
+          "address": "0xac0a549a286bb3b1037e66a026847c35fc1d6e36",
+          "originalFundingPUSDRaw": 60549542,
+          "creditedPUSDRaw": 0,
+          "creditedPETHRaw": 38461538314952058,
+          "remainingCommitmentPUSDRaw": 153846154
+        },
+        "lp2": {
+          "address": "0x17c86fc823d1dfc04905214c40ab048cfdd263dd",
+          "originalFundingPUSDRaw": 121099085,
+          "creditedPUSDRaw": 0,
+          "creditedPETHRaw": 76923077265111865,
+          "remainingCommitmentPUSDRaw": 307692308
+        },
+        "lp3": {
+          "address": "0x7a2dc5e677e6e15364fde967a878ac3ed2586192",
+          "originalFundingPUSDRaw": 605495422,
+          "creditedPUSDRaw": 0,
+          "creditedPETHRaw": 384615384419936077,
+          "remainingCommitmentPUSDRaw": 1538461538
+        }
+      },
+      "physicalPUSDRaw": 127212855951,
+      "physicalPETHRaw": 1772942921196593689,
+      "fundablePUSDRaw": 114291570355,
+      "openCommitments": 1,
+      "traderPUSDPaidRaw": 0,
+      "traderPETHReceivedRaw": 0
+    },
+    "archivedReceipts": {
+      "primary": "receipt-0x591e3612c118aa6b457baffb8d7446270449a42e3db8bfe4509b8ef1a9f438cc-primary.json",
+      "independent": "receipt-0x591e3612c118aa6b457baffb8d7446270449a42e3db8bfe4509b8ef1a9f438cc-independent.json"
+    }
+  },
+  "B": {
+    "ledgerEntry": {
+      "blockHash": "0x7d5adb029e636f7d08158aaf985f32cc410116c020e2f95f498cbc0d6f9f5ed1",
+      "blockNumber": 12261869,
+      "contractAddress": null,
+      "effectiveGasPrice": 10000040,
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "gasUsed": 151629,
+      "hash": "0xecc7a7bce481f4ae4037492f7f6fec9364906be1a82cae64606f00b107a22c1c",
+      "inputHash": "0x1454a9bd8a5956455ce7c3640fc2b9ba5f1589d7997158b7898492dac435c65c",
+      "label": "recover_hookB",
+      "logs": 0,
+      "nonce": 17,
+      "role": "trader",
+      "selector": "0x5705ae43",
+      "selfAuthNonces": [],
+      "source": "manual",
+      "stage": "recover_hookB",
+      "status": 1,
+      "to": "0xefe420a72f39a365f1583fff8539674f8f08be06",
+      "type": 2
+    },
+    "confirmedPacific": "2026-12-02T23:56:12-08:00",
+    "accounting": {
+      "action": "recover",
+      "hook": "B",
+      "closedCommitmentId": 1,
+      "originalFunders": {
+        "lp1": {
+          "address": "0xac0a549a286bb3b1037e66a026847c35fc1d6e36",
+          "originalFundingPUSDRaw": 153846154,
+          "creditedPUSDRaw": 0,
+          "creditedPETHRaw": 97918686343810508,
+          "remainingCommitmentPUSDRaw": 0
+        },
+        "lp2": {
+          "address": "0x17c86fc823d1dfc04905214c40ab048cfdd263dd",
+          "originalFundingPUSDRaw": 307692308,
+          "creditedPUSDRaw": 0,
+          "creditedPETHRaw": 195837372687621017,
+          "remainingCommitmentPUSDRaw": 0
+        },
+        "lp3": {
+          "address": "0x7a2dc5e677e6e15364fde967a878ac3ed2586192",
+          "originalFundingPUSDRaw": 1538461538,
+          "creditedPUSDRaw": 0,
+          "creditedPETHRaw": 979186862165162164,
+          "remainingCommitmentPUSDRaw": 0
+        }
+      },
+      "physicalPUSDRaw": 127212855951,
+      "physicalPETHRaw": 1772942921196593689,
+      "fundablePUSDRaw": 114491570355,
+      "openCommitments": 0,
+      "traderPUSDPaidRaw": 0,
+      "traderPETHReceivedRaw": 0
+    },
+    "archivedReceipts": {
+      "primary": "receipt-0xecc7a7bce481f4ae4037492f7f6fec9364906be1a82cae64606f00b107a22c1c-primary.json",
+      "independent": "receipt-0xecc7a7bce481f4ae4037492f7f6fec9364906be1a82cae64606f00b107a22c1c-independent.json"
+    }
+  }
+}

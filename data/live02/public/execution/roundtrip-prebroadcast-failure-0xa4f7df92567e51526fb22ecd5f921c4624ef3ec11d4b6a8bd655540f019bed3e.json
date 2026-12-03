@@ -1,0 +1,7 @@
+{
+  "signedHash": "0xa4f7df92567e51526fb22ecd5f921c4624ef3ec11d4b6a8bd655540f019bed3e",
+  "stage": "roundtrip_50bps_permit2_peth_23",
+  "atPacific": "2026-12-03T02:15:15.629321-08:00",
+  "broadcastAttempted": false,
+  "error": "independent eth_getBalance failed: code=-32005, data=None, transport=None"
+}

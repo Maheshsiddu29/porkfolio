@@ -1,0 +1,24 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  CONFIG HASH
+  0x8f9d548f5daffbbb3c97ac61dca778226016d756a7528a77fad27375c9a5bd61
+  block, timestamp 12259846 1796256936
+  adapter liveSources 2
+  adapter uncertaintyPips (hook cap) 2205 20000
+  adapter valid for s 2208
+  adapter priceX96 (currency1 per currency0, raw) 48090105183072730082169271080420592081
+  pUSD is currency0 true
+  chainlink USDC/USD 99979856 8
+     age s, max age s, deviation pips 53616 88200 10100
+  chainlink ETH/USD 164217066849 8
+     age s, max age s, deviation pips 3192 5400 10100
+  redstone USDC/USD 99976373 8
+     age s, max age s, deviation pips 360 23400 1100
+  redstone ETH/USD 164710879009 8
+     age s, max age s, deviation pips 360 23400 1100
+  USDC/USD disagreement pips (1e6 = 100%) 34
+  ETH/USD disagreement pips 3007
+  ages s (cl usd, cl eth, rs usd, rs eth) 53616 3192 360
+                                          360

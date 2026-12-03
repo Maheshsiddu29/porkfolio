@@ -1,0 +1,4 @@
+15:59:45 forge no longer running (nonce 1)
+15:59:55 watcher restarted (forge PID 26347)
+16:02:25 D nonce 2: pUSD mined; interrupting forge before pETH
+16:02:25 SIGINT sent

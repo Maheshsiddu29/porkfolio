@@ -1,0 +1,48 @@
+{
+  "block": 12262292,
+  "blockHash": "0x82360cf0132c5b51d6b7ec248d039adfef510e1e0c3a08109ee3bd4502329492",
+  "validFor": 5304,
+  "blockTime": "2026-12-03T01:35:00-08:00",
+  "permitExpiry": "2026-12-03T02:35:00-08:00",
+  "permitExpiryUnix": 1796294100,
+  "results": {
+    "pETH": {
+      "capRaw": 2000000000000000000,
+      "budgetRaw": 1788306317886063245,
+      "estimatedGas": {
+        "primary": 32080,
+        "independent": 32080
+      },
+      "gasLimit": 40100,
+      "unsignedCall": {
+        "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+        "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+        "value": "0x0",
+        "maxFeePerGas": "0x77359400",
+        "maxPriorityFeePerGas": "0x989680",
+        "accessList": [],
+        "data": "0x87517c4500000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca82f6acc10000000000000000000000007e4f6c5e954da5c61b3423d81e2277431ac043f30000000000000000000000000000000000000000000000001bc16d674ec80000000000000000000000000000000000000000000000000000000000006b1145d4",
+        "gas": "0x9ca4"
+      }
+    },
+    "pUSD": {
+      "capRaw": 3000000000,
+      "budgetRaw": 2794135763,
+      "estimatedGas": {
+        "primary": 32032,
+        "independent": 32032
+      },
+      "gasLimit": 40040,
+      "unsignedCall": {
+        "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+        "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+        "value": "0x0",
+        "maxFeePerGas": "0x77359400",
+        "maxPriorityFeePerGas": "0x989680",
+        "accessList": [],
+        "data": "0x87517c4500000000000000000000000049d5e60035e13b3736e5d26ef7eceaba52f9cc390000000000000000000000007e4f6c5e954da5c61b3423d81e2277431ac043f300000000000000000000000000000000000000000000000000000000b2d05e00000000000000000000000000000000000000000000000000000000006b1145d4",
+        "gas": "0x9c68"
+      }
+    }
+  }
+}

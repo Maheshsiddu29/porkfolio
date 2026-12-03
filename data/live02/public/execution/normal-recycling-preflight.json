@@ -1,0 +1,119 @@
+{
+  "action": "approve",
+  "hook": "A",
+  "nonce": 18,
+  "stage": "roundtrip_permit2_peth_18",
+  "quoteId": 2,
+  "block": 12262117,
+  "blockHash": "0x1d464d5087fefc8ffb11ce2e08bde06b16349563989da61aac4a8fcc2b3aec00",
+  "anchorPacific": "2026-12-03T00:54:00-08:00",
+  "deadlineUnix": 1796288160,
+  "deadlinePacific": "2026-12-03T00:56:00-08:00",
+  "commitmentExpiry": null,
+  "quotesRaw": {
+    "swapB": 1275763311242814352,
+    "recycleBAtMaxInput": 2010910946,
+    "swapA": 783858565,
+    "recycleA": 787319195
+  },
+  "budgetsRaw": {
+    "pETH": 1777039074554057166,
+    "pUSD": 2801028370
+  },
+  "permit2": {
+    "pETH": [
+      3227057078803406311,
+      1796284152,
+      0
+    ],
+    "pUSD": [
+      50000000000,
+      1796284152,
+      0
+    ]
+  },
+  "oracle": {
+    "priceX96": 124481224948765443034,
+    "uncertaintyPips": 2205,
+    "validUntil": 1796291520,
+    "liveSources": 2
+  },
+  "traderBalancesRaw": {
+    "pUSD": 52787144049,
+    "pETH": 3227057078803406311
+  },
+  "approvalToken": "pETH",
+  "approvalAmountRaw": 1777039074554057166,
+  "approvalExpiry": 1796291640,
+  "approvalSpender": "0x7e4f6c5e954da5c61b3423d81e2277431ac043f3",
+  "localReviewDeadlineOnly": true,
+  "gasLimit": 40130,
+  "estimates": {
+    "primary": 32104,
+    "independent": 32104
+  },
+  "maxFeePerGasWei": 2000000000,
+  "maxPriorityFeePerGasWei": 10000000,
+  "secondApprovalPreview": {
+    "token": "pUSD",
+    "capRaw": 2801028370,
+    "estimates": {
+      "primary": 32044,
+      "independent": 32044
+    }
+  },
+  "finalCheck": {
+    "action": "approve",
+    "hook": "A",
+    "nonce": 18,
+    "stage": "roundtrip_permit2_peth_18",
+    "quoteId": 2,
+    "block": 12262117,
+    "blockHash": "0x1d464d5087fefc8ffb11ce2e08bde06b16349563989da61aac4a8fcc2b3aec00",
+    "anchorPacific": "2026-12-03T00:54:00-08:00",
+    "deadlineUnix": 1796288160,
+    "deadlinePacific": "2026-12-03T00:56:00-08:00",
+    "commitmentExpiry": null,
+    "quotesRaw": {
+      "swapB": 1275763311242814352,
+      "recycleBAtMaxInput": 2010910946,
+      "swapA": 783858565,
+      "recycleA": 787319195
+    },
+    "budgetsRaw": {
+      "pETH": 1777039074554057166,
+      "pUSD": 2801028370
+    },
+    "permit2": {
+      "pETH": [
+        3227057078803406311,
+        1796284152,
+        0
+      ],
+      "pUSD": [
+        50000000000,
+        1796284152,
+        0
+      ]
+    },
+    "oracle": {
+      "priceX96": 124481224948765443034,
+      "uncertaintyPips": 2205,
+      "validUntil": 1796291520,
+      "liveSources": 2
+    },
+    "traderBalancesRaw": {
+      "pUSD": 52787144049,
+      "pETH": 3227057078803406311
+    },
+    "approvalToken": "pETH",
+    "approvalAmountRaw": 1777039074554057166,
+    "approvalExpiry": 1796291640,
+    "approvalSpender": "0x7e4f6c5e954da5c61b3423d81e2277431ac043f3",
+    "localReviewDeadlineOnly": true,
+    "estimates": {
+      "primary": 32104,
+      "independent": 32104
+    }
+  }
+}

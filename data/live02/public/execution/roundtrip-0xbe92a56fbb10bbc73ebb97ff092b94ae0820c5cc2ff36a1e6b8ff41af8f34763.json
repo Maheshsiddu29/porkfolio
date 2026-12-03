@@ -1,0 +1,49 @@
+{
+  "transactionHash": "0xbe92a56fbb10bbc73ebb97ff092b94ae0820c5cc2ff36a1e6b8ff41af8f34763",
+  "status": 1,
+  "block": 12262494,
+  "gasUsed": 444968,
+  "effectiveGasPriceWei": 10000020,
+  "feeWei": 4449688899360,
+  "ledgerTraderNonce": 26,
+  "hook": "A",
+  "stage": "roundtrip_50bps_recycle_hookA",
+  "action": "recycle",
+  "closedCommitmentId": 3,
+  "originalFunders": {
+    "lp1": {
+      "address": "0xac0a549a286bb3b1037e66a026847c35fc1d6e36",
+      "originalFundingPUSDRaw": 58787639,
+      "creditedPUSDRaw": 59088097,
+      "creditedPETHRaw": 0,
+      "remainingCommitmentPUSDRaw": 0,
+      "realizedPUSDRaw": 300458
+    },
+    "lp2": {
+      "address": "0x17c86fc823d1dfc04905214c40ab048cfdd263dd",
+      "originalFundingPUSDRaw": 117575277,
+      "creditedPUSDRaw": 118176192,
+      "creditedPETHRaw": 0,
+      "remainingCommitmentPUSDRaw": 0,
+      "realizedPUSDRaw": 600915
+    },
+    "lp3": {
+      "address": "0x7a2dc5e677e6e15364fde967a878ac3ed2586192",
+      "originalFundingPUSDRaw": 587876386,
+      "creditedPUSDRaw": 590880962,
+      "creditedPETHRaw": 0,
+      "remainingCommitmentPUSDRaw": 0,
+      "realizedPUSDRaw": 3004576
+    }
+  },
+  "physicalPUSDRaw": 126446266735,
+  "physicalPETHRaw": 2272942921196593689,
+  "fundablePUSDRaw": 113801640060,
+  "openCommitments": 0,
+  "traderPUSDPaidRaw": 768145251,
+  "traderPETHReceivedRaw": 500000000000000000,
+  "roundtripLPPUSDRaw": 3905949,
+  "roundtripTraderPUSDRaw": -3905949,
+  "roundtripTraderPETHRaw": 0,
+  "roundtripSwapHash": "0x2ba06a6ec62bff9478ffe748dd13245c95a968c23d53a6034948efaf6e573b27"
+}

@@ -1,0 +1,126 @@
+{
+  "action": "approve",
+  "hook": "A",
+  "nonce": 18,
+  "stage": "roundtrip_permit2_peth_18",
+  "quoteId": 2,
+  "block": 12262303,
+  "blockHash": "0x7ed85c4bc4db0ee027bb6cb9085a6814e7c1c6e8f87c513d1ba4e3ac01e325c8",
+  "anchorPacific": "2026-12-03T01:38:00-08:00",
+  "deadlineUnix": 1796290800,
+  "deadlinePacific": "2026-12-03T01:40:00-08:00",
+  "commitmentExpiry": null,
+  "quotesRaw": {
+    "swapB": 1293786991967458730,
+    "recycleBAtMaxInput": 2010910946,
+    "swapA": 772938672,
+    "recycleA": 776351091
+  },
+  "budgetsRaw": {
+    "pETH": 1795080778959426188,
+    "pUSD": 2790049298
+  },
+  "permit2": {
+    "pETH": [
+      3227057078803406311,
+      1796284152,
+      0
+    ],
+    "pUSD": [
+      50000000000,
+      1796284152,
+      0
+    ]
+  },
+  "oracle": {
+    "priceX96": 122747083340742833028,
+    "uncertaintyPips": 2205,
+    "validUntil": 1796295804,
+    "liveSources": 2
+  },
+  "traderBalancesRaw": {
+    "pUSD": 52787144049,
+    "pETH": 3227057078803406311
+  },
+  "approvalToken": "pETH",
+  "approvalAmountRaw": 2000000000000000000,
+  "approvalExpiry": 1796294280,
+  "approvalSpender": "0x7e4f6c5e954da5c61b3423d81e2277431ac043f3",
+  "approvalLifetimeSeconds": 3600,
+  "localReviewDeadlineOnly": true,
+  "gasLimit": 40100,
+  "estimates": {
+    "primary": 32080,
+    "independent": 32080
+  },
+  "maxFeePerGasWei": 2000000000,
+  "maxPriorityFeePerGasWei": 10000000,
+  "firstUnsignedEnvelope": {
+    "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+    "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "value": "0x0",
+    "maxFeePerGas": "0x77359400",
+    "maxPriorityFeePerGas": "0x989680",
+    "accessList": [],
+    "data": "0x87517c4500000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca82f6acc10000000000000000000000007e4f6c5e954da5c61b3423d81e2277431ac043f30000000000000000000000000000000000000000000000001bc16d674ec80000000000000000000000000000000000000000000000000000000000006b114688",
+    "gas": "0x9ca4",
+    "chainId": "0xaa36a7",
+    "type": "0x2",
+    "nonce": "0x12"
+  },
+  "finalCheck": {
+    "action": "approve",
+    "hook": "A",
+    "nonce": 18,
+    "stage": "roundtrip_permit2_peth_18",
+    "quoteId": 2,
+    "block": 12262303,
+    "blockHash": "0x7ed85c4bc4db0ee027bb6cb9085a6814e7c1c6e8f87c513d1ba4e3ac01e325c8",
+    "anchorPacific": "2026-12-03T01:38:00-08:00",
+    "deadlineUnix": 1796290800,
+    "deadlinePacific": "2026-12-03T01:40:00-08:00",
+    "commitmentExpiry": null,
+    "quotesRaw": {
+      "swapB": 1293786991967458730,
+      "recycleBAtMaxInput": 2010910946,
+      "swapA": 772938672,
+      "recycleA": 776351091
+    },
+    "budgetsRaw": {
+      "pETH": 1795080778959426188,
+      "pUSD": 2790049298
+    },
+    "permit2": {
+      "pETH": [
+        3227057078803406311,
+        1796284152,
+        0
+      ],
+      "pUSD": [
+        50000000000,
+        1796284152,
+        0
+      ]
+    },
+    "oracle": {
+      "priceX96": 122747083340742833028,
+      "uncertaintyPips": 2205,
+      "validUntil": 1796295804,
+      "liveSources": 2
+    },
+    "traderBalancesRaw": {
+      "pUSD": 52787144049,
+      "pETH": 3227057078803406311
+    },
+    "approvalToken": "pETH",
+    "approvalAmountRaw": 2000000000000000000,
+    "approvalExpiry": 1796294280,
+    "approvalSpender": "0x7e4f6c5e954da5c61b3423d81e2277431ac043f3",
+    "approvalLifetimeSeconds": 3600,
+    "localReviewDeadlineOnly": true,
+    "estimates": {
+      "primary": 32080,
+      "independent": 32080
+    }
+  }
+}

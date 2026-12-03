@@ -1,0 +1,171 @@
+{
+  "hash": "0xc081ee4ac20207ad4a1833dc5a4ec67545dc465bbb59c7401b7214751fad52d2",
+  "block": 12260294,
+  "blockHash": "0x1f54b0deb332f0403c1990ef3cd8aa20fd4597a0d61745a31822ce2b9e12cfdd",
+  "status": 1,
+  "contractAddress": "0x2bccf8a0d2e2f22a939afe2c8ef8aeb88cc59629",
+  "runtimeKeccak256": "0x9522fa8da0b142dd309d1582d82f05a7f91d09d447a979f6e235141c83812d27",
+  "immutables": {
+    "currency0": "0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1",
+    "currency1": "0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39",
+    "decimals0": 18,
+    "decimals1": 6,
+    "minimumSources": 2,
+    "sources": [
+      [
+        "0x694AA1769357215DE4FAC081bf1f309aDC325306",
+        "0xA2F78ab2355fe2f984D808B5CeE7FD0A93D5270E",
+        10100,
+        10100,
+        5400,
+        88200,
+        0,
+        0,
+        0
+      ],
+      [
+        "0xefe76D1C11F267d8735D240f53317F238D8C77c9",
+        "0xAd1A270a3F7FF685B90445d9da3EE7Eb22F8A1Ec",
+        1100,
+        1100,
+        23400,
+        23400,
+        0,
+        0,
+        0
+      ]
+    ],
+    "sequencerFeed": null,
+    "sequencerGrace": 0,
+    "adapterConfigVersion": "0xc3a8a41ad1bab6aa917f61c5db37e60fba9af0b6161ddd08933cb85876ffa2aa"
+  },
+  "initialConfiguration": {
+    "atReceiptBlock": {
+      "sources": [
+        {
+          "decimalShift": -12,
+          "currency0Usd": {
+            "feed": "0x694AA1769357215DE4FAC081bf1f309aDC325306",
+            "rawAnswer": "165817908236",
+            "decimals": 8,
+            "updatedAt": 1796261004,
+            "ageSeconds": 2028,
+            "maxAgeSeconds": 5400,
+            "deviationPips": 10100
+          },
+          "currency1Usd": {
+            "feed": "0xA2F78ab2355fe2f984D808B5CeE7FD0A93D5270E",
+            "rawAnswer": "99979856",
+            "decimals": 8,
+            "updatedAt": 1796203320,
+            "ageSeconds": 59712,
+            "maxAgeSeconds": 88200,
+            "deviationPips": 10100
+          },
+          "lowerX96": "128773192372277940973",
+          "upperX96": "134082332387043324316"
+        },
+        {
+          "decimalShift": -12,
+          "currency0Usd": {
+            "feed": "0xefe76D1C11F267d8735D240f53317F238D8C77c9",
+            "rawAnswer": "166572993752",
+            "decimals": 8,
+            "updatedAt": 1796262444,
+            "ageSeconds": 588,
+            "maxAgeSeconds": 23400,
+            "deviationPips": 1100
+          },
+          "currency1Usd": {
+            "feed": "0xAd1A270a3F7FF685B90445d9da3EE7Eb22F8A1Ec",
+            "rawAnswer": "99976873",
+            "decimals": 8,
+            "updatedAt": 1796262444,
+            "ageSeconds": 588,
+            "maxAgeSeconds": 23400,
+            "deviationPips": 1100
+          },
+          "lowerX96": "131713162532042707436",
+          "upperX96": "132293977537409345459"
+        }
+      ],
+      "priceX96": "132003570034726026447",
+      "pUSDPerPETH": "1666.11929200",
+      "uncertaintyPips": 2205,
+      "executionCapPips": 20000,
+      "validUntil": 1796266404,
+      "liveSources": 2
+    },
+    "liveBlock": 12260295,
+    "currentReference": {
+      "sources": [
+        {
+          "decimalShift": -12,
+          "currency0Usd": {
+            "feed": "0x694AA1769357215DE4FAC081bf1f309aDC325306",
+            "rawAnswer": "165817908236",
+            "decimals": 8,
+            "updatedAt": 1796261004,
+            "ageSeconds": 2040,
+            "maxAgeSeconds": 5400,
+            "deviationPips": 10100
+          },
+          "currency1Usd": {
+            "feed": "0xA2F78ab2355fe2f984D808B5CeE7FD0A93D5270E",
+            "rawAnswer": "99979856",
+            "decimals": 8,
+            "updatedAt": 1796203320,
+            "ageSeconds": 59724,
+            "maxAgeSeconds": 88200,
+            "deviationPips": 10100
+          },
+          "lowerX96": "128773192372277940973",
+          "upperX96": "134082332387043324316"
+        },
+        {
+          "decimalShift": -12,
+          "currency0Usd": {
+            "feed": "0xefe76D1C11F267d8735D240f53317F238D8C77c9",
+            "rawAnswer": "166572993752",
+            "decimals": 8,
+            "updatedAt": 1796262444,
+            "ageSeconds": 600,
+            "maxAgeSeconds": 23400,
+            "deviationPips": 1100
+          },
+          "currency1Usd": {
+            "feed": "0xAd1A270a3F7FF685B90445d9da3EE7Eb22F8A1Ec",
+            "rawAnswer": "99976873",
+            "decimals": 8,
+            "updatedAt": 1796262444,
+            "ageSeconds": 600,
+            "maxAgeSeconds": 23400,
+            "deviationPips": 1100
+          },
+          "lowerX96": "131713162532042707436",
+          "upperX96": "132293977537409345459"
+        }
+      ],
+      "priceX96": "132003570034726026447",
+      "pUSDPerPETH": "1666.11929200",
+      "uncertaintyPips": 2205,
+      "executionCapPips": 20000,
+      "validUntil": 1796266404,
+      "liveSources": 2
+    }
+  },
+  "confirmationsAtLeast": 2,
+  "gasUsed": 8899187,
+  "effectiveGasPriceWei": 10000010,
+  "feeWei": 88991958991870,
+  "nonceBefore": 7,
+  "nonceAfter": 8,
+  "initCodeKeccak256": "0x57245af9e5b10b99f57c40a9dc59e256ccbf5297413b8b1612f72443fea0d5ae",
+  "approval": {
+    "nonce": "0x7",
+    "gas": "0xab1ba0",
+    "maxFeePerGas": "0x77359400",
+    "maxPriorityFeePerGas": "0x989680",
+    "value": "0x0"
+  }
+}

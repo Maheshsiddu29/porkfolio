@@ -1,0 +1,67 @@
+{
+  "hash": "0x419c780a240210876f41427a3667f279250cc4f885a3885ac54abbd830869f90",
+  "block": 12260389,
+  "blockHash": "0xcd36cbaa4efa216b8b2f7f9ec38c8ef8ff06fbbde366d0ca5d482bbfc864b7cc",
+  "status": 1,
+  "contractAddress": "0x586768a703150915cf8065f0fcb21f9978750888",
+  "runtimeKeccak256": "0x673e04986fc9de52ffe46981b4dd95d5177542d9810deb24e1410fbe0a3c716f",
+  "immutables": {
+    "manager()": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "registry()": "0xf581662414Da28C6f6857412264bA61A42103CA8",
+    "router()": "0x27E50cFb75CF66eA57623814efeA0a824123fD1c",
+    "adapter()": "0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629",
+    "U()": "0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39",
+    "W()": "0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1",
+    "idU()": "0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39",
+    "idW()": "0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1",
+    "maxLegs()": 8,
+    "maxVisits()": 12,
+    "maxUncertaintyPips()": 20000,
+    "baseEdgePips()": 10,
+    "impactPips()": 40,
+    "impactSize()": 10000000000,
+    "maxEdgePips()": 200
+  },
+  "initialConfiguration": {
+    "quoteNonce": 0,
+    "registeredHookId": 0,
+    "quoteTTLSeconds": 600,
+    "permissionBits": "0x888",
+    "pUSDPerPETH": "1663.46902559",
+    "uncertaintyPips": 2205,
+    "exactOutputSamples": [
+      {
+        "rawPUSDExactOutput": 2500000000,
+        "rawPETHInput": "1506227390897394588",
+        "edgePips": 20
+      },
+      {
+        "rawPUSDExactOutput": 10000000000,
+        "rawPETHInput": "6025090307261612595",
+        "edgePips": 50
+      }
+    ],
+    "edgeCapRawPUSD": 47500000000,
+    "firstRejectedRawPUSD": 47500000001,
+    "fundedIsCurrency0": false,
+    "hookA": "0xcac2f07af4687660513483ef4df6ad38611f4888",
+    "sharedBindingsVerified": true
+  },
+  "confirmationsAtLeast": 2,
+  "gasUsed": 16957949,
+  "effectiveGasPriceWei": 10000136,
+  "feeWei": 169581796281064,
+  "nonceBefore": 10,
+  "nonceAfter": 11,
+  "initCodeKeccak256": "0x216ee31c9a987b2def2da2705fa95495ce26cb6126aa34cfe80457da0e765169",
+  "salt": "0x0000000000000000000000000000000000000000000000000000000000005453",
+  "create2Deployer": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+  "poolId": "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356",
+  "approval": {
+    "nonce": "0xa",
+    "gas": "0x148a037",
+    "maxFeePerGas": "0x77359400",
+    "maxPriorityFeePerGas": "0x989680",
+    "value": "0x0"
+  }
+}

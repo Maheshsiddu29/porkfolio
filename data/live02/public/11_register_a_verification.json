@@ -1,0 +1,49 @@
+{
+  "hash": "0x37404dcf06354c7ebe4510472bedc3788ef74948ea91f173f0c65ef2a4178288",
+  "block": 12260437,
+  "blockHash": "0xc3b1782831cc708c49368669723e1caf35f6f5606f4f9f27b81a32bdbf34e19c",
+  "status": 1,
+  "actualRecipient": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+  "actualSelector": "0xcef6d209",
+  "actualType": 4,
+  "approvedType": 2,
+  "actualGasLimit": 680715,
+  "approvedGasLimit": 443143,
+  "actualMaxFeeWei": 2000000000,
+  "actualPriorityFeeWei": 10000000,
+  "actualEnvelopeMaxCostWei": 1361430000000000,
+  "approvedEnvelopeMaxCostWei": 886286000000000,
+  "effectiveGasPriceWei": 10000039,
+  "gasUsed": 573102,
+  "feeWei": 5731042350978,
+  "factory": "0xf581662414da28c6f6857412264ba61a42103ca8",
+  "registeredHook": "0xcac2f07af4687660513483ef4df6ad38611f4888",
+  "assignedHookId": 1,
+  "hookBRegisteredId": 0,
+  "factoryAdmin": "0xa5b709025224ba08b8efff1b0d1d28e970a34cf3",
+  "authorization": {
+    "authority": "0xa5b709025224ba08b8efff1b0d1d28e970a34cf3",
+    "nonce": 12,
+    "chainId": 11155111,
+    "delegate": "0x63c0c19a282a1b52b07dd5a65b58948a07dae32b"
+  },
+  "deployerPreviousCode": "0x",
+  "deployerCurrentCode": "0xef010063c0c19a282a1b52b07dd5a65b58948a07dae32b",
+  "delegateCodeHash": "0x9270f73d98e7ed6978677bf0550038289efd510e67e700d024502d62510fc1e4",
+  "deployerNonces": {
+    "configured": {
+      "latest": 13,
+      "pending": 13
+    },
+    "independent": {
+      "latest": 13,
+      "pending": 13
+    }
+  },
+  "receiptLogEmitters": [
+    "0xf581662414da28c6f6857412264ba61a42103ca8",
+    "0xdb9b1e94b5b69df7e401ddbede43491141047db3"
+  ],
+  "approvalEnvelopeMatched": false,
+  "nextSigningBlockedByUnexpectedDelegation": true
+}

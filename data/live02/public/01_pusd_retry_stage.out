@@ -1,0 +1,8 @@
+deployer: nonce 1 matches the ledger; nothing pending
+== tokens attempt 2 (deployer 0xa5b709025224ba08b8efff1b0d1d28e970a34cf3) stageTokens() 
+     LIVE02 TX pUSD create 0x0000000000000000000000000000000000000000 0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39
+     LIVE02 TX pETH create 0x0000000000000000000000000000000000000000 0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1
+     LIVE02 STAGE tokens simulated
+  pUSD                         nonce 1      block 12259789   gas 6,574,536 status 1 0x5cd4b7a15c4342d591f1f85cf6ac27b915c2e5ffa454ff2867bdacb00aa98ee8
+stage tokens: partial (1 new, 2 announced/planned, attempt 2)
+exit 130

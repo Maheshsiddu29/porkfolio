@@ -1,0 +1,10 @@
+tx 0x1d314eb1973a498db9e57df2f43fb680fed33c8bdf709e1dd19675be01167124
+  from 0xa5b709025224ba08b8efff1b0d1d28e970a34cf3 nonce 2 creation True value 0 type 0x2
+  gas limit 8,284,882 [OK]  maxFee 2000000000 [OK]  priority 10000000 [OK]
+  input = artifact init code + ctor args [OK]
+  receipt status 1 block 12259857 gasUsed 6,574,560 effGasPrice 10000009 fee 0.000065745659 ETH
+  contractAddress 0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1 [OK]
+  runtime 3,673 bytes; masked keccak 0x4f504b1ac9c16b0a912407d55d4116989203399ef65aef4da8bd678a622a6513 [OK vs artifact]
+token state: name "Porkfolio Demo ETH (test, non-redeemable)" symbol "pETH" decimals 18 totalSupply 4000000000000000000000 [4e21] balanceOf(D) 4000000000000000000000 [4e21]
+pUSD unchanged: totalSupply 10000000000000 [1e13] balanceOf(D) 10000000000000 [1e13]
+D: ETH 2.549868508915151612 nonce 3 pending 3

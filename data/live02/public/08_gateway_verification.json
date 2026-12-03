@@ -1,0 +1,34 @@
+{
+  "hash": "0x2d06789c4f29520066aa2427ad312d3253a376a761f063f057fb232be32a9050",
+  "block": 12260314,
+  "blockHash": "0xfe9ac0b969e1608aadfe776d3951608926c4f178ab223e6bb2df8bd4cf6ef756",
+  "status": 1,
+  "contractAddress": "0x4b293c106efadff1ea599b625ee872093a53f1b4",
+  "runtimeKeccak256": "0x5725a671bb4aa4920a198b414a020f1fab468d613eeb2b04fe03daa220a19506",
+  "immutables": {
+    "manager()": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543"
+  },
+  "initialConfiguration": {
+    "poolManagerRoundTrip": {
+      "status": "simulated against deployed runtime and state, no transactions submitted",
+      "rawAmount": 1000000,
+      "asset": "0x49d5e60035e13b3736e5d26ef7eceaba52f9cc39",
+      "providersVerified": 2,
+      "balancesRestored": true
+    }
+  },
+  "confirmationsAtLeast": 2,
+  "gasUsed": 4753619,
+  "effectiveGasPriceWei": 10000009,
+  "feeWei": 47536232782571,
+  "nonceBefore": 8,
+  "nonceAfter": 9,
+  "initCodeKeccak256": "0x5e41375ee50eee55b3015b8b75f07c9ea707b5c8abcabfe522a05ff0105f6b64",
+  "approval": {
+    "nonce": "0x8",
+    "gas": "0x5b68f1",
+    "maxFeePerGas": "0x77359400",
+    "maxPriorityFeePerGas": "0x989680",
+    "value": "0x0"
+  }
+}

@@ -698,7 +698,7 @@
         },
         "gasUsed": {
           "type": "integer",
-          "minimum": 21000
+          "minimum": 1
         },
         "effectiveGasPrice": {
           "type": "integer",

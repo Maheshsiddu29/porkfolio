@@ -1,0 +1,49 @@
+{
+  "hash": "0x8156da66ba3e6006166138a444b4df51808309e49dde61d0945864c052c324cc",
+  "block": 12260351,
+  "blockHash": "0xa57ba169a1445a20382c59ef68adbbd158220bd7f547147fd84541c52936d382",
+  "status": 1,
+  "contractAddress": "0xcac2f07af4687660513483ef4df6ad38611f4888",
+  "runtimeKeccak256": "0x5fa430fefa7fa53a0c337e08d778867063399d91d4a9e7e8db08666180dc1736",
+  "immutables": {
+    "manager()": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "registry()": "0xf581662414Da28C6f6857412264bA61A42103CA8",
+    "router()": "0x27E50cFb75CF66eA57623814efeA0a824123fD1c",
+    "adapter()": "0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629",
+    "U()": "0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39",
+    "W()": "0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1",
+    "idU()": "0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39",
+    "idW()": "0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1",
+    "maxLegs()": 8,
+    "maxVisits()": 12,
+    "maxUncertaintyPips()": 20000,
+    "edgePips()": 0
+  },
+  "initialConfiguration": {
+    "quoteNonce": 0,
+    "registeredHookId": 0,
+    "quoteTTLSeconds": 600,
+    "permissionBits": "0x888",
+    "pUSDPerPETH": "1667.93993500",
+    "uncertaintyPips": 2205,
+    "rawPUSDQuoteForOnePETH": 1664270219,
+    "fundedIsCurrency0": false
+  },
+  "confirmationsAtLeast": 2,
+  "gasUsed": 15940770,
+  "effectiveGasPriceWei": 10000020,
+  "feeWei": 159408018815400,
+  "nonceBefore": 9,
+  "nonceAfter": 10,
+  "initCodeKeccak256": "0x6b13100c4e00f7f60fd84b7d0ed9bc650ffcc56dbb4f4a00b4635c7d4a8343f3",
+  "salt": "0x00000000000000000000000000000000000000000000000000000000000071cc",
+  "create2Deployer": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+  "poolId": "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb",
+  "approval": {
+    "nonce": "0x9",
+    "gas": "0x134eaaf",
+    "maxFeePerGas": "0x77359400",
+    "maxPriorityFeePerGas": "0x989680",
+    "value": "0x0"
+  }
+}

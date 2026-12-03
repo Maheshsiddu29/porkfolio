@@ -1,0 +1,16 @@
+{
+  "transactionHash": "0xe1752fed758b15e7b8b949ed4ec1642576b894f8d7d5c171c4f407bab68132e2",
+  "status": 1,
+  "block": 12262489,
+  "gasUsed": 31726,
+  "effectiveGasPriceWei": 10000022,
+  "feeWei": 317260697972,
+  "ledgerTraderNonce": 24,
+  "hook": "A",
+  "stage": "roundtrip_50bps_permit2_peth_23",
+  "action": "approve",
+  "token": "pETH",
+  "amountRaw": 2000000000000000000,
+  "expiration": 1796296824,
+  "spender": "0x7e4f6c5e954da5c61b3423d81e2277431ac043f3"
+}

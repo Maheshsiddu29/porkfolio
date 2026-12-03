@@ -1,0 +1,7 @@
+{
+  "signedHash": "0x3f5d05e6607c3f15f96e4630fec3640b4c9eee9bf29c8762d5048fc652c198e5",
+  "stage": "roundtrip_recycle_hookA",
+  "atPacific": "2026-12-03T01:41:57.746453-08:00",
+  "broadcastAttempted": false,
+  "error": "Recycle quote or pUSD spending bound failed. hook='A', quote_raw=775203271, signed_maximum_raw=774670693, erc20_raw=50000000000, permit2_raw=3000000000, balance_raw=53557639214"
+}

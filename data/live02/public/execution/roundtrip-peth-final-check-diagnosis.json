@@ -1,0 +1,412 @@
+{
+  "signedReview": {
+    "action": "approve",
+    "hook": "A",
+    "nonce": 18,
+    "stage": "roundtrip_permit2_peth_18",
+    "quoteId": 2,
+    "block": 12262132,
+    "blockHash": "0x69251b9bed5f5936f709a9d4f4fee58d3c747b067787aa56bbc2970200eb763c",
+    "anchorPacific": "2026-12-03T00:57:12-08:00",
+    "deadlineUnix": 1796288352,
+    "deadlinePacific": "2026-12-03T00:59:12-08:00",
+    "commitmentExpiry": null,
+    "quotesRaw": {
+      "swapB": 1277347525139680192,
+      "recycleBAtMaxInput": 2010910946,
+      "swapA": 782886395,
+      "recycleA": 786342732
+    },
+    "budgetsRaw": {
+      "pETH": 1778624872664819872,
+      "pUSD": 2800050930
+    },
+    "permit2": {
+      "pETH": [
+        3227057078803406311,
+        1796284152,
+        0
+      ],
+      "pUSD": [
+        50000000000,
+        1796284152,
+        0
+      ]
+    },
+    "oracle": {
+      "priceX96": 124326838704942602285,
+      "uncertaintyPips": 2205,
+      "validUntil": 1796291520,
+      "liveSources": 2
+    },
+    "traderBalancesRaw": {
+      "pUSD": 52787144049,
+      "pETH": 3227057078803406311
+    },
+    "approvalToken": "pETH",
+    "approvalAmountRaw": 1778624872664819872,
+    "approvalExpiry": 1796291832,
+    "approvalSpender": "0x7e4f6c5e954da5c61b3423d81e2277431ac043f3",
+    "localReviewDeadlineOnly": true,
+    "gasLimit": 40130,
+    "estimates": {
+      "primary": 32104,
+      "independent": 32104
+    },
+    "maxFeePerGasWei": 2000000000,
+    "maxPriorityFeePerGasWei": 10000000,
+    "signedHash": "0x2f759825e72c4807c60a1ec7f585ce07f01f944b44a63e5ad69c58c0efd9699f",
+    "signedEnvelope": {
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "value": "0x0",
+      "maxFeePerGas": "0x77359400",
+      "maxPriorityFeePerGas": "0x989680",
+      "accessList": [],
+      "data": "0x87517c4500000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca82f6acc10000000000000000000000007e4f6c5e954da5c61b3423d81e2277431ac043f300000000000000000000000000000000000000000000000018aef1e5ebdc68a0000000000000000000000000000000000000000000000000000000006b113cf8",
+      "gas": "0x9cc2",
+      "chainId": "0xaa36a7",
+      "nonce": "0x12",
+      "type": "0x2"
+    },
+    "postSignCheck": {
+      "action": "approve",
+      "hook": "A",
+      "nonce": 18,
+      "stage": "roundtrip_permit2_peth_18",
+      "quoteId": 2,
+      "block": 12262133,
+      "blockHash": "0xb2acfade45a565b7155212706393c6e9eba02b4112fae0f4edbc9212c836b06f",
+      "anchorPacific": "2026-12-03T00:57:24-08:00",
+      "deadlineUnix": 1796288352,
+      "deadlinePacific": "2026-12-03T00:59:12-08:00",
+      "commitmentExpiry": null,
+      "quotesRaw": {
+        "swapB": 1277347525139680192,
+        "recycleBAtMaxInput": 2010910946,
+        "swapA": 782886395,
+        "recycleA": 786342732
+      },
+      "budgetsRaw": {
+        "pETH": 1778624872664819872,
+        "pUSD": 2800050930
+      },
+      "permit2": {
+        "pETH": [
+          3227057078803406311,
+          1796284152,
+          0
+        ],
+        "pUSD": [
+          50000000000,
+          1796284152,
+          0
+        ]
+      },
+      "oracle": {
+        "priceX96": 124326838704942602285,
+        "uncertaintyPips": 2205,
+        "validUntil": 1796291520,
+        "liveSources": 2
+      },
+      "traderBalancesRaw": {
+        "pUSD": 52787144049,
+        "pETH": 3227057078803406311
+      },
+      "approvalToken": "pETH",
+      "approvalAmountRaw": 1778624872664819872,
+      "approvalExpiry": 1796291832,
+      "approvalSpender": "0x7e4f6c5e954da5c61b3423d81e2277431ac043f3",
+      "localReviewDeadlineOnly": true
+    }
+  },
+  "current": {
+    "block": 12262158,
+    "timestamp": "2026-12-03T01:04:00-08:00",
+    "pETH": [
+      3227057078803406311,
+      1796284152,
+      0
+    ],
+    "pUSD": [
+      50000000000,
+      1796284152,
+      0
+    ],
+    "erc20pETH": [
+      3227057078803406311
+    ],
+    "erc20pUSD": [
+      50000000000
+    ],
+    "ledgerNonce": 18,
+    "ledgerContainsHash": false
+  },
+  "providers": {
+    "primary": {
+      "tx": null,
+      "receipt": null,
+      "latestNonce": 18,
+      "pendingNonce": 18,
+      "blocks": {
+        "12262133": {
+          "quotePETHRaw": 1277347525139680192,
+          "quotePUSDRaw": 782886395,
+          "budgetPETHRaw": 1778624872664819872,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124326838704942602285,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262134": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262135": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262136": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262137": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262138": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262139": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262140": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262141": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        }
+      }
+    },
+    "independent": {
+      "tx": null,
+      "receipt": null,
+      "latestNonce": 18,
+      "pendingNonce": 18,
+      "blocks": {
+        "12262133": {
+          "quotePETHRaw": 1277347525139680192,
+          "quotePUSDRaw": 782886395,
+          "budgetPETHRaw": 1778624872664819872,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124326838704942602285,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262134": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262135": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262136": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262137": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262138": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262139": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262140": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        },
+        "12262141": {
+          "quotePETHRaw": 1278282149663681628,
+          "quotePUSDRaw": 782313982,
+          "budgetPETHRaw": 1779560431813345309,
+          "signedCapRaw": 1778624872664819872,
+          "reference": [
+            124235936307161500087,
+            2205,
+            1796291520,
+            2
+          ],
+          "estimatedGas": 32104
+        }
+      }
+    }
+  },
+  "reproducedGuard": {
+    "predicate": "live Permit2 budget <= signed approval cap",
+    "firstFailingBlock": 12262134,
+    "liveBudgetRaw": 1779560431813345309,
+    "signedCapRaw": 1778624872664819872,
+    "shortfallRaw": 935559148525437
+  },
+  "lastOracleCheck": {
+    "block": 12262189,
+    "timePacific": "2026-12-03T01:11:00-08:00",
+    "liveSources": 2,
+    "remainingSeconds": 2460,
+    "requiredSeconds": 2700,
+    "validUntilPacific": "2026-12-03T01:52:00-08:00"
+  }
+}
