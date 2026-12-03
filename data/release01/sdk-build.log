@@ -1,0 +1,7 @@
+$ npm --prefix sdk run build
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @porkfolio/sdk@0.3.0-rc2 build
+> tsc -p tsconfig.build.json
+
+exit=0

@@ -1,0 +1,10 @@
+files scanned 43 relative refs 105 unique targets 30
+PROBLEM ('sdk/test/anvil.test.ts', '../../cache/sdk02-local/', 'IGNORED')
+PROBLEM ('sdk/examples/read-local.ts', '../../cache/sdk02-local/', 'IGNORED')
+PROBLEM ('frontend/rc1-dashboard/live/generate-abi.mjs', './generated/contracts.js', 'missing')
+root-ref sdk/scripts/gen-live02.mjs data/live02/public/execution/manifest.json exists trackable
+root-ref sdk/scripts/gen-live02.mjs script/live02/ledger.py exists trackable
+root-ref sdk/scripts/gen-live02.mjs docs/live02/manifest.schema.v3.json exists trackable
+root-ref sdk/scripts/verify-live02.mjs data/liq01/public-deposits.json exists trackable
+root-ref sdk/scripts/gen-abi.mjs cache/sdk02-abi missing ignored(build output)
+done

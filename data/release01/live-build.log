@@ -1,0 +1,22 @@
+$ npm --prefix frontend/rc1-dashboard/live run build
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> vite build --config vite.config.js
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 1707 modules transformed.
+rendering chunks...
+computing gzip size...
+live/dist/index.html                                      1.19 kB │ gzip:   0.61 kB
+live/dist/live/index.html                                 1.32 kB │ gzip:   0.62 kB
+live/dist/assets/google-sans-flex-latin-CRMKv9uI.woff2   50.83 kB
+live/dist/assets/live-DqVpSw6G.css                        3.57 kB │ gzip:   1.23 kB
+live/dist/assets/render-DhO0y1aw.css                     28.68 kB │ gzip:   7.65 kB
+live/dist/assets/ccip-OM-yjDgt.js                         2.92 kB │ gzip:   1.35 kB
+live/dist/assets/replay-rq2z9Meg.js                       4.46 kB │ gzip:   2.02 kB
+live/dist/assets/render-eOawVMup.js                      70.06 kB │ gzip:  24.02 kB
+live/dist/assets/live-C_glHKJr.js                       499.57 kB │ gzip: 129.76 kB
+✓ built in 1.21s
+exit=0

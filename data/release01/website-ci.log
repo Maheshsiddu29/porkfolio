@@ -1,0 +1,6 @@
+$ npm --prefix frontend/website ci --ignore-scripts --no-audit --no-fund
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn deprecated eslint@9.39.4: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 99 packages in 2s
+exit=0

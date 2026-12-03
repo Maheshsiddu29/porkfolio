@@ -1,12 +1,54 @@
 # Status
 
-The RC2 release report is at `5cadd8afd79929bd14f7bb5fa272d8b5255bf4f2`. Its recorded 14 release gates passed at `6f2976103d383ab01fdec51a1bf815a6eb7cd2ba`. The pinned whole-project suite recorded 1,065 passed, 0 failed and 70 skipped. The two revisions carry identical protocol, dependency, test and script trees.
+**Current deployment: LIVE-02 on Ethereum Sepolia**, built from `161f8b405c8dcca6371c63f9ba8c96af8db7b338`. The
+protocol remains a release candidate: no audit, no machine-checked proof. The independent engineering review
+(AUDIT-01) found no loss-of-funds path. It found one high-severity availability flaw in routing (A01-H1) that is
+**not fixed**; see [known limitations](KNOWN_LIMITATIONS.md).
 
-The [RC2 release report](release/RC2_RELEASE_REPORT.md) evaluates protocol readiness separately from passing gates. The overall verdict is **PARTIAL**. See [known limitations](KNOWN_LIMITATIONS.md) for the failed gas and CE-4 criteria, residual risks, and lending status.
+## Release lineage
 
-GAS-01 (Rule-X gas) is integrated on branch `integrate/gas01-rulex`, not yet merged into `main`. It cuts the exact
-Rule-X funding frame by 52% (593,160 to 284,592 gas at 16 LPs) with every Rule-X output unchanged, and brings W1 with
-the live oracle to 727,766 gas, under the 1,000,000 target. Its 14 release gates passed at `e39718d`, including demo
-reproducibility against the versioned GAS-01 recording. See the [GAS-01 report](gas01/GAS01_RULEX_GAS_REPORT.md).
+| Step | Source | Result |
+| --- | --- | --- |
+| RC2 (fair router, band-edge hook) | `6f29761` (report `5cadd8a`) | 14 gates passed. Verdict **PARTIAL**: live-oracle W1 gas 1,017,912 over the 1,000,000 target, one CE-4 requirement missed, T2 steering residual. [Report](release/RC2_RELEASE_REPORT.md) |
+| GAS-01 (packed Rule-X ledger) | `integrate/gas01-rulex`, gates at `e39718d` | Every Rule-X output unchanged; W1 727,766 gas on the pinned Unichain fork (Cancun rules). [Report](gas01/GAS01_RULEX_GAS_REPORT.md) |
+| LIVE-01 / LIVE-01B (Hook B, claim gateway, demo tokens, deployment tooling) | `feat/live01-readiness` and successors | Two-hook compatibility, fork rehearsals. [Security handoff](live01/SECURITY_HANDOFF.md) |
+| LIVE-02 (Ethereum Sepolia) | `161f8b4` | Deployed and exercised publicly: 57 transactions, 54 succeeded. [Evidence](../data/live02/public/README.md) · [Gas recovery](live02/GLAMSTERDAM_RECOVERY.md) |
 
-The frontend uses the latest committed dashboard and website snapshots from `71b6548acc54605d2d681e52cbf2eb876ba57bd5`. Both present recorded RC1 data. SDK-02 supports RC1 and lives in the local archive until its integration path is validated against RC2. The archive index maps the historical worktree paths used in the release report to their current locations.
+`main` and `origin/main` do not contain GAS-01 or anything later. The deployed source lives on
+`feat/live02-deployment-readiness`.
+
+## Validation after deployment
+
+| Work | Scope | Result | Report |
+| --- | --- | --- | --- |
+| LIQ-01 | Liquidity guarantees, public deposit maturity | PARTIAL: the reference-value lot floor has a market-value counterexample (PR-1); public withdrawals not yet run | [Report](liq01/VALIDATION_REPORT.md) · [Guarantees](liq01/LIQUIDITY_GUARANTEES.md) |
+| LEND-01 | Lending sleeve with Euler's real Unichain vault (fork) | PASS for integration; no evidence of a positive incremental lending result; no sleeve on the public shard | [Report](lend01/VALIDATION_REPORT.md) |
+| SDK-03 | TypeScript SDK against the actual deployment | PASS for LIVE-02 integration; the legacy SDK-02 Anvil suite is blocked by a missing fixture | [Report](sdk/SDK03_VALIDATION_REPORT.md) |
+| APP-01 / 02 / 03 | Live dashboard; wallet and approvals; two-hook trading | PASS. Trades and recycles were executed on a **local fork** of Sepolia; public Sepolia was used for read-only quotes | [01](app/APP01_VALIDATION_REPORT.md) · [02](app/APP02_VALIDATION_REPORT.md) · [03](app/APP03_VALIDATION_REPORT.md) |
+| AUDIT-01 | Independent review of the deployed code, SDK and app | 1 High (router liveness, open), 2 Medium (reproducibility and documentation; prepared by RELEASE-01 / DOCS-01, resolved once the owner commits and publishes them), 5 Low, 6 Info | [Review](audit/AUDIT01_INDEPENDENT_REVIEW.md) |
+| RELEASE-01 / DOCS-01 | Version-controlled release and documentation accuracy | See report | [Report](release/RELEASE01_DOCS01_REPORT.md) |
+
+Latest suite results (AUDIT-01, `161f8b4`):
+
+- `forge test`: 1,121 passed, 0 failed, 131 skipped (environment-gated fork, gas and research tests).
+- RC/RC2 invariants: 6 passed at 64 × 64 and 128 × 128 with zero handler reverts.
+- Ethereum Sepolia fork: 8 passed. Unichain fork: 9 passed, 5 opt-in skips.
+- SDK: 12 tests passed. Live app: 19 tests passed.
+
+## Gas figures: which applies where
+
+GAS-01's 727,766 is a Cancun-rule benchmark on a Unichain fork. Ethereum Sepolia now charges more for state creation
+and access (EIP-8037/8038), so its public receipts are the current-chain figures:
+
+- first Hook A sale: 1,485,200 gas;
+- later sales: about 791,000;
+- recycles: about 445,000;
+- first LP deposit: 1,373,135.
+
+Do not compare the two directly; see [the gas recovery assessment](live02/GLAMSTERDAM_RECOVERY.md).
+
+## Frontends
+
+The [live app](../frontend/rc1-dashboard/live/) (`/live/`) reads the deployment through SDK-03 and prepares wallet
+approvals and trades for both hooks. The RC1 dashboard pages and the website replay recorded RC1 test-token runs,
+not live data.

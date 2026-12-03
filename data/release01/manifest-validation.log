@@ -1,0 +1,9 @@
+$ /opt/anaconda3/bin/python3 -I script/live02/ledger.py validate --manifest data/live02/public/execution/manifest.json --schema docs/live02/manifest.schema.v3.json
+valid against docs/live02/manifest.schema.v3.json
+exit=0
+$ same, against the schema committed at HEAD 161f8b4 (gasUsed.minimum 21000)
+    {'minimum': 21000, 'type': 'integer'}
+
+On instance['receiptBacked']['demonstrationTransactions'][0]['gasUsed']:
+    19816
+exit=1

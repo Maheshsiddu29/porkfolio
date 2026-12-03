@@ -1,0 +1,4 @@
+$ git diff --stat 161f8b4 -- src lib foundry.toml foundry.lock remappings.txt .gitmodules
+exit=0 (empty diff = identical)
+ 77041d2ce690e692d6e03cc812b57d1ddaa4d505 lib/forge-std (v1.9.7)
+ c6e4754dab11bd38c6f08ac51c3c868569e93d64 lib/v4-periphery (heads/main)

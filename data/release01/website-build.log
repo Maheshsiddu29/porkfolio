@@ -1,0 +1,16 @@
+$ npm --prefix frontend/website run build
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> vite build
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 4 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  9.81 kB │ gzip: 2.50 kB
+dist/assets/index-Jn0ls0ir.css  11.04 kB │ gzip: 3.58 kB
+dist/assets/index-BIWX7CMb.js    1.04 kB │ gzip: 0.54 kB
+✓ built in 91ms
+exit=0

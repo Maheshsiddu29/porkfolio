@@ -1,0 +1,6 @@
+$ shasum -a 256 -c data/liq01/live02-preserved.sha256
+OK: 138  not OK: 0
+exit=0
+$ (cd data/live02/public/execution && shasum -a 256 -c SHA256SUMS)
+exit=0
+OK: 62

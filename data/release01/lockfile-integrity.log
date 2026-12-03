@@ -1,0 +1,3 @@
+sdk/package-lock.json lockfileVersion 3 packages 16 missing-integrity 0 hosts ['registry.npmjs.org']
+frontend/rc1-dashboard/live/package-lock.json lockfileVersion 3 packages 77 missing-integrity 0 hosts ['registry.npmjs.org']
+frontend/website/package-lock.json lockfileVersion 3 packages 149 missing-integrity 0 hosts ['registry.npmjs.org']

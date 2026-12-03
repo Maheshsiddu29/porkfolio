@@ -1,0 +1,104 @@
+$ node frontend/rc1-dashboard/check.mjs
+PASS  data/demo_run.json matches data/rc1/demo/demo_run.json
+PASS  data/demo_run_fork.json matches data/rc1/demo/demo_run_fork.json
+PASS  release manifest copied and identical
+PASS  [local] recording has stages  [12 stages]
+PASS  [local] stage ids are unique  [00-deploy, 01-deposits, 02-clock, 03-trades, 04-lend, 05-clock, 06-accrue, 07-reprice, 08-settle, 09-recall, 10-exitC, 11-finalize]
+PASS  [local] banner shows: Private local anvil chain (chain id 31337); PoolManager depl…
+PASS  [local] banner shows: TEST USDC (6 decimals) and TEST WETH (18 decimals): mintable…
+PASS  [local] banner shows: MockLendingVault: OpenZeppelin ERC-4626 test vault; its inco…
+PASS  [local] banner shows: Hook price is admin-set (no oracle); the 3,000 -> 3,100 move…
+PASS  [local] banner shows: anvil public development keys (mnemonic 'test ... junk'); no…
+PASS  [local] banner shows "Not audited."
+PASS  [local] every recorded stage has a walkthrough frame
+PASS  [local] every walkthrough frame maps to a recorded stage
+PASS  [local] Activity lists every recorded transaction hash  [51 transactions]
+PASS  [local] Security page says "Release manifest not yet generated" when absent
+PASS  [local] Security page shows each recorded verification method text  [2 checks]
+PASS  [local] all pages render for all stages, frames and wallets (1047 renders)
+PASS  [local] every swap is attributed to a hook from its decoded PoolKey  [4 swaps]
+PASS  [local] Security page shows the build commit
+PASS  [local] arithmetic: Stage 1 00-deploy: Σ LP committed USDC = Σ open quote sizes
+PASS  [local] arithmetic: Stage 2 01-deposits: Σ LP committed USDC = Σ open quote sizes
+PASS  [local] arithmetic: Stage 3 02-clock: Σ LP committed USDC = Σ open quote sizes
+PASS  [local] arithmetic: Stage 4 03-trades: hookA quote #1 parts sum to the quote
+PASS  [local] arithmetic: Stage 4 03-trades: hookB quote #1 parts sum to the quote
+PASS  [local] arithmetic: Stage 4 03-trades: hookA fill price = recorded hook price
+PASS  [local] arithmetic: Stage 4 03-trades: hookB fill price = recorded hook price
+PASS  [local] arithmetic: Stage 4 03-trades: Σ LP committed USDC = Σ open quote sizes
+PASS  [local] arithmetic: Stage 5 04-lend: hookA quote #1 parts sum to the quote
+PASS  [local] arithmetic: Stage 5 04-lend: hookB quote #1 parts sum to the quote
+PASS  [local] arithmetic: Stage 5 04-lend: Σ LP committed USDC = Σ open quote sizes
+PASS  [local] arithmetic: Stage 6 05-clock: hookA quote #1 parts sum to the quote
+PASS  [local] arithmetic: Stage 6 05-clock: hookB quote #1 parts sum to the quote
+PASS  [local] arithmetic: Stage 6 05-clock: Σ LP committed USDC = Σ open quote sizes
+PASS  [local] arithmetic: Stage 7 06-accrue: hookA quote #1 parts sum to the quote
+PASS  [local] arithmetic: Stage 7 06-accrue: hookB quote #1 parts sum to the quote
+PASS  [local] arithmetic: Stage 7 06-accrue: Σ LP committed USDC = Σ open quote sizes
+PASS  [local] arithmetic: Stage 8 07-reprice: hookA quote #1 parts sum to the quote
+PASS  [local] arithmetic: Stage 8 07-reprice: hookB quote #1 parts sum to the quote
+PASS  [local] arithmetic: Stage 8 07-reprice: Σ LP committed USDC = Σ open quote sizes
+PASS  [local] arithmetic: Stage 9 08-settle: Σ LP committed USDC = Σ open quote sizes
+PASS  [local] arithmetic: Stage 9 08-settle: Σ LP trading results changed by the settlement surplus
+PASS  [local] arithmetic: Stage 9 08-settle: implied buy-back price = recorded hookA price
+PASS  [local] arithmetic: Stage 9 08-settle: implied buy-back price = recorded hookB price
+PASS  [local] arithmetic: Stage 10 09-recall: Σ LP committed USDC = Σ open quote sizes
+PASS  [local] arithmetic: Stage 11 10-exitC: Σ LP committed USDC = Σ open quote sizes
+PASS  [local] arithmetic: Stage 12 11-finalize: Σ LP committed USDC = Σ open quote sizes
+PASS  [local] arithmetic: Lending income to LPs + amount left in the vault = simulated income
+PASS  [local] arithmetic: LP A: deposited + trading + lending = in vault + withdrawn (final stage)
+PASS  [local] arithmetic: LP B: deposited + trading + lending = in vault + withdrawn (final stage)
+PASS  [local] arithmetic: LP C: deposited + trading + lending = in vault + withdrawn (final stage)
+PASS  [local] recorded reconciliation booleans all true (84)
+PASS  [fork] recording has stages  [12 stages]
+PASS  [fork] stage ids are unique  [00-deploy, 01-deposits, 02-clock, 03-trades, 04-lend, 05-clock, 06-accrue, 07-reprice, 08-settle, 09-recall, 10-exitC, 11-finalize]
+PASS  [fork] banner shows: Private local anvil fork of Unichain mainnet (chain 130) usi…
+PASS  [fork] banner shows: TEST USDC (6 decimals) and TEST WETH (18 decimals): mintable…
+PASS  [fork] banner shows: MockLendingVault: OpenZeppelin ERC-4626 test vault; its inco…
+PASS  [fork] banner shows: Hook price is admin-set (no oracle); the 3,000 -> 3,100 move…
+PASS  [fork] banner shows: anvil public development keys (mnemonic 'test ... junk'); no…
+PASS  [fork] banner shows "Not audited."
+PASS  [fork] every recorded stage has a walkthrough frame
+PASS  [fork] every walkthrough frame maps to a recorded stage
+PASS  [fork] Activity lists every recorded transaction hash  [50 transactions]
+PASS  [fork] Security page says "Release manifest not yet generated" when absent
+PASS  [fork] Security page shows each recorded verification method text  [2 checks]
+PASS  [fork] all pages render for all stages, frames and wallets (1047 renders)
+PASS  [fork] every swap is attributed to a hook from its decoded PoolKey  [4 swaps]
+PASS  [fork] Security page shows the build commit
+PASS  [fork] arithmetic: Stage 1 00-deploy: Σ LP committed USDC = Σ open quote sizes
+PASS  [fork] arithmetic: Stage 2 01-deposits: Σ LP committed USDC = Σ open quote sizes
+PASS  [fork] arithmetic: Stage 3 02-clock: Σ LP committed USDC = Σ open quote sizes
+PASS  [fork] arithmetic: Stage 4 03-trades: hookA quote #1 parts sum to the quote
+PASS  [fork] arithmetic: Stage 4 03-trades: hookB quote #1 parts sum to the quote
+PASS  [fork] arithmetic: Stage 4 03-trades: hookA fill price = recorded hook price
+PASS  [fork] arithmetic: Stage 4 03-trades: hookB fill price = recorded hook price
+PASS  [fork] arithmetic: Stage 4 03-trades: Σ LP committed USDC = Σ open quote sizes
+PASS  [fork] arithmetic: Stage 5 04-lend: hookA quote #1 parts sum to the quote
+PASS  [fork] arithmetic: Stage 5 04-lend: hookB quote #1 parts sum to the quote
+PASS  [fork] arithmetic: Stage 5 04-lend: Σ LP committed USDC = Σ open quote sizes
+PASS  [fork] arithmetic: Stage 6 05-clock: hookA quote #1 parts sum to the quote
+PASS  [fork] arithmetic: Stage 6 05-clock: hookB quote #1 parts sum to the quote
+PASS  [fork] arithmetic: Stage 6 05-clock: Σ LP committed USDC = Σ open quote sizes
+PASS  [fork] arithmetic: Stage 7 06-accrue: hookA quote #1 parts sum to the quote
+PASS  [fork] arithmetic: Stage 7 06-accrue: hookB quote #1 parts sum to the quote
+PASS  [fork] arithmetic: Stage 7 06-accrue: Σ LP committed USDC = Σ open quote sizes
+PASS  [fork] arithmetic: Stage 8 07-reprice: hookA quote #1 parts sum to the quote
+PASS  [fork] arithmetic: Stage 8 07-reprice: hookB quote #1 parts sum to the quote
+PASS  [fork] arithmetic: Stage 8 07-reprice: Σ LP committed USDC = Σ open quote sizes
+PASS  [fork] arithmetic: Stage 9 08-settle: Σ LP committed USDC = Σ open quote sizes
+PASS  [fork] arithmetic: Stage 9 08-settle: Σ LP trading results changed by the settlement surplus
+PASS  [fork] arithmetic: Stage 9 08-settle: implied buy-back price = recorded hookA price
+PASS  [fork] arithmetic: Stage 9 08-settle: implied buy-back price = recorded hookB price
+PASS  [fork] arithmetic: Stage 10 09-recall: Σ LP committed USDC = Σ open quote sizes
+PASS  [fork] arithmetic: Stage 11 10-exitC: Σ LP committed USDC = Σ open quote sizes
+PASS  [fork] arithmetic: Stage 12 11-finalize: Σ LP committed USDC = Σ open quote sizes
+PASS  [fork] arithmetic: Lending income to LPs + amount left in the vault = simulated income
+PASS  [fork] arithmetic: LP A: deposited + trading + lending = in vault + withdrawn (final stage)
+PASS  [fork] arithmetic: LP B: deposited + trading + lending = in vault + withdrawn (final stage)
+PASS  [fork] arithmetic: LP C: deposited + trading + lending = in vault + withdrawn (final stage)
+PASS  [fork] recorded reconciliation booleans all true (84)
+PASS  no hard-coded amounts in app source (6 files scanned)
+
+100/100 checks passed
+exit=0

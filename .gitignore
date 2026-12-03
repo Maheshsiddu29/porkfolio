@@ -11,6 +11,9 @@ broadcast/
 *.key
 keystore/
 
+# Local agent tool configuration
+.codex/
+
 # Python
 __pycache__/
 .venv/

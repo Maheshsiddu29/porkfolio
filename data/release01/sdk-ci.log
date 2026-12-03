@@ -1,0 +1,5 @@
+$ npm --prefix sdk ci --ignore-scripts --no-audit --no-fund
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 16 packages in 8s
+exit=0

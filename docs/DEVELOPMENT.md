@@ -11,6 +11,13 @@ forge test -vvv
 FOUNDRY_PROFILE=deep sh script/rc2/test_rc2.sh --match-contract 'RcInvariantTest|Rc2InvariantTest'
 ```
 
+The deployed LIVE-02 network has its own pinned fork suites (Ethereum Sepolia block 12,255,388, both currency orders):
+
+```sh
+ETHEREUM_SEPOLIA_RPC_URL=https://ethereum-sepolia-rpc.publicnode.com forge test -vvv \
+  --match-contract 'Live01DemoEthereumSepolia(ForkTest|ReversedForkTest)|Live01EthereumSepoliaForkTest'
+```
+
 For pinned fork coverage set `UNICHAIN_RPC_URL` to a read-only archive endpoint and `UNICHAIN_FORK_BLOCK=64201758`. The RC1 real-vault fixture pins block 65368411. Fork tests execute transactions only inside Foundry's local simulation. The [RC2 release report](release/RC2_RELEASE_REPORT.md) lists the recorded checks and the live-feed gas result. The historical demo runner creates local fixture contracts and is separate from the normal suite. It writes to a scratch
 directory and never into a committed recording; recordings are versioned directories (`data/rc1/demo`, the RC1
 recording read by the dashboard, and `data/gas01/demo`).
@@ -30,3 +37,36 @@ npm --prefix frontend/website run build
 ```
 
 The dashboard is static and must be served over HTTP. For local preview commands see the [frontend guide](../frontend/README.md). The checked-in recordings are sufficient for the frontend checks.
+
+## SDK and live app (LIVE-02)
+
+The SDK and the live app install exactly from their lockfiles. The app imports the SDK's TypeScript sources, so install
+the SDK first. Both ABI checks compare the generated bindings with the `forge build` artifacts and the deployed runtime
+fingerprints, so run `forge build` before them.
+
+```sh
+forge build
+npm --prefix sdk ci
+npm --prefix sdk run abi:check
+npm --prefix sdk run typecheck
+npm --prefix sdk run build
+npm --prefix sdk test
+npm --prefix frontend/rc1-dashboard/live ci
+npm --prefix frontend/rc1-dashboard/live test
+npm --prefix frontend/rc1-dashboard/live run abi:check
+npm --prefix frontend/rc1-dashboard/live run build
+```
+
+`npm --prefix sdk run abi:check -- --manifest` also validates the receipt-backed public manifest against its JSON
+Schema, then regenerates the SDK's public projection from it and compares the result. It calls `python3 -I`, which needs
+the `jsonschema` package in that interpreter. The read-only public verifier
+(`node --experimental-strip-types sdk/scripts/verify-live02.mjs`) uses public Sepolia RPCs and the evidence in
+`data/live02/public/execution/`.
+
+Public evidence integrity:
+
+```sh
+(cd data/live02/public/execution && shasum -a 256 -c SHA256SUMS)
+python3 -I script/live02/ledger.py validate --manifest data/live02/public/execution/manifest.json \
+  --schema docs/live02/manifest.schema.v3.json
+```
