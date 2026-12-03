@@ -1,0 +1,69 @@
+No files changed, compilation skipped
+
+Ran 5 tests for test/fork/UnichainOracles.t.sol:UnichainOraclesForkTest
+[PASS] test_fork_adapterReadingAndGas() (gas: 1316017)
+Logs:
+  adapter.currentReference gas (feeds cold): 75895
+  mid, raw WETH per raw USDC (integer part): 555418832
+  uncertainty (pips): 8082
+  valid for (s): 4487
+  live sources: 2
+  adapter.currentReference gas (warm): 23955
+
+[PASS] test_fork_feedsAnswerAndGas() (gas: 135843)
+Logs:
+  Chainlink ETH/USD latestRoundData cold gas: 16553
+  Chainlink ETH/USD answer: 1800496824024007500000
+  Chainlink ETH/USD age (s): 877
+  Chainlink USDC/USD latestRoundData cold gas: 18865
+  Chainlink USDC/USD answer: 999806758648046100
+  Chainlink USDC/USD age (s): 81565
+  RedStone ETH latestRoundData cold gas: 24011
+  RedStone ETH answer: 179626893415
+  RedStone ETH age (s): 331
+  RedStone USDC latestRoundData cold gas: 15011
+  RedStone USDC answer: 99982958
+  RedStone USDC age (s): 8113
+  sequencer latestRoundData cold gas: 16755
+  sequencer answer: 0
+  sequencer age (s): 16936
+
+[PASS] test_fork_pythStoredPriceAge() (gas: 17289)
+Logs:
+  Pyth getPriceUnsafe cold gas: 11206
+  Pyth stored ETH/USD age (s): 11970315
+
+[PASS] test_fork_roundHistory() (gas: 56235)
+Logs:
+  Chainlink ETH/USD 4 x getRoundData gas: 24878
+
+[PASS] test_fork_v3Twap() (gas: 71736)
+Logs:
+  v3 observe([1800, 0]) cold gas: 61515
+  v3 30-min TWAP tick (raw WETH per raw USDC = 1.0001^tick): 201370
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 391.66ms (3.32ms CPU time)
+
+Ran 3 tests for test/fork/UnichainIntegratedSwap.t.sol:UnichainIntegratedSwapForkTest
+[PASS] test_fork_quotesBeyondBand() (gas: 246043)
+Logs:
+  mid WETH out for 1,000 USDC: 555418832905239903
+  Hook B quote: 548727596296189344
+  Hook A quote: 548878632590998020
+
+[PASS] test_fork_sharedCoreSwapGas() (gas: 2073107)
+Logs:
+  adapter uncertainty, pips: 8082
+  FORK swap hookB shared core, 1,000 USDC -> WETH: 288995
+  FORK swap hookB shared core, 0.5 WETH -> USDC: 206433
+  FORK swap hookA shared core, 1,000 USDC -> WETH: 248644
+  FORK swap hookA shared core, 0.5 WETH -> USDC: 223868
+
+[PASS] test_fork_staticModeSwapGas() (gas: 763775)
+Logs:
+  FORK swap hookA static mode, 1,000 USDC -> WETH: 254044
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 401.55ms (4.35ms CPU time)
+
+Ran 2 test suites in 403.09ms (793.21ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)
+exit=0

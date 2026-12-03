@@ -1,0 +1,25 @@
+No files changed, compilation skipped
+
+Ran 3 tests for test/fork/UnichainIntegratedSwap.t.sol:UnichainIntegratedSwapForkTest
+[PASS] test_fork_quotesBeyondBand() (gas: 414543)
+Logs:
+  mid WETH out for 1,000 USDC: 555418832905239903
+  Hook B quote: 548727596296189344
+  Hook A quote: 548878632590998020
+
+[PASS] test_fork_sharedCoreSwapGas() (gas: 3180007)
+Logs:
+  adapter uncertainty, pips: 8082
+  FORK swap hookB shared core, 1,000 USDC -> WETH: 413751
+  FORK swap hookB shared core, 0.5 WETH -> USDC: 408757
+  FORK swap hookA shared core, 1,000 USDC -> WETH: 440712
+  FORK swap hookA shared core, 0.5 WETH -> USDC: 435804
+
+[PASS] test_fork_staticModeSwapGas() (gas: 903531)
+Logs:
+  FORK swap hookA static mode, 1,000 USDC -> WETH: 302312
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 363.98ms (3.50ms CPU time)
+
+Ran 1 test suite in 364.43ms (363.98ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+exit=0

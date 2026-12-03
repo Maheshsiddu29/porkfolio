@@ -1,0 +1,1379 @@
+No files changed, compilation skipped
+
+Ran 2 tests for test/rc/fork/RcUnichainVaultFork.t.sol:RcUnichainVaultForkTest
+[PASS] test_realVault_lendAccrueRecall() (gas: 1462396)
+Logs:
+  eUSDC-1 value of the sleeve's shares after a warped 30 days (raw USDC): 39504663789
+  vault maxRedeem for the sleeve (shares): 35645772567
+  recalled shares: 24952040797
+  recalled USDC (raw): 27653264653
+
+Traces:
+  [1833261] RcUnichainVaultForkTest::test_realVault_lendAccrueRecall()
+    ├─ [14495] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::cash() [staticcall]
+    │   ├─ [2357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   ├─ [6713] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::cash() [delegatecall]
+    │   │   ├─ [6248] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f6269d9f38e3b4f93f7e68f41d8ea06abe3ef7b5961be3917fa9385be102ac3eac297483dd6233d62b3e1496) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [5460] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f6269d9f38e3b4f93f7e68f41d8ea06abe3ef7b5961be3917fa9385be102ac3eac297483dd6233d62b3e149600000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   ├─ [2526] 0xf6269D9F38E3b4F93f7e68F41D8ea06abe3Ef7b5::961be391(7fa9385be102ac3eac297483dd6233d62b3e149600000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000641f54c86
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000641f54c86
+    │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000641f54c86
+    │   │   └─ ← [Return] 26876398726 [2.687e10]
+    │   └─ ← [Return] 26876398726 [2.687e10]
+    ├─ [20211] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::previewDeposit(39500000000 [3.95e10]) [staticcall]
+    │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   ├─ [19423] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::previewDeposit(39500000000 [3.95e10]) [delegatecall]
+    │   │   ├─ [18837] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910ef8b30f70000000000000000000000000000000000000000000000000000000932622b007fa9385be102ac3eac297483dd6233d62b3e1496) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [18043] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910ef8b30f70000000000000000000000000000000000000000000000000000000932622b007fa9385be102ac3eac297483dd6233d62b3e149600000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   ├─ [15103] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::ef8b30f7(0000000000000000000000000000000000000000000000000000000932622b007fa9385be102ac3eac297483dd6233d62b3e149600000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   └─ ← [Return] 35645772567 [3.564e10]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000C0C0)
+    │   └─ ← [Return]
+    ├─ [731672] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::lend(39500000000 [3.95e10], 35645772567 [3.564e10])
+    │   ├─ [728994] LendingSleeve.vault::lend(39500000000 [3.95e10], 35645772567 [3.564e10]) [delegatecall]
+    │   │   ├─ [2841] ShardFactory.vault::frozen(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   └─ ← [Return] false
+    │   │   ├─ [2675] ShardFactory.vault::exposureCap(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba) [staticcall]
+    │   │   │   └─ ← [Return] 1000000000000 [1e12]
+    │   │   ├─ [1109] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::asset() [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [327] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::asset() [delegatecall]
+    │   │   │   │   └─ ← [Return] 0x078D782b760474a361dDA0AF3839290b0EF57AD6
+    │   │   │   └─ ← [Return] 0x078D782b760474a361dDA0AF3839290b0EF57AD6
+    │   │   ├─ [12606] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::lendable() [staticcall]
+    │   │   │   ├─ [9940] RuleXShard::lendable() [delegatecall]
+    │   │   │   │   └─ ← [Return] 100000000000 [1e11]
+    │   │   │   └─ ← [Return] 100000000000 [1e11]
+    │   │   ├─ [11901] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::maxDeposit(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [11113] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::maxDeposit(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   ├─ [10484] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910402d267d0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b53) [staticcall]
+    │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   ├─ [9690] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910402d267d0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   ├─ [9250] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::402d267d(0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000088634fa2e51d
+    │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000088634fa2e51d
+    │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000088634fa2e51d
+    │   │   │   │   └─ ← [Return] 149960119215389 [1.499e14]
+    │   │   │   └─ ← [Return] 149960119215389 [1.499e14]
+    │   │   ├─ [25151] ShardFactory.vault::addExposure(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10])
+    │   │   │   └─ ← [Return]
+    │   │   ├─ [97901] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::lendOut(39500000000 [3.95e10])
+    │   │   │   ├─ [97678] RuleXShard::lendOut(39500000000 [3.95e10]) [delegatecall]
+    │   │   │   │   ├─ [30251] 0x1F98400000000000000000000000000000000004::transfer(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 43117808732085321756586770315771358227348159190 [4.311e46], 39500000000 [3.95e10])
+    │   │   │   │   │   ├─ emit Transfer(caller: 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, from: 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, to: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, id: 43117808732085321756586770315771358227348159190 [4.311e46], amount: 39500000000 [3.95e10])
+    │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46]) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 60500000000 [6.05e10]
+    │   │   │   │   ├─ [2438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 376793390874373408599387495934666716005045108742 [3.767e47]) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 0
+    │   │   │   │   ├─ emit Lent(x: 39500000000 [3.95e10], accounts: 3)
+    │   │   │   │   └─ ← [Return] [0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000002, 0x0000000000000000000000000000000010000003], [19750000000 [1.975e10], 11850000000 [1.185e10], 7900000000 [7.9e9]]
+    │   │   │   └─ ← [Return] [0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000002, 0x0000000000000000000000000000000010000003], [19750000000 [1.975e10], 11850000000 [1.185e10], 7900000000 [7.9e9]]
+    │   │   ├─ [53423] 0x1F98400000000000000000000000000000000004::unlock(0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000932622b00)
+    │   │   │   ├─ [51470] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::unlockCallback(0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000932622b00)
+    │   │   │   │   ├─ [51277] LendingSleeve.vault::unlockCallback(0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000932622b00) [delegatecall]
+    │   │   │   │   │   ├─ [4732] 0x1F98400000000000000000000000000000000004::burn(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 43117808732085321756586770315771358227348159190 [4.311e46], 39500000000 [3.95e10])
+    │   │   │   │   │   │   ├─ emit Transfer(caller: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, from: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, to: 0x0000000000000000000000000000000000000000, id: 43117808732085321756586770315771358227348159190 [4.311e46], amount: 39500000000 [3.95e10])
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   ├─ [44636] 0x1F98400000000000000000000000000000000004::take(0x078D782b760474a361dDA0AF3839290b0EF57AD6, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 39500000000 [3.95e10])
+    │   │   │   │   │   │   ├─ [40563] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::transfer(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 39500000000 [3.95e10])
+    │   │   │   │   │   │   │   ├─ [33363] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::transfer(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 39500000000 [3.95e10]) [delegatecall]
+    │   │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x1F98400000000000000000000000000000000004, to: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, amount: 39500000000 [3.95e10])
+    │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   └─ ← [Return] 0x
+    │   │   │   │   └─ ← [Return] 0x
+    │   │   │   └─ ← [Return] 0x
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 39500000000 [3.95e10]
+    │   │   │   └─ ← [Return] 39500000000 [3.95e10]
+    │   │   ├─ [3706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [2918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [25341] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::approve(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10])
+    │   │   │   ├─ [24673] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::approve(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10]) [delegatecall]
+    │   │   │   │   ├─ emit Approval(owner: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, spender: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, amount: 39500000000 [3.95e10])
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [115529] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::deposit(39500000000 [3.95e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [114735] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::deposit(39500000000 [3.95e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   ├─ [111458] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::call(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0, 0x6e553f650000000000000000000000000000000000000000000000000000000932622b000000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b53)
+    │   │   │   │   │   ├─ emit CallWithContext(param0: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, param1: 0x0000000000000000000000002ced1b9765d947, param2: 0x57BAcB87aa7c7b00000000000000000000000000, param3: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, param4: 0x6e553f65)
+    │   │   │   │   │   ├─ [79529] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::deposit(39500000000 [3.95e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   │   ├─ [78735] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::deposit(39500000000 [3.95e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [78084] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::deposit(39500000000 [3.95e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   │   │   │   │   ├─ [721] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getCurrentOnBehalfOfAccount(0x0000000000000000000000000000000000000000) [staticcall]
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b530000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   │   │   ├─ [5741] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::requireVaultStatusCheck()
+    │   │   │   │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   │   │   │   ├─ [2920] 0x000000000022D473030F116dDEE9F6B43aC78BA3::transferFrom(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10], 0x078D782b760474a361dDA0AF3839290b0EF57AD6)
+    │   │   │   │   │   │   │   │   │   └─ ← [Revert] custom error 0xd81b2f2e: 
+    │   │   │   │   │   │   │   │   ├─ [11228] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::transferFrom(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10])
+    │   │   │   │   │   │   │   │   │   ├─ [10554] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::transferFrom(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10]) [delegatecall]
+    │   │   │   │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, to: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, amount: 39500000000 [3.95e10])
+    │   │   │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, amount: 35645772567 [3.564e10])
+    │   │   │   │   │   │   │   │   ├─ emit Deposit(sender: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, owner: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, assets: 39500000000 [3.95e10], shares: 35645772567 [3.564e10])
+    │   │   │   │   │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   │   │   ├─ [16651] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::checkVaultStatus()
+    │   │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   │   ├─ [15869] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::checkVaultStatus() [delegatecall]
+    │   │   │   │   │   │   │   ├─ [397] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::areChecksInProgress() [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000001
+    │   │   │   │   │   │   │   ├─ [918] 0x6bd5822b375c4b548B217F0CEeD5496F0C33b61f::computeInterestRate(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 66376398726 [6.637e10], 13004385883 [1.3e10])
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000449308abeda5ac0
+    │   │   │   │   │   │   │   ├─ emit VaultStatus(: 71635076966 [7.163e10], : 13004385883 [1.3e10], : 525333056 [5.253e8], : 66376398726 [6.637e10], : 1136288835664241516067710191 [1.136e27], : 308831421917190848 [3.088e17], : 1796116783 [1.796e9])
+    │   │   │   │   │   │   │   └─ ← [Return] 0x4b3d122300000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   └─ ← [Return] 0x4b3d122300000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   ├─ emit VaultStatusCheck(param0: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba)
+    │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   ├─ [3341] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::approve(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 0)
+    │   │   │   ├─ [2673] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::approve(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 0) [delegatecall]
+    │   │   │   │   ├─ emit Approval(owner: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, spender: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, amount: 0)
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   ├─ emit LentToVault(assets: 39500000000 [3.95e10], shares: 35645772567 [3.564e10], holders: 3)
+    │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   └─ ← [Return] 35645772567 [3.564e10]
+    ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   └─ ← [Return] 35645772567 [3.564e10]
+    ├─ [0] VM::assertEq(35645772567 [3.564e10], 35645772567 [3.564e10], "measured shares") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2995] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::cash() [staticcall]
+    │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   ├─ [2213] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::cash() [delegatecall]
+    │   │   ├─ [1748] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f6269d9f38e3b4f93f7e68f41d8ea06abe3ef7b5961be3917fa9385be102ac3eac297483dd6233d62b3e1496) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [960] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f6269d9f38e3b4f93f7e68f41d8ea06abe3ef7b5961be3917fa9385be102ac3eac297483dd6233d62b3e149600000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   ├─ [526] 0xf6269D9F38E3b4F93f7e68F41D8ea06abe3Ef7b5::961be391(7fa9385be102ac3eac297483dd6233d62b3e149600000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000f74577786
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000f74577786
+    │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000f74577786
+    │   │   └─ ← [Return] 66376398726 [6.637e10]
+    │   └─ ← [Return] 66376398726 [6.637e10]
+    ├─ [0] VM::assertEq(66376398726 [6.637e10], 66376398726 [6.637e10], "real USDC entered the vault") [staticcall]
+    │   └─ ← [Return]
+    ├─ [1052] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::sharesOf(0x0000000000000000000000000000000010000001) [staticcall]
+    │   ├─ [880] LendingSleeve.vault::sharesOf(0x0000000000000000000000000000000010000001) [delegatecall]
+    │   │   └─ ← [Return] 17822886284 [1.782e10]
+    │   └─ ← [Return] 17822886284 [1.782e10]
+    ├─ [1052] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::sharesOf(0x0000000000000000000000000000000010000002) [staticcall]
+    │   ├─ [880] LendingSleeve.vault::sharesOf(0x0000000000000000000000000000000010000002) [delegatecall]
+    │   │   └─ ← [Return] 10693731770 [1.069e10]
+    │   └─ ← [Return] 10693731770 [1.069e10]
+    ├─ [1052] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::sharesOf(0x0000000000000000000000000000000010000003) [staticcall]
+    │   ├─ [880] LendingSleeve.vault::sharesOf(0x0000000000000000000000000000000010000003) [delegatecall]
+    │   │   └─ ← [Return] 7129154513 [7.129e9]
+    │   └─ ← [Return] 7129154513 [7.129e9]
+    ├─ [0] VM::assertEq(35645772567 [3.564e10], 35645772567 [3.564e10]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [9810] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::totals() [staticcall]
+    │   ├─ [9602] RuleXShard::totals() [delegatecall]
+    │   │   └─ ← [Return] 60500000000 [6.05e10], 0, 0, 0, 0, 0, 0
+    │   └─ ← [Return] 60500000000 [6.05e10], 0, 0, 0, 0, 0, 0
+    ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46]) [staticcall]
+    │   └─ ← [Return] 60500000000 [6.05e10]
+    ├─ [0] VM::assertGe(60500000000 [6.05e10], 60500000000 [6.05e10], "U unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 376793390874373408599387495934666716005045108742 [3.767e47]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertGe(0, 0, "W unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [15770] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::totals() [staticcall]
+    │   ├─ [15568] LendingSleeve.vault::totals() [delegatecall]
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   ├─ [5849] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::previewRedeem(35645772567 [3.564e10]) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [5061] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::previewRedeem(35645772567 [3.564e10]) [delegatecall]
+    │   │   │   │   ├─ [4517] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e99104cdad506000000000000000000000000000000000000000000000000000000084ca753172ced1b9765d947ffa482fea757bacb87aa7c7b53) [staticcall]
+    │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   ├─ [3723] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e99104cdad506000000000000000000000000000000000000000000000000000000084ca753172ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   ├─ [3283] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::4cdad506(000000000000000000000000000000000000000000000000000000084ca753172ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000932622aff
+    │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000932622aff
+    │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000932622aff
+    │   │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   ├─ [3955] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::convertToAssets(35645772567 [3.564e10]) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [3167] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::convertToAssets(35645772567 [3.564e10]) [delegatecall]
+    │   │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   └─ ← [Return] 35645772567 [3.564e10], 35645772567 [3.564e10], 39500000000 [3.95e10], 39499999999 [3.949e10], 0, 0, 3
+    │   └─ ← [Return] 35645772567 [3.564e10], 35645772567 [3.564e10], 39500000000 [3.95e10], 39499999999 [3.949e10], 0, 0, 3
+    ├─ [0] VM::assertGe(35645772567 [3.564e10], 35645772567 [3.564e10], "L1 shares unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2095] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::holderList() [staticcall]
+    │   ├─ [1905] LendingSleeve.vault::holderList() [delegatecall]
+    │   │   └─ ← [Return] [0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000002, 0x0000000000000000000000000000000010000003]
+    │   └─ ← [Return] [0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000002, 0x0000000000000000000000000000000010000003]
+    ├─ [0] VM::assertEq(3, 3) [staticcall]
+    │   └─ ← [Return]
+    ├─ [1052] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::sharesOf(0x0000000000000000000000000000000010000001) [staticcall]
+    │   ├─ [880] LendingSleeve.vault::sharesOf(0x0000000000000000000000000000000010000001) [delegatecall]
+    │   │   └─ ← [Return] 17822886284 [1.782e10]
+    │   └─ ← [Return] 17822886284 [1.782e10]
+    ├─ [0] VM::assertGt(17822886284 [1.782e10], 0, "L2 zero-share holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [744] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::principalOf(0x0000000000000000000000000000000010000001) [staticcall]
+    │   ├─ [572] LendingSleeve.vault::principalOf(0x0000000000000000000000000000000010000001) [delegatecall]
+    │   │   └─ ← [Return] 19750000000 [1.975e10]
+    │   └─ ← [Return] 19750000000 [1.975e10]
+    ├─ [1052] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::sharesOf(0x0000000000000000000000000000000010000002) [staticcall]
+    │   ├─ [880] LendingSleeve.vault::sharesOf(0x0000000000000000000000000000000010000002) [delegatecall]
+    │   │   └─ ← [Return] 10693731770 [1.069e10]
+    │   └─ ← [Return] 10693731770 [1.069e10]
+    ├─ [0] VM::assertGt(10693731770 [1.069e10], 0, "L2 zero-share holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [744] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::principalOf(0x0000000000000000000000000000000010000002) [staticcall]
+    │   ├─ [572] LendingSleeve.vault::principalOf(0x0000000000000000000000000000000010000002) [delegatecall]
+    │   │   └─ ← [Return] 11850000000 [1.185e10]
+    │   └─ ← [Return] 11850000000 [1.185e10]
+    ├─ [0] VM::assertTrue(true, "L2 duplicate holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [1052] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::sharesOf(0x0000000000000000000000000000000010000003) [staticcall]
+    │   ├─ [880] LendingSleeve.vault::sharesOf(0x0000000000000000000000000000000010000003) [delegatecall]
+    │   │   └─ ← [Return] 7129154513 [7.129e9]
+    │   └─ ← [Return] 7129154513 [7.129e9]
+    ├─ [0] VM::assertGt(7129154513 [7.129e9], 0, "L2 zero-share holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [744] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::principalOf(0x0000000000000000000000000000000010000003) [staticcall]
+    │   ├─ [572] LendingSleeve.vault::principalOf(0x0000000000000000000000000000000010000003) [delegatecall]
+    │   │   └─ ← [Return] 7900000000 [7.9e9]
+    │   └─ ← [Return] 7900000000 [7.9e9]
+    ├─ [0] VM::assertTrue(true, "L2 duplicate holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertTrue(true, "L2 duplicate holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(35645772567 [3.564e10], 35645772567 [3.564e10], "L2 shares") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(39500000000 [3.95e10], 39500000000 [3.95e10], "L2 principal") [staticcall]
+    │   └─ ← [Return]
+    ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0, "USDC at rest") [staticcall]
+    │   └─ ← [Return]
+    ├─ [807] ShardFactory.vault::exposure(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba) [staticcall]
+    │   └─ ← [Return] 39500000000 [3.95e10]
+    ├─ [562] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::totalPrincipal() [staticcall]
+    │   ├─ [396] LendingSleeve.vault::totalPrincipal() [delegatecall]
+    │   │   └─ ← [Return] 39500000000 [3.95e10]
+    │   └─ ← [Return] 39500000000 [3.95e10]
+    ├─ [0] VM::assertEq(39500000000 [3.95e10], 39500000000 [3.95e10]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [11467] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::valueOf(35645772567 [3.564e10]) [staticcall]
+    │   ├─ [11295] LendingSleeve.vault::valueOf(35645772567 [3.564e10]) [delegatecall]
+    │   │   ├─ [5849] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::previewRedeem(35645772567 [3.564e10]) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [5061] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::previewRedeem(35645772567 [3.564e10]) [delegatecall]
+    │   │   │   │   ├─ [4517] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e99104cdad506000000000000000000000000000000000000000000000000000000084ca753172ced1b9765d947ffa482fea757bacb87aa7c7b53) [staticcall]
+    │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   ├─ [3723] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e99104cdad506000000000000000000000000000000000000000000000000000000084ca753172ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   ├─ [3283] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::4cdad506(000000000000000000000000000000000000000000000000000000084ca753172ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000932622aff
+    │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000932622aff
+    │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000932622aff
+    │   │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   ├─ [3955] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::convertToAssets(35645772567 [3.564e10]) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [3167] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::convertToAssets(35645772567 [3.564e10]) [delegatecall]
+    │   │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   └─ ← [Return] 39499999999 [3.949e10]
+    ├─ [0] VM::assertLe(39499999999 [3.949e10], 39500000000 [3.95e10], "conservative value at deposit") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertGe(39500000001 [3.95e10], 39500000000 [3.95e10]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::getBlockTimestamp() [staticcall]
+    │   └─ ← [Return] 1796116783 [1.796e9]
+    ├─ [0] VM::warp(1798708783 [1.798e9])
+    │   └─ ← [Return]
+    ├─ [23816] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::valueOf(35645772567 [3.564e10]) [staticcall]
+    │   ├─ [23644] LendingSleeve.vault::valueOf(35645772567 [3.564e10]) [delegatecall]
+    │   │   ├─ [12024] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::previewRedeem(35645772567 [3.564e10]) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [11236] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::previewRedeem(35645772567 [3.564e10]) [delegatecall]
+    │   │   │   │   ├─ [10692] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e99104cdad506000000000000000000000000000000000000000000000000000000084ca753172ced1b9765d947ffa482fea757bacb87aa7c7b53) [staticcall]
+    │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   ├─ [9898] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e99104cdad506000000000000000000000000000000000000000000000000000000084ca753172ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   ├─ [9458] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::4cdad506(000000000000000000000000000000000000000000000000000000084ca753172ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000932a954ed
+    │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000932a954ed
+    │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000932a954ed
+    │   │   │   │   └─ ← [Return] 39504663789 [3.95e10]
+    │   │   │   └─ ← [Return] 39504663789 [3.95e10]
+    │   │   ├─ [10129] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::convertToAssets(35645772567 [3.564e10]) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [9341] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::convertToAssets(35645772567 [3.564e10]) [delegatecall]
+    │   │   │   │   └─ ← [Return] 39504663789 [3.95e10]
+    │   │   │   └─ ← [Return] 39504663789 [3.95e10]
+    │   │   └─ ← [Return] 39504663789 [3.95e10]
+    │   └─ ← [Return] 39504663789 [3.95e10]
+    ├─ emit log_named_uint(key: "eUSDC-1 value of the sleeve's shares after a warped 30 days (raw USDC)", val: 39504663789 [3.95e10])
+    ├─ [17129] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::maxRedeem(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   ├─ [16341] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::maxRedeem(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   ├─ [15713] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910d905777e0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b537fa9385be102ac3eac297483dd6233d62b3e1496) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [14919] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910d905777e0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b537fa9385be102ac3eac297483dd6233d62b3e149600000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   ├─ [14479] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::d905777e(0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b537fa9385be102ac3eac297483dd6233d62b3e149600000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   ├─ [3045] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getControllers(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   └─ ← [Return] 35645772567 [3.564e10]
+    ├─ emit log_named_uint(key: "vault maxRedeem for the sleeve (shares)", val: 35645772567 [3.564e10])
+    ├─ [314470] PoolSwapTest.vault::swap(PoolKey({ currency0: 0x078D782b760474a361dDA0AF3839290b0EF57AD6, currency1: 0x4200000000000000000000000000000000000006, fee: 0, tickSpacing: 60, hooks: 0x0000000001000000000000000000000000000888 }), SwapParams({ zeroForOne: false, amountSpecified: -3000000000000000000 [-3e18], sqrtPriceLimitX96: 1461446703485210103287273052203988822378723970341 [1.461e48] }), TestSettings({ takeClaims: false, settleUsingBurn: false }), 0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000010000000000000000000000008463e4bfb73d116e3b5ab8391efa173ad134b43a0000000000000000000000000000000000000000000000000000000218711a00)
+    │   ├─ [311072] 0x1F98400000000000000000000000000000000004::unlock(0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000007fa9385be102ac3eac297483dd6233d62b3e149600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000078d782b760474a361dda0af3839290b0ef57ad600000000000000000000000042000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003c00000000000000000000000000000000010000000000000000000000000008880000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffd65ddbe509d40000000000000000000000000000fffd8963efd1fc6a506488495d951d5263988d25000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000010000000000000000000000008463e4bfb73d116e3b5ab8391efa173ad134b43a0000000000000000000000000000000000000000000000000000000218711a00)
+    │   │   ├─ [309007] PoolSwapTest.vault::unlockCallback(0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000007fa9385be102ac3eac297483dd6233d62b3e149600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000078d782b760474a361dda0af3839290b0ef57ad600000000000000000000000042000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003c00000000000000000000000000000000010000000000000000000000000008880000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffd65ddbe509d40000000000000000000000000000fffd8963efd1fc6a506488495d951d5263988d25000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000010000000000000000000000008463e4bfb73d116e3b5ab8391efa173ad134b43a0000000000000000000000000000000000000000000000000000000218711a00)
+    │   │   │   ├─ [3250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(RcUnichainVaultForkTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [staticcall]
+    │   │   │   │   ├─ [2553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(RcUnichainVaultForkTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [delegatecall]
+    │   │   │   │   │   └─ ← [Return] 900000000000000 [9e14]
+    │   │   │   │   └─ ← [Return] 900000000000000 [9e14]
+    │   │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x1F98400000000000000000000000000000000004) [staticcall]
+    │   │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x1F98400000000000000000000000000000000004) [delegatecall]
+    │   │   │   │   │   └─ ← [Return] 101193214867894 [1.011e14]
+    │   │   │   │   └─ ← [Return] 101193214867894 [1.011e14]
+    │   │   │   ├─ [859] 0x1F98400000000000000000000000000000000004::exttload(0x841152bf5e716903189c7c68d0c8211e74952a1e8582da7d91b1a2f3a2008216) [staticcall]
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   ├─ [2555] 0x4200000000000000000000000000000000000006::balanceOf(RcUnichainVaultForkTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [staticcall]
+    │   │   │   │   └─ ← [Return] 900000000000000000000000 [9e23]
+    │   │   │   ├─ [2555] 0x4200000000000000000000000000000000000006::balanceOf(0x1F98400000000000000000000000000000000004) [staticcall]
+    │   │   │   │   └─ ← [Return] 100034371065633613943868 [1e23]
+    │   │   │   ├─ [859] 0x1F98400000000000000000000000000000000004::exttload(0xb2488eed853e7b3f408fbd94856f4a1835a3ecf5690d52a862233bfd11742401) [staticcall]
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   ├─ [252469] 0x1F98400000000000000000000000000000000004::swap(PoolKey({ currency0: 0x078D782b760474a361dDA0AF3839290b0EF57AD6, currency1: 0x4200000000000000000000000000000000000006, fee: 0, tickSpacing: 60, hooks: 0x0000000001000000000000000000000000000888 }), SwapParams({ zeroForOne: false, amountSpecified: -3000000000000000000 [-3e18], sqrtPriceLimitX96: 1461446703485210103287273052203988822378723970341 [1.461e48] }), 0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000010000000000000000000000008463e4bfb73d116e3b5ab8391efa173ad134b43a0000000000000000000000000000000000000000000000000000000218711a00)
+    │   │   │   │   ├─ [234481] 0x0000000001000000000000000000000000000888::beforeSwap(PoolSwapTest.vault: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], PoolKey({ currency0: 0x078D782b760474a361dDA0AF3839290b0EF57AD6, currency1: 0x4200000000000000000000000000000000000006, fee: 0, tickSpacing: 60, hooks: 0x0000000001000000000000000000000000000888 }), SwapParams({ zeroForOne: false, amountSpecified: -3000000000000000000 [-3e18], sqrtPriceLimitX96: 1461446703485210103287273052203988822378723970341 [1.461e48] }), 0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000010000000000000000000000008463e4bfb73d116e3b5ab8391efa173ad134b43a0000000000000000000000000000000000000000000000000000000218711a00)
+    │   │   │   │   │   ├─ [2753] ShardFactory.vault::isShard(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A) [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   ├─ [86064] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::reserveUpTo(1, 9000000000 [9e9], 1798709383 [1.798e9])
+    │   │   │   │   │   │   ├─ [85880] RuleXShard::reserveUpTo(1, 9000000000 [9e9], 1798709383 [1.798e9]) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [2933] ShardFactory.vault::hookIdOf(0x0000000001000000000000000000000000000888) [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 1
+    │   │   │   │   │   │   │   ├─ emit Reserved(hook: 0x0000000001000000000000000000000000000888, k: 1, q: 9000000000 [9e9])
+    │   │   │   │   │   │   │   └─ ← [Return] 9000000000 [9e9]
+    │   │   │   │   │   │   └─ ← [Return] 9000000000 [9e9]
+    │   │   │   │   │   ├─ [24035] 0x1F98400000000000000000000000000000000004::mint(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 376793390874373408599387495934666716005045108742 [3.767e47], 3000000000000000000 [3e18])
+    │   │   │   │   │   │   ├─ emit Transfer(caller: 0x0000000001000000000000000000000000000888, from: 0x0000000000000000000000000000000000000000, to: 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, id: 376793390874373408599387495934666716005045108742 [3.767e47], amount: 3000000000000000000 [3e18])
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   ├─ [74655] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::fillReserved(1, 3000000000000000000 [3e18])
+    │   │   │   │   │   │   ├─ [74477] RuleXShard::fillReserved(1, 3000000000000000000 [3e18]) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [933] ShardFactory.vault::hookIdOf(0x0000000001000000000000000000000000000888) [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 1
+    │   │   │   │   │   │   │   ├─ [25451] 0x1F98400000000000000000000000000000000004::transfer(0x0000000001000000000000000000000000000888, 43117808732085321756586770315771358227348159190 [4.311e46], 9000000000 [9e9])
+    │   │   │   │   │   │   │   │   ├─ emit Transfer(caller: 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, from: 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, to: 0x0000000001000000000000000000000000000888, id: 43117808732085321756586770315771358227348159190 [4.311e46], amount: 9000000000 [9e9])
+    │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46]) [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 51500000000 [5.15e10]
+    │   │   │   │   │   │   │   ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 376793390874373408599387495934666716005045108742 [3.767e47]) [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 3000000000000000000 [3e18]
+    │   │   │   │   │   │   │   ├─ emit Funded(hook: 0x0000000001000000000000000000000000000888, k: 1, q: 9000000000 [9e9], a: 3000000000000000000 [3e18])
+    │   │   │   │   │   │   │   └─ ← [Return] 9000000000 [9e9]
+    │   │   │   │   │   │   └─ ← [Return] 9000000000 [9e9]
+    │   │   │   │   │   ├─ [4732] 0x1F98400000000000000000000000000000000004::burn(0x0000000001000000000000000000000000000888, 43117808732085321756586770315771358227348159190 [4.311e46], 9000000000 [9e9])
+    │   │   │   │   │   │   ├─ emit Transfer(caller: 0x0000000001000000000000000000000000000888, from: 0x0000000001000000000000000000000000000888, to: 0x0000000000000000000000000000000000000000, id: 43117808732085321756586770315771358227348159190 [4.311e46], amount: 9000000000 [9e9])
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   ├─ [2712] CapitalRouter.vault::sync(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A)
+    │   │   │   │   │   │   └─ ← [Return] 0
+    │   │   │   │   │   ├─ emit Quote(k: 1, q: 9000000000 [9e9], a: 3000000000000000000 [3e18], legs: 1)
+    │   │   │   │   │   └─ ← [Return] 0x575e24b4, 1020847100762815390730406189216243097831374607422768211456 [1.02e57], 0
+    │   │   │   │   ├─ emit Swap(id: 0xec6bcdd26a1810bbd482905dc05c6d43ca503cd59cdce8d22a9e8da37cade93d, sender: PoolSwapTest.vault: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], amount0: 0, amount1: 0, sqrtPriceX96: 79228162514264337593543950336 [7.922e28], liquidity: 0, tick: 0, fee: 0)
+    │   │   │   │   └─ ← [Return] 3062541302628728538091309930346288510535768211456 [3.062e48]
+    │   │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(RcUnichainVaultForkTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [staticcall]
+    │   │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(RcUnichainVaultForkTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [delegatecall]
+    │   │   │   │   │   └─ ← [Return] 900000000000000 [9e14]
+    │   │   │   │   └─ ← [Return] 900000000000000 [9e14]
+    │   │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x1F98400000000000000000000000000000000004) [staticcall]
+    │   │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x1F98400000000000000000000000000000000004) [delegatecall]
+    │   │   │   │   │   └─ ← [Return] 101193214867894 [1.011e14]
+    │   │   │   │   └─ ← [Return] 101193214867894 [1.011e14]
+    │   │   │   ├─ [859] 0x1F98400000000000000000000000000000000004::exttload(0x841152bf5e716903189c7c68d0c8211e74952a1e8582da7d91b1a2f3a2008216) [staticcall]
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000218711a00
+    │   │   │   ├─ [555] 0x4200000000000000000000000000000000000006::balanceOf(RcUnichainVaultForkTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [staticcall]
+    │   │   │   │   └─ ← [Return] 900000000000000000000000 [9e23]
+    │   │   │   ├─ [555] 0x4200000000000000000000000000000000000006::balanceOf(0x1F98400000000000000000000000000000000004) [staticcall]
+    │   │   │   │   └─ ← [Return] 100034371065633613943868 [1e23]
+    │   │   │   ├─ [859] 0x1F98400000000000000000000000000000000004::exttload(0xb2488eed853e7b3f408fbd94856f4a1835a3ecf5690d52a862233bfd11742401) [staticcall]
+    │   │   │   │   └─ ← [Return] 0xffffffffffffffffffffffffffffffffffffffffffffffffd65ddbe509d40000
+    │   │   │   ├─ [1928] 0x1F98400000000000000000000000000000000004::sync(0x4200000000000000000000000000000000000006)
+    │   │   │   │   ├─ [555] 0x4200000000000000000000000000000000000006::balanceOf(0x1F98400000000000000000000000000000000004) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 100034371065633613943868 [1e23]
+    │   │   │   │   └─ ← [Stop]
+    │   │   │   ├─ [11209] 0x4200000000000000000000000000000000000006::transferFrom(RcUnichainVaultForkTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 0x1F98400000000000000000000000000000000004, 3000000000000000000 [3e18])
+    │   │   │   │   ├─ emit Transfer(from: RcUnichainVaultForkTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: 0x1F98400000000000000000000000000000000004, amount: 3000000000000000000 [3e18])
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   ├─ [2529] 0x1F98400000000000000000000000000000000004::settle()
+    │   │   │   │   ├─ [555] 0x4200000000000000000000000000000000000006::balanceOf(0x1F98400000000000000000000000000000000004) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 100037371065633613943868 [1e23]
+    │   │   │   │   └─ ← [Return] 3000000000000000000 [3e18]
+    │   │   │   ├─ [9736] 0x1F98400000000000000000000000000000000004::take(0x078D782b760474a361dDA0AF3839290b0EF57AD6, RcUnichainVaultForkTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 9000000000 [9e9])
+    │   │   │   │   ├─ [8163] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::transfer(RcUnichainVaultForkTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 9000000000 [9e9])
+    │   │   │   │   │   ├─ [7463] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::transfer(RcUnichainVaultForkTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 9000000000 [9e9]) [delegatecall]
+    │   │   │   │   │   │   ├─ emit Transfer(from: 0x1F98400000000000000000000000000000000004, to: RcUnichainVaultForkTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 9000000000 [9e9])
+    │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   └─ ← [Stop]
+    │   │   │   └─ ← [Return] 0x00000000000000000000000218711a00ffffffffffffffffd65ddbe509d40000
+    │   │   └─ ← [Return] 0x00000000000000000000000218711a00ffffffffffffffffd65ddbe509d40000
+    │   └─ ← [Return] 3062541302628728538091309930346288510535768211456 [3.062e48]
+    ├─ [3810] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::totals() [staticcall]
+    │   ├─ [3602] RuleXShard::totals() [delegatecall]
+    │   │   └─ ← [Return] 51500000000 [5.15e10], 3000000000000000000 [3e18], 0, 3000000000000000000 [3e18], 0, 0, 1
+    │   └─ ← [Return] 51500000000 [5.15e10], 3000000000000000000 [3e18], 0, 3000000000000000000 [3e18], 0, 0, 1
+    ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46]) [staticcall]
+    │   └─ ← [Return] 51500000000 [5.15e10]
+    ├─ [0] VM::assertGe(51500000000 [5.15e10], 51500000000 [5.15e10], "U unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 376793390874373408599387495934666716005045108742 [3.767e47]) [staticcall]
+    │   └─ ← [Return] 3000000000000000000 [3e18]
+    ├─ [0] VM::assertGe(3000000000000000000 [3e18], 3000000000000000000 [3e18], "W unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [28119] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::totals() [staticcall]
+    │   ├─ [27917] LendingSleeve.vault::totals() [delegatecall]
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   ├─ [12024] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::previewRedeem(35645772567 [3.564e10]) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [11236] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::previewRedeem(35645772567 [3.564e10]) [delegatecall]
+    │   │   │   │   ├─ [10692] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e99104cdad506000000000000000000000000000000000000000000000000000000084ca753172ced1b9765d947ffa482fea757bacb87aa7c7b53) [staticcall]
+    │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   ├─ [9898] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e99104cdad506000000000000000000000000000000000000000000000000000000084ca753172ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   ├─ [9458] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::4cdad506(000000000000000000000000000000000000000000000000000000084ca753172ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000932a954ed
+    │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000932a954ed
+    │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000932a954ed
+    │   │   │   │   └─ ← [Return] 39504663789 [3.95e10]
+    │   │   │   └─ ← [Return] 39504663789 [3.95e10]
+    │   │   ├─ [10129] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::convertToAssets(35645772567 [3.564e10]) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [9341] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::convertToAssets(35645772567 [3.564e10]) [delegatecall]
+    │   │   │   │   └─ ← [Return] 39504663789 [3.95e10]
+    │   │   │   └─ ← [Return] 39504663789 [3.95e10]
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   └─ ← [Return] 35645772567 [3.564e10], 35645772567 [3.564e10], 39500000000 [3.95e10], 39504663789 [3.95e10], 0, 0, 3
+    │   └─ ← [Return] 35645772567 [3.564e10], 35645772567 [3.564e10], 39500000000 [3.95e10], 39504663789 [3.95e10], 0, 0, 3
+    ├─ [0] VM::assertGe(35645772567 [3.564e10], 35645772567 [3.564e10], "L1 shares unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [2095] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::holderList() [staticcall]
+    │   ├─ [1905] LendingSleeve.vault::holderList() [delegatecall]
+    │   │   └─ ← [Return] [0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000002, 0x0000000000000000000000000000000010000003]
+    │   └─ ← [Return] [0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000002, 0x0000000000000000000000000000000010000003]
+    ├─ [0] VM::assertEq(3, 3) [staticcall]
+    │   └─ ← [Return]
+    ├─ [1052] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::sharesOf(0x0000000000000000000000000000000010000001) [staticcall]
+    │   ├─ [880] LendingSleeve.vault::sharesOf(0x0000000000000000000000000000000010000001) [delegatecall]
+    │   │   └─ ← [Return] 17822886284 [1.782e10]
+    │   └─ ← [Return] 17822886284 [1.782e10]
+    ├─ [0] VM::assertGt(17822886284 [1.782e10], 0, "L2 zero-share holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [744] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::principalOf(0x0000000000000000000000000000000010000001) [staticcall]
+    │   ├─ [572] LendingSleeve.vault::principalOf(0x0000000000000000000000000000000010000001) [delegatecall]
+    │   │   └─ ← [Return] 19750000000 [1.975e10]
+    │   └─ ← [Return] 19750000000 [1.975e10]
+    ├─ [1052] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::sharesOf(0x0000000000000000000000000000000010000002) [staticcall]
+    │   ├─ [880] LendingSleeve.vault::sharesOf(0x0000000000000000000000000000000010000002) [delegatecall]
+    │   │   └─ ← [Return] 10693731770 [1.069e10]
+    │   └─ ← [Return] 10693731770 [1.069e10]
+    ├─ [0] VM::assertGt(10693731770 [1.069e10], 0, "L2 zero-share holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [744] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::principalOf(0x0000000000000000000000000000000010000002) [staticcall]
+    │   ├─ [572] LendingSleeve.vault::principalOf(0x0000000000000000000000000000000010000002) [delegatecall]
+    │   │   └─ ← [Return] 11850000000 [1.185e10]
+    │   └─ ← [Return] 11850000000 [1.185e10]
+    ├─ [0] VM::assertTrue(true, "L2 duplicate holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [1052] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::sharesOf(0x0000000000000000000000000000000010000003) [staticcall]
+    │   ├─ [880] LendingSleeve.vault::sharesOf(0x0000000000000000000000000000000010000003) [delegatecall]
+    │   │   └─ ← [Return] 7129154513 [7.129e9]
+    │   └─ ← [Return] 7129154513 [7.129e9]
+    ├─ [0] VM::assertGt(7129154513 [7.129e9], 0, "L2 zero-share holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [744] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::principalOf(0x0000000000000000000000000000000010000003) [staticcall]
+    │   ├─ [572] LendingSleeve.vault::principalOf(0x0000000000000000000000000000000010000003) [delegatecall]
+    │   │   └─ ← [Return] 7900000000 [7.9e9]
+    │   └─ ← [Return] 7900000000 [7.9e9]
+    ├─ [0] VM::assertTrue(true, "L2 duplicate holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertTrue(true, "L2 duplicate holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(35645772567 [3.564e10], 35645772567 [3.564e10], "L2 shares") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(39500000000 [3.95e10], 39500000000 [3.95e10], "L2 principal") [staticcall]
+    │   └─ ← [Return]
+    ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0, "USDC at rest") [staticcall]
+    │   └─ ← [Return]
+    ├─ [807] ShardFactory.vault::exposure(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba) [staticcall]
+    │   └─ ← [Return] 39500000000 [3.95e10]
+    ├─ [562] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::totalPrincipal() [staticcall]
+    │   ├─ [396] LendingSleeve.vault::totalPrincipal() [delegatecall]
+    │   │   └─ ← [Return] 39500000000 [3.95e10]
+    │   └─ ← [Return] 39500000000 [3.95e10]
+    ├─ [0] VM::assertEq(39500000000 [3.95e10], 39500000000 [3.95e10]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [1052] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::sharesOf(0x0000000000000000000000000000000010000002) [staticcall]
+    │   ├─ [880] LendingSleeve.vault::sharesOf(0x0000000000000000000000000000000010000002) [delegatecall]
+    │   │   └─ ← [Return] 10693731770 [1.069e10]
+    │   └─ ← [Return] 10693731770 [1.069e10]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000010000002)
+    │   └─ ← [Return]
+    ├─ [200168] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::exit(10693731770 [1.069e10], 0)
+    │   ├─ [199987] LendingSleeve.vault::exit(10693731770 [1.069e10], 0) [delegatecall]
+    │   │   ├─ [15129] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::maxRedeem(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [14341] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::maxRedeem(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   ├─ [13713] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910d905777e0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b53) [staticcall]
+    │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   ├─ [12919] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910d905777e0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   ├─ [12479] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::d905777e(0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [1045] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getControllers(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [86338] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::redeem(10693731770 [1.069e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [85538] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::redeem(10693731770 [1.069e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   ├─ [84658] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::call(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0, 0xba087652000000000000000000000000000000000000000000000000000000027d6565ba0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b530000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b53)
+    │   │   │   │   │   ├─ emit CallWithContext(param0: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, param1: 0x0000000000000000000000002ced1b9765d947, param2: 0x57BAcB87aa7c7b00000000000000000000000000, param3: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, param4: 0xba087652)
+    │   │   │   │   │   ├─ [61422] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::redeem(10693731770 [1.069e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   │   ├─ [60622] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::redeem(10693731770 [1.069e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [59868] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::redeem(10693731770 [1.069e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   │   │   │   │   ├─ [721] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getCurrentOnBehalfOfAccount(0x0000000000000000000000000000000000000000) [staticcall]
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b530000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   │   │   ├─ [7237] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::requireAccountAndVaultStatusCheck(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, to: 0x0000000000000000000000000000000000000000, amount: 10693731770 [1.069e10])
+    │   │   │   │   │   │   │   │   ├─ emit Withdraw(sender: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, receiver: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, owner: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, assets: 11851399136 [1.185e10], shares: 10693731770 [1.069e10])
+    │   │   │   │   │   │   │   │   ├─ [2654] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getAccountOwner(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   │   │   ├─ [25263] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::transfer(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 11851399136 [1.185e10])
+    │   │   │   │   │   │   │   │   │   ├─ [24563] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::transfer(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 11851399136 [1.185e10]) [delegatecall]
+    │   │   │   │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, to: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, amount: 11851399136 [1.185e10])
+    │   │   │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   │   └─ ← [Return] 11851399136 [1.185e10]
+    │   │   │   │   │   │   │   └─ ← [Return] 11851399136 [1.185e10]
+    │   │   │   │   │   │   └─ ← [Return] 11851399136 [1.185e10]
+    │   │   │   │   │   ├─ [11351] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::checkVaultStatus()
+    │   │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   │   ├─ [10569] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::checkVaultStatus() [delegatecall]
+    │   │   │   │   │   │   │   ├─ [397] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::areChecksInProgress() [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000001
+    │   │   │   │   │   │   │   ├─ [918] 0x6bd5822b375c4b548B217F0CEeD5496F0C33b61f::computeInterestRate(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 54524999590 [5.452e10], 13014799945 [1.301e10])
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000050a94803db16270
+    │   │   │   │   │   │   │   ├─ emit VaultStatus(: 60942284874 [6.094e10], : 13014799945 [1.301e10], : 526272734 [5.262e8], : 54524999590 [5.452e10], : 1137198788858377597290372728 [1.137e27], : 363265998468506224 [3.632e17], : 1798708783 [1.798e9])
+    │   │   │   │   │   │   │   └─ ← [Return] 0x4b3d122300000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   └─ ← [Return] 0x4b3d122300000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   ├─ emit VaultStatusCheck(param0: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba)
+    │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000002c265ffe0
+    │   │   │   │   └─ ← [Return] 11851399136 [1.185e10]
+    │   │   │   └─ ← [Return] 11851399136 [1.185e10]
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 24952040797 [2.495e10]
+    │   │   │   └─ ← [Return] 24952040797 [2.495e10]
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 11851399136 [1.185e10]
+    │   │   │   └─ ← [Return] 11851399136 [1.185e10]
+    │   │   ├─ [785] ShardFactory.vault::subExposure(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 11850000000 [1.185e10])
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ [20832] 0x1F98400000000000000000000000000000000004::unlock(0x000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000002c265ffe0)
+    │   │   │   ├─ [18879] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::unlockCallback(0x000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000002c265ffe0)
+    │   │   │   │   ├─ [18686] LendingSleeve.vault::unlockCallback(0x000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000002c265ffe0) [delegatecall]
+    │   │   │   │   │   ├─ [2623] 0x1F98400000000000000000000000000000000004::sync(0x078D782b760474a361dDA0AF3839290b0EF57AD6)
+    │   │   │   │   │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x1F98400000000000000000000000000000000004) [staticcall]
+    │   │   │   │   │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x1F98400000000000000000000000000000000004) [delegatecall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 101184214867894 [1.011e14]
+    │   │   │   │   │   │   │   └─ ← [Return] 101184214867894 [1.011e14]
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   ├─ [5363] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::transfer(0x1F98400000000000000000000000000000000004, 11851399136 [1.185e10])
+    │   │   │   │   │   │   ├─ [4663] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::transfer(0x1F98400000000000000000000000000000000004, 11851399136 [1.185e10]) [delegatecall]
+    │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, to: 0x1F98400000000000000000000000000000000004, amount: 11851399136 [1.185e10])
+    │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   ├─ [3239] 0x1F98400000000000000000000000000000000004::settle()
+    │   │   │   │   │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x1F98400000000000000000000000000000000004) [staticcall]
+    │   │   │   │   │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x1F98400000000000000000000000000000000004) [delegatecall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 101196066267030 [1.011e14]
+    │   │   │   │   │   │   │   └─ ← [Return] 101196066267030 [1.011e14]
+    │   │   │   │   │   │   └─ ← [Return] 11851399136 [1.185e10]
+    │   │   │   │   │   ├─ [4120] 0x1F98400000000000000000000000000000000004::mint(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46], 11851399136 [1.185e10])
+    │   │   │   │   │   │   ├─ emit Transfer(caller: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, from: 0x0000000000000000000000000000000000000000, to: 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, id: 43117808732085321756586770315771358227348159190 [4.311e46], amount: 11851399136 [1.185e10])
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   └─ ← [Return] 0x
+    │   │   │   │   └─ ← [Return] 0x
+    │   │   │   └─ ← [Return] 0x
+    │   │   ├─ [35729] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::lendCredit([0x0000000000000000000000000000000010000002], [11851399136 [1.185e10]], true)
+    │   │   │   ├─ [35524] RuleXShard::lendCredit([0x0000000000000000000000000000000010000002], [11851399136 [1.185e10]], true) [delegatecall]
+    │   │   │   │   ├─ emit LendingCredited(lp: 0x0000000000000000000000000000000010000002, x: 11851399136 [1.185e10], pending: true)
+    │   │   │   │   ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46]) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 63351399136 [6.335e10]
+    │   │   │   │   ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 376793390874373408599387495934666716005045108742 [3.767e47]) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 3000000000000000000 [3e18]
+    │   │   │   │   └─ ← [Return]
+    │   │   │   └─ ← [Return]
+    │   │   ├─ emit Exited(lp: 0x0000000000000000000000000000000010000002, shares: 10693731770 [1.069e10], assets: 11851399136 [1.185e10])
+    │   │   └─ ← [Return] 10693731770 [1.069e10], 11851399136 [1.185e10]
+    │   └─ ← [Return] 10693731770 [1.069e10], 11851399136 [1.185e10]
+    ├─ [964] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::realizedOf(0x0000000000000000000000000000000010000002) [staticcall]
+    │   ├─ [792] LendingSleeve.vault::realizedOf(0x0000000000000000000000000000000010000002) [delegatecall]
+    │   │   └─ ← [Return] 1399136 [1.399e6]
+    │   └─ ← [Return] 1399136 [1.399e6]
+    ├─ [0] VM::assertEq(1399136 [1.399e6], 1399136 [1.399e6], "B's result is its own shares' price change") [staticcall]
+    │   └─ ← [Return]
+    ├─ [3810] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::totals() [staticcall]
+    │   ├─ [3602] RuleXShard::totals() [delegatecall]
+    │   │   └─ ← [Return] 63351399136 [6.335e10], 3000000000000000000 [3e18], 0, 3000000000000000000 [3e18], 0, 0, 1
+    │   └─ ← [Return] 63351399136 [6.335e10], 3000000000000000000 [3e18], 0, 3000000000000000000 [3e18], 0, 0, 1
+    ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46]) [staticcall]
+    │   └─ ← [Return] 63351399136 [6.335e10]
+    ├─ [0] VM::assertGe(63351399136 [6.335e10], 63351399136 [6.335e10], "U unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 376793390874373408599387495934666716005045108742 [3.767e47]) [staticcall]
+    │   └─ ← [Return] 3000000000000000000 [3e18]
+    ├─ [0] VM::assertGe(3000000000000000000 [3e18], 3000000000000000000 [3e18], "W unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [15770] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::totals() [staticcall]
+    │   ├─ [15568] LendingSleeve.vault::totals() [delegatecall]
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 24952040797 [2.495e10]
+    │   │   │   └─ ← [Return] 24952040797 [2.495e10]
+    │   │   ├─ [5849] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::previewRedeem(24952040797 [2.495e10]) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [5061] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::previewRedeem(24952040797 [2.495e10]) [delegatecall]
+    │   │   │   │   ├─ [4517] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e99104cdad50600000000000000000000000000000000000000000000000000000005cf41ed5d2ced1b9765d947ffa482fea757bacb87aa7c7b53) [staticcall]
+    │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   ├─ [3723] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e99104cdad50600000000000000000000000000000000000000000000000000000005cf41ed5d2ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   ├─ [3283] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::4cdad506(00000000000000000000000000000000000000000000000000000005cf41ed5d2ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000067043550d
+    │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000067043550d
+    │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000067043550d
+    │   │   │   │   └─ ← [Return] 27653264653 [2.765e10]
+    │   │   │   └─ ← [Return] 27653264653 [2.765e10]
+    │   │   ├─ [3955] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::convertToAssets(24952040797 [2.495e10]) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [3167] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::convertToAssets(24952040797 [2.495e10]) [delegatecall]
+    │   │   │   │   └─ ← [Return] 27653264653 [2.765e10]
+    │   │   │   └─ ← [Return] 27653264653 [2.765e10]
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   └─ ← [Return] 24952040797 [2.495e10], 24952040797 [2.495e10], 27650000000 [2.765e10], 27653264653 [2.765e10], 0, 0, 2
+    │   └─ ← [Return] 24952040797 [2.495e10], 24952040797 [2.495e10], 27650000000 [2.765e10], 27653264653 [2.765e10], 0, 0, 2
+    ├─ [0] VM::assertGe(24952040797 [2.495e10], 24952040797 [2.495e10], "L1 shares unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [1790] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::holderList() [staticcall]
+    │   ├─ [1606] LendingSleeve.vault::holderList() [delegatecall]
+    │   │   └─ ← [Return] [0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000003]
+    │   └─ ← [Return] [0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000003]
+    ├─ [0] VM::assertEq(2, 2) [staticcall]
+    │   └─ ← [Return]
+    ├─ [1052] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::sharesOf(0x0000000000000000000000000000000010000001) [staticcall]
+    │   ├─ [880] LendingSleeve.vault::sharesOf(0x0000000000000000000000000000000010000001) [delegatecall]
+    │   │   └─ ← [Return] 17822886284 [1.782e10]
+    │   └─ ← [Return] 17822886284 [1.782e10]
+    ├─ [0] VM::assertGt(17822886284 [1.782e10], 0, "L2 zero-share holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [744] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::principalOf(0x0000000000000000000000000000000010000001) [staticcall]
+    │   ├─ [572] LendingSleeve.vault::principalOf(0x0000000000000000000000000000000010000001) [delegatecall]
+    │   │   └─ ← [Return] 19750000000 [1.975e10]
+    │   └─ ← [Return] 19750000000 [1.975e10]
+    ├─ [1052] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::sharesOf(0x0000000000000000000000000000000010000003) [staticcall]
+    │   ├─ [880] LendingSleeve.vault::sharesOf(0x0000000000000000000000000000000010000003) [delegatecall]
+    │   │   └─ ← [Return] 7129154513 [7.129e9]
+    │   └─ ← [Return] 7129154513 [7.129e9]
+    ├─ [0] VM::assertGt(7129154513 [7.129e9], 0, "L2 zero-share holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [744] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::principalOf(0x0000000000000000000000000000000010000003) [staticcall]
+    │   ├─ [572] LendingSleeve.vault::principalOf(0x0000000000000000000000000000000010000003) [delegatecall]
+    │   │   └─ ← [Return] 7900000000 [7.9e9]
+    │   └─ ← [Return] 7900000000 [7.9e9]
+    ├─ [0] VM::assertTrue(true, "L2 duplicate holder") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(24952040797 [2.495e10], 24952040797 [2.495e10], "L2 shares") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(27650000000 [2.765e10], 27650000000 [2.765e10], "L2 principal") [staticcall]
+    │   └─ ← [Return]
+    ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0, "USDC at rest") [staticcall]
+    │   └─ ← [Return]
+    ├─ [807] ShardFactory.vault::exposure(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba) [staticcall]
+    │   └─ ← [Return] 27650000000 [2.765e10]
+    ├─ [562] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::totalPrincipal() [staticcall]
+    │   ├─ [396] LendingSleeve.vault::totalPrincipal() [delegatecall]
+    │   │   └─ ← [Return] 27650000000 [2.765e10]
+    │   └─ ← [Return] 27650000000 [2.765e10]
+    ├─ [0] VM::assertEq(27650000000 [2.765e10], 27650000000 [2.765e10]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000C0C0)
+    │   └─ ← [Return]
+    ├─ [204476] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::recall(115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77], 0)
+    │   ├─ [204295] LendingSleeve.vault::recall(115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77], 0) [delegatecall]
+    │   │   ├─ [8954] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::maxRedeem(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [8166] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::maxRedeem(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   ├─ [7538] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910d905777e0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b53) [staticcall]
+    │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   ├─ [6744] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910d905777e0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   ├─ [6304] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::d905777e(0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [1045] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getControllers(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000000000000000000000005cf41ed5d
+    │   │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000000000000000000000005cf41ed5d
+    │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000000000000000000000005cf41ed5d
+    │   │   │   │   └─ ← [Return] 24952040797 [2.495e10]
+    │   │   │   └─ ← [Return] 24952040797 [2.495e10]
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 24952040797 [2.495e10]
+    │   │   │   └─ ← [Return] 24952040797 [2.495e10]
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [77394] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::redeem(24952040797 [2.495e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [76594] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::redeem(24952040797 [2.495e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   ├─ [75714] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::call(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0, 0xba08765200000000000000000000000000000000000000000000000000000005cf41ed5d0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b530000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b53)
+    │   │   │   │   │   ├─ emit CallWithContext(param0: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, param1: 0x0000000000000000000000002ced1b9765d947, param2: 0x57BAcB87aa7c7b00000000000000000000000000, param3: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, param4: 0xba087652)
+    │   │   │   │   │   ├─ [52478] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::redeem(24952040797 [2.495e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   │   ├─ [51678] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::redeem(24952040797 [2.495e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [50924] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::redeem(24952040797 [2.495e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   │   │   │   │   ├─ [721] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getCurrentOnBehalfOfAccount(0x0000000000000000000000000000000000000000) [staticcall]
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b530000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   │   │   ├─ [7237] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::requireAccountAndVaultStatusCheck(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, to: 0x0000000000000000000000000000000000000000, amount: 24952040797 [2.495e10])
+    │   │   │   │   │   │   │   │   ├─ emit Withdraw(sender: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, receiver: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, owner: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, assets: 27653264653 [2.765e10], shares: 24952040797 [2.495e10])
+    │   │   │   │   │   │   │   │   ├─ [654] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getAccountOwner(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   │   │   ├─ [25263] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::transfer(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 27653264653 [2.765e10])
+    │   │   │   │   │   │   │   │   │   ├─ [24563] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::transfer(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 27653264653 [2.765e10]) [delegatecall]
+    │   │   │   │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, to: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, amount: 27653264653 [2.765e10])
+    │   │   │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   │   └─ ← [Return] 27653264653 [2.765e10]
+    │   │   │   │   │   │   │   └─ ← [Return] 27653264653 [2.765e10]
+    │   │   │   │   │   │   └─ ← [Return] 27653264653 [2.765e10]
+    │   │   │   │   │   ├─ [11351] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::checkVaultStatus()
+    │   │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   │   ├─ [10569] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::checkVaultStatus() [delegatecall]
+    │   │   │   │   │   │   │   ├─ [397] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::areChecksInProgress() [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000001
+    │   │   │   │   │   │   │   ├─ [918] 0x6bd5822b375c4b548B217F0CEeD5496F0C33b61f::computeInterestRate(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 26871734937 [2.687e10], 13014799945 [1.301e10])
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000000000000000008895644e6ba8cf0
+    │   │   │   │   │   │   │   ├─ emit VaultStatus(: 35990244077 [3.599e10], : 13014799945 [1.301e10], : 526272734 [5.262e8], : 26871734937 [2.687e10], : 1137198788858377597290372728 [1.137e27], : 615117678041533680 [6.151e17], : 1798708783 [1.798e9])
+    │   │   │   │   │   │   │   └─ ← [Return] 0x4b3d122300000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   └─ ← [Return] 0x4b3d122300000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   ├─ emit VaultStatusCheck(param0: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba)
+    │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000067043550d
+    │   │   │   │   └─ ← [Return] 27653264653 [2.765e10]
+    │   │   │   └─ ← [Return] 27653264653 [2.765e10]
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 27653264653 [2.765e10]
+    │   │   │   └─ ← [Return] 27653264653 [2.765e10]
+    │   │   ├─ [785] ShardFactory.vault::subExposure(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 27650000000 [2.765e10])
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ [20832] 0x1F98400000000000000000000000000000000004::unlock(0x0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000067043550d)
+    │   │   │   ├─ [18879] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::unlockCallback(0x0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000067043550d)
+    │   │   │   │   ├─ [18686] LendingSleeve.vault::unlockCallback(0x0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000067043550d) [delegatecall]
+    │   │   │   │   │   ├─ [2623] 0x1F98400000000000000000000000000000000004::sync(0x078D782b760474a361dDA0AF3839290b0EF57AD6)
+    │   │   │   │   │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x1F98400000000000000000000000000000000004) [staticcall]
+    │   │   │   │   │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x1F98400000000000000000000000000000000004) [delegatecall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 101196066267030 [1.011e14]
+    │   │   │   │   │   │   │   └─ ← [Return] 101196066267030 [1.011e14]
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   ├─ [5363] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::transfer(0x1F98400000000000000000000000000000000004, 27653264653 [2.765e10])
+    │   │   │   │   │   │   ├─ [4663] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::transfer(0x1F98400000000000000000000000000000000004, 27653264653 [2.765e10]) [delegatecall]
+    │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, to: 0x1F98400000000000000000000000000000000004, amount: 27653264653 [2.765e10])
+    │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   ├─ [3239] 0x1F98400000000000000000000000000000000004::settle()
+    │   │   │   │   │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x1F98400000000000000000000000000000000004) [staticcall]
+    │   │   │   │   │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x1F98400000000000000000000000000000000004) [delegatecall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 101223719531683 [1.012e14]
+    │   │   │   │   │   │   │   └─ ← [Return] 101223719531683 [1.012e14]
+    │   │   │   │   │   │   └─ ← [Return] 27653264653 [2.765e10]
+    │   │   │   │   │   ├─ [4120] 0x1F98400000000000000000000000000000000004::mint(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46], 27653264653 [2.765e10])
+    │   │   │   │   │   │   ├─ emit Transfer(caller: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, from: 0x0000000000000000000000000000000000000000, to: 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, id: 43117808732085321756586770315771358227348159190 [4.311e46], amount: 27653264653 [2.765e10])
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   └─ ← [Return] 0x
+    │   │   │   │   └─ ← [Return] 0x
+    │   │   │   └─ ← [Return] 0x
+    │   │   ├─ [21075] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::lendCredit([0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000003], [19752331895 [1.975e10], 7900932758 [7.9e9]], false)
+    │   │   │   ├─ [20858] RuleXShard::lendCredit([0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000003], [19752331895 [1.975e10], 7900932758 [7.9e9]], false) [delegatecall]
+    │   │   │   │   ├─ emit LendingCredited(lp: 0x0000000000000000000000000000000010000001, x: 19752331895 [1.975e10], pending: false)
+    │   │   │   │   ├─ emit LendingCredited(lp: 0x0000000000000000000000000000000010000003, x: 7900932758 [7.9e9], pending: false)
+    │   │   │   │   ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46]) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 91004663789 [9.1e10]
+    │   │   │   │   ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 376793390874373408599387495934666716005045108742 [3.767e47]) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 3000000000000000000 [3e18]
+    │   │   │   │   └─ ← [Return]
+    │   │   │   └─ ← [Return]
+    │   │   ├─ emit Recalled(by: 0x000000000000000000000000000000000000C0C0, shares: 24952040797 [2.495e10], assets: 27653264653 [2.765e10])
+    │   │   └─ ← [Return] 24952040797 [2.495e10], 27653264653 [2.765e10]
+    │   └─ ← [Return] 24952040797 [2.495e10], 27653264653 [2.765e10]
+    ├─ emit log_named_uint(key: "recalled shares", val: 24952040797 [2.495e10])
+    ├─ emit log_named_uint(key: "recalled USDC (raw)", val: 27653264653 [2.765e10])
+    ├─ [518] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::totalShares() [staticcall]
+    │   ├─ [352] LendingSleeve.vault::totalShares() [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0, "the vault had the liquidity to return everything") [staticcall]
+    │   └─ ← [Return]
+    ├─ [3810] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::totals() [staticcall]
+    │   ├─ [3602] RuleXShard::totals() [delegatecall]
+    │   │   └─ ← [Return] 91004663789 [9.1e10], 3000000000000000000 [3e18], 0, 3000000000000000000 [3e18], 0, 0, 1
+    │   └─ ← [Return] 91004663789 [9.1e10], 3000000000000000000 [3e18], 0, 3000000000000000000 [3e18], 0, 0, 1
+    ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46]) [staticcall]
+    │   └─ ← [Return] 91004663789 [9.1e10]
+    ├─ [0] VM::assertGe(91004663789 [9.1e10], 91004663789 [9.1e10], "U unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 376793390874373408599387495934666716005045108742 [3.767e47]) [staticcall]
+    │   └─ ← [Return] 3000000000000000000 [3e18]
+    ├─ [0] VM::assertGe(3000000000000000000 [3e18], 3000000000000000000 [3e18], "W unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [5045] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::totals() [staticcall]
+    │   ├─ [4843] LendingSleeve.vault::totals() [delegatecall]
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   └─ ← [Return] 0, 0, 0, 0, 0, 0, 0
+    │   └─ ← [Return] 0, 0, 0, 0, 0, 0, 0
+    ├─ [0] VM::assertGe(0, 0, "L1 shares unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [1180] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::holderList() [staticcall]
+    │   ├─ [1008] LendingSleeve.vault::holderList() [delegatecall]
+    │   │   └─ ← [Return] []
+    │   └─ ← [Return] []
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0, 0, "L2 shares") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0, 0, "L2 principal") [staticcall]
+    │   └─ ← [Return]
+    ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0, "USDC at rest") [staticcall]
+    │   └─ ← [Return]
+    ├─ [807] ShardFactory.vault::exposure(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [562] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::totalPrincipal() [staticcall]
+    │   ├─ [396] LendingSleeve.vault::totalPrincipal() [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [964] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::realizedOf(0x0000000000000000000000000000000010000001) [staticcall]
+    │   ├─ [792] LendingSleeve.vault::realizedOf(0x0000000000000000000000000000000010000001) [delegatecall]
+    │   │   └─ ← [Return] 2331895 [2.331e6]
+    │   └─ ← [Return] 2331895 [2.331e6]
+    ├─ [964] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::realizedOf(0x0000000000000000000000000000000010000002) [staticcall]
+    │   ├─ [792] LendingSleeve.vault::realizedOf(0x0000000000000000000000000000000010000002) [delegatecall]
+    │   │   └─ ← [Return] 1399136 [1.399e6]
+    │   └─ ← [Return] 1399136 [1.399e6]
+    ├─ [964] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::realizedOf(0x0000000000000000000000000000000010000003) [staticcall]
+    │   ├─ [792] LendingSleeve.vault::realizedOf(0x0000000000000000000000000000000010000003) [delegatecall]
+    │   │   └─ ← [Return] 932758 [9.327e5]
+    │   └─ ← [Return] 932758 [9.327e5]
+    ├─ [0] VM::assertEq(4663789 [4.663e6], 4663789 [4.663e6], "realized = returned - principal") [staticcall]
+    │   └─ ← [Return]
+    ├─ [964] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::realizedOf(0x0000000000000000000000000000000010000001) [staticcall]
+    │   ├─ [792] LendingSleeve.vault::realizedOf(0x0000000000000000000000000000000010000001) [delegatecall]
+    │   │   └─ ← [Return] 2331895 [2.331e6]
+    │   └─ ← [Return] 2331895 [2.331e6]
+    ├─ [964] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::realizedOf(0x0000000000000000000000000000000010000003) [staticcall]
+    │   ├─ [792] LendingSleeve.vault::realizedOf(0x0000000000000000000000000000000010000003) [delegatecall]
+    │   │   └─ ← [Return] 932758 [9.327e5]
+    │   └─ ← [Return] 932758 [9.327e5]
+    ├─ [0] VM::assertApproxEqAbs(4663790 [4.663e6], 4663790 [4.663e6], 10) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+[PASS] test_realVault_recallBoundedByMaxRedeem() (gas: 819625)
+Logs:
+  maxRedeem (shares): 35645772567
+  sleeve shares: 35645772567
+
+Traces:
+  [1029797] RcUnichainVaultForkTest::test_realVault_recallBoundedByMaxRedeem()
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000C0C0)
+    │   └─ ← [Return]
+    ├─ [753672] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::lend(39500000000 [3.95e10], 1)
+    │   ├─ [750994] LendingSleeve.vault::lend(39500000000 [3.95e10], 1) [delegatecall]
+    │   │   ├─ [2841] ShardFactory.vault::frozen(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   └─ ← [Return] false
+    │   │   ├─ [2675] ShardFactory.vault::exposureCap(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba) [staticcall]
+    │   │   │   └─ ← [Return] 1000000000000 [1e12]
+    │   │   ├─ [8109] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::asset() [staticcall]
+    │   │   │   ├─ [2357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [327] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::asset() [delegatecall]
+    │   │   │   │   └─ ← [Return] 0x078D782b760474a361dDA0AF3839290b0EF57AD6
+    │   │   │   └─ ← [Return] 0x078D782b760474a361dDA0AF3839290b0EF57AD6
+    │   │   ├─ [12606] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::lendable() [staticcall]
+    │   │   │   ├─ [9940] RuleXShard::lendable() [delegatecall]
+    │   │   │   │   └─ ← [Return] 100000000000 [1e11]
+    │   │   │   └─ ← [Return] 100000000000 [1e11]
+    │   │   ├─ [24401] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::maxDeposit(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [23613] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::maxDeposit(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   ├─ [22984] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910402d267d0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b53) [staticcall]
+    │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   ├─ [22190] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910402d267d0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   ├─ [19250] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::402d267d(0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000088634fa2e51d
+    │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000088634fa2e51d
+    │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000088634fa2e51d
+    │   │   │   │   └─ ← [Return] 149960119215389 [1.499e14]
+    │   │   │   └─ ← [Return] 149960119215389 [1.499e14]
+    │   │   ├─ [25151] ShardFactory.vault::addExposure(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10])
+    │   │   │   └─ ← [Return]
+    │   │   ├─ [97901] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::lendOut(39500000000 [3.95e10])
+    │   │   │   ├─ [97678] RuleXShard::lendOut(39500000000 [3.95e10]) [delegatecall]
+    │   │   │   │   ├─ [30251] 0x1F98400000000000000000000000000000000004::transfer(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 43117808732085321756586770315771358227348159190 [4.311e46], 39500000000 [3.95e10])
+    │   │   │   │   │   ├─ emit Transfer(caller: 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, from: 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, to: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, id: 43117808732085321756586770315771358227348159190 [4.311e46], amount: 39500000000 [3.95e10])
+    │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46]) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 60500000000 [6.05e10]
+    │   │   │   │   ├─ [2438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 376793390874373408599387495934666716005045108742 [3.767e47]) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 0
+    │   │   │   │   ├─ emit Lent(x: 39500000000 [3.95e10], accounts: 3)
+    │   │   │   │   └─ ← [Return] [0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000002, 0x0000000000000000000000000000000010000003], [19750000000 [1.975e10], 11850000000 [1.185e10], 7900000000 [7.9e9]]
+    │   │   │   └─ ← [Return] [0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000002, 0x0000000000000000000000000000000010000003], [19750000000 [1.975e10], 11850000000 [1.185e10], 7900000000 [7.9e9]]
+    │   │   ├─ [53423] 0x1F98400000000000000000000000000000000004::unlock(0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000932622b00)
+    │   │   │   ├─ [51470] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::unlockCallback(0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000932622b00)
+    │   │   │   │   ├─ [51277] LendingSleeve.vault::unlockCallback(0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000932622b00) [delegatecall]
+    │   │   │   │   │   ├─ [4732] 0x1F98400000000000000000000000000000000004::burn(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 43117808732085321756586770315771358227348159190 [4.311e46], 39500000000 [3.95e10])
+    │   │   │   │   │   │   ├─ emit Transfer(caller: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, from: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, to: 0x0000000000000000000000000000000000000000, id: 43117808732085321756586770315771358227348159190 [4.311e46], amount: 39500000000 [3.95e10])
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   ├─ [44636] 0x1F98400000000000000000000000000000000004::take(0x078D782b760474a361dDA0AF3839290b0EF57AD6, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 39500000000 [3.95e10])
+    │   │   │   │   │   │   ├─ [40563] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::transfer(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 39500000000 [3.95e10])
+    │   │   │   │   │   │   │   ├─ [33363] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::transfer(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 39500000000 [3.95e10]) [delegatecall]
+    │   │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x1F98400000000000000000000000000000000004, to: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, amount: 39500000000 [3.95e10])
+    │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   └─ ← [Return] 0x
+    │   │   │   │   └─ ← [Return] 0x
+    │   │   │   └─ ← [Return] 0x
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 39500000000 [3.95e10]
+    │   │   │   └─ ← [Return] 39500000000 [3.95e10]
+    │   │   ├─ [3706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [2918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [25341] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::approve(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10])
+    │   │   │   ├─ [24673] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::approve(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10]) [delegatecall]
+    │   │   │   │   ├─ emit Approval(owner: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, spender: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, amount: 39500000000 [3.95e10])
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [115529] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::deposit(39500000000 [3.95e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [114735] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::deposit(39500000000 [3.95e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   ├─ [111458] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::call(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0, 0x6e553f650000000000000000000000000000000000000000000000000000000932622b000000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b53)
+    │   │   │   │   │   ├─ emit CallWithContext(param0: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, param1: 0x0000000000000000000000002ced1b9765d947, param2: 0x57BAcB87aa7c7b00000000000000000000000000, param3: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, param4: 0x6e553f65)
+    │   │   │   │   │   ├─ [79529] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::deposit(39500000000 [3.95e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   │   ├─ [78735] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::deposit(39500000000 [3.95e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [78084] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::deposit(39500000000 [3.95e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   │   │   │   │   ├─ [721] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getCurrentOnBehalfOfAccount(0x0000000000000000000000000000000000000000) [staticcall]
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b530000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   │   │   ├─ [5741] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::requireVaultStatusCheck()
+    │   │   │   │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   │   │   │   ├─ [2920] 0x000000000022D473030F116dDEE9F6B43aC78BA3::transferFrom(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10], 0x078D782b760474a361dDA0AF3839290b0EF57AD6)
+    │   │   │   │   │   │   │   │   │   └─ ← [Revert] custom error 0xd81b2f2e: 
+    │   │   │   │   │   │   │   │   ├─ [11228] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::transferFrom(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10])
+    │   │   │   │   │   │   │   │   │   ├─ [10554] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::transferFrom(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10]) [delegatecall]
+    │   │   │   │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, to: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, amount: 39500000000 [3.95e10])
+    │   │   │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, amount: 35645772567 [3.564e10])
+    │   │   │   │   │   │   │   │   ├─ emit Deposit(sender: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, owner: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, assets: 39500000000 [3.95e10], shares: 35645772567 [3.564e10])
+    │   │   │   │   │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   │   │   ├─ [16651] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::checkVaultStatus()
+    │   │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   │   ├─ [15869] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::checkVaultStatus() [delegatecall]
+    │   │   │   │   │   │   │   ├─ [397] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::areChecksInProgress() [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000001
+    │   │   │   │   │   │   │   ├─ [918] 0x6bd5822b375c4b548B217F0CEeD5496F0C33b61f::computeInterestRate(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 66376398726 [6.637e10], 13004385883 [1.3e10])
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000449308abeda5ac0
+    │   │   │   │   │   │   │   ├─ emit VaultStatus(: 71635076966 [7.163e10], : 13004385883 [1.3e10], : 525333056 [5.253e8], : 66376398726 [6.637e10], : 1136288835664241516067710191 [1.136e27], : 308831421917190848 [3.088e17], : 1796116783 [1.796e9])
+    │   │   │   │   │   │   │   └─ ← [Return] 0x4b3d122300000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   └─ ← [Return] 0x4b3d122300000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   ├─ emit VaultStatusCheck(param0: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba)
+    │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   ├─ [3341] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::approve(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 0)
+    │   │   │   ├─ [2673] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::approve(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 0) [delegatecall]
+    │   │   │   │   ├─ emit Approval(owner: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, spender: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, amount: 0)
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   ├─ emit LentToVault(assets: 39500000000 [3.95e10], shares: 35645772567 [3.564e10], holders: 3)
+    │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   └─ ← [Return] 35645772567 [3.564e10]
+    ├─ [10954] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::maxRedeem(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   ├─ [10166] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::maxRedeem(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   ├─ [9538] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910d905777e0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b537fa9385be102ac3eac297483dd6233d62b3e1496) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [8744] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910d905777e0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b537fa9385be102ac3eac297483dd6233d62b3e149600000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   ├─ [8304] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::d905777e(0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b537fa9385be102ac3eac297483dd6233d62b3e149600000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   ├─ [3045] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getControllers(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   └─ ← [Return] 35645772567 [3.564e10]
+    ├─ emit log_named_uint(key: "maxRedeem (shares)", val: 35645772567 [3.564e10])
+    ├─ emit log_named_uint(key: "sleeve shares", val: 35645772567 [3.564e10])
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000C0C0)
+    │   └─ ← [Return]
+    ├─ [203174] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::recall(115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77], 0)
+    │   ├─ [202993] LendingSleeve.vault::recall(115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77], 0) [delegatecall]
+    │   │   ├─ [8954] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::maxRedeem(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [8166] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::maxRedeem(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   ├─ [7538] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910d905777e0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b53) [staticcall]
+    │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   ├─ [6744] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::1fe8b953(000000000000000000000000f00cce0a6fb4fd94d3b0f5d7a309422fb55e9910d905777e0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   ├─ [6304] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::d905777e(0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b532ced1b9765d947ffa482fea757bacb87aa7c7b5300000000078d782b760474a361dda0af3839290b0ef57ad6deb6135daed5470241843838944631af12ce464b0000000000000000000000000000000000000348) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [1045] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getControllers(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000084ca75317
+    │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   │   └─ ← [Return] 35645772567 [3.564e10]
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [79394] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::redeem(35645772567 [3.564e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [78594] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::redeem(35645772567 [3.564e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   ├─ [77714] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::call(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0, 0xba087652000000000000000000000000000000000000000000000000000000084ca753170000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b530000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b53)
+    │   │   │   │   │   ├─ emit CallWithContext(param0: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, param1: 0x0000000000000000000000002ced1b9765d947, param2: 0x57BAcB87aa7c7b00000000000000000000000000, param3: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, param4: 0xba087652)
+    │   │   │   │   │   ├─ [54478] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::redeem(35645772567 [3.564e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   │   ├─ [53678] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::redeem(35645772567 [3.564e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [52924] 0xF00cCE0A6FB4FD94d3b0F5D7a309422FB55E9910::redeem(35645772567 [3.564e10], 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   │   │   │   │   ├─ [721] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getCurrentOnBehalfOfAccount(0x0000000000000000000000000000000000000000) [staticcall]
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000002ced1b9765d947ffa482fea757bacb87aa7c7b530000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   │   │   ├─ [7237] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::requireAccountAndVaultStatusCheck(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53)
+    │   │   │   │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, to: 0x0000000000000000000000000000000000000000, amount: 35645772567 [3.564e10])
+    │   │   │   │   │   │   │   │   ├─ emit Withdraw(sender: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, receiver: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, owner: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, assets: 39499999999 [3.949e10], shares: 35645772567 [3.564e10])
+    │   │   │   │   │   │   │   │   ├─ [2654] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::getAccountOwner(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   │   │   ├─ [25263] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::transfer(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 39499999999 [3.949e10])
+    │   │   │   │   │   │   │   │   │   ├─ [24563] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::transfer(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, 39499999999 [3.949e10]) [delegatecall]
+    │   │   │   │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, to: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, amount: 39499999999 [3.949e10])
+    │   │   │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   │   │   │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   │   │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   │   │   │   ├─ [11351] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::checkVaultStatus()
+    │   │   │   │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   │   │   │   ├─ [10569] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::checkVaultStatus() [delegatecall]
+    │   │   │   │   │   │   │   ├─ [397] 0x2A1176964F5D7caE5406B627Bf6166664FE83c60::areChecksInProgress() [staticcall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000001
+    │   │   │   │   │   │   │   ├─ [918] 0x6bd5822b375c4b548B217F0CEeD5496F0C33b61f::computeInterestRate(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 26876398727 [2.687e10], 13004385883 [1.3e10])
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000887e737752a3260
+    │   │   │   │   │   │   │   ├─ emit VaultStatus(: 35989304399 [3.598e10], : 13004385883 [1.3e10], : 525333056 [5.253e8], : 26876398727 [2.687e10], : 1136288835664241516067710191 [1.136e27], : 614714099534279264 [6.147e17], : 1796116783 [1.796e9])
+    │   │   │   │   │   │   │   └─ ← [Return] 0x4b3d122300000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   └─ ← [Return] 0x4b3d122300000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   ├─ emit VaultStatusCheck(param0: 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba)
+    │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000932622aff
+    │   │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   ├─ [785] ShardFactory.vault::subExposure(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba, 39500000000 [3.95e10])
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ [20832] 0x1F98400000000000000000000000000000000004::unlock(0x00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000932622aff)
+    │   │   │   ├─ [18879] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::unlockCallback(0x00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000932622aff)
+    │   │   │   │   ├─ [18686] LendingSleeve.vault::unlockCallback(0x00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000932622aff) [delegatecall]
+    │   │   │   │   │   ├─ [2623] 0x1F98400000000000000000000000000000000004::sync(0x078D782b760474a361dDA0AF3839290b0EF57AD6)
+    │   │   │   │   │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x1F98400000000000000000000000000000000004) [staticcall]
+    │   │   │   │   │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x1F98400000000000000000000000000000000004) [delegatecall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 101193214867894 [1.011e14]
+    │   │   │   │   │   │   │   └─ ← [Return] 101193214867894 [1.011e14]
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   ├─ [5363] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::transfer(0x1F98400000000000000000000000000000000004, 39499999999 [3.949e10])
+    │   │   │   │   │   │   ├─ [4663] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::transfer(0x1F98400000000000000000000000000000000004, 39499999999 [3.949e10]) [delegatecall]
+    │   │   │   │   │   │   │   ├─ emit Transfer(from: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, to: 0x1F98400000000000000000000000000000000004, amount: 39499999999 [3.949e10])
+    │   │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   │   └─ ← [Return] true
+    │   │   │   │   │   ├─ [3239] 0x1F98400000000000000000000000000000000004::settle()
+    │   │   │   │   │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x1F98400000000000000000000000000000000004) [staticcall]
+    │   │   │   │   │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x1F98400000000000000000000000000000000004) [delegatecall]
+    │   │   │   │   │   │   │   │   └─ ← [Return] 101232714867893 [1.012e14]
+    │   │   │   │   │   │   │   └─ ← [Return] 101232714867893 [1.012e14]
+    │   │   │   │   │   │   └─ ← [Return] 39499999999 [3.949e10]
+    │   │   │   │   │   ├─ [4120] 0x1F98400000000000000000000000000000000004::mint(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46], 39499999999 [3.949e10])
+    │   │   │   │   │   │   ├─ emit Transfer(caller: 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53, from: 0x0000000000000000000000000000000000000000, to: 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, id: 43117808732085321756586770315771358227348159190 [4.311e46], amount: 39499999999 [3.949e10])
+    │   │   │   │   │   │   └─ ← [Stop]
+    │   │   │   │   │   └─ ← [Return] 0x
+    │   │   │   │   └─ ← [Return] 0x
+    │   │   │   └─ ← [Return] 0x
+    │   │   ├─ [29593] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::lendCredit([0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000002, 0x0000000000000000000000000000000010000003], [19750000000 [1.975e10], 11850000000 [1.185e10], 7899999999 [7.899e9]], false)
+    │   │   │   ├─ [29364] RuleXShard::lendCredit([0x0000000000000000000000000000000010000001, 0x0000000000000000000000000000000010000002, 0x0000000000000000000000000000000010000003], [19750000000 [1.975e10], 11850000000 [1.185e10], 7899999999 [7.899e9]], false) [delegatecall]
+    │   │   │   │   ├─ emit LendingCredited(lp: 0x0000000000000000000000000000000010000001, x: 19750000000 [1.975e10], pending: false)
+    │   │   │   │   ├─ emit LendingCredited(lp: 0x0000000000000000000000000000000010000002, x: 11850000000 [1.185e10], pending: false)
+    │   │   │   │   ├─ emit LendingCredited(lp: 0x0000000000000000000000000000000010000003, x: 7899999999 [7.899e9], pending: false)
+    │   │   │   │   ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46]) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 99999999999 [9.999e10]
+    │   │   │   │   ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 376793390874373408599387495934666716005045108742 [3.767e47]) [staticcall]
+    │   │   │   │   │   └─ ← [Return] 0
+    │   │   │   │   └─ ← [Return]
+    │   │   │   └─ ← [Return]
+    │   │   ├─ emit Recalled(by: 0x000000000000000000000000000000000000C0C0, shares: 35645772567 [3.564e10], assets: 39499999999 [3.949e10])
+    │   │   └─ ← [Return] 35645772567 [3.564e10], 39499999999 [3.949e10]
+    │   └─ ← [Return] 35645772567 [3.564e10], 39499999999 [3.949e10]
+    ├─ [0] VM::assertEq(35645772567 [3.564e10], 35645772567 [3.564e10]) [staticcall]
+    │   └─ ← [Return]
+    ├─ [9810] 0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A::totals() [staticcall]
+    │   ├─ [9602] RuleXShard::totals() [delegatecall]
+    │   │   └─ ← [Return] 99999999999 [9.999e10], 0, 0, 0, 0, 0, 0
+    │   └─ ← [Return] 99999999999 [9.999e10], 0, 0, 0, 0, 0, 0
+    ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 43117808732085321756586770315771358227348159190 [4.311e46]) [staticcall]
+    │   └─ ← [Return] 99999999999 [9.999e10]
+    ├─ [0] VM::assertGe(99999999999 [9.999e10], 99999999999 [9.999e10], "U unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [438] 0x1F98400000000000000000000000000000000004::balanceOf(0x8463E4BfB73d116E3B5aB8391efA173Ad134B43A, 376793390874373408599387495934666716005045108742 [3.767e47]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertGe(0, 0, "W unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [5045] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::totals() [staticcall]
+    │   ├─ [4843] LendingSleeve.vault::totals() [delegatecall]
+    │   │   ├─ [1706] 0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [357] 0xbAd8b5BDFB2bcbcd78Cc9f1573D3Aad6E865e752::implementation() [staticcall]
+    │   │   │   │   └─ ← [Return] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b
+    │   │   │   ├─ [918] 0x71d7250732591C41D1BdeB1EA0Ee730E138E0c8b::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   │   │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   │   │   └─ ← [Return] 0
+    │   │   │   └─ ← [Return] 0
+    │   │   └─ ← [Return] 0, 0, 0, 0, 0, 0, 0
+    │   └─ ← [Return] 0, 0, 0, 0, 0, 0, 0
+    ├─ [0] VM::assertGe(0, 0, "L1 shares unbacked") [staticcall]
+    │   └─ ← [Return]
+    ├─ [1180] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::holderList() [staticcall]
+    │   ├─ [1008] LendingSleeve.vault::holderList() [delegatecall]
+    │   │   └─ ← [Return] []
+    │   └─ ← [Return] []
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0, 0, "L2 shares") [staticcall]
+    │   └─ ← [Return]
+    ├─ [0] VM::assertEq(0, 0, "L2 principal") [staticcall]
+    │   └─ ← [Return]
+    ├─ [1250] 0x078D782b760474a361dDA0AF3839290b0EF57AD6::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [staticcall]
+    │   ├─ [553] 0xBE959c573dC03a18a57e31C9ACE210cCf66F0F6e::balanceOf(0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53) [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0, "USDC at rest") [staticcall]
+    │   └─ ← [Return]
+    ├─ [807] ShardFactory.vault::exposure(0x6eAe95ee783e4D862867C4e0E4c3f4B95AA682Ba) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [562] 0x2cED1b9765D947FFA482fea757BaCB87AA7c7B53::totalPrincipal() [staticcall]
+    │   ├─ [396] LendingSleeve.vault::totalPrincipal() [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [0] VM::assertEq(0, 0) [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 363.65ms (4.30ms CPU time)
+
+Ran 1 test suite in 375.76ms (363.65ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+exit=0
