@@ -1,0 +1,47 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Receipt is outside the canonical chain. Tracking continues.
+
+'reorg' !== 'pending'
+
+    at execute (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/data/app03/fork-check.mjs:108:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/data/app03/fork-check.mjs:188:13 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'reorg',
+  expected: 'pending',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.21.0
+
+exit=1
+
+final_exit=0
+file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/actions/public/getTransactionReceipt.js:33
+        throw new TransactionReceiptNotFoundError({ hash });
+              ^
+
+TransactionReceiptNotFoundError: Transaction receipt with hash "0x583951918f9aead3482d28dd927e95509f762268b287e75d83f78c3f134a1fce" could not be found. The Transaction may not be processed on a block yet.
+
+Version: viem@2.57.13
+    at getTransactionReceipt (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/actions/public/getTransactionReceipt.js:33:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async approve (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/data/app03/fork-check.mjs:86:17)
+    at async file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/data/app03/fork-check.mjs:177:5 {
+  details: undefined,
+  docsPath: undefined,
+  metaMessages: undefined,
+  shortMessage: 'Transaction receipt with hash "0x583951918f9aead3482d28dd927e95509f762268b287e75d83f78c3f134a1fce" could not be found. The Transaction may not be processed on a block yet.',
+  version: '2.57.13'
+}
+
+Node.js v22.21.0
+
+receipt_evidence_exit=1
+
+final_receipts_exit=0

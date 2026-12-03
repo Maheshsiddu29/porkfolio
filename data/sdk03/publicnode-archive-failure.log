@@ -1,0 +1,788 @@
+file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/errors/getContractError.js:34
+    return new ContractFunctionExecutionError(cause, {
+           ^
+
+ContractFunctionExecutionError: Missing or invalid parameters.
+Double check you have provided the correct parameters.
+
+URL: https://ethereum-sepolia-rpc.publicnode.com
+Request body: {"method":"eth_call","params":[{"data":"0xce40e671000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000001","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb19bc"]}
+ 
+Raw Call Arguments:
+  to:    0xEfE420a72F39A365f1583Fff8539674F8f08be06
+  data:  0xce40e671000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000001
+ 
+Contract Call:
+  address:   0xEfE420a72F39A365f1583Fff8539674F8f08be06
+  function:  commitmentOf(address hook, uint256 k)
+  args:                  (0xcac2f07af4687660513483ef4dF6AD38611f4888, 1)
+
+Docs: https://viem.sh/docs/contract/readContract
+Details: historical state f41794d78d22ccd8e8f02136832da642095c325e2a46fc7dafe558e103217518 is not available
+Version: viem@2.57.13
+    at getContractError (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/errors/getContractError.js:34:12)
+    at readContract (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/actions/public/readContract.js:58:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async Promise.all (index 0)
+    at async getCommitment (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/src/queries.ts:73:32)
+    at async file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/scripts/verify-live02.mjs:42:17 {
+  cause: CallExecutionError: Missing or invalid parameters.
+  Double check you have provided the correct parameters.
+  
+  URL: https://ethereum-sepolia-rpc.publicnode.com
+  Request body: {"method":"eth_call","params":[{"data":"0xce40e671000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000001","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb19bc"]}
+   
+  Raw Call Arguments:
+    to:    0xEfE420a72F39A365f1583Fff8539674F8f08be06
+    data:  0xce40e671000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000001
+  
+  Details: historical state f41794d78d22ccd8e8f02136832da642095c325e2a46fc7dafe558e103217518 is not available
+  Version: viem@2.57.13
+      at getCallError (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/errors/getCallError.js:11:12)
+      at call (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/actions/public/call.js:175:15)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async readContract (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/actions/public/readContract.js:45:26)
+      at async Promise.all (index 0)
+      at async getCommitment (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/src/queries.ts:73:32)
+      at async file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/scripts/verify-live02.mjs:42:17 {
+    cause: InvalidInputRpcError: Missing or invalid parameters.
+    Double check you have provided the correct parameters.
+    
+    URL: https://ethereum-sepolia-rpc.publicnode.com
+    Request body: {"method":"eth_call","params":[{"data":"0xce40e671000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000001","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb19bc"]}
+    
+    Details: historical state f41794d78d22ccd8e8f02136832da642095c325e2a46fc7dafe558e103217518 is not available
+    Version: viem@2.57.13
+        at withRetry.delay.count.count (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/buildRequest.js:56:31)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async attemptRetry (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/promise/withRetry.js:27:30) {
+      details: 'historical state f41794d78d22ccd8e8f02136832da642095c325e2a46fc7dafe558e103217518 is not available',
+      docsPath: undefined,
+      metaMessages: [
+        'URL: https://ethereum-sepolia-rpc.publicnode.com',
+        'Request body: {"method":"eth_call","params":[{"data":"0xce40e671000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000001","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb19bc"]}'
+      ],
+      shortMessage: 'Missing or invalid parameters.\n' +
+        'Double check you have provided the correct parameters.',
+      version: '2.57.13',
+      code: -32000,
+      [cause]: RpcRequestError: RPC Request failed.
+      
+      URL: https://ethereum-sepolia-rpc.publicnode.com
+      Request body: {"method":"eth_call","params":[{"data":"0xce40e671000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000001","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb19bc"]}
+      
+      Details: historical state f41794d78d22ccd8e8f02136832da642095c325e2a46fc7dafe558e103217518 is not available
+      Version: viem@2.57.13
+          at request (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/clients/transports/http.js:78:27)
+          at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at async withRetry.delay.count.count (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/buildRequest.js:30:24)
+          at async attemptRetry (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/promise/withRetry.js:27:30) {
+        details: 'historical state f41794d78d22ccd8e8f02136832da642095c325e2a46fc7dafe558e103217518 is not available',
+        docsPath: undefined,
+        metaMessages: [
+          'URL: https://ethereum-sepolia-rpc.publicnode.com',
+          'Request body: {"method":"eth_call","params":[{"data":"0xce40e671000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000001","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb19bc"]}'
+        ],
+        shortMessage: 'RPC Request failed.',
+        version: '2.57.13',
+        code: -32000,
+        data: undefined,
+        headers: undefined,
+        status: undefined,
+        url: 'https://ethereum-sepolia-rpc.publicnode.com',
+        [cause]: {
+          code: -32000,
+          message: 'historical state f41794d78d22ccd8e8f02136832da642095c325e2a46fc7dafe558e103217518 is not available'
+        }
+      }
+    },
+    details: 'historical state f41794d78d22ccd8e8f02136832da642095c325e2a46fc7dafe558e103217518 is not available',
+    docsPath: undefined,
+    metaMessages: [
+      'URL: https://ethereum-sepolia-rpc.publicnode.com',
+      'Request body: {"method":"eth_call","params":[{"data":"0xce40e671000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000001","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb19bc"]}',
+      ' ',
+      'Raw Call Arguments:',
+      '  to:    0xEfE420a72F39A365f1583Fff8539674F8f08be06\n' +
+        '  data:  0xce40e671000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000001'
+    ],
+    shortMessage: 'Missing or invalid parameters.\n' +
+      'Double check you have provided the correct parameters.',
+    version: '2.57.13'
+  },
+  details: 'historical state f41794d78d22ccd8e8f02136832da642095c325e2a46fc7dafe558e103217518 is not available',
+  docsPath: '/docs/contract/readContract',
+  metaMessages: [
+    'URL: https://ethereum-sepolia-rpc.publicnode.com',
+    'Request body: {"method":"eth_call","params":[{"data":"0xce40e671000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000001","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb19bc"]}',
+    ' ',
+    'Raw Call Arguments:',
+    '  to:    0xEfE420a72F39A365f1583Fff8539674F8f08be06\n' +
+      '  data:  0xce40e671000000000000000000000000cac2f07af4687660513483ef4df6ad38611f48880000000000000000000000000000000000000000000000000000000000000001',
+    ' ',
+    'Contract Call:',
+    '  address:   0xEfE420a72F39A365f1583Fff8539674F8f08be06\n' +
+      '  function:  commitmentOf(address hook, uint256 k)\n' +
+      '  args:                  (0xcac2f07af4687660513483ef4dF6AD38611f4888, 1)'
+  ],
+  shortMessage: 'Missing or invalid parameters.\n' +
+    'Double check you have provided the correct parameters.',
+  version: '2.57.13',
+  abi: [
+    {
+      type: 'constructor',
+      inputs: [
+        {
+          name: 'manager_',
+          type: 'address',
+          internalType: 'contract IPoolManager'
+        },
+        { name: 'factory_', type: 'address', internalType: 'address' },
+        { name: 'id0_', type: 'uint256', internalType: 'uint256' },
+        { name: 'id1_', type: 'uint256', internalType: 'uint256' },
+        { name: 'pendCap_', type: 'uint256', internalType: 'uint256' },
+        { name: 'minValue_', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'MAX_TTL',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'acceptAll',
+      inputs: [],
+      outputs: [ { name: '', type: 'bool', internalType: 'bool' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'acceptMask',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'cancel',
+      inputs: [ { name: 'k', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'capacityHint',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'capacityOf',
+      inputs: [],
+      outputs: [
+        { name: 'cap', type: 'uint256', internalType: 'uint256' },
+        { name: 'used', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'claimOwed',
+      inputs: [],
+      outputs: [
+        { name: 'p0', type: 'uint256', internalType: 'uint256' },
+        { name: 'p1', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'commitmentOf',
+      inputs: [
+        { name: 'hook', type: 'address', internalType: 'address' },
+        { name: 'k', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [
+        { name: 'state', type: 'uint8', internalType: 'uint8' },
+        { name: 'q', type: 'uint256', internalType: 'uint256' },
+        { name: 'p0', type: 'uint256', internalType: 'uint256' },
+        { name: 'p1', type: 'uint256', internalType: 'uint256' },
+        { name: 'funders', type: 'uint256', internalType: 'uint256' },
+        { name: 'deadline', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'complete',
+      inputs: [ { name: 'rid', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [
+        { name: 'p0', type: 'uint256', internalType: 'uint256' },
+        { name: 'p1', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'curator',
+      inputs: [],
+      outputs: [ { name: '', type: 'address', internalType: 'address' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'deposit',
+      inputs: [
+        { name: 'a0', type: 'uint256', internalType: 'uint256' },
+        { name: 'a1', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'displace',
+      inputs: [
+        { name: 'victim', type: 'address', internalType: 'address' },
+        { name: 'a0', type: 'uint256', internalType: 'uint256' },
+        { name: 'a1', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [
+        { name: 'p0', type: 'uint256', internalType: 'uint256' },
+        { name: 'p1', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'factory',
+      inputs: [],
+      outputs: [ { name: '', type: 'address', internalType: 'address' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'fillReserved',
+      inputs: [
+        { name: 'k', type: 'uint256', internalType: 'uint256' },
+        { name: 'a', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [ { name: 'q', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'fundable',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'id0',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'id1',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'idxOfLp',
+      inputs: [ { name: '', type: 'address', internalType: 'address' } ],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'initialize',
+      inputs: [
+        { name: 'curator_', type: 'address', internalType: 'address' },
+        { name: 'cap', type: 'uint256', internalType: 'uint256' },
+        { name: 'all', type: 'bool', internalType: 'bool' },
+        { name: 'mask', type: 'uint256', internalType: 'uint256' },
+        { name: 'sleeve_', type: 'address', internalType: 'address' }
+      ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'initialized',
+      inputs: [],
+      outputs: [ { name: '', type: 'bool', internalType: 'bool' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'lapse',
+      inputs: [
+        { name: 'hook', type: 'address', internalType: 'address' },
+        { name: 'k', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'lendCredit',
+      inputs: [
+        { name: 'lps', type: 'address[]', internalType: 'address[]' },
+        { name: 'xs', type: 'uint256[]', internalType: 'uint256[]' },
+        { name: 'pending', type: 'bool', internalType: 'bool' }
+      ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'lendOut',
+      inputs: [ { name: 'x', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [
+        { name: 'lps', type: 'address[]', internalType: 'address[]' },
+        { name: 'xs', type: 'uint256[]', internalType: 'uint256[]' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'lendable',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'lotFloor',
+      inputs: [ { name: 'lp', type: 'address', internalType: 'address' } ],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'lpOf',
+      inputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [ { name: '', type: 'address', internalType: 'address' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'lpState',
+      inputs: [ { name: 'lp', type: 'address', internalType: 'address' } ],
+      outputs: [
+        { name: 'free0', type: 'uint256', internalType: 'uint256' },
+        { name: 'free1', type: 'uint256', internalType: 'uint256' },
+        { name: 'lock0', type: 'uint256', internalType: 'uint256' },
+        { name: 'lock1', type: 'uint256', internalType: 'uint256' },
+        { name: 'E', type: 'uint256', internalType: 'uint256' },
+        { name: 'leaving', type: 'bool', internalType: 'bool' }
+      ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'manager',
+      inputs: [],
+      outputs: [
+        {
+          name: '',
+          type: 'address',
+          internalType: 'contract IPoolManager'
+        }
+      ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'minValue',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'owedTo',
+      inputs: [ { name: 'lp', type: 'address', internalType: 'address' } ],
+      outputs: [ { name: '', type: 'uint256[2]', internalType: 'uint256[2]' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'owedTotal',
+      inputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'partOf',
+      inputs: [
+        { name: 'hook', type: 'address', internalType: 'address' },
+        { name: 'k', type: 'uint256', internalType: 'uint256' },
+        { name: 'lp', type: 'address', internalType: 'address' }
+      ],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'paused',
+      inputs: [],
+      outputs: [ { name: '', type: 'bool', internalType: 'bool' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'pendingTranches',
+      inputs: [ { name: 'lp', type: 'address', internalType: 'address' } ],
+      outputs: [ { name: 'cnt', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'recover',
+      inputs: [
+        { name: 'hook', type: 'address', internalType: 'address' },
+        { name: 'k', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'recycle',
+      inputs: [
+        { name: 'k', type: 'uint256', internalType: 'uint256' },
+        { name: 'back', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [ { name: 'sold', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'redeem',
+      inputs: [ { name: 'frac', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [
+        { name: 'p0', type: 'uint256', internalType: 'uint256' },
+        { name: 'p1', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'release',
+      inputs: [
+        { name: 'hook', type: 'address', internalType: 'address' },
+        { name: 'k', type: 'uint256', internalType: 'uint256' },
+        { name: 'lp', type: 'address', internalType: 'address' }
+      ],
+      outputs: [
+        { name: 'r0', type: 'uint256', internalType: 'uint256' },
+        { name: 'r1', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'request',
+      inputs: [ { name: 'frac', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [
+        { name: 'rid', type: 'uint256', internalType: 'uint256' },
+        { name: 'p0', type: 'uint256', internalType: 'uint256' },
+        { name: 'p1', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'reserveUpTo',
+      inputs: [
+        { name: 'k', type: 'uint256', internalType: 'uint256' },
+        { name: 'qMax', type: 'uint256', internalType: 'uint256' },
+        { name: 'deadline', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [ { name: 'q', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'routerWeight',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'setAcceptance',
+      inputs: [
+        { name: 'all', type: 'bool', internalType: 'bool' },
+        { name: 'mask', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'setPaused',
+      inputs: [ { name: 'p', type: 'bool', internalType: 'bool' } ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'sleeve',
+      inputs: [],
+      outputs: [ { name: '', type: 'address', internalType: 'address' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'totals',
+      inputs: [],
+      outputs: [
+        {
+          name: 'backing_',
+          type: 'uint256[2]',
+          internalType: 'uint256[2]'
+        },
+        {
+          name: 'pools',
+          type: 'uint256[2]',
+          internalType: 'uint256[2]'
+        },
+        {
+          name: 'owed',
+          type: 'uint256[2]',
+          internalType: 'uint256[2]'
+        },
+        { name: 'open', type: 'uint256', internalType: 'uint256' },
+        { name: 'lps', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'vacate',
+      inputs: [ { name: 'lp', type: 'address', internalType: 'address' } ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'event',
+      name: 'Deposited',
+      inputs: [
+        {
+          name: 'lp',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'a0',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        },
+        {
+          name: 'a1',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        }
+      ],
+      anonymous: false
+    },
+    {
+      type: 'event',
+      name: 'Displaced',
+      inputs: [
+        {
+          name: 'lp',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'by',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'p0',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        },
+        {
+          name: 'p1',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        }
+      ],
+      anonymous: false
+    },
+    {
+      type: 'event',
+      name: 'Exited',
+      inputs: [
+        {
+          name: 'lp',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'p0',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        },
+        {
+          name: 'p1',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        }
+      ],
+      anonymous: false
+    },
+    {
+      type: 'event',
+      name: 'Funded',
+      inputs: [
+        {
+          name: 'hook',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'k',
+          type: 'uint256',
+          indexed: true,
+          internalType: 'uint256'
+        },
+        {
+          name: 'q',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        },
+        {
+          name: 'a',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        }
+      ],
+      anonymous: false
+    },
+    {
+      type: 'event',
+      name: 'LendingCredited',
+      inputs: [
+        {
+          name: 'lp',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'x',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        },
+        {
+          name: 'pending',
+          type: 'bool',
+          indexed: false,
+          internalType: 'bool'
+        }
+      ],
+      anonymous: false
+    },
+    {
+      type: 'event',
+      name: 'Lent',
+      inputs: [
+        {
+          name: 'x',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        },
+        {
+          name: 'accounts',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        }
+      ],
+      anonymous: false
+    },
+    {
+      type: 'event',
+      name: 'Reserved',
+      inputs: [
+        {
+          name: 'hook',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'k',
+          type: 'uint256',
+          indexed: true,
+          internalType: 'uint256'
+        },
+        {
+          name: 'q',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        }
+      ],
+      anonymous: false
+    },
+    { type: 'error', name: 'AlreadyLp', inputs: [] },
+    { type: 'error', name: 'BadState', inputs: [] },
+    { type: 'error', name: 'BelowMinimum', inputs: [] },
+    { type: 'error', name: 'Deadline', inputs: [] },
+    { type: 'error', name: 'HasLending', inputs: [] },
+    { type: 'error', name: 'HookNotAccepted', inputs: [] },
+    { type: 'error', name: 'Infeasible', inputs: [] },
+    { type: 'error', name: 'LotCap', inputs: [] },
+    { type: 'error', name: 'NotCurator', inputs: [] },
+    { type: 'error', name: 'NotDisplaceable', inputs: [] },
+    { type: 'error', name: 'NotEmpty', inputs: [] },
+    { type: 'error', name: 'NotFactory', inputs: [] },
+    { type: 'error', name: 'NotLp', inputs: [] },
+    { type: 'error', name: 'NotSleeve', inputs: [] },
+    { type: 'error', name: 'Paused', inputs: [] },
+    { type: 'error', name: 'PendingCap', inputs: [] },
+    { type: 'error', name: 'ShardFull', inputs: [] },
+    { type: 'error', name: 'TooLarge', inputs: [] },
+    { type: 'error', name: 'Unbacked', inputs: [] }
+  ],
+  args: [ '0xcac2f07af4687660513483ef4dF6AD38611f4888', 1n ],
+  contractAddress: '0xEfE420a72F39A365f1583Fff8539674F8f08be06',
+  formattedArgs: undefined,
+  functionName: 'commitmentOf',
+  sender: undefined
+}
+
+Node.js v22.21.0

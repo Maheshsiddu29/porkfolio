@@ -1,0 +1,234 @@
+{
+  "browser": "headless Chrome",
+  "desktop": {
+    "input": {
+      "reserve-value": {
+        "raw": "130095580506",
+        "displayed": "130,095.580506"
+      },
+      "physical-pusd": {
+        "raw": "126450089411",
+        "displayed": "126,450.089411"
+      },
+      "physical-peth": {
+        "raw": "2272942921196593689",
+        "displayed": "2.272942921196593689"
+      },
+      "fundable": {
+        "raw": "113805080469",
+        "displayed": "113,805.080469"
+      },
+      "open": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "committed": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "lp-count": {
+        "raw": "3",
+        "displayed": "3"
+      },
+      "locked-pusd": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "locked-peth": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "lent": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "lending-income": {
+        "raw": "0",
+        "displayed": "0"
+      }
+    },
+    "block": "12264404",
+    "poolA": "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb",
+    "poolB": "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356",
+    "status": "live",
+    "text": "Ethereum Sepolia · LIVE-02\n\nLive overview\nRefresh\nLive\nSnapshot block\n12,264,404\nLast deployment verification\n12,264,404\nLast refreshed\n2026-12-03 17:37:07 UTC\nShared reserve\n\n130,095.580506\npUSD equiv.\n\nTestnet-equivalent value at the oracle mid. The demo tokens have no redemption value.\n\nPhysical pUSD backing\n126,450.089411 pUSD\nPhysical pETH backing\n2.272942921196593689 pETH\nCapital snapshot\nFundable now\n113,805.080469\npUSD\nOpen commitments\n0\nCommitted pUSD\n0\npUSD\nActive LP accounts\n3\n\nQueued exit locks\n0 pUSD\n0 pETH\n\nHooks & Curators\nView shared shard\nHook A\nFunding path available\n\nExact-input sell\n\nHook address\n0xcac2f07af4687660513483ef4dF6AD38611f4888\nPool ID\n0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb\nShared shard\n0xEfE420a72F39A365f1583Fff8539674F8f08be06\nHook B\nFunding path available\n\nExact-output sell · size-dependent edge\n\nHook address\n0x586768A703150915cf8065f0fCb21f9978750888\nPool ID\n0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356\nShared shard\n0xEfE420a72F39A365f1583Fff8539674F8f08be06\n\nBoth hooks use the same reserve. Funding depends on the quote size, route limits and trader approvals.\n\nLending & Earnings\nLending sleeve\nNot enabled\nLent capital\n0 pUSD\nLive lending income\n0 pUSD\nNetwork\nChain\nEthereum Sepolia · 11155111\nOracle reference\nValid · 2,205 pips\nPoolManager\n0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  "mobile": {
+    "input": {
+      "reserve-value": {
+        "raw": "130095580506",
+        "displayed": "130,095.580506"
+      },
+      "physical-pusd": {
+        "raw": "126450089411",
+        "displayed": "126,450.089411"
+      },
+      "physical-peth": {
+        "raw": "2272942921196593689",
+        "displayed": "2.272942921196593689"
+      },
+      "fundable": {
+        "raw": "113805080469",
+        "displayed": "113,805.080469"
+      },
+      "open": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "committed": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "lp-count": {
+        "raw": "3",
+        "displayed": "3"
+      },
+      "locked-pusd": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "locked-peth": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "lent": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "lending-income": {
+        "raw": "0",
+        "displayed": "0"
+      }
+    },
+    "block": "12264404",
+    "poolA": "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb",
+    "poolB": "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356",
+    "status": "live",
+    "text": "Ethereum Sepolia · LIVE-02\n\nLive overview\nRefresh\nLive\nSnapshot block\n12,264,404\nLast deployment verification\n12,264,404\nLast refreshed\n2026-12-03 17:37:07 UTC\nShared reserve\n\n130,095.580506\npUSD equiv.\n\nTestnet-equivalent value at the oracle mid. The demo tokens have no redemption value.\n\nPhysical pUSD backing\n126,450.089411 pUSD\nPhysical pETH backing\n2.272942921196593689 pETH\nCapital snapshot\nFundable now\n113,805.080469\npUSD\nOpen commitments\n0\nCommitted pUSD\n0\npUSD\nActive LP accounts\n3\n\nQueued exit locks\n0 pUSD\n0 pETH\n\nHooks & Curators\nView shared shard\nHook A\nFunding path available\n\nExact-input sell\n\nHook address\n0xcac2f07af4687660513483ef4dF6AD38611f4888\nPool ID\n0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb\nShared shard\n0xEfE420a72F39A365f1583Fff8539674F8f08be06\nHook B\nFunding path available\n\nExact-output sell · size-dependent edge\n\nHook address\n0x586768A703150915cf8065f0fCb21f9978750888\nPool ID\n0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356\nShared shard\n0xEfE420a72F39A365f1583Fff8539674F8f08be06\n\nBoth hooks use the same reserve. Funding depends on the quote size, route limits and trader approvals.\n\nLending & Earnings\nLending sleeve\nNot enabled\nLent capital\n0 pUSD\nLive lending income\n0 pUSD\nNetwork\nChain\nEthereum Sepolia · 11155111\nOracle reference\nValid · 2,205 pips\nPoolManager\n0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  "oracleFailure": {
+    "input": {
+      "physical-pusd": {
+        "raw": "126450089411",
+        "displayed": "126,450.089411"
+      },
+      "physical-peth": {
+        "raw": "2272942921196593689",
+        "displayed": "2.272942921196593689"
+      },
+      "fundable": {
+        "raw": "113805080469",
+        "displayed": "113,805.080469"
+      },
+      "open": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "committed": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "lp-count": {
+        "raw": "3",
+        "displayed": "3"
+      },
+      "locked-pusd": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "locked-peth": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "lent": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "lending-income": {
+        "raw": "0",
+        "displayed": "0"
+      }
+    },
+    "block": "12264404",
+    "poolA": "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb",
+    "poolB": "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356",
+    "status": "live",
+    "text": "Ethereum Sepolia · LIVE-02\n\nLive overview\nRefresh\nLive\nSnapshot block\n12,264,404\nLast deployment verification\n12,264,404\nLast refreshed\n2026-12-03 17:37:09 UTC\nShared reserve\n\nUnavailable\n\nTestnet-equivalent value at the oracle mid. The demo tokens have no redemption value.\n\nPhysical pUSD backing\n126,450.089411 pUSD\nPhysical pETH backing\n2.272942921196593689 pETH\nCapital snapshot\nFundable now\n113,805.080469\npUSD\nOpen commitments\n0\nCommitted pUSD\n0\npUSD\nActive LP accounts\n3\n\nQueued exit locks\n0 pUSD\n0 pETH\n\nHooks & Curators\nView shared shard\nHook A\nPricing unavailable\n\nExact-input sell\n\nHook address\n0xcac2f07af4687660513483ef4dF6AD38611f4888\nPool ID\n0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb\nShared shard\n0xEfE420a72F39A365f1583Fff8539674F8f08be06\nHook B\nPricing unavailable\n\nExact-output sell · size-dependent edge\n\nHook address\n0x586768A703150915cf8065f0fCb21f9978750888\nPool ID\n0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356\nShared shard\n0xEfE420a72F39A365f1583Fff8539674F8f08be06\n\nBoth hooks use the same reserve. Funding depends on the quote size, route limits and trader approvals.\n\nLending & Earnings\nLending sleeve\nNot enabled\nLent capital\n0 pUSD\nLive lending income\n0 pUSD\nNetwork\nChain\nEthereum Sepolia · 11155111\nOracle reference\nUnavailable\nPoolManager\n0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  "stale": {
+    "input": {
+      "physical-pusd": {
+        "raw": "126450089411",
+        "displayed": "126,450.089411"
+      },
+      "physical-peth": {
+        "raw": "2272942921196593689",
+        "displayed": "2.272942921196593689"
+      },
+      "fundable": {
+        "raw": "113805080469",
+        "displayed": "113,805.080469"
+      },
+      "open": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "committed": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "lp-count": {
+        "raw": "3",
+        "displayed": "3"
+      },
+      "locked-pusd": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "locked-peth": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "lent": {
+        "raw": "0",
+        "displayed": "0"
+      },
+      "lending-income": {
+        "raw": "0",
+        "displayed": "0"
+      }
+    },
+    "block": "12264404",
+    "poolA": "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb",
+    "poolB": "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356",
+    "status": "stale",
+    "text": "Ethereum Sepolia · LIVE-02\n\nLive overview\nRetry scheduled\nStale\nThe public RPC is rate limiting requests. Retrying automatically.\nSnapshot block\n12,264,404\nLast deployment verification\n12,264,404\nLast refreshed\n2026-12-03 17:37:09 UTC\nShared reserve\n\nUnavailable\n\nTestnet-equivalent value at the oracle mid. The demo tokens have no redemption value.\n\nPhysical pUSD backing\n126,450.089411 pUSD\nPhysical pETH backing\n2.272942921196593689 pETH\nCapital snapshot\nFundable now\n113,805.080469\npUSD\nOpen commitments\n0\nCommitted pUSD\n0\npUSD\nActive LP accounts\n3\n\nQueued exit locks\n0 pUSD\n0 pETH\n\nHooks & Curators\nView shared shard\nHook A\nRefresh required\n\nExact-input sell\n\nHook address\n0xcac2f07af4687660513483ef4dF6AD38611f4888\nPool ID\n0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb\nShared shard\n0xEfE420a72F39A365f1583Fff8539674F8f08be06\nHook B\nRefresh required\n\nExact-output sell · size-dependent edge\n\nHook address\n0x586768A703150915cf8065f0fCb21f9978750888\nPool ID\n0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356\nShared shard\n0xEfE420a72F39A365f1583Fff8539674F8f08be06\n\nBoth hooks use the same reserve. Funding depends on the quote size, route limits and trader approvals.\n\nLending & Earnings\nLending sleeve\nNot enabled\nLent capital\n0 pUSD\nLive lending income\n0 pUSD\nNetwork\nChain\nEthereum Sepolia · 11155111\nOracle reference\nUnavailable\nPoolManager\n0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  "offline": {
+    "input": {},
+    "poolA": "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb",
+    "poolB": "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356",
+    "status": "unavailable",
+    "text": "Ethereum Sepolia · LIVE-02\n\nLive overview\nRetry scheduled\nUnavailable\nThe Sepolia RPC could not return a verified snapshot. Retrying automatically.\nShared reserve\n\nUnavailable\n\nTestnet-equivalent value at the oracle mid. The demo tokens have no redemption value.\n\nPhysical pUSD backing\nUnavailable\nPhysical pETH backing\nUnavailable\nCapital snapshot\nFundable now\nUnavailable\nOpen commitments\nUnavailable\nCommitted pUSD\nUnavailable\nActive LP accounts\nUnavailable\n\nQueued exit locks\nUnavailable\nUnavailable\n\nHooks & Curators\nView shared shard\nHook A\nUnavailable\n\nExact-input sell\n\nHook address\n0xcac2f07af4687660513483ef4dF6AD38611f4888\nPool ID\n0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb\nShared shard\n0xEfE420a72F39A365f1583Fff8539674F8f08be06\nHook B\nUnavailable\n\nExact-output sell · size-dependent edge\n\nHook address\n0x586768A703150915cf8065f0fCb21f9978750888\nPool ID\n0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356\nShared shard\n0xEfE420a72F39A365f1583Fff8539674F8f08be06\n\nBoth hooks use the same reserve. Funding depends on the quote size, route limits and trader approvals.\n\nLending & Earnings\nLending sleeve\nUnavailable\nLent capital\nUnavailable\nLive lending income\nUnavailable\nNetwork\nChain\nEthereum Sepolia · 11155111\nOracle reference\nUnavailable\nPoolManager\n0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  "checks": [
+    "loading",
+    "live",
+    "mobile navigation",
+    "oracle-only failure",
+    "RPC rate limit and stale state",
+    "cold-start unavailable",
+    "recorded replay cross-link",
+    "no exceptions"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "blockNumber": "12264404",
+  "blockHash": "0x2caa51e26d68ead4b15125d8aab6d23c072779a05f92aeb46fad10946c4df842",
+  "blockTimestamp": "1796319420",
+  "comparisons": {
+    "physical-pusd": [
+      "126450089411",
+      "126450089411",
+      6
+    ],
+    "physical-peth": [
+      "2272942921196593689",
+      "2272942921196593689",
+      18
+    ],
+    "reserve-value": [
+      "130095580506",
+      "130095580506",
+      6
+    ],
+    "fundable": [
+      "113805080469",
+      "113805080469",
+      6
+    ],
+    "committed": [
+      "0",
+      "0",
+      6
+    ],
+    "locked-pusd": [
+      "0",
+      "0",
+      6
+    ],
+    "locked-peth": [
+      "0",
+      "0",
+      18
+    ],
+    "open": [
+      "0",
+      "0",
+      0
+    ],
+    "lp-count": [
+      "3",
+      "3",
+      0
+    ],
+    "lent": [
+      "0",
+      "0",
+      6
+    ],
+    "lending-income": [
+      "0",
+      "0",
+      6
+    ]
+  },
+  "oracle": {
+    "priceX96": "127071189640225282697",
+    "uncertaintyPips": "2205",
+    "validUntil": "1796322588",
+    "liveSources": "2",
+    "blockNumber": "12264404",
+    "timestamp": "1796319420",
+    "validAtBlock": true,
+    "withinHookLimit": true
+  },
+  "poolIds": [
+    {
+      "name": "A",
+      "address": "0xcac2f07af4687660513483ef4dF6AD38611f4888",
+      "poolId": "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb"
+    },
+    {
+      "name": "B",
+      "address": "0x586768A703150915cf8065f0fCb21f9978750888",
+      "poolId": "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356"
+    }
+  ],
+  "sleeve": "0",
+  "registeredSleeve": "0",
+  "routerPosition": "1",
+  "routerActive": true,
+  "routerWeight": "113805080469",
+  "paused": false
+}

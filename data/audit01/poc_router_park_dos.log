@@ -1,0 +1,14 @@
+Compiling 122 files with Solc 0.8.26
+Compiling 76 files with Solc 0.8.26
+Solc 0.8.26 finished in 10.03s
+Solc 0.8.26 finished in 29.36s
+Compiler run successful!
+
+Ran 3 tests for docs/audit/poc/AUDIT01_RouterParkDoS.t.sol:Audit01RouterParkDoS
+[PASS] test_eightPausedShardsAreParkedAndSellSucceeds() (gas: 6093629)
+[PASS] test_evictionRestoresServiceUntilTheAttackerRejoins() (gas: 8574595)
+[PASS] test_ninePausedShardsBlockEveryRoutedSell() (gas: 7792002)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 17.40ms (12.56ms CPU time)
+
+Ran 1 test suite in 37.67ms (17.40ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+exit=0

@@ -1,0 +1,12 @@
+forge fmt --check
+exit=0
+forge build
+No files changed, compilation skipped
+2026-12-03T17:54:41.845631Z  WARN evm::traces: failed to flush signature cache err=failed to create file "/Users/mahesh/.foundry/cache/signatures": Operation not permitted (os error 1)
+exit=0
+forge test -vvv
+Ran 145 test suites in 73.62s (801.00s CPU time): 1121 tests passed, 0 failed, 131 skipped (1252 total tests)
+exit=0
+forge test -vvv --match-contract 'RcInvariantTest|Rc2InvariantTest'
+Ran 2 test suites in 2.97s (5.30s CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+exit=0

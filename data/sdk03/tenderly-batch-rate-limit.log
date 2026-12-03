@@ -1,0 +1,784 @@
+file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/errors/getContractError.js:34
+    return new ContractFunctionExecutionError(cause, {
+           ^
+
+ContractFunctionExecutionError: Request exceeds defined limit.
+
+Status: 429
+URL: https://sepolia.gateway.tenderly.co/
+Request body: [{"method":"eth_call","params":[{"data":"0x55e28b9c","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x0ea1cbf6","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xc45a0155","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xa8aa1b31","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdd64d24d","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdc4c90d3","to":"0x7e4f6c5e954da5c61b3423d81e2277431ac043f3"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0x4B293c106efaDFF1eA599b625ee872093a53F1b4"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0xf581662414Da28C6f6857412264bA61A42103CA8"},"0xbb234a"]}]
+ 
+Raw Call Arguments:
+  to:    0xEfE420a72F39A365f1583Fff8539674F8f08be06
+  data:  0x55e28b9c
+ 
+Contract Call:
+  address:   0xEfE420a72F39A365f1583Fff8539674F8f08be06
+  function:  sleeve()
+
+Docs: https://viem.sh/docs/contract/readContract
+Details: rate limit exceeded
+Version: viem@2.57.13
+    at getContractError (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/errors/getContractError.js:34:12)
+    at readContract (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/actions/public/readContract.js:58:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async Promise.all (index 10)
+    at async connectLive02 (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/src/live02.ts:118:5)
+    at async file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/scripts/verify-live02.mjs:25:12 {
+  cause: CallExecutionError: Request exceeds defined limit.
+  
+  Status: 429
+  URL: https://sepolia.gateway.tenderly.co/
+  Request body: [{"method":"eth_call","params":[{"data":"0x55e28b9c","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x0ea1cbf6","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xc45a0155","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xa8aa1b31","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdd64d24d","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdc4c90d3","to":"0x7e4f6c5e954da5c61b3423d81e2277431ac043f3"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0x4B293c106efaDFF1eA599b625ee872093a53F1b4"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0xf581662414Da28C6f6857412264bA61A42103CA8"},"0xbb234a"]}]
+   
+  Raw Call Arguments:
+    to:    0xEfE420a72F39A365f1583Fff8539674F8f08be06
+    data:  0x55e28b9c
+  
+  Details: rate limit exceeded
+  Version: viem@2.57.13
+      at getCallError (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/errors/getCallError.js:11:12)
+      at call (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/actions/public/call.js:175:15)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async readContract (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/actions/public/readContract.js:45:26)
+      at async Promise.all (index 10)
+      at async connectLive02 (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/src/live02.ts:118:5)
+      at async file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/scripts/verify-live02.mjs:25:12 {
+    cause: LimitExceededRpcError: Request exceeds defined limit.
+    
+    Status: 429
+    URL: https://sepolia.gateway.tenderly.co/
+    Request body: [{"method":"eth_call","params":[{"data":"0x55e28b9c","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x0ea1cbf6","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xc45a0155","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xa8aa1b31","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdd64d24d","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdc4c90d3","to":"0x7e4f6c5e954da5c61b3423d81e2277431ac043f3"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0x4B293c106efaDFF1eA599b625ee872093a53F1b4"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0xf581662414Da28C6f6857412264bA61A42103CA8"},"0xbb234a"]}]
+    
+    Details: rate limit exceeded
+    Version: viem@2.57.13
+        at withRetry.delay.count.count (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/buildRequest.js:73:31)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async attemptRetry (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/promise/withRetry.js:27:30) {
+      details: 'rate limit exceeded',
+      docsPath: undefined,
+      metaMessages: [
+        'Status: 429',
+        'URL: https://sepolia.gateway.tenderly.co/',
+        'Request body: [{"method":"eth_call","params":[{"data":"0x55e28b9c","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x0ea1cbf6","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xc45a0155","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xa8aa1b31","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdd64d24d","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdc4c90d3","to":"0x7e4f6c5e954da5c61b3423d81e2277431ac043f3"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0x4B293c106efaDFF1eA599b625ee872093a53F1b4"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0xf581662414Da28C6f6857412264bA61A42103CA8"},"0xbb234a"]}]'
+      ],
+      shortMessage: 'Request exceeds defined limit.',
+      version: '2.57.13',
+      code: -32005,
+      [cause]: RpcRequestError: RPC Request failed.
+      
+      Status: 429
+      URL: https://sepolia.gateway.tenderly.co/
+      Request body: [{"method":"eth_call","params":[{"data":"0x55e28b9c","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x0ea1cbf6","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xc45a0155","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xa8aa1b31","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdd64d24d","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdc4c90d3","to":"0x7e4f6c5e954da5c61b3423d81e2277431ac043f3"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0x4B293c106efaDFF1eA599b625ee872093a53F1b4"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0xf581662414Da28C6f6857412264bA61A42103CA8"},"0xbb234a"]}]
+      
+      Details: rate limit exceeded
+      Version: viem@2.57.13
+          at Object.request (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/rpc/http.js:94:31)
+          at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+        details: 'rate limit exceeded',
+        docsPath: undefined,
+        metaMessages: [
+          'Status: 429',
+          'URL: https://sepolia.gateway.tenderly.co/',
+          'Request body: [{"method":"eth_call","params":[{"data":"0x55e28b9c","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x0ea1cbf6","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xc45a0155","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xa8aa1b31","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdd64d24d","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdc4c90d3","to":"0x7e4f6c5e954da5c61b3423d81e2277431ac043f3"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0x4B293c106efaDFF1eA599b625ee872093a53F1b4"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0xf581662414Da28C6f6857412264bA61A42103CA8"},"0xbb234a"]}]'
+        ],
+        shortMessage: 'RPC Request failed.',
+        version: '2.57.13',
+        code: -32005,
+        data: undefined,
+        headers: Headers {},
+        status: 429,
+        url: 'https://sepolia.gateway.tenderly.co/',
+        [cause]: { code: -32005, message: 'rate limit exceeded' }
+      }
+    },
+    details: 'rate limit exceeded',
+    docsPath: undefined,
+    metaMessages: [
+      'Status: 429',
+      'URL: https://sepolia.gateway.tenderly.co/',
+      'Request body: [{"method":"eth_call","params":[{"data":"0x55e28b9c","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x0ea1cbf6","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xc45a0155","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xa8aa1b31","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdd64d24d","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdc4c90d3","to":"0x7e4f6c5e954da5c61b3423d81e2277431ac043f3"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0x4B293c106efaDFF1eA599b625ee872093a53F1b4"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0xf581662414Da28C6f6857412264bA61A42103CA8"},"0xbb234a"]}]',
+      ' ',
+      'Raw Call Arguments:',
+      '  to:    0xEfE420a72F39A365f1583Fff8539674F8f08be06\n' +
+        '  data:  0x55e28b9c'
+    ],
+    shortMessage: 'Request exceeds defined limit.',
+    version: '2.57.13'
+  },
+  details: 'rate limit exceeded',
+  docsPath: '/docs/contract/readContract',
+  metaMessages: [
+    'Status: 429',
+    'URL: https://sepolia.gateway.tenderly.co/',
+    'Request body: [{"method":"eth_call","params":[{"data":"0x55e28b9c","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x0ea1cbf6","to":"0xEfE420a72F39A365f1583Fff8539674F8f08be06"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xc45a0155","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06","to":"0x27E50cFb75CF66eA57623814efeA0a824123fD1c"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xa8aa1b31","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdd64d24d","to":"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0xdc4c90d3","to":"0x7e4f6c5e954da5c61b3423d81e2277431ac043f3"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0x4B293c106efaDFF1eA599b625ee872093a53F1b4"},"0xbb234a"]},{"method":"eth_call","params":[{"data":"0x481c6a75","to":"0xf581662414Da28C6f6857412264bA61A42103CA8"},"0xbb234a"]}]',
+    ' ',
+    'Raw Call Arguments:',
+    '  to:    0xEfE420a72F39A365f1583Fff8539674F8f08be06\n  data:  0x55e28b9c',
+    ' ',
+    'Contract Call:',
+    '  address:   0xEfE420a72F39A365f1583Fff8539674F8f08be06\n' +
+      '  function:  sleeve()'
+  ],
+  shortMessage: 'Request exceeds defined limit.',
+  version: '2.57.13',
+  abi: [
+    {
+      type: 'constructor',
+      inputs: [
+        {
+          name: 'manager_',
+          type: 'address',
+          internalType: 'contract IPoolManager'
+        },
+        { name: 'factory_', type: 'address', internalType: 'address' },
+        { name: 'id0_', type: 'uint256', internalType: 'uint256' },
+        { name: 'id1_', type: 'uint256', internalType: 'uint256' },
+        { name: 'pendCap_', type: 'uint256', internalType: 'uint256' },
+        { name: 'minValue_', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'MAX_TTL',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'acceptAll',
+      inputs: [],
+      outputs: [ { name: '', type: 'bool', internalType: 'bool' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'acceptMask',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'cancel',
+      inputs: [ { name: 'k', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'capacityHint',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'capacityOf',
+      inputs: [],
+      outputs: [
+        { name: 'cap', type: 'uint256', internalType: 'uint256' },
+        { name: 'used', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'claimOwed',
+      inputs: [],
+      outputs: [
+        { name: 'p0', type: 'uint256', internalType: 'uint256' },
+        { name: 'p1', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'commitmentOf',
+      inputs: [
+        { name: 'hook', type: 'address', internalType: 'address' },
+        { name: 'k', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [
+        { name: 'state', type: 'uint8', internalType: 'uint8' },
+        { name: 'q', type: 'uint256', internalType: 'uint256' },
+        { name: 'p0', type: 'uint256', internalType: 'uint256' },
+        { name: 'p1', type: 'uint256', internalType: 'uint256' },
+        { name: 'funders', type: 'uint256', internalType: 'uint256' },
+        { name: 'deadline', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'complete',
+      inputs: [ { name: 'rid', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [
+        { name: 'p0', type: 'uint256', internalType: 'uint256' },
+        { name: 'p1', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'curator',
+      inputs: [],
+      outputs: [ { name: '', type: 'address', internalType: 'address' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'deposit',
+      inputs: [
+        { name: 'a0', type: 'uint256', internalType: 'uint256' },
+        { name: 'a1', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'displace',
+      inputs: [
+        { name: 'victim', type: 'address', internalType: 'address' },
+        { name: 'a0', type: 'uint256', internalType: 'uint256' },
+        { name: 'a1', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [
+        { name: 'p0', type: 'uint256', internalType: 'uint256' },
+        { name: 'p1', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'factory',
+      inputs: [],
+      outputs: [ { name: '', type: 'address', internalType: 'address' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'fillReserved',
+      inputs: [
+        { name: 'k', type: 'uint256', internalType: 'uint256' },
+        { name: 'a', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [ { name: 'q', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'fundable',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'id0',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'id1',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'idxOfLp',
+      inputs: [ { name: '', type: 'address', internalType: 'address' } ],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'initialize',
+      inputs: [
+        { name: 'curator_', type: 'address', internalType: 'address' },
+        { name: 'cap', type: 'uint256', internalType: 'uint256' },
+        { name: 'all', type: 'bool', internalType: 'bool' },
+        { name: 'mask', type: 'uint256', internalType: 'uint256' },
+        { name: 'sleeve_', type: 'address', internalType: 'address' }
+      ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'initialized',
+      inputs: [],
+      outputs: [ { name: '', type: 'bool', internalType: 'bool' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'lapse',
+      inputs: [
+        { name: 'hook', type: 'address', internalType: 'address' },
+        { name: 'k', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'lendCredit',
+      inputs: [
+        { name: 'lps', type: 'address[]', internalType: 'address[]' },
+        { name: 'xs', type: 'uint256[]', internalType: 'uint256[]' },
+        { name: 'pending', type: 'bool', internalType: 'bool' }
+      ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'lendOut',
+      inputs: [ { name: 'x', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [
+        { name: 'lps', type: 'address[]', internalType: 'address[]' },
+        { name: 'xs', type: 'uint256[]', internalType: 'uint256[]' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'lendable',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'lotFloor',
+      inputs: [ { name: 'lp', type: 'address', internalType: 'address' } ],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'lpOf',
+      inputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [ { name: '', type: 'address', internalType: 'address' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'lpState',
+      inputs: [ { name: 'lp', type: 'address', internalType: 'address' } ],
+      outputs: [
+        { name: 'free0', type: 'uint256', internalType: 'uint256' },
+        { name: 'free1', type: 'uint256', internalType: 'uint256' },
+        { name: 'lock0', type: 'uint256', internalType: 'uint256' },
+        { name: 'lock1', type: 'uint256', internalType: 'uint256' },
+        { name: 'E', type: 'uint256', internalType: 'uint256' },
+        { name: 'leaving', type: 'bool', internalType: 'bool' }
+      ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'manager',
+      inputs: [],
+      outputs: [
+        {
+          name: '',
+          type: 'address',
+          internalType: 'contract IPoolManager'
+        }
+      ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'minValue',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'owedTo',
+      inputs: [ { name: 'lp', type: 'address', internalType: 'address' } ],
+      outputs: [ { name: '', type: 'uint256[2]', internalType: 'uint256[2]' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'owedTotal',
+      inputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'partOf',
+      inputs: [
+        { name: 'hook', type: 'address', internalType: 'address' },
+        { name: 'k', type: 'uint256', internalType: 'uint256' },
+        { name: 'lp', type: 'address', internalType: 'address' }
+      ],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'paused',
+      inputs: [],
+      outputs: [ { name: '', type: 'bool', internalType: 'bool' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'pendingTranches',
+      inputs: [ { name: 'lp', type: 'address', internalType: 'address' } ],
+      outputs: [ { name: 'cnt', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'recover',
+      inputs: [
+        { name: 'hook', type: 'address', internalType: 'address' },
+        { name: 'k', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'recycle',
+      inputs: [
+        { name: 'k', type: 'uint256', internalType: 'uint256' },
+        { name: 'back', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [ { name: 'sold', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'redeem',
+      inputs: [ { name: 'frac', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [
+        { name: 'p0', type: 'uint256', internalType: 'uint256' },
+        { name: 'p1', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'release',
+      inputs: [
+        { name: 'hook', type: 'address', internalType: 'address' },
+        { name: 'k', type: 'uint256', internalType: 'uint256' },
+        { name: 'lp', type: 'address', internalType: 'address' }
+      ],
+      outputs: [
+        { name: 'r0', type: 'uint256', internalType: 'uint256' },
+        { name: 'r1', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'request',
+      inputs: [ { name: 'frac', type: 'uint256', internalType: 'uint256' } ],
+      outputs: [
+        { name: 'rid', type: 'uint256', internalType: 'uint256' },
+        { name: 'p0', type: 'uint256', internalType: 'uint256' },
+        { name: 'p1', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'reserveUpTo',
+      inputs: [
+        { name: 'k', type: 'uint256', internalType: 'uint256' },
+        { name: 'qMax', type: 'uint256', internalType: 'uint256' },
+        { name: 'deadline', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [ { name: 'q', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'routerWeight',
+      inputs: [],
+      outputs: [ { name: '', type: 'uint256', internalType: 'uint256' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'setAcceptance',
+      inputs: [
+        { name: 'all', type: 'bool', internalType: 'bool' },
+        { name: 'mask', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'setPaused',
+      inputs: [ { name: 'p', type: 'bool', internalType: 'bool' } ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'sleeve',
+      inputs: [],
+      outputs: [ { name: '', type: 'address', internalType: 'address' } ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'totals',
+      inputs: [],
+      outputs: [
+        {
+          name: 'backing_',
+          type: 'uint256[2]',
+          internalType: 'uint256[2]'
+        },
+        {
+          name: 'pools',
+          type: 'uint256[2]',
+          internalType: 'uint256[2]'
+        },
+        {
+          name: 'owed',
+          type: 'uint256[2]',
+          internalType: 'uint256[2]'
+        },
+        { name: 'open', type: 'uint256', internalType: 'uint256' },
+        { name: 'lps', type: 'uint256', internalType: 'uint256' }
+      ],
+      stateMutability: 'view'
+    },
+    {
+      type: 'function',
+      name: 'vacate',
+      inputs: [ { name: 'lp', type: 'address', internalType: 'address' } ],
+      outputs: [],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'event',
+      name: 'Deposited',
+      inputs: [
+        {
+          name: 'lp',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'a0',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        },
+        {
+          name: 'a1',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        }
+      ],
+      anonymous: false
+    },
+    {
+      type: 'event',
+      name: 'Displaced',
+      inputs: [
+        {
+          name: 'lp',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'by',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'p0',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        },
+        {
+          name: 'p1',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        }
+      ],
+      anonymous: false
+    },
+    {
+      type: 'event',
+      name: 'Exited',
+      inputs: [
+        {
+          name: 'lp',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'p0',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        },
+        {
+          name: 'p1',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        }
+      ],
+      anonymous: false
+    },
+    {
+      type: 'event',
+      name: 'Funded',
+      inputs: [
+        {
+          name: 'hook',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'k',
+          type: 'uint256',
+          indexed: true,
+          internalType: 'uint256'
+        },
+        {
+          name: 'q',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        },
+        {
+          name: 'a',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        }
+      ],
+      anonymous: false
+    },
+    {
+      type: 'event',
+      name: 'LendingCredited',
+      inputs: [
+        {
+          name: 'lp',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'x',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        },
+        {
+          name: 'pending',
+          type: 'bool',
+          indexed: false,
+          internalType: 'bool'
+        }
+      ],
+      anonymous: false
+    },
+    {
+      type: 'event',
+      name: 'Lent',
+      inputs: [
+        {
+          name: 'x',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        },
+        {
+          name: 'accounts',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        }
+      ],
+      anonymous: false
+    },
+    {
+      type: 'event',
+      name: 'Reserved',
+      inputs: [
+        {
+          name: 'hook',
+          type: 'address',
+          indexed: true,
+          internalType: 'address'
+        },
+        {
+          name: 'k',
+          type: 'uint256',
+          indexed: true,
+          internalType: 'uint256'
+        },
+        {
+          name: 'q',
+          type: 'uint256',
+          indexed: false,
+          internalType: 'uint256'
+        }
+      ],
+      anonymous: false
+    },
+    { type: 'error', name: 'AlreadyLp', inputs: [] },
+    { type: 'error', name: 'BadState', inputs: [] },
+    { type: 'error', name: 'BelowMinimum', inputs: [] },
+    { type: 'error', name: 'Deadline', inputs: [] },
+    { type: 'error', name: 'HasLending', inputs: [] },
+    { type: 'error', name: 'HookNotAccepted', inputs: [] },
+    { type: 'error', name: 'Infeasible', inputs: [] },
+    { type: 'error', name: 'LotCap', inputs: [] },
+    { type: 'error', name: 'NotCurator', inputs: [] },
+    { type: 'error', name: 'NotDisplaceable', inputs: [] },
+    { type: 'error', name: 'NotEmpty', inputs: [] },
+    { type: 'error', name: 'NotFactory', inputs: [] },
+    { type: 'error', name: 'NotLp', inputs: [] },
+    { type: 'error', name: 'NotSleeve', inputs: [] },
+    { type: 'error', name: 'Paused', inputs: [] },
+    { type: 'error', name: 'PendingCap', inputs: [] },
+    { type: 'error', name: 'ShardFull', inputs: [] },
+    { type: 'error', name: 'TooLarge', inputs: [] },
+    { type: 'error', name: 'Unbacked', inputs: [] }
+  ],
+  args: undefined,
+  contractAddress: '0xEfE420a72F39A365f1583Fff8539674F8f08be06',
+  formattedArgs: undefined,
+  functionName: 'sleeve',
+  sender: undefined
+}
+
+Node.js v22.21.0
+
+exit=1

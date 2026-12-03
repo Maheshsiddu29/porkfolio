@@ -1,0 +1,7 @@
+
+> @porkfolio/sdk@0.3.0-rc2 abi:check
+> node scripts/gen-live02.mjs --check --manifest
+
+valid against docs/live02/manifest.schema.v3.json
+
+exit=0

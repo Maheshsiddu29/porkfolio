@@ -1,0 +1,84 @@
+file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/buildRequest.js:53
+                        throw new InternalRpcError(err);
+                              ^
+
+InternalRpcError: An internal error was received.
+
+URL: http://127.0.0.1:8739
+Request body: {"method":"eth_getCode","params":["0xcac2f07af4687660513483ef4dF6AD38611f4888","0xbb23d4"]}
+
+Details: failed to get account for 0xcac2f07af4687660513483ef4dF6AD38611f4888: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":6}
+
+
+HTTP diagnostics:
+cf-ray: a64486fd9e56a334-SEA
+server: cloudflare
+Version: viem@2.57.13
+    at withRetry.delay.count.count (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/buildRequest.js:53:31)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async attemptRetry (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/promise/withRetry.js:27:30) {
+  details: 'failed to get account for 0xcac2f07af4687660513483ef4dF6AD38611f4888: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":6}\n' +
+    '\n' +
+    '\n' +
+    'HTTP diagnostics:\n' +
+    'cf-ray: a64486fd9e56a334-SEA\n' +
+    'server: cloudflare',
+  docsPath: undefined,
+  metaMessages: [
+    'URL: http://127.0.0.1:8739',
+    'Request body: {"method":"eth_getCode","params":["0xcac2f07af4687660513483ef4dF6AD38611f4888","0xbb23d4"]}'
+  ],
+  shortMessage: 'An internal error was received.',
+  version: '2.57.13',
+  code: -32603,
+  [cause]: RpcRequestError: RPC Request failed.
+  
+  URL: http://127.0.0.1:8739
+  Request body: {"method":"eth_getCode","params":["0xcac2f07af4687660513483ef4dF6AD38611f4888","0xbb23d4"]}
+  
+  Details: failed to get account for 0xcac2f07af4687660513483ef4dF6AD38611f4888: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":6}
+  
+  
+  HTTP diagnostics:
+  cf-ray: a64486fd9e56a334-SEA
+  server: cloudflare
+  Version: viem@2.57.13
+      at request (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/clients/transports/http.js:78:27)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async withRetry.delay.count.count (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/buildRequest.js:30:24)
+      at async attemptRetry (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/node_modules/viem/_esm/utils/promise/withRetry.js:27:30) {
+    details: 'failed to get account for 0xcac2f07af4687660513483ef4dF6AD38611f4888: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":6}\n' +
+      '\n' +
+      '\n' +
+      'HTTP diagnostics:\n' +
+      'cf-ray: a64486fd9e56a334-SEA\n' +
+      'server: cloudflare',
+    docsPath: undefined,
+    metaMessages: [
+      'URL: http://127.0.0.1:8739',
+      'Request body: {"method":"eth_getCode","params":["0xcac2f07af4687660513483ef4dF6AD38611f4888","0xbb23d4"]}'
+    ],
+    shortMessage: 'RPC Request failed.',
+    version: '2.57.13',
+    code: -32603,
+    data: undefined,
+    headers: undefined,
+    status: undefined,
+    url: 'http://127.0.0.1:8739',
+    [cause]: {
+      code: -32603,
+      message: 'failed to get account for 0xcac2f07af4687660513483ef4dF6AD38611f4888: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":6}\n' +
+        '\n' +
+        '\n' +
+        'HTTP diagnostics:\n' +
+        'cf-ray: a64486fd9e56a334-SEA\n' +
+        'server: cloudflare'
+    }
+  }
+}
+
+Node.js v22.21.0
+
+exit=1
+
+archive_exit=0

@@ -1,0 +1,1226 @@
+No files changed, compilation skipped
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/oracle/PriceRiskAdapter.sol:190:32
+    │
+190 │             if (status != 0 || block.timestamp - since <= sequencerGrace) revert SequencerUnavailable();
+    │                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+    ╭▸ src/rc2/FairRouter.sol:151:16
+    │
+151 │         size = 1 << depth_;
+    │                ━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/Rehearse.s.sol:146:53
+    │
+146 │                 zeroForOne: true, amountSpecified: -int256(amountIn), sqrtPriceLimitX96: TickMath.MIN_SQRT_PRICE + 1
+    │                                                     ━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:171:67
+    │
+171 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(int128(int256(aIn)), -int128(int256(q))), 0);
+    │                                                                   ━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:171:74
+    │
+171 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(int128(int256(aIn)), -int128(int256(q))), 0);
+    │                                                                          ━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:171:89
+    │
+171 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(int128(int256(aIn)), -int128(int256(q))), 0);
+    │                                                                                         ━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:171:96
+    │
+171 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(int128(int256(aIn)), -int128(int256(q))), 0);
+    │                                                                                                ━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+   ╭▸ src/rc/CapitalRouter.sol:69:16
+   │
+69 │         size = 1 << depth_;
+   │                ━━━━━━━━━━━
+   │
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/CumulativePricing.sol:128:25
+    │
+128 │             uint256 u = uint256(x);
+    │                         ━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ src/SharedCommitmentVault.sol:1169:13
+     │
+1169 │         if (req.deadline < block.timestamp) revert InstructionExpired(req.deadline);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/oracle/PriceRiskAdapter.sol:243:13
+    │
+243 │         if (block.timestamp > validUntil) return (false, 0, 0, validUntil);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:177:68
+    │
+177 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(aOut)), int128(int256(bIn))), 0);
+    │                                                                    ━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:177:75
+    │
+177 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(aOut)), int128(int256(bIn))), 0);
+    │                                                                           ━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/oracle/PriceRiskAdapter.sol:259:33
+    │
+259 │         if (freshMaxAge != 0 && block.timestamp <= updatedAt + freshMaxAge) {
+    │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/CumulativePricing.sol:131:20
+    │
+131 │             return int256(c);
+    │                    ━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ src/SharedCommitmentVault.sol:1193:13
+     │
+1193 │         if (expiry <= block.timestamp || expiry % _EXPIRY_BUCKET != 0) revert InvalidExpiry();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ src/SharedCommitmentVault.sol:1194:13
+     │
+1194 │         if (expiry > block.timestamp + MAX_HORIZON) {
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/rc2/ImpactShardHook.sol:275:13
+    │
+275 │         if (block.timestamp > deadline) revert Expired(deadline);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/governance/VaultGovernor.sol:233:13
+    │
+233 │         if (block.timestamp < when || block.timestamp > when + GRACE) revert NotExecutable(id, when);
+    │             ━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/governance/VaultGovernor.sol:233:39
+    │
+233 │         if (block.timestamp < when || block.timestamp > when + GRACE) revert NotExecutable(id, when);
+    │                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:177:90
+    │
+177 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(aOut)), int128(int256(bIn))), 0);
+    │                                                                                          ━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:177:97
+    │
+177 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(aOut)), int128(int256(bIn))), 0);
+    │                                                                                                 ━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/CuratorAuthorization.sol:142:13
+    │
+142 │         if (block.timestamp < auth.validAfter) revert AuthorizationNotYetValid(auth.validAfter);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/CuratorAuthorization.sol:143:13
+    │
+143 │         if (block.timestamp > auth.deadline) revert AuthorizationExpired(auth.deadline);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ src/SharedCommitmentVault.sol:1368:13
+     │
+1368 │         if (block.timestamp >= a.expiry) {
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:256:47
+    │
+256 │             bytes4 sel = reason.length >= 4 ? bytes4(reason) : bytes4(0);
+    │                                               ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'bytes4' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/governance/VaultGovernor.sol:211:64
+    │
+211 │                     || (target == vault && (data.length < 4 || bytes4(data) == _SET_GUARDIAN))
+    │                                                                ━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'bytes4' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/governance/VaultGovernor.sol:267:27
+    │
+267 │         bytes4 selector = bytes4(data);
+    │                           ━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'bytes4' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/VaultLens.sol:439:36
+    │
+439 │             if (r.priceX96 == 0 || r.validUntil < block.timestamp) revert ISharedCommitmentVault.InvalidReference();
+    │                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/CumulativePricing.sol:133:21
+    │
+133 │         uint256 y = uint256(-x);
+    │                     ━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ script/CheckQueuedConflicts.s.sol:87:43
+   │
+87 │         bytes4 reason = ret.length >= 4 ? bytes4(ret) : bytes4(0);
+   │                                           ━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'bytes4' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+    ╭▸ src/CuratorAuthorization.sol:230:52
+    │
+230 │         return nonceBitmap[curator][nonce >> 8] & (1 << (nonce & 0xff)) != 0;
+    │                                                    ━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ src/SharedCommitmentVault.sol:1451:13
+     │
+1451 │         if (block.timestamp >= a.expiry) revert AllocationExpired(allocationId, a.expiry);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/CumulativePricing.sol:160:26
+    │
+160 │             uint256 tp = uint256(cost) * priceX96;
+    │                          ━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ src/SharedCommitmentVault.sol:1871:32
+     │
+1871 │         if (r.priceX96 == 0 || r.validUntil < block.timestamp) revert InvalidReference();
+     │                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+    ╭▸ src/CuratorAuthorization.sol:243:23
+    │
+243 │         uint256 bit = 1 << (nonce & 0xff);
+    │                       ━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/CumulativePricing.sol:164:22
+    │
+164 │         uint256 up = uint256(-cost) * priceX96;
+    │                      ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/governance/VaultGovernor.sol:281:25
+    │
+281 │         value = address(uint160(word));
+    │                         ━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint160' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/oracle/PriceRiskAdapter.sol:293:67
+    │
+293 │             if ((answer != 0 && answer != 1) || startedAt == 0 || startedAt > block.timestamp) {
+    │                                                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/oracle/PriceRiskAdapter.sol:296:65
+    │
+296 │         } else if (answer <= 0 || answer >= int256(1 << 128) || updatedAt > block.timestamp || updatedAt == 0) {
+    │                                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:140:67
+    │
+140 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(int128(int256(aIn)), -int128(int256(q))), 0);
+    │                                                                   ━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:140:74
+    │
+140 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(int128(int256(aIn)), -int128(int256(q))), 0);
+    │                                                                          ━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:140:89
+    │
+140 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(int128(int256(aIn)), -int128(int256(q))), 0);
+    │                                                                                         ━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:140:96
+    │
+140 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(int128(int256(aIn)), -int128(int256(q))), 0);
+    │                                                                                                ━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:146:68
+    │
+146 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(aOut)), int128(int256(bIn))), 0);
+    │                                                                    ━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:146:75
+    │
+146 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(aOut)), int128(int256(bIn))), 0);
+    │                                                                           ━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:146:90
+    │
+146 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(aOut)), int128(int256(bIn))), 0);
+    │                                                                                          ━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:146:97
+    │
+146 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(aOut)), int128(int256(bIn))), 0);
+    │                                                                                                 ━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/live01/Live01Deploy.s.sol:207:62
+    │
+207 │             ExactInSingle(_key(n, d.hookA), n.weth < n.usdc, uint128(aIn), uint128(minOut), 0, abi.encode(uint256(3)))
+    │                                                              ━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/live01/Live01Deploy.s.sol:207:76
+    │
+207 │             ExactInSingle(_key(n, d.hookA), n.weth < n.usdc, uint128(aIn), uint128(minOut), 0, abi.encode(uint256(3)))
+    │                                                                            ━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/DeploySystem.s.sol:291:55
+    │
+291 │             HookA_DynamicFee.configurePool, (keyA(d), uint160(Q96), 0, 5000, 20_000e18, 20_000e18, 3600)
+    │                                                       ━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint160' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/BondEscrow.sol:204:20
+    │
+204 │                 || expiry <= block.timestamp
+    │                    ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/LendingSleeve.sol:408:48
+    │
+408 │             realizedOf[lp] += int256(pay[i]) - int256(c);
+    │                                                ━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/HookB_BoundedImpact.sol:287:90
+    │
+287 │             int256 target = CumulativePricing.positionCost(x, cfg.depth, cfg.priceX96) + int256(amountIn);
+    │                                                                                          ━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/HookB_BoundedImpact.sol:292:25
+    │
+292 │             amountOut = uint256(x2 - x);
+    │                         ━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/rc/RuleXShard.sol:162:45
+    │
+162 │         if (e != 0 || l0 != 0 || l1 != 0 || _floorValue(v, block.timestamp) != 0 || _V(f0, f1) >= minValue) {
+    │                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/VaultLens.sol:508:16
+    │
+508 │         return l.epoch == block.timestamp / vault.FLOW_WINDOW() ? l.flowUsed : 0;
+    │                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/live01/Live01Deploy.s.sol:225:52
+    │
+225 │                 _key(n, d.hookB), n.weth < n.usdc, uint128(q), uint128(maxIn), 0, abi.encode(uint256(10), maxIn, dl)
+    │                                                    ━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/live01/Live01Deploy.s.sol:225:64
+    │
+225 │                 _key(n, d.hookB), n.weth < n.usdc, uint128(q), uint128(maxIn), 0, abi.encode(uint256(10), maxIn, dl)
+    │                                                                ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/BondEscrow.sol:275:26
+    │
+275 │         if (!j.closed && block.timestamp < j.expiry) revert NotSettleable(allocationId);
+    │                          ━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/DeploySystem.s.sol:295:73
+    │
+295 │             abi.encodeCall(HookB_BoundedImpact.configurePool, (keyB(d), uint160(Q96), 1_000_000e18, 20_000, 3600));
+    │                                                                         ━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint160' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:152:68
+    │
+152 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(qOut)), int128(int256(aIn))), 0);
+    │                                                                    ━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:152:75
+    │
+152 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(qOut)), int128(int256(aIn))), 0);
+    │                                                                           ━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/HookB_BoundedImpact.sol:294:22
+    │
+294 │             x2 = x - int256(amountIn);
+    │                      ━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ script/rc/DemoRC1.s.sol:60:39
+   │
+60 │         return vm.deriveKey(MNEMONIC, uint32(i));
+   │                                       ━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint32' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/live01/Live01Deploy.s.sol:250:79
+    │
+250 │         params[0] = abi.encode(ExactOutSingle(_key(n, hook), n.usdc < n.weth, uint128(p1), uint128(maxIn), 0, hd));
+    │                                                                               ━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/live01/Live01Deploy.s.sol:250:92
+    │
+250 │         params[0] = abi.encode(ExactOutSingle(_key(n, hook), n.usdc < n.weth, uint128(p1), uint128(maxIn), 0, hd));
+    │                                                                                            ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/HookB_BoundedImpact.sol:301:20
+    │
+301 │         newState = uint256(x2);
+    │                    ━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/rc/DemoRC1.s.sol:318:14
+    │
+318 │             -int256(q * 1e18 / 3000e6),
+    │              ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ script/live01/Live01System.sol:324:23
+    │
+324 │         if (a <= 0 || t > block.timestamp || block.timestamp - t > f.maxAge) revert Mismatch("feed stale or unusable");
+    │                       ━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/rc/RuleXShard.sol:234:13
+    │
+234 │         if (block.timestamp > dl) revert Deadline();
+    │             ━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/HookB_BoundedImpact.sol:314:22
+    │
+314 │             x >= 0 ? uint256(x) : uint256(-x), cfg.maxPosition, cfg.decayWindow, block.timestamp - p.updatedAt
+    │                      ━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:152:90
+    │
+152 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(qOut)), int128(int256(aIn))), 0);
+    │                                                                                          ━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ script/live01/Live01System.sol:324:46
+    │
+324 │         if (a <= 0 || t > block.timestamp || block.timestamp - t > f.maxAge) revert Mismatch("feed stale or unusable");
+    │                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/rc/RuleXShard.sol:304:13
+    │
+304 │         if (block.timestamp <= _deadlineOf(key)) revert Deadline();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/HookB_BoundedImpact.sol:314:35
+    │
+314 │             x >= 0 ? uint256(x) : uint256(-x), cfg.maxPosition, cfg.decayWindow, block.timestamp - p.updatedAt
+    │                                   ━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ script/live02/Live02Deploy.s.sol:435:13
+    │
+435 │         if (block.timestamp <= dl) revert NotApproved("quote not yet past its deadline");
+    │             ━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+    ╭▸ src/rc/RuleXLedger.sol:755:15
+    │
+755 │         e &= (1 << (256 / per)) - 1;
+    │               ━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+    ╭▸ src/rc/RuleXLedger.sol:756:32
+    │
+756 │         return (e >> pb, e & ((1 << pb) - 1));
+    │                                ━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/rc/DemoRC1.s.sol:342:36
+    │
+342 │             SwapParams(zeroForOne, int256(p1), zeroForOne ? TickMath.MIN_SQRT_PRICE + 1 : TickMath.MAX_SQRT_PRICE - 1);
+    │                                    ━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/live01/Live01System.sol:458:48
+    │
+458 │         if (!ok || ret.length != 20 || address(bytes20(ret)) != hook) revert Mismatch("CREATE2 hook");
+    │                                                ━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'bytes20' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/BondEscrow.sol:474:21
+    │
+474 │         uint256 t = block.timestamp < expiry ? block.timestamp : expiry;
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/HookB_BoundedImpact.sol:317:25
+    │
+317 │         return x >= 0 ? int256(m) : -int256(m);
+    │                         ━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:152:97
+    │
+152 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(qOut)), int128(int256(aIn))), 0);
+    │                                                                                                 ━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+    ╭▸ src/rc/RuleXLedger.sol:767:24
+    │
+767 │         wd = (wd & ~(((1 << (256 / per)) - 1) << sh)) | (((idx << pb) | f) << sh);
+    │                        ━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/BondEscrow.sol:491:17
+    │
+491 │             if (block.timestamp < expiry && rho != 0) {
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/live02/Live02Deploy.s.sol:111:28
+    │
+111 │         console2.log(what, uint256(a), IAggregatorV3(f.feed).decimals());
+    │                            ━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RoutedShardHook.sol:255:47
+    │
+255 │             bytes4 sel = reason.length >= 4 ? bytes4(reason) : bytes4(0);
+    │                                               ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'bytes4' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/rc/RuleXShard.sol:311:13
+    │
+311 │         if (block.timestamp <= _deadlineOf(key)) revert Deadline();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/BondEscrow.sol:547:13
+    │
+547 │         if (l.last == block.timestamp) return true;
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/hooks/HookB_BoundedImpact.sol:317:38
+    │
+317 │         return x >= 0 ? int256(m) : -int256(m);
+    │                                      ━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+    ╭▸ src/rc/RuleXLedger.sol:885:53
+    │
+885 │                 uint256 e = (wd >> (r * wbits)) & ((1 << wbits) - 1);
+    │                                                     ━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+    ╭▸ src/rc/RuleXLedger.sol:887:30
+    │
+887 │                 f[j] = e & ((1 << pb) - 1);
+    │                              ━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/live02/Live02Deploy.s.sol:117:21
+    │
+117 │         uint256 a = uint256(x) * 10 ** (18 - IAggregatorV3(fx).decimals());
+    │                     ━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/live02/Live02Deploy.s.sol:118:21
+    │
+118 │         uint256 b = uint256(y) * 10 ** (18 - IAggregatorV3(fy).decimals());
+    │                     ━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/rc/RuleXShard.sol:438:13
+    │
+438 │         if (deadline <= block.timestamp || deadline > block.timestamp + MAX_TTL) revert Deadline();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/rc/RuleXShard.sol:438:44
+    │
+438 │         if (deadline <= block.timestamp || deadline > block.timestamp + MAX_TTL) revert Deadline();
+    │                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ script/live02/Live02Deploy.s.sol:526:48
+    │
+526 │         if (!ok || ret.length != 20 || address(bytes20(ret)) != hook) revert Mismatch("CREATE2 hook");
+    │                                                ━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'bytes20' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RuleXShard.sol:367:17
+    │
+367 │         state = uint8(st);
+    │                 ━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint8' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RuleXLedger.sol:309:16
+    │
+309 │         return int256(_V(u0, u1) + ((a >> A_E) & M96) * PX0) - int256(_floorValue(idx, t));
+    │                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RuleXLedger.sol:450:22
+    │
+450 │         uint256 f0 = uint96(un0 + lock0 + a0);
+    │                      ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint96' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RuleXLedger.sol:451:22
+    │
+451 │         uint256 f1 = uint96(((b >> B_F1) & M96) + a1);
+    │                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint96' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RuleXLedger.sol:952:13
+    │
+952 │         if (int256(need) <= h) return (w0, w1);
+    │             ━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RuleXLedger.sol:954:22
+    │
+954 │         return (w0 * uint256(h) / need, w1 * uint256(h) / need);
+    │                      ━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc/RuleXLedger.sol:954:46
+    │
+954 │         return (w0 * uint256(h) / need, w1 * uint256(h) / need);
+    │                                              ━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+exit=0

@@ -1,0 +1,27 @@
+
+> @porkfolio/sdk@0.3.0-rc2 test:anvil
+> bash scripts/test-anvil.sh
+
+Warning: Selected profile `sdk02` does not exist; falling back to the default profile.
+No files changed, compilation skipped
+No tests found in project! Forge looks for functions that start with `test`
+node:fs:441
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/cache/sdk02-local/state.json'
+    at readFileSync (node:fs:441:20)
+    at read (file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/scripts/fixture-manifest.mjs:6:33)
+    at file:///Users/mahesh/Desktop/Uniswap%20Hookathon/Piggybank/sdk/scripts/fixture-manifest.mjs:8:15
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/mahesh/Desktop/Uniswap Hookathon/Piggybank/cache/sdk02-local/state.json'
+}
+
+Node.js v22.21.0
+
+exit=1

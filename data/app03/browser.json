@@ -1,0 +1,16 @@
+{
+  "provider": "public Sepolia read-only",
+  "desktop": "Hook A\n0xcac2f07af4687660513483ef4dF6AD38611f4888\nPool ID\n0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb\nExact pETH input\n0.5 pETH\nQuoted output\n786.293911 pUSD\nMinimum pUSD output\n782.362442 pUSD\nFixed edge\n0 pips\nSlippage\n0.5% (50 bps)\nFundable liquidity at quote block\n113,805.080469 pUSD\nOracle at quote block\nAvailable · 2205 uncertainty pips\nQuote block\n12,264,594\nTransaction deadline\n2026-12-03 18:21:12 UTC\n\nConnect a Sepolia wallet to review this trade. Wallet and approvals\n\nReview transaction",
+  "mobile": "Hook B\n0x586768A703150915cf8065f0fCb21f9978750888\nPool ID\n0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356\nQuoted input\n1.271811958307481159 pETH\nExact output\n2,000 pUSD\nMaximum payment\n1.278171018099018564 pETH\nSize-dependent edge\n18 pips\nSlippage\n0.5% (50 bps)\nFundable liquidity at quote block\n113,805.080469 pUSD\nOracle at quote block\nAvailable · 2205 uncertainty pips\nQuote block\n12,264,594\nTransaction deadline\n2026-12-03 18:21:12 UTC\n\nConnect a Sepolia wallet to review this trade. Wallet and approvals\n\nReview transaction",
+  "closed": "Commitment key\nHook A ·\n0xcac2f07af4687660513483ef4dF6AD38611f4888\n· #1\nStatus at checked block\nNo open commitment · settlement unverified",
+  "checks": [
+    "both quote strategies",
+    "50 bps displayed",
+    "wallet required for review",
+    "hook-scoped commitment lookup",
+    "closed is not claimed to be settled",
+    "mobile navigation",
+    "no horizontal overflow",
+    "zero exceptions"
+  ]
+}

@@ -1,0 +1,40 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: the local demo contains the recorded deposits and funded hooks
+ok 1 - the local demo contains the recorded deposits and funded hooks
+  ---
+  duration_ms: 6.636625
+  type: 'test'
+  ...
+# Subtest: the lending snapshot uses disjoint USDC amounts from the selected block
+ok 2 - the lending snapshot uses disjoint USDC amounts from the selected block
+  ---
+  duration_ms: 2.570833
+  type: 'test'
+  ...
+# Subtest: links preserve the configured dashboard location and select the local recording stage
+ok 3 - links preserve the configured dashboard location and select the local recording stage
+  ---
+  duration_ms: 2.692333
+  type: 'test'
+  ...
+# Subtest: invalid dashboard configurations fail at build time
+ok 4 - invalid dashboard configurations fail at build time
+  ---
+  duration_ms: 0.120292
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.384833
+exit=0

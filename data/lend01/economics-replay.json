@@ -1,0 +1,910 @@
+{
+  "scope": "Recomputed paired means from committed per-world simulator results. Confidence intervals are archived.",
+  "archived_input_sha256": {
+    "e8480f263d7923607a976fd121ed156325c62598:docs/research/rc1/results/RC1_ECON_SUMMARY.json": "1317ae5d3399504f83fdf15042a36f3de6ea1ad9b12f056a3f1c778287582eff",
+    "9cfe58366a44750d4936f8886e10c33b8871b152:docs/research/rc2/results/RC2_ECON_SUMMARY.json": "23f712123612edff7a45f452f836ab2b2cb0b43af90b15f053c69308efa3264b",
+    "e8480f263d7923607a976fd121ed156325c62598:docs/research/rc1/results/RC1_WORLDS.jsonl.gz": "0ddc140f80d5d219f9034e299400398c56ee107ec547e07517f78cde58fcb188",
+    "e8480f263d7923607a976fd121ed156325c62598:docs/research/rc1/results/RC1_WORLDS_OBS.jsonl.gz": "567a75ea995c48f8af34e5b0e8a8ded6ed52f55444a5d30dc6a8ee1bede7f35a",
+    "9cfe58366a44750d4936f8886e10c33b8871b152:docs/research/rc2/results/RC2_WORLDS.jsonl.gz": "ef84de7c6f653770f4e7e92db9fd67380e5aa12d091fcf2518ee99a27d28322e",
+    "9cfe58366a44750d4936f8886e10c33b8871b152:docs/research/rc2/results/RC2_WORLDS_OBS.jsonl.gz": "f2d329784faa514c3e4c6d56dfac1c7a56ba4c1833670d2e7c68d25eff3e8a2f"
+  },
+  "rc1": [
+    {
+      "design": "SH-L200-r0",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -48962.10179582803,
+      "lending_result_usd_mean": 0.0,
+      "archived_ci95": [
+        -54021.39707253472,
+        -44182.74055636693
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L200-r2",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -49064.27919823987,
+      "lending_result_usd_mean": 231.39370725520834,
+      "archived_ci95": [
+        -54155.2512191315,
+        -44211.04005414083
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L200-r4",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -48779.9441654997,
+      "lending_result_usd_mean": 458.31039890104165,
+      "archived_ci95": [
+        -53857.665969215566,
+        -43912.20822738445
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L200-r6",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -48001.38200928628,
+      "lending_result_usd_mean": 681.1411754322917,
+      "archived_ci95": [
+        -53065.206528232375,
+        -43181.70269811374
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L200-neg",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -62835.90034943296,
+      "lending_result_usd_mean": -13647.061150880209,
+      "archived_ci95": [
+        -67423.94372634978,
+        -58436.29180072053
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L200-r4-F1",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -48901.50943276162,
+      "lending_result_usd_mean": 459.33719777083337,
+      "archived_ci95": [
+        -53991.9043606199,
+        -44023.35170872617
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L200-r4-F2",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -52202.00997977907,
+      "lending_result_usd_mean": 478.22731160937496,
+      "archived_ci95": [
+        -57592.93626720034,
+        -47011.00484262942
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L200-obs",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -48681.829848196365,
+      "lending_result_usd_mean": 106.772121203125,
+      "archived_ci95": [
+        -53736.02428012239,
+        -43891.79044647761
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SHD16U-RH-L200-r4",
+      "baseline": "SHD16U-RH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -72615.58000394824,
+      "lending_result_usd_mean": 464.5638963802083,
+      "archived_ci95": [
+        -77962.74012479876,
+        -67544.07998324577
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L400-r0",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -116950.18340282007,
+      "lending_result_usd_mean": 0.0,
+      "archived_ci95": [
+        -128544.13951742524,
+        -106059.44025281307
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L400-r2",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -116380.57972871547,
+      "lending_result_usd_mean": 478.64499519270834,
+      "archived_ci95": [
+        -127951.81686115326,
+        -105478.92626518931
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L400-r4",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -115981.40659551491,
+      "lending_result_usd_mean": 947.8760924531249,
+      "archived_ci95": [
+        -127656.98778059112,
+        -105048.19303638417
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L400-r6",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -115418.83355531508,
+      "lending_result_usd_mean": 1408.2895636354167,
+      "archived_ci95": [
+        -127003.98864490009,
+        -104576.73271049363
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L400-neg",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -145552.46821911677,
+      "lending_result_usd_mean": -27727.890049927082,
+      "archived_ci95": [
+        -156290.07119523062,
+        -135311.8570959244
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L400-r4-F1",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -116579.05231539092,
+      "lending_result_usd_mean": 950.0463995989584,
+      "archived_ci95": [
+        -128280.48287752413,
+        -105636.17463345235
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L400-r4-F2",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -123767.18876062073,
+      "lending_result_usd_mean": 987.5803555624999,
+      "archived_ci95": [
+        -135729.53247593675,
+        -112374.38098360212
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-L400-obs",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -116198.52715820806,
+      "lending_result_usd_mean": 221.26617240104167,
+      "archived_ci95": [
+        -127731.2421942981,
+        -105373.55235877795
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SHD16U-RH-L400-r4",
+      "baseline": "SHD16U-RH",
+      "gas_gwei_assumed": 2,
+      "n": 192,
+      "incremental_net_usd_mean": -146129.83763380794,
+      "lending_result_usd_mean": 965.1692759947917,
+      "archived_ci95": [
+        -157548.97203164277,
+        -135355.11565917465
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    }
+  ],
+  "rc2": [
+    {
+      "design": "SH-Lcond2-r0",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2.0,
+      "n": 192,
+      "incremental_net_usd_mean": 0.0,
+      "lending_result_usd_mean": 0.0,
+      "archived_ci95": [
+        0.0,
+        0.0
+      ],
+      "lending_worlds": 0,
+      "conditional_counters": {
+        "ticks": 32256,
+        "positive_target": 193,
+        "gated_by_rate": 193,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lcond001-r0",
+      "baseline": "SH",
+      "gas_gwei_assumed": 0.01,
+      "n": 192,
+      "incremental_net_usd_mean": 0.0,
+      "lending_result_usd_mean": 0.0,
+      "archived_ci95": [
+        0.0,
+        0.0
+      ],
+      "lending_worlds": 0,
+      "conditional_counters": {
+        "ticks": 32256,
+        "positive_target": 193,
+        "gated_by_rate": 193,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lfix200-r0",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2.0,
+      "n": 192,
+      "incremental_net_usd_mean": -48962.10179582803,
+      "lending_result_usd_mean": 0.0,
+      "archived_ci95": [
+        -53858.71337974341,
+        -44149.24834950592
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lfix200-r0",
+      "baseline": "SH",
+      "gas_gwei_assumed": 0.01,
+      "n": 192,
+      "incremental_net_usd_mean": -49289.13033915756,
+      "lending_result_usd_mean": 0.0,
+      "archived_ci95": [
+        -54434.56211145888,
+        -44271.92976639344
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lcond2-r4",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2.0,
+      "n": 192,
+      "incremental_net_usd_mean": 0.0,
+      "lending_result_usd_mean": 0.0,
+      "archived_ci95": [
+        0.0,
+        0.0
+      ],
+      "lending_worlds": 0,
+      "conditional_counters": {
+        "ticks": 32256,
+        "positive_target": 193,
+        "gated_by_rate": 192,
+        "gated_by_cost": 1,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lcond001-r4",
+      "baseline": "SH",
+      "gas_gwei_assumed": 0.01,
+      "n": 192,
+      "incremental_net_usd_mean": -0.2383231063195126,
+      "lending_result_usd_mean": 0.0022448229166666667,
+      "archived_ci95": [
+        -0.7149693189567188,
+        0.0
+      ],
+      "lending_worlds": 1,
+      "conditional_counters": {
+        "ticks": 32256,
+        "positive_target": 193,
+        "gated_by_rate": 192,
+        "gated_by_cost": 0,
+        "lend_sent": 1
+      },
+      "single_active_world": [
+        [
+          "SEQ|rho=0.5|ttl=600",
+          0
+        ],
+        1,
+        -45.75803641334642,
+        0.431006
+      ]
+    },
+    {
+      "design": "SH-Lfix200-r4",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2.0,
+      "n": 192,
+      "incremental_net_usd_mean": -48779.9441654997,
+      "lending_result_usd_mean": 458.31039890104165,
+      "archived_ci95": [
+        -53680.24547076543,
+        -43958.02222005621
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lfix200-r4",
+      "baseline": "SH",
+      "gas_gwei_assumed": 0.01,
+      "n": 192,
+      "incremental_net_usd_mean": -49095.65474415795,
+      "lending_result_usd_mean": 458.31039890104165,
+      "archived_ci95": [
+        -54235.51477329115,
+        -44077.139175381104
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lcond2-r6",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2.0,
+      "n": 192,
+      "incremental_net_usd_mean": 0.0,
+      "lending_result_usd_mean": 0.0,
+      "archived_ci95": [
+        0.0,
+        0.0
+      ],
+      "lending_worlds": 0,
+      "conditional_counters": {
+        "ticks": 32256,
+        "positive_target": 193,
+        "gated_by_rate": 192,
+        "gated_by_cost": 1,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lcond001-r6",
+      "baseline": "SH",
+      "gas_gwei_assumed": 0.01,
+      "n": 192,
+      "incremental_net_usd_mean": -0.23723286762712328,
+      "lending_result_usd_mean": 0.0033350677083333335,
+      "archived_ci95": [
+        -0.7116986028795509,
+        0.0
+      ],
+      "lending_worlds": 1,
+      "conditional_counters": {
+        "ticks": 32256,
+        "positive_target": 193,
+        "gated_by_rate": 192,
+        "gated_by_cost": 0,
+        "lend_sent": 1
+      },
+      "single_active_world": [
+        [
+          "SEQ|rho=0.5|ttl=600",
+          0
+        ],
+        1,
+        -45.54871058440767,
+        0.640333
+      ]
+    },
+    {
+      "design": "SH-Lfix200-r6",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2.0,
+      "n": 192,
+      "incremental_net_usd_mean": -48001.38200928628,
+      "lending_result_usd_mean": 681.1411754322917,
+      "archived_ci95": [
+        -52864.32664936253,
+        -43243.41892059499
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lfix200-r6",
+      "baseline": "SH",
+      "gas_gwei_assumed": 0.01,
+      "n": 192,
+      "incremental_net_usd_mean": -48305.0071985072,
+      "lending_result_usd_mean": 681.1411754322917,
+      "archived_ci95": [
+        -53393.41659852597,
+        -43355.75143402203
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lcond2-neg",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2.0,
+      "n": 192,
+      "incremental_net_usd_mean": 0.0,
+      "lending_result_usd_mean": 0.0,
+      "archived_ci95": [
+        0.0,
+        0.0
+      ],
+      "lending_worlds": 0,
+      "conditional_counters": {
+        "ticks": 32256,
+        "positive_target": 193,
+        "gated_by_rate": 193,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lcond001-neg",
+      "baseline": "SH",
+      "gas_gwei_assumed": 0.01,
+      "n": 192,
+      "incremental_net_usd_mean": 0.0,
+      "lending_result_usd_mean": 0.0,
+      "archived_ci95": [
+        0.0,
+        0.0
+      ],
+      "lending_worlds": 0,
+      "conditional_counters": {
+        "ticks": 32256,
+        "positive_target": 193,
+        "gated_by_rate": 193,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lfix200-neg",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2.0,
+      "n": 192,
+      "incremental_net_usd_mean": -62835.90034943296,
+      "lending_result_usd_mean": -13647.061150880209,
+      "archived_ci95": [
+        -67272.16995333189,
+        -58486.121265875365
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lfix200-neg",
+      "baseline": "SH",
+      "gas_gwei_assumed": 0.01,
+      "n": 192,
+      "incremental_net_usd_mean": -63144.02855036684,
+      "lending_result_usd_mean": -13647.061150880209,
+      "archived_ci95": [
+        -67793.68410160046,
+        -58590.41486973262
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lcond2-r4-F2",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2.0,
+      "n": 192,
+      "incremental_net_usd_mean": 0.0,
+      "lending_result_usd_mean": 0.0,
+      "archived_ci95": [
+        0.0,
+        0.0
+      ],
+      "lending_worlds": 0,
+      "conditional_counters": {
+        "ticks": 32256,
+        "positive_target": 193,
+        "gated_by_rate": 192,
+        "gated_by_cost": 1,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lcond001-r4-F2",
+      "baseline": "SH",
+      "gas_gwei_assumed": 0.01,
+      "n": 192,
+      "incremental_net_usd_mean": -0.2383231063195126,
+      "lending_result_usd_mean": 0.0022448229166666667,
+      "archived_ci95": [
+        -0.7149693189567188,
+        0.0
+      ],
+      "lending_worlds": 1,
+      "conditional_counters": {
+        "ticks": 32256,
+        "positive_target": 193,
+        "gated_by_rate": 192,
+        "gated_by_cost": 0,
+        "lend_sent": 1
+      },
+      "single_active_world": [
+        [
+          "SEQ|rho=0.5|ttl=600",
+          0
+        ],
+        1,
+        -45.75803641334642,
+        0.431006
+      ]
+    },
+    {
+      "design": "SH-Lfix200-r4-F2",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2.0,
+      "n": 192,
+      "incremental_net_usd_mean": -52202.00997977907,
+      "lending_result_usd_mean": 478.22731160937496,
+      "archived_ci95": [
+        -57439.632214182755,
+        -46987.186499942196
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lfix200-r4-F2",
+      "baseline": "SH",
+      "gas_gwei_assumed": 0.01,
+      "n": 192,
+      "incremental_net_usd_mean": -53682.44229363362,
+      "lending_result_usd_mean": 478.22731160937496,
+      "archived_ci95": [
+        -59174.624895074456,
+        -48208.59925558509
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lfix200-obs",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2.0,
+      "n": 192,
+      "incremental_net_usd_mean": -48681.829848196365,
+      "lending_result_usd_mean": 106.772121203125,
+      "archived_ci95": [
+        -53516.7991257444,
+        -43950.75785330672
+      ],
+      "lending_worlds": 192,
+      "conditional_counters": {
+        "ticks": 0,
+        "positive_target": 0,
+        "gated_by_rate": 0,
+        "gated_by_cost": 0,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lcond2-obs",
+      "baseline": "SH",
+      "gas_gwei_assumed": 2.0,
+      "n": 192,
+      "incremental_net_usd_mean": 0.0,
+      "lending_result_usd_mean": 0.0,
+      "archived_ci95": [
+        0.0,
+        0.0
+      ],
+      "lending_worlds": 0,
+      "conditional_counters": {
+        "ticks": 32256,
+        "positive_target": 193,
+        "gated_by_rate": 192,
+        "gated_by_cost": 1,
+        "lend_sent": 0
+      },
+      "single_active_world": null
+    },
+    {
+      "design": "SH-Lcond001-obs",
+      "baseline": "SH",
+      "gas_gwei_assumed": 0.01,
+      "n": 192,
+      "incremental_net_usd_mean": -0.23998340272373753,
+      "lending_result_usd_mean": 0.0005845208333333333,
+      "archived_ci95": [
+        -0.7199502081693936,
+        0.0
+      ],
+      "lending_worlds": 1,
+      "conditional_counters": {
+        "ticks": 32256,
+        "positive_target": 193,
+        "gated_by_rate": 192,
+        "gated_by_cost": 0,
+        "lend_sent": 1
+      },
+      "single_active_world": [
+        [
+          "SEQ|rho=0.5|ttl=600",
+          0
+        ],
+        1,
+        -46.076813322957605,
+        0.112228
+      ]
+    }
+  ],
+  "exact_rc1_rc2_fixed_lending_digest_pairs": 1152,
+  "rc2_archived_verdict": "NOT SUPPORTED"
+}

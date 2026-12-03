@@ -1,0 +1,324 @@
+{
+  "chainId": 31339,
+  "forkBlock": "12264404",
+  "forkBlockHash": "0x2caa51e26d68ead4b15125d8aab6d23c072779a05f92aeb46fad10946c4df842",
+  "owner": "0xCdF4201d18b1DcdF10df660D69cDd207Ba1D7D98",
+  "trades": [
+    {
+      "selection": {
+        "kind": "sellA",
+        "amount": "500000000000000000"
+      },
+      "order": {
+        "kind": "sellA",
+        "counterIn": "500000000000000000",
+        "minFundedOut": "796166742",
+        "deadline": "1796319547"
+      },
+      "edge": "0",
+      "estimate": "471069",
+      "before": [
+        "20000000000",
+        "20000000000000000000"
+      ],
+      "after": [
+        "20800167579",
+        "19500000000000000000"
+      ],
+      "receipt": {
+        "hash": "0xff38eebc5ece09b188df05f9ac11b3e5bac05450f1b6e7351f03565d989ff444",
+        "block": "12264412",
+        "blockHash": "0xdc3971f3ece29d87348405ca705e5b3cd617f634cf7cb8032e6a17eb2de52598",
+        "status": "success",
+        "gasUsed": "439175",
+        "effectiveGasPrice": "1000000316"
+      },
+      "result": {
+        "id": "4",
+        "input": "500000000000000000",
+        "output": "800167579",
+        "legs": "1",
+        "hook": "A",
+        "address": "0xcac2f07af4687660513483ef4dF6AD38611f4888",
+        "pool": "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb",
+        "status": "open",
+        "reserve": {
+          "active": "113004912890",
+          "capacityHint": "113004912890",
+          "slots": {
+            "limit": "32",
+            "used": "3"
+          },
+          "backing": [
+            "125649921832",
+            "2772942921196593689"
+          ],
+          "pools": [
+            "0",
+            "500000000000000000"
+          ],
+          "owed": [
+            "0",
+            "0"
+          ],
+          "openCommitments": "1",
+          "lpCount": "3",
+          "paused": false,
+          "physical": [
+            "125649921832",
+            "2772942921196593689"
+          ],
+          "blockNumber": "12264412",
+          "hash": "0xdc3971f3ece29d87348405ca705e5b3cd617f634cf7cb8032e6a17eb2de52598",
+          "timestamp": "1796319429",
+          "pendingCapacity": "0",
+          "router": {
+            "active": true,
+            "position": "1",
+            "weight": "113004912890"
+          }
+        },
+        "funders": [
+          {
+            "lp": "0xac0A549A286Bb3b1037e66a026847C35fc1d6e36",
+            "funded": "61551352"
+          },
+          {
+            "lp": "0x17C86FC823d1dFc04905214C40ab048CFdd263dd",
+            "funded": "123102705"
+          },
+          {
+            "lp": "0x7A2Dc5e677e6e15364fDE967A878aC3eD2586192",
+            "funded": "615513522"
+          }
+        ],
+        "settled": null
+      },
+      "physicalBefore": [
+        "126450089411",
+        "2272942921196593689"
+      ],
+      "physicalAfter": [
+        "125649921832",
+        "2772942921196593689"
+      ],
+      "openBefore": "0",
+      "openAfter": "1"
+    },
+    {
+      "selection": {
+        "kind": "sellB",
+        "amount": "2000000000"
+      },
+      "order": {
+        "kind": "sellB",
+        "fundedOut": "2000000000",
+        "maxCounterIn": "1256009509934707422",
+        "deadline": "1796319549"
+      },
+      "edge": "18",
+      "estimate": "456560",
+      "before": [
+        "20800167579",
+        "19500000000000000000"
+      ],
+      "after": [
+        "22800167579",
+        "18250239293597306047"
+      ],
+      "receipt": {
+        "hash": "0x218c4eca9c93d145d1bd1d349ff83e82c3226332f23ef3340dab28e8d95a9364",
+        "block": "12264414",
+        "blockHash": "0x8bbe9afac7fe30d3bd1755e0c43ab1e5f7db126c839a78243843eac095b8bea3",
+        "status": "success",
+        "gasUsed": "425129",
+        "effectiveGasPrice": "1000000243"
+      },
+      "result": {
+        "id": "3",
+        "input": "1249760706402693953",
+        "output": "2000000000",
+        "legs": "1",
+        "hook": "B",
+        "address": "0x586768A703150915cf8065f0fCb21f9978750888",
+        "pool": "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356",
+        "status": "open",
+        "reserve": {
+          "active": "111004912890",
+          "capacityHint": "111004912890",
+          "slots": {
+            "limit": "32",
+            "used": "3"
+          },
+          "backing": [
+            "123649921832",
+            "4022703627599287642"
+          ],
+          "pools": [
+            "0",
+            "1749760706402693953"
+          ],
+          "owed": [
+            "0",
+            "0"
+          ],
+          "openCommitments": "2",
+          "lpCount": "3",
+          "paused": false,
+          "physical": [
+            "123649921832",
+            "4022703627599287642"
+          ],
+          "blockNumber": "12264414",
+          "hash": "0x8bbe9afac7fe30d3bd1755e0c43ab1e5f7db126c839a78243843eac095b8bea3",
+          "timestamp": "1796319431",
+          "pendingCapacity": "0",
+          "router": {
+            "active": true,
+            "position": "1",
+            "weight": "111004912890"
+          }
+        },
+        "funders": [
+          {
+            "lp": "0xac0A549A286Bb3b1037e66a026847C35fc1d6e36",
+            "funded": "153846154"
+          },
+          {
+            "lp": "0x17C86FC823d1dFc04905214C40ab048CFdd263dd",
+            "funded": "307692308"
+          },
+          {
+            "lp": "0x7A2Dc5e677e6e15364fDE967A878aC3eD2586192",
+            "funded": "1538461538"
+          }
+        ],
+        "settled": null
+      },
+      "physicalBefore": [
+        "125649921832",
+        "2772942921196593689"
+      ],
+      "physicalAfter": [
+        "123649921832",
+        "4022703627599287642"
+      ],
+      "openBefore": "1",
+      "openAfter": "2"
+    }
+  ],
+  "refusals": [
+    "fundable liquidity",
+    "Hook B edge cap",
+    "missing ERC-20 allowance",
+    "expired Permit2 allowance",
+    "changed quote",
+    "expired deadline",
+    "insufficient token balance",
+    "wallet rejected"
+  ],
+  "initial": {
+    "active": "113805080469",
+    "capacityHint": "113805080469",
+    "slots": {
+      "limit": "32",
+      "used": "3"
+    },
+    "backing": [
+      "126450089411",
+      "2272942921196593689"
+    ],
+    "pools": [
+      "0",
+      "0"
+    ],
+    "owed": [
+      "0",
+      "0"
+    ],
+    "openCommitments": "0",
+    "lpCount": "3",
+    "paused": false,
+    "physical": [
+      "126450089411",
+      "2272942921196593689"
+    ],
+    "blockNumber": "12264406",
+    "hash": "0xd23c0d11e7edf321a5a9be25d40b7dc43ff929ad671ef38dd564428ee42f72f1",
+    "timestamp": "1796319422",
+    "pendingCapacity": "0",
+    "router": {
+      "active": true,
+      "position": "1",
+      "weight": "113805080469"
+    }
+  },
+  "approvalHashes": [
+    "0x1de71847ad2e38096bf035a89727cfb234ca627a3a8bd129538c65c8c6deb51e",
+    "0x907672f5fd4cdcb4c8230eb15e0032b6cd3b49d790ad7bdca67976411b8ae49e",
+    "0x04f282abcf5492a87a1889ba0f47211d0bfe1fc0f34947d26d87adba9e5d27c8",
+    "0xdc7e01881052c640e1ccd6d560a0986d90890345d75b9b220118815c5d7a7e9e",
+    "0xa5cb1666b21dc816db820754b849580134d52784e6193a5dffbcb6b37eb9c218"
+  ],
+  "concurrent": {
+    "a": {
+      "hook": "0xcac2f07af4687660513483ef4dF6AD38611f4888",
+      "quoteId": "4",
+      "state": 2,
+      "funded": "800167579",
+      "fundedInventory": "0",
+      "counterInventory": "500000000000000000",
+      "funders": "3",
+      "deadline": "1796320029",
+      "blockNumber": "12264415"
+    },
+    "b": {
+      "hook": "0x586768A703150915cf8065f0fCb21f9978750888",
+      "quoteId": "3",
+      "state": 2,
+      "funded": "2000000000",
+      "fundedInventory": "0",
+      "counterInventory": "1249760706402693953",
+      "funders": "3",
+      "deadline": "1796320031",
+      "blockNumber": "12264415"
+    },
+    "reserve": {
+      "active": "111004912890",
+      "capacityHint": "111004912890",
+      "slots": {
+        "limit": "32",
+        "used": "3"
+      },
+      "backing": [
+        "123649921832",
+        "4022703627599287642"
+      ],
+      "pools": [
+        "0",
+        "1749760706402693953"
+      ],
+      "owed": [
+        "0",
+        "0"
+      ],
+      "openCommitments": "2",
+      "lpCount": "3",
+      "paused": false,
+      "physical": [
+        "123649921832",
+        "4022703627599287642"
+      ],
+      "blockNumber": "12264415",
+      "hash": "0x6296ffa66069201cf85e19f7d2fc7f721bac8da279c2032e828c75f5a3542c38",
+      "timestamp": "1796319431",
+      "pendingCapacity": "0",
+      "router": {
+        "active": true,
+        "position": "1",
+        "weight": "111004912890"
+      }
+    }
+  },
+  "sent": 2
+}

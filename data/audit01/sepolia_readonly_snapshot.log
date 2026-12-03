@@ -1,0 +1,26 @@
+block 12264778
+0x7e6c79b3e35024b1399022622493e6c66c2eec9e1d14435ba5ef52732947f20a
+1796324472
+shard code OK
+shardImplementation code OK
+sleeveImplementation code OK
+factory code OK
+router code OK
+adapter code OK
+gateway code OK
+hookA code OK
+hookB code OK
+pUSD code OK
+pETH code OK
+factory.shardCount 1
+factory.hookCount 2
+factory.admin 0xA5B709025224bA08B8eFfF1b0D1d28E970A34Cf3
+admin code: 0x
+router.members 1
+router.vFloor 54959 [5.495e4]
+router.peek 0xEfE420a72F39A365f1583Fff8539674F8f08be06
+shard.curator 0xA5B709025224bA08B8eFfF1b0D1d28E970A34Cf3 paused false
+shard.totals [126450089411 [1.264e11], 2272942921196593689 [2.272e18]] [0, 0] [0, 0] 0 3 
+shard.fundable 113805080469 [1.138e11] routerWeight 113805080469 [1.138e11]
+router.passOf(shard) 54959 [5.495e4] isActive true
+adapter.currentReference (125002977592456160343 [1.25e20], 2205, 1796327352 [1.796e9], 2) 

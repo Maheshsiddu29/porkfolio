@@ -1,0 +1,88 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @porkfolio/sdk@0.3.0-rc2 test
+> node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/offline.test.ts test/live02.test.ts
+
+TAP version 13
+# Subtest: pinned manifest rejects substitutions and wrong chain or receipt anchor before runtime reads
+ok 1 - pinned manifest rejects substitutions and wrong chain or receipt anchor before runtime reads
+  ---
+  duration_ms: 1.459042
+  type: 'test'
+  ...
+# Subtest: runtime verification rejects missing, different and wrong-length code even on the correct chain
+ok 2 - runtime verification rejects missing, different and wrong-length code even on the correct chain
+  ---
+  duration_ms: 1.622709
+  type: 'test'
+  ...
+# Subtest: pool ordering and direction follow currency addresses while LP balances stay in semantic order
+ok 3 - pool ordering and direction follow currency addresses while LP balances stay in semantic order
+  ---
+  duration_ms: 4.763459
+  type: 'test'
+  ...
+# Subtest: bigint-backed LP reads use the requested block, preserve maturity and propagate unavailable state
+ok 4 - bigint-backed LP reads use the requested block, preserve maturity and propagate unavailable state
+  ---
+  duration_ms: 1.097125
+  type: 'test'
+  ...
+# Subtest: Permit2 distinguishes stored allowances from usable allowance at expiration
+ok 5 - Permit2 distinguishes stored allowances from usable allowance at expiration
+  ---
+  duration_ms: 0.530125
+  type: 'test'
+  ...
+# Subtest: hook-local quote IDs preserve attribution and each sell amount has its own denomination
+ok 6 - hook-local quote IDs preserve attribution and each sell amount has its own denomination
+  ---
+  duration_ms: 0.311917
+  type: 'test'
+  ...
+# Subtest: shared SDK-02 methods remain ABI compatible with their LIVE-02 artifacts
+ok 7 - shared SDK-02 methods remain ABI compatible with their LIVE-02 artifacts
+  ---
+  duration_ms: 0.449625
+  type: 'test'
+  ...
+# Subtest: four confirmed LIVE-02 trades reproduce UniversalRouter calldata byte for byte
+ok 8 - four confirmed LIVE-02 trades reproduce UniversalRouter calldata byte for byte
+  ---
+  duration_ms: 1.012125
+  type: 'test'
+  ...
+# Subtest: manifest validates its version, addresses and fork anchor before RPC access
+ok 9 - manifest validates its version, addresses and fork anchor before RPC access
+  ---
+  duration_ms: 1.402833
+  type: 'test'
+  ...
+# Subtest: wrong chain fails before deployment reads
+ok 10 - wrong chain fails before deployment reads
+  ---
+  duration_ms: 1.1
+  type: 'test'
+  ...
+# Subtest: decodes ERC-7751 wrapper and preserves the inner bigint arguments
+ok 11 - decodes ERC-7751 wrapper and preserves the inner bigint arguments
+  ---
+  duration_ms: 6.685125
+  type: 'test'
+  ...
+# Subtest: decodes indexed hook and quote id plus raw reserves from a shard event
+ok 12 - decodes indexed hook and quote id plus raw reserves from a shard event
+  ---
+  duration_ms: 0.550583
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 571.973333
+exit=0

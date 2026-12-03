@@ -1,0 +1,133 @@
+{
+  "chainId": 31338,
+  "forkBlock": "12264404",
+  "forkBlockHash": "0x2caa51e26d68ead4b15125d8aab6d23c072779a05f92aeb46fad10946c4df842",
+  "owner": "0x393Ca6F8368784c8b785E9EF378542e07A9F99df",
+  "before": {
+    "erc20ToPermit2": "0",
+    "permit2ToRouter": {
+      "amount": "0",
+      "expiration": "0",
+      "nonce": "0",
+      "effectiveAmount": "0"
+    }
+  },
+  "erc20": {
+    "intent": {
+      "kind": "erc20",
+      "token": "funded",
+      "amount": "7000001"
+    },
+    "gasEstimate": "45795",
+    "gasLimit": "57244",
+    "maxFeePerGas": "1000000291",
+    "hash": "0x8660b6dc9b0df575e9260e4f06d5c6873df26d3383bc99e1a2efe843a9e7c6ab",
+    "block": "12264415",
+    "gasUsed": "45795",
+    "effectiveGasPrice": "1000000213",
+    "receiptStatus": "success",
+    "after": {
+      "erc20ToPermit2": "7000001",
+      "permit2ToRouter": {
+        "amount": "0",
+        "expiration": "0",
+        "nonce": "0",
+        "effectiveAmount": "0"
+      }
+    }
+  },
+  "permit2": {
+    "intent": {
+      "kind": "permit2",
+      "token": "funded",
+      "amount": "5000001",
+      "expiration": "1796321639"
+    },
+    "gasEstimate": "47578",
+    "gasLimit": "59473",
+    "maxFeePerGas": "1000000224",
+    "hash": "0x46b6aef2f997665340388f7474ab3f39e921c6b83c14e9e62ec1f68a87cff33c",
+    "block": "12264417",
+    "gasUsed": "47578",
+    "effectiveGasPrice": "1000000164",
+    "receiptStatus": "success",
+    "after": {
+      "erc20ToPermit2": "7000001",
+      "permit2ToRouter": {
+        "amount": "5000001",
+        "expiration": "1796321639",
+        "nonce": "0",
+        "effectiveAmount": "5000001"
+      }
+    }
+  },
+  "reverted": {
+    "intent": {
+      "kind": "erc20",
+      "token": "funded",
+      "amount": "7000002"
+    },
+    "gasEstimate": "28695",
+    "gasLimit": "35869",
+    "maxFeePerGas": "1000000172",
+    "hash": "0xff8ffdfb144c6a777132f4f5a24bc1740556e22651f8fdf38442d167d8c95de0",
+    "block": "12264419",
+    "gasUsed": "24000",
+    "effectiveGasPrice": "1000000126",
+    "receiptStatus": "reverted",
+    "after": {
+      "erc20ToPermit2": "7000001",
+      "permit2ToRouter": {
+        "amount": "5000001",
+        "expiration": "1796321639",
+        "nonce": "0",
+        "effectiveAmount": "5000001"
+      }
+    }
+  },
+  "walletSends": 3,
+  "lifecycle": [
+    "preparing",
+    "simulating",
+    "error",
+    "preparing",
+    "error",
+    "preparing",
+    "error",
+    "preparing",
+    "simulating",
+    "ready",
+    "preparing",
+    "simulating",
+    "awaiting",
+    "submitted",
+    "pending",
+    "success",
+    "idle",
+    "preparing",
+    "simulating",
+    "ready",
+    "preparing",
+    "simulating",
+    "awaiting",
+    "submitted",
+    "pending",
+    "success",
+    "idle",
+    "preparing",
+    "simulating",
+    "ready",
+    "preparing",
+    "simulating",
+    "awaiting",
+    "submitted",
+    "pending",
+    "revert",
+    "idle"
+  ],
+  "preflightRefusals": [
+    "insufficient native ETH",
+    "missing upstream ERC-20 allowance",
+    "expired Permit2 deadline"
+  ]
+}

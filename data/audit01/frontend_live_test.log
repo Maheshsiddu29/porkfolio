@@ -1,0 +1,130 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: live values retain the exact 6 and 18 decimal amounts and render the shared reserve once
+ok 1 - live values retain the exact 6 and 18 decimal amounts and render the shared reserve once
+  ---
+  duration_ms: 2.0175
+  type: 'test'
+  ...
+# Subtest: oracle mid uses raw sorted v4 currency units, with flooring in either direction
+ok 2 - oracle mid uses raw sorted v4 currency units, with flooring in either direction
+  ---
+  duration_ms: 0.086083
+  type: 'test'
+  ...
+# Subtest: capital enumerates occupied slots including vacancies and sums only exposure and queue locks
+ok 3 - capital enumerates occupied slots including vacancies and sums only exposure and queue locks
+  ---
+  duration_ms: 0.799625
+  type: 'test'
+  ...
+# Subtest: oracle failure or expiry leaves backing, capital and lending visible
+ok 4 - oracle failure or expiry leaves backing, capital and lending visible
+  ---
+  duration_ms: 0.227583
+  type: 'test'
+  ...
+# Subtest: loading, verification unavailable and stale snapshots remain distinct without recorded fallbacks
+ok 5 - loading, verification unavailable and stale snapshots remain distinct without recorded fallbacks
+  ---
+  duration_ms: 0.574542
+  type: 'test'
+  ...
+# Subtest: public RPC rate limiting applies a bounded backoff
+ok 6 - public RPC rate limiting applies a bounded backoff
+  ---
+  duration_ms: 0.10325
+  type: 'test'
+  ...
+# Subtest: 50 bps rounds bounds inward at raw token precision
+ok 7 - 50 bps rounds bounds inward at raw token precision
+  ---
+  duration_ms: 1.126666
+  type: 'test'
+  ...
+# Subtest: hook-specific sale and recycle limits keep the correct input asset
+ok 8 - hook-specific sale and recycle limits keep the correct input asset
+  ---
+  duration_ms: 0.084
+  type: 'test'
+  ...
+# Subtest: expiry and a cleared commitment do not assert settlement
+ok 9 - expiry and a cleared commitment do not assert settlement
+  ---
+  duration_ms: 0.056959
+  type: 'test'
+  ...
+# Subtest: review and result render distinct trade units, a scoped commitment and unavailable LP parts
+ok 10 - review and result render distinct trade units, a scoped commitment and unavailable LP parts
+  ---
+  duration_ms: 3.630625
+  type: 'test'
+  ...
+# Subtest: connect, explicit switch, account changes, disconnect and silent reconnect request no transaction or signature
+ok 11 - connect, explicit switch, account changes, disconnect and silent reconnect request no transaction or signature
+  ---
+  duration_ms: 2.674125
+  type: 'test'
+  ...
+# Subtest: bounded raw amount and pinned spender and token encoded separately for both approvals
+ok 12 - bounded raw amount and pinned spender and token encoded separately for both approvals
+  ---
+  duration_ms: 2.314041
+  type: 'test'
+  ...
+# Subtest: Permit2 allowance is bounded by its upstream allowance and expires after the recorded second
+ok 13 - Permit2 allowance is bounded by its upstream allowance and expires after the recorded second
+  ---
+  duration_ms: 0.478875
+  type: 'test'
+  ...
+# Subtest: preflight fails closed on wrong account, chain, stale data, insufficient ETH, and delegated accounts
+ok 14 - preflight fails closed on wrong account, chain, stale data, insufficient ETH, and delegated accounts
+  ---
+  duration_ms: 2.130667
+  type: 'test'
+  ...
+# Subtest: user rejection is explicit and concurrent submissions make one wallet request
+ok 15 - user rejection is explicit and concurrent submissions make one wallet request
+  ---
+  duration_ms: 0.68125
+  type: 'test'
+  ...
+# Subtest: receipt needs confirmations and reconciled effect, tracks revert and invalidates a reorganization
+ok 16 - receipt needs confirmations and reconciled effect, tracks revert and invalidates a reorganization
+  ---
+  duration_ms: 0.856375
+  type: 'test'
+  ...
+# Subtest: changed calldata, EIP-7702 type, wrapper destination and sender code are held for review
+ok 17 - changed calldata, EIP-7702 type, wrapper destination and sender code are held for review
+  ---
+  duration_ms: 0.685834
+  type: 'test'
+  ...
+# Subtest: replacement or cancellation uses observed sender and nonce, and skips any success claim
+ok 18 - replacement or cancellation uses observed sender and nonce, and skips any success claim
+  ---
+  duration_ms: 0.233417
+  type: 'test'
+  ...
+# Subtest: missing and ambiguous wallet submissions stay unresolved across retries and reloads
+ok 19 - missing and ambiguous wallet submissions stay unresolved across retries and reloads
+  ---
+  duration_ms: 0.531209
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1735.857417
+exit=0

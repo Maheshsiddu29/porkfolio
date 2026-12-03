@@ -1,0 +1,37 @@
+No files changed, compilation skipped
+
+Ran 28 tests for test/rc/RcLending.t.sol:RcLendingTest
+[PASS] testFuzz_lendRecallConservation(uint256) (runs: 1000, μ: 2587228, ~: 2510699)
+[PASS] test_coarseShares_refused() (gas: 892331)
+[PASS] test_exit_ownSharesOnly_creditedAsPending() (gas: 762883)
+[PASS] test_exit_pendingCapDelaysAtMost12s() (gas: 972934)
+[PASS] test_freezeAndDisable() (gas: 1252061)
+[PASS] test_illiquid_revertsChangesNothing_tradingAndExitsContinue() (gas: 1298822)
+[PASS] test_leavingLpRetainsLendingEntitlement() (gas: 828997)
+[PASS] test_lend_splitsProRataAndLeavesBacking() (gas: 760673)
+[PASS] test_lentUsdcIsNotExecutionBacking() (gas: 1291840)
+[PASS] test_limits() (gas: 857268)
+[PASS] test_loss_fallsOnlyOnHolders() (gas: 993063)
+[PASS] test_neverLendsCommittedOrLockedUsdc() (gas: 1269052)
+[PASS] test_newcomerCannotCaptureAccruedIncome() (gas: 1198594)
+[PASS] test_partialLiquidity_recallsOnlyAvailable() (gas: 831976)
+[PASS] test_positiveYield_attributedByShares() (gas: 779589)
+[PASS] test_reentrancy_blocked() (gas: 1158799)
+[PASS] test_roleBoundaries() (gas: 701547)
+[PASS] test_sharePriceManipulation() (gas: 883485)
+[PASS] test_simultaneousHookDemandAndExits() (gas: 1893472)
+[PASS] test_sixDecimalShares_dustLenderAccounted() (gas: 559700048)
+[PASS] test_suspendedRedeem_reverts_nothingChanges() (gas: 761119)
+[PASS] test_unexpectedReturnValues_ignored() (gas: 719248)
+[PASS] test_vacateBlockedWhileHoldingShares() (gas: 840103)
+[PASS] test_valuation_conservativeAfterLoss() (gas: 674367)
+[PASS] test_vaultBurnsMore_reverts() (gas: 794084)
+[PASS] test_vaultTakesLess_reverts() (gas: 364580)
+[PASS] test_wrongAssetVault_refused() (gas: 2308335)
+[PASS] test_zeroYield_noGainNoLossBeyondVaultRounding() (gas: 712124)
+Suite result: ok. 28 passed; 0 failed; 0 skipped; finished in 620.89ms (670.59ms CPU time)
+
+Ran 1 test suite in 668.12ms (620.89ms CPU time): 28 tests passed, 0 failed, 0 skipped (28 total tests)
+2026-12-03T11:13:53.553249Z  WARN evm::traces: failed to flush signature cache err=failed to create file "/Users/mahesh/.foundry/cache/signatures": Operation not permitted (os error 1)
+
+exit=0

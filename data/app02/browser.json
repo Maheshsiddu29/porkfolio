@@ -1,0 +1,47 @@
+{
+  "browser": "headless Chrome",
+  "provider": "injected EIP-6963 stand-in",
+  "syntheticPreviewBalance": true,
+  "desktop": "Wallet\nMetaMask 0x1350226D96A6B98f18129D6495De1a77306fC06D Ethereum Sepolia\nDisconnect\n\nWallet snapshot 12,264,489\n\nSepolia ETH\n0 ETH\npUSD\nBalance\n0 pUSD\nERC-20 → Permit2\n0 pUSD\nPermit2 → Universal Router\n0 pUSD\nEffective allowance\n0 pUSD\nPermit2 expiration\nUnset\npETH\nBalance\n0 pETH\nERC-20 → Permit2\n0 pETH\nPermit2 → Universal Router\n0 pETH\nEffective allowance\n0 pETH\nPermit2 expiration\nUnset\nPrepare an approval\nToken\npUSD\npETH\nApproval\nERC-20 to Permit2\nPermit2 to Universal Router\nExact amount\nPreview approval",
+  "mobile": "Wallet\nMetaMask 0xa0253DA9d93cE30F94b250C26CAB61Ab10ef3d80 Ethereum Sepolia\nDisconnect\n\nWallet snapshot 12,264,489\n\nSepolia ETH\n0 ETH\npUSD\nBalance\n0 pUSD\nERC-20 → Permit2\n0 pUSD\nPermit2 → Universal Router\n0 pUSD\nEffective allowance\n0 pUSD\nPermit2 expiration\nUnset\npETH\nBalance\n0 pETH\nERC-20 → Permit2\n0 pETH\nPermit2 → Universal Router\n0 pETH\nEffective allowance\n0 pETH\nPermit2 expiration\nUnset\nPrepare an approval\nToken\npUSD\npETH\nApproval\nERC-20 to Permit2\nPermit2 to Universal Router\nExact amount\nPreview approval",
+  "implicitCalls": [
+    "eth_requestAccounts",
+    "eth_accounts",
+    "eth_chainId",
+    "wallet_switchEthereumChain",
+    "eth_accounts",
+    "eth_chainId",
+    "eth_accounts",
+    "eth_chainId",
+    "eth_accounts",
+    "eth_chainId",
+    "eth_accounts",
+    "eth_chainId",
+    "eth_accounts",
+    "eth_chainId"
+  ],
+  "rejectedRequest": {
+    "from": "0xa0253DA9d93cE30F94b250C26CAB61Ab10ef3d80",
+    "to": "0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39",
+    "data": "0x095ea7b3000000000000000000000000000000000022d473030f116ddee9f6b43ac78ba300000000000000000000000000000000000000000000000000000000006acfc1",
+    "value": "0x0",
+    "chainId": "0xaa36a7",
+    "gas": "0x274ef",
+    "maxFeePerGas": "0x1052",
+    "maxPriorityFeePerGas": "0x2"
+  },
+  "checks": [
+    "connection",
+    "wrong chain",
+    "explicit switch",
+    "account change",
+    "silent reconnect",
+    "disconnect",
+    "balances and allowances",
+    "approval expiry field",
+    "desktop and mobile overflow",
+    "explicit approval preview",
+    "wallet rejection",
+    "no broadcaster"
+  ]
+}

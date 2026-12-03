@@ -1,0 +1,4 @@
+
+> @porkfolio/sdk@0.3.0-rc2 build
+> tsc -p tsconfig.build.json
+

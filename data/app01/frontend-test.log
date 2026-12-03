@@ -1,0 +1,52 @@
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: live values retain the exact 6 and 18 decimal amounts and render the shared reserve once
+ok 1 - live values retain the exact 6 and 18 decimal amounts and render the shared reserve once
+  ---
+  duration_ms: 2.059
+  type: 'test'
+  ...
+# Subtest: oracle mid uses raw sorted v4 currency units, with flooring in either direction
+ok 2 - oracle mid uses raw sorted v4 currency units, with flooring in either direction
+  ---
+  duration_ms: 0.105209
+  type: 'test'
+  ...
+# Subtest: capital enumerates occupied slots including vacancies and sums only exposure and queue locks
+ok 3 - capital enumerates occupied slots including vacancies and sums only exposure and queue locks
+  ---
+  duration_ms: 0.762917
+  type: 'test'
+  ...
+# Subtest: oracle failure or expiry leaves backing, capital and lending visible
+ok 4 - oracle failure or expiry leaves backing, capital and lending visible
+  ---
+  duration_ms: 0.20925
+  type: 'test'
+  ...
+# Subtest: loading, verification unavailable and stale snapshots remain distinct without recorded fallbacks
+ok 5 - loading, verification unavailable and stale snapshots remain distinct without recorded fallbacks
+  ---
+  duration_ms: 0.285334
+  type: 'test'
+  ...
+# Subtest: public RPC rate limiting applies a bounded backoff
+ok 6 - public RPC rate limiting applies a bounded backoff
+  ---
+  duration_ms: 0.078042
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 737.766417
+
+exit=0
