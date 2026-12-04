@@ -1,0 +1,46 @@
+
+> @porkfolio/sdk@0.3.0-rc2 test:fork
+> bash scripts/test-router02-fork.sh
+
+ROUTER-02 fork block: 12267700
+TAP version 13
+# Subtest: the connector verifies both releases on the fork and defaults new trades to the replacement
+ok 1 - the connector verifies both releases on the fork and defaults new trades to the replacement
+  ---
+  duration_ms: 20491.538708
+  type: 'test'
+  ...
+# Subtest: replacement Hook A sale funds a commitment through the replacement router and recycling credits original funders
+ok 2 - replacement Hook A sale funds a commitment through the replacement router and recycling credits original funders
+  ---
+  duration_ms: 12598.37075
+  type: 'test'
+  ...
+# Subtest: replacement Hook B exact-output sale and recycle reconcile on the shared shard
+ok 3 - replacement Hook B exact-output sale and recycle reconcile on the shared shard
+  ---
+  duration_ms: 8391.025959
+  type: 'test'
+  ...
+# Subtest: legacy hooks still settle their own commitments: recycle and in-kind recovery
+ok 4 - legacy hooks still settle their own commitments: recycle and in-kind recovery
+  ---
+  duration_ms: 12938.8515
+  type: 'test'
+  ...
+# Subtest: deposit creates a lot maturing 86,400 s after its block; withdrawal follows the simulated redeem
+ok 5 - deposit creates a lot maturing 86,400 s after its block; withdrawal follows the simulated redeem
+  ---
+  duration_ms: 14706.56575
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73429.417375
+exit 0

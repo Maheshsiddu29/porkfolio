@@ -1,0 +1,81 @@
+
+> @porkfolio/sdk@0.3.0-rc2 test:fork
+> bash scripts/test-router02-fork.sh
+
+TAP version 13
+# Subtest: the connector verifies both releases on the fork and defaults new trades to the replacement
+ok 1 - the connector verifies both releases on the fork and defaults new trades to the replacement
+  ---
+  duration_ms: 20293.95875
+  type: 'test'
+  ...
+# Subtest: replacement Hook A sale funds a commitment through the replacement router and recycling credits original funders
+not ok 2 - replacement Hook A sale funds a commitment through the replacement router and recycling credits original funders
+  ---
+  duration_ms: 12580.383375
+  type: 'test'
+  location: '<repo>/sdk/test/router02-fork.test.ts:66:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2n !== 0n
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0n
+  actual: 2n
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<repo>/sdk/test/router02-fork.test.ts:82:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: replacement Hook B exact-output sale and recycle reconcile on the shared shard
+ok 3 - replacement Hook B exact-output sale and recycle reconcile on the shared shard
+  ---
+  duration_ms: 8436.596125
+  type: 'test'
+  ...
+# Subtest: legacy hooks still settle their own commitments: recycle and in-kind recovery
+ok 4 - legacy hooks still settle their own commitments: recycle and in-kind recovery
+  ---
+  duration_ms: 13050.492833
+  type: 'test'
+  ...
+# Subtest: deposit creates a lot maturing 86,400 s after its block; withdrawal follows the simulated redeem
+not ok 5 - deposit creates a lot maturing 86,400 s after its block; withdrawal follows the simulated redeem
+  ---
+  duration_ms: 14660.016208
+  type: 'test'
+  location: '<repo>/sdk/test/router02-fork.test.ts:111:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'withdrawable'
+    - 'partially-withdrawable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'partially-withdrawable'
+  actual: 'withdrawable'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<repo>/sdk/test/router02-fork.test.ts:149:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73234.270833
+exit 1

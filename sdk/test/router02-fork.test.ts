@@ -79,7 +79,10 @@ test('replacement Hook A sale funds a commitment through the replacement router 
   const after = await getLive02Shard(pf)
   assert.ok(after.physical[0] >= before.physical[0], 'pUSD backing did not fall over a round trip')
   assert.equal(after.physical[1], before.physical[1], 'pETH backing returned to its start')
-  assert.equal(after.openCommitments, 0n)
+  // The public shard can hold other traders' open commitments at the fork block, so the count is compared with its
+  // own starting value, and this quote's own commitment must be settled (state 0).
+  assert.equal(after.openCommitments, before.openCommitments, 'the round trip leaves no commitment of its own open')
+  assert.equal((await getLive02Commitment(pf, 'A', id as bigint)).state, 0, 'the recycled commitment is settled')
 })
 
 test('replacement Hook B exact-output sale and recycle reconcile on the shared shard', async () => {
@@ -146,7 +149,11 @@ test('deposit creates a lot maturing 86,400 s after its block; withdrawal follow
   const later = await getLive02LpEligibility(pf, lp1)
   assert.equal(later.maturity.unexpiredLots, 0)
   assert.equal(later.position.lotFloor, 0n)
-  assert.equal(later.withdrawal.status, later.position.exposedFunded > 0n ? 'partially-withdrawable' : 'withdrawable')
+  // `redeem` is limited only by the unexpired-lot floor (RuleXLedger._limit/_headroom); committed pUSD is not part of
+  // the unlocked balance and raises headroom. With every lot mature the whole unlocked balance is withdrawable whether
+  // or not the LP also funds open commitments; those are reported as a reason, not as a shortfall.
+  assert.equal(later.withdrawal.status, 'withdrawable')
+  assert.equal(later.withdrawal.reasons.includes('open-commitments'), later.position.exposedFunded > 0n)
   const full = await simulateShardAction(pf, shard, lp1, 'redeem', [1_000_000n])
   const final = await send(lp1, shard, encodeFunctionData({ abi: abi.shard, functionName: 'redeem', args: [1_000_000n] }))
   const exitedFull = final.logs.map(log => { try { return decodeEventLog({ ...log, abi: abi.shard }) } catch { return null } })
