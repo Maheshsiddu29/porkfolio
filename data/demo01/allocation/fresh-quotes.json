@@ -1,0 +1,135 @@
+{
+  "schema": "demo01-judge-allocation/1",
+  "readOnly": true,
+  "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+  "chainId": 11155111,
+  "block": {
+    "number": 12267358,
+    "hash": "0xd865def6891ede19f545ac44135668a4283368a6a20eb6647444ad6ae5be7f57",
+    "timestamp": 1796358768
+  },
+  "release": "replacement",
+  "hooks": {
+    "A": "0x2bA6917A877C01081023003f1fFB64443D364888",
+    "B": "0x1a898E6626E6123BA48d97c0567a1984A773C888"
+  },
+  "oracle": {
+    "priceX96": "125636758750418487014",
+    "usdPerEth": 1585.758835,
+    "uncertaintyPips": 2205,
+    "validUntil": 1796362608,
+    "maxUncertaintyPips": 20000
+  },
+  "reserve": {
+    "fundablePUSD": "113814.999801",
+    "physicalPUSD": "126461.110891",
+    "physicalPETH": "2.272942921196593689",
+    "openCommitments": 0,
+    "lpSlotsUsed": 3,
+    "lpSlotsLimit": 32,
+    "routerWeightPUSD": "113814.999801",
+    "routerActive": true,
+    "paused": false
+  },
+  "deposit": {
+    "amountPUSD": "1000",
+    "value": "1000000000000000000000000000",
+    "minValue": "1000000000000000000000000000",
+    "admitted": true
+  },
+  "edges": {
+    "hookAEdgePips": 0,
+    "hookBEdgePipsAt500": 12,
+    "hookBAccepted": true
+  },
+  "fresh": {
+    "sellA": {
+      "pETHIn": "0.5",
+      "pUSDOut": "791.134964"
+    },
+    "recycleA": {
+      "pETHOut": "0.5",
+      "pUSDIn": "794.627718"
+    },
+    "buyB": {
+      "pUSDOut": "500",
+      "pETHIn": "0.316005499651077053"
+    },
+    "recycleB": {
+      "pETHOut": "0.316005499651077053",
+      "pUSDIn": "502.219485"
+    }
+  },
+  "cases": {
+    "now": {
+      "minPUSD": "1008.223336",
+      "minPETH": "0.5",
+      "spreadPUSD": "5.712239",
+      "sellAOut": "791.134964",
+      "recycleAMax": "798.600856",
+      "buyBInMax": "0.317585527149332438",
+      "recycleBMax": "504.730582"
+    },
+    "capU": {
+      "minPUSD": "1045.09675",
+      "minPETH": "0.5",
+      "spreadPUSD": "42.541066",
+      "sellAOut": "777.332761",
+      "recycleAMax": "812.780693",
+      "buyBInMax": "0.323224527608941372",
+      "recycleBMax": "513.692503"
+    },
+    "ethDown25AtCap": {
+      "minPUSD": "1037.245689",
+      "minPETH": "0.5",
+      "spreadPUSD": "34.690005",
+      "sellAOut": "582.99957",
+      "recycleAMax": "609.585519",
+      "buyBInMax": "0.43096603681192183",
+      "recycleBMax": "513.692503"
+    },
+    "ethUp25AtCap": {
+      "minPUSD": "1247.281002",
+      "minPETH": "0.5",
+      "spreadPUSD": "244.725318",
+      "sellAOut": "777.332761",
+      "recycleAMax": "1015.975866",
+      "buyBInMax": "0.323224527608941372",
+      "recycleBMax": "513.692503"
+    }
+  },
+  "stressNote": "capU/ethDown25/ethUp25 scale the fresh quotes; they are approximations, not re-reads.",
+  "deployer": {
+    "address": "0xa5b709025224ba08b8efff1b0d1d28e970a34cf3",
+    "pUSD": "9820000",
+    "pETH": "3995",
+    "ETH": "2.548087905545798944",
+    "nonce": 36
+  },
+  "operators": {
+    "L1": {
+      "pUSD": "0",
+      "pETH": "0",
+      "ETH": "1.04244957188706176",
+      "nonce": 5
+    },
+    "L2": {
+      "pUSD": "0",
+      "pETH": "0",
+      "ETH": "0.092906049315796498",
+      "nonce": 9
+    },
+    "L3": {
+      "pUSD": "0",
+      "pETH": "0",
+      "ETH": "0.874987925844209852",
+      "nonce": 4
+    },
+    "T": {
+      "pUSD": "53538.889109",
+      "pETH": "2.727057078803406311",
+      "ETH": "0.868971681436502991",
+      "nonce": 36
+    }
+  }
+}

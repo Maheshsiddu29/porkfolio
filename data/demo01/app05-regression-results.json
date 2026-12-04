@@ -1,0 +1,138 @@
+{
+  "steps": [
+    {
+      "step": "overview verified both releases",
+      "status": "live"
+    },
+    {
+      "step": "wallet connected",
+      "lp": "Reading LP maturity…"
+    },
+    {
+      "step": "wrong network blocks LP actions with an explanation"
+    },
+    {
+      "step": "replacement Hook A sale opened a commitment",
+      "quoteId": "2"
+    },
+    {
+      "step": "legacy Hook A commitment opened on the fork (fixture)",
+      "quoteId": "4"
+    },
+    {
+      "step": "no recovery action before the commitment deadline"
+    },
+    {
+      "step": "expired replacement commitment recovered in kind",
+      "quoteId": "2"
+    },
+    {
+      "step": "expired legacy commitment recovered in kind through the legacy option",
+      "quoteId": "4"
+    },
+    {
+      "step": "below-minimum deposit refused before any transaction"
+    },
+    {
+      "step": "wallet rejection reported; no transaction recorded"
+    },
+    {
+      "step": "four-step deposit confirmed and verified",
+      "steps": [
+        "Approve the claim gateway",
+        "Mint ERC-6909 claims",
+        "Approve the shard for claims",
+        "Deposit to the shared shard"
+      ]
+    },
+    {
+      "step": "withdrawal refused while the new lot is unexpired"
+    },
+    {
+      "step": "mature withdrawal previewed and executed"
+    },
+    {
+      "step": "claims converted back to pUSD after an exact gateway claim approval"
+    },
+    {
+      "step": "mobile layout without horizontal overflow; input error shown"
+    }
+  ],
+  "screenshots": [
+    "desktop-overview.jpg",
+    "desktop-lp-wrong-network.jpg",
+    "desktop-recovery-eligible.jpg",
+    "desktop-recovery-success.jpg",
+    "desktop-deposit-minimum-error.jpg",
+    "desktop-deposit-plan.jpg",
+    "desktop-wallet-rejected.jpg",
+    "desktop-deposit-success.jpg",
+    "desktop-lp-countdown.jpg",
+    "desktop-withdraw-refused.jpg",
+    "desktop-lp-mature.jpg",
+    "desktop-withdraw-success.jpg",
+    "desktop-claims-converted.jpg",
+    "mobile-lp.jpg",
+    "mobile-trade.jpg",
+    "mobile-withdraw-input-error.jpg"
+  ],
+  "blockedExternal": [],
+  "consoleErrors": [],
+  "overflow": {
+    "desktop-overview": {
+      "scroll": 1280,
+      "width": 1280
+    },
+    "mobile-lp": {
+      "scroll": 390,
+      "width": 390
+    },
+    "mobile-error": {
+      "scroll": 390,
+      "width": 390
+    },
+    "desktop-final": {
+      "scroll": 1280,
+      "width": 1280
+    }
+  },
+  "rpcIssues": [
+    {
+      "method": "eth_call",
+      "ms": 0,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 0,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 5,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 10,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    }
+  ],
+  "rpcCount": 2547,
+  "fork": {
+    "block": 12267284,
+    "hash": "0xf90c76d0793e673b42e01ed29fff24d9814729d8233c41cd2e0bb40e3f732467"
+  },
+  "warmup": {
+    "verifiedAt": 12267285
+  },
+  "ignored": [
+    "favicon.ico 404 (no icon declared)"
+  ],
+  "passed": true
+}

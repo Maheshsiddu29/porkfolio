@@ -1,0 +1,72 @@
+fork of Ethereum Sepolia at finalized block 12267284 on 127.0.0.1:18660; plain anvil (chain 31337) on :18661
+fixture: rehearsal sender 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 holds 100,000 pUSD and 20 pETH on the fork
+PASS  wrong chain (31337): REFUSED: primary RPC reports chain 31337, not Ethereum Sepolia 11155111
+PASS  fork rehearsal against a public RPC: REFUSED: DEMO01_FORK_TEST requires loopback RPCs
+PASS  malformed address: REFUSED: recipient is not a 20-byte hex address
+PASS  wrong EIP-55 checksum: REFUSED: recipient fails its EIP-55 checksum (expected 0x5D88922647f199240874933d538B18634eC12ca3)
+PASS  zero address: REFUSED: recipient is the zero address
+PASS  precompile: REFUSED: recipient is in the precompile range
+PASS  token contract as recipient: REFUSED: recipient is a Porkfolio contract, feed or operator account
+PASS  operator account as recipient: REFUSED: recipient is a Porkfolio contract, feed or operator account
+PASS  contract with code (Permit2): REFUSED: recipient is a Porkfolio contract, feed or operator account
+PASS  price feed as recipient: REFUSED: recipient is a Porkfolio contract, feed or operator account
+PASS  unrelated contract (Sepolia WETH9): REFUSED: recipient has code (contract or EIP-7702 delegation); the dashboard needs a direct account
+DEMO-01 judge funding preview (nothing signed or sent)  [FORK REHEARSAL]
+  Network          Ethereum Sepolia 11155111; both RPCs agree at block 12267288 0xc3bfc0f8ba38a82989fdb163918b1e154b15d744d693252bf9a5c432f68d51e7
+  Signer           0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266 (nonce 48745; anvil public test mnemonic)
+  Call             pUSD 0x49d5e60035e13b3736e5d26ef7eceaba52f9cc39.transfer(0x5D88922647f199240874933d538B18634eC12ca3, 3000000000)
+  Amount           3,000 pUSD (allocation 3,000; recipient holds 0)
+  Recipient        direct account, no code; label "rehearsal pUSD"
+  Deployer after   97,000 pUSD
+  Gas limit        63,908 (estimates 51,126 / 51,126, +25%)
+  Fees             max 2000000000 wei/gas, priority 10000000 wei/gas; at most 0.000127816 ETH
+  Value            0 ETH
+Approval SHA-256   dccecbaa7c89bfa5c20d75619af45eb2fd33c05c5558db5b3dc42fa0d768f754
+Next (owner): python3 -I script/demo01/fund_judge.py sign --approve dccecbaa7c89bfa5c20d75619af45eb2fd33c05c5558db5b3dc42fa0d768f754
+Signed the exact approved transfer 0x237c6120b5f5c057415c774d47b74d5b8c9c0af723da7180a3b144ee2f218782; stored signed-dccecbaa7c89bfa5.hex in the state directory (mode 0600).
+Next: python3 -I script/demo01/fund_judge.py broadcast --approve dccecbaa7c89bfa5c20d75619af45eb2fd33c05c5558db5b3dc42fa0d768f754
+Broadcast acknowledged: 0x237c6120b5f5c057415c774d47b74d5b8c9c0af723da7180a3b144ee2f218782
+Next: python3 -I script/demo01/fund_judge.py verify
+Verified 0x237c6120b5f5c057415c774d47b74d5b8c9c0af723da7180a3b144ee2f218782: block 12267290, gas 51,126, 3,000 pUSD to 0x5D88922647f199240874933d538B18634eC12ca3; exact at receipt block vs previous block. Ledger entries: 1.
+PASS  pUSD transfer previewed, signed, re-checked, broadcast and verified
+PASS  second preview while none pending but already funded: REFUSED: 0x5D88922647f199240874933d538B18634eC12ca3 already received pUSD (0x237c6120b5f5c057415c774d47b74d5b8c9c0af723da7180a3b144ee2f218782); --allow-repeat --reason required
+DEMO-01 judge funding preview (nothing signed or sent)  [FORK REHEARSAL]
+  Network          Ethereum Sepolia 11155111; both RPCs agree at block 12267293 0x5049260fce1e34d10956849b1f67e90066b164098e1f10d8ad164634c5aa8e5e
+  Signer           0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266 (nonce 48746; anvil public test mnemonic)
+  Call             pETH 0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1.transfer(0x5D88922647f199240874933d538B18634eC12ca3, 1000000000000000000)
+  Amount           1 pETH (allocation 1; recipient holds 0)
+  Recipient        direct account, no code; label "rehearsal pETH"
+  Deployer after   19 pETH
+  Gas limit        63,953 (estimates 51,162 / 51,162, +25%)
+  Fees             max 2000000000 wei/gas, priority 10000000 wei/gas; at most 0.000127906 ETH
+  Value            0 ETH
+Approval SHA-256   3e58a749a8b0dd08279d7464b208b99d2dc98aa36a630fda2187c0e0cd96df44
+Next (owner): python3 -I script/demo01/fund_judge.py sign --approve 3e58a749a8b0dd08279d7464b208b99d2dc98aa36a630fda2187c0e0cd96df44
+Signed the exact approved transfer 0x0314e0ebec3edfbd3f3c556641818c0eac078350d77166045a41e24c30dcfbbe; stored signed-3e58a749a8b0dd08.hex in the state directory (mode 0600).
+Next: python3 -I script/demo01/fund_judge.py broadcast --approve 3e58a749a8b0dd08279d7464b208b99d2dc98aa36a630fda2187c0e0cd96df44
+Broadcast acknowledged: 0x0314e0ebec3edfbd3f3c556641818c0eac078350d77166045a41e24c30dcfbbe
+Next: python3 -I script/demo01/fund_judge.py verify
+Verified 0x0314e0ebec3edfbd3f3c556641818c0eac078350d77166045a41e24c30dcfbbe: block 12267295, gas 51,162, 1 pETH to 0x5D88922647f199240874933d538B18634eC12ca3; exact at receipt block vs previous block. Ledger entries: 2.
+PASS  pETH transfer previewed, signed, re-checked, broadcast and verified
+PASS  judge holds exactly 3,000 pUSD and 1 pETH
+PASS  ledger holds 2 receipt-verified transfers
+PASS  second pending transfer: REFUSED: a transfer is already pending; verify or abandon it first (one transfer at a time)
+PASS  wrong approval hash: REFUSED: approval hash does not match the pending scope
+PASS  broadcast before signing: REFUSED: not signed yet
+PASS  tampered amount after approval: REFUSED: pending scope does not match its recorded hash (file modified)
+Signed the exact approved transfer 0x5b0491ae7fde951fac57abc97ba8558d0d2b36f4d4661f09ba401c6bafbb998f; stored signed-bcf0df88ba637310.hex in the state directory (mode 0600).
+Next: python3 -I script/demo01/fund_judge.py broadcast --approve bcf0df88ba637310ca6ff9dfccb2cc00df6d35b45656ab49886b8b4913db0052
+PASS  recipient balance changed before broadcast: REFUSED: recipient balance changed since the preview; abandon and preview again
+Abandoned the pending transfer; nothing was broadcast.
+PASS  abandoned a signed, unbroadcast transfer
+PASS  top-up amount is the shortfall to the allocation (2,999.999999)
+Signed the exact approved transfer 0x0af1d4de8cabd40596e5519829ffc14d4015d4c2c8fc4d9c34071c441d4ba026; stored signed-739c1496a1eb116c.hex in the state directory (mode 0600).
+Next: python3 -I script/demo01/fund_judge.py broadcast --approve 739c1496a1eb116cbd191ca6227a7622087c8e751139c67c30a702540d136252
+PASS  sender nonce changed before broadcast: REFUSED: deployer nonce changed since the preview
+Abandoned the pending transfer; nothing was broadcast.
+PASS  deployer lacks the tokens: REFUSED: deployer holds 0 pETH, less than 1
+PASS  repeat without reason: REFUSED: --allow-repeat needs a --reason
+Judges funded: 1 of 40; transfers: 2
+  pUSD: 3,000
+  pETH: 1
+RESULT: 26 passed, 0 failed

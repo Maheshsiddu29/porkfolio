@@ -1,0 +1,81 @@
+DEMO-01 validation, 2026-12-04T04:33:05Z, HEAD 89a0ec0 with uncommitted changes, node v22.21.0, Python 3.11.8, anvil Version: 1.7.1
+
+$ node --disable-warning=ExperimentalWarning --experimental-strip-types script/demo01/judge-allocation.ts data/demo01/allocation/fresh-quotes.json
+exit 0
+
+$ npm --prefix sdk test
+# tests 25
+# pass 25
+# fail 0
+exit 0
+
+$ npm --prefix sdk run typecheck
+exit 0
+
+$ npm --prefix sdk run abi:check
+exit 0
+
+$ npm --prefix sdk run build
+exit 0
+
+$ npm --prefix frontend/rc1-dashboard/live test
+# Subtest: no position, loading and read errors stay distinct
+ok 16 - no position, loading and read errors stay distinct
+# tests 35
+# pass 35
+# fail 0
+exit 0
+
+$ npm --prefix frontend/rc1-dashboard/live run abi:check
+exit 0
+
+$ npm --prefix frontend/rc1-dashboard/live run build
+✓ built in 1.00s
+exit 0
+
+$ npm --prefix frontend/website run lint
+exit 0
+
+$ npm --prefix frontend/website test
+# tests 6
+# pass 6
+# fail 0
+exit 0
+
+$ npm --prefix frontend/website run build
+✓ built in 89ms
+exit 0
+
+$ python3 -m py_compile script/demo01/fund_judge.py
+exit 0
+
+$ git status --short src
+exit 0
+
+$ bash script/demo01/test-fund-judge.sh   (fork of Sepolia; log data/demo01/funding-rehearsal/rehearsal.log)
+RESULT: 26 passed, 0 failed
+exit 0
+
+$ npm --prefix frontend/rc1-dashboard/live run test:e2e:judge   (evidence data/demo01/e2e/)
+✓ website quickstart: six steps, token disclaimer, links into the live dashboard 
+✓ read-only: live reserve, both quotes, six confirmed receipts; a quote above fundable capital is refused 
+✓ fresh judge: connected; wrong network flagged and LP actions hidden; restored 
+✓ no Sepolia ETH: the approval is refused before the wallet opens 
+✓ no test tokens: the Hook A sale is refused in preflight 
+✓ judge funded through fund_judge.py (preview, sign, re-checked broadcast, verified receipt): all six steps done 
+✓ four exact approvals confirmed (pETH and pUSD to Permit2, Permit2 to the Universal Router, 7-day expiry) 
+✓ below-minimum deposit refused before any transaction; a wallet rejection is reported and nothing recorded 
+✓ 1,000 pUSD deposited in four verified steps; 24 h countdown shown; early withdrawal refused with its reason 
+✓ Hook A exact-input sale opened a commitment funded by the shared reserve, including the judge 
+✓ Hook A recycle settled commitment to its original funders; committed pUSD returned to its prior value 
+✓ Hook B exact-output buy from the same reserve, then recycled to its original funders 
+✓ stale oracle after 24 h of fork time: trading pauses with an explanation; receipts stay available 
+✓ matured withdrawal previewed and executed without the oracle; claims converted back to pUSD 
+✓ public RPC failure: the dashboard reports Unavailable and retries; receipts and guidance stay readable 
+✓ mobile 390 x 844: dashboard and website without horizontal overflow 
+DEMO-01 judge journey passed: 16 steps, 33 screenshots.
+judge=0
+
+$ APP05_OUT=<scratch> npm --prefix frontend/rc1-dashboard/live run test:e2e:fork   (APP-05 regression; results data/demo01/app05-regression-results.json; recorded APP-05 evidence untouched)
+APP-05 fork browser test passed: 15 steps, 16 screenshots.
+app05=0
