@@ -123,7 +123,7 @@ h3 { font-size: clamp(1.6rem,2.5vw,2.5rem); font-weight: 510; line-height: 1.12;
 .faq details p { color: var(--secondary); padding: 0 1.5rem 1rem 0; }
 footer { display: flex; align-items: center; justify-content: space-between; padding-block: 1.75rem; border-top: 1px solid var(--line); }
 footer .mascot { width: clamp(4rem, 8vw, 6rem); }
-.footer-actions { display: flex; align-items: center; gap: clamp(.5rem, 2vw, 1.5rem); color: var(--secondary); }
+.footer-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0 clamp(.5rem, 2vw, 1.5rem); color: var(--secondary); }
 .footer-actions .motion { position: static; flex: none; }
 .footer-actions a { padding-block: .7rem; }
 @media (prefers-reduced-motion: no-preference) {
