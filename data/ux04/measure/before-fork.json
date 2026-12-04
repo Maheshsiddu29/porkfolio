@@ -1,0 +1,167 @@
+{
+  "mode": "fork",
+  "steps": [
+    {
+      "step": "overview live",
+      "ms": 798
+    },
+    {
+      "step": "overview idle",
+      "seconds": 130
+    },
+    {
+      "step": "account cold",
+      "lp": 6590,
+      "activity": 5,
+      "lpVerified": true,
+      "activityComplete": true
+    },
+    {
+      "step": "reload warm",
+      "overview": 1851,
+      "lp": 257,
+      "activity": 4,
+      "lpVerified": true,
+      "activityComplete": true
+    }
+  ],
+  "screenshots": [],
+  "blockedExternal": [],
+  "consoleErrors": [],
+  "overflow": {},
+  "faults": [],
+  "fork": {
+    "source": "sepolia.gateway.tenderly.co",
+    "block": 12270832,
+    "hash": "0x1ec44cd6ae5f87b0ae524427ead97843d09bf3ca0ef58561ef732be9b282bf6c"
+  },
+  "warmup": {
+    "verifiedAt": 12270833
+  },
+  "timings": {
+    "overview-live": 798,
+    "lp-resolved-cold": 6590,
+    "activity-resolved-cold": 5,
+    "overview-live-warm": 1851,
+    "lp-resolved-warm": 257,
+    "activity-resolved-warm": 4
+  },
+  "lpVerifiedCold": true,
+  "activityCompleteCold": true,
+  "lpVerifiedWarm": true,
+  "activityCompleteWarm": true,
+  "passed": true,
+  "label": "before",
+  "account": "0xac0a549a286bb3b1037e66a026847c35fc1d6e36",
+  "measuredAt": "2026-12-04T17:46:21.464Z",
+  "rpc": {
+    "overview-cold": {
+      "startedAt": 1796406231847,
+      "http": 22,
+      "calls": 114,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 114
+      },
+      "byMethod": {
+        "eth_blockNumber": 1,
+        "eth_getBlockByNumber": 6,
+        "eth_chainId": 1,
+        "eth_getCode": 18,
+        "eth_call": 88
+      },
+      "duplicates": 9,
+      "duplicateByMethod": {
+        "eth_call": 5,
+        "eth_getCode": 1,
+        "eth_getBlockByNumber": 3
+      },
+      "errors": 0,
+      "errorSamples": [],
+      "failedHttp": 0,
+      "bytes": 17164
+    },
+    "overview-idle": {
+      "startedAt": 1796406232646,
+      "http": 12,
+      "calls": 58,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 58
+      },
+      "byMethod": {
+        "eth_blockNumber": 2,
+        "eth_call": 48,
+        "eth_getCode": 2,
+        "eth_getBlockByNumber": 6
+      },
+      "duplicates": 5,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 4,
+        "eth_blockNumber": 1
+      },
+      "errors": 0,
+      "errorSamples": [],
+      "failedHttp": 0,
+      "bytes": 9948
+    },
+    "account-cold": {
+      "startedAt": 1796406362650,
+      "http": 28,
+      "calls": 117,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 117
+      },
+      "byMethod": {
+        "eth_chainId": 1,
+        "eth_blockNumber": 4,
+        "eth_getBlockByNumber": 27,
+        "eth_getLogs": 18,
+        "eth_call": 50,
+        "eth_getBalance": 2,
+        "eth_getCode": 2,
+        "eth_getTransactionByHash": 13
+      },
+      "duplicates": 20,
+      "duplicateByMethod": {
+        "eth_blockNumber": 3,
+        "eth_getBlockByNumber": 4,
+        "eth_call": 12,
+        "eth_getBalance": 1
+      },
+      "errors": 0,
+      "errorSamples": [],
+      "failedHttp": 0,
+      "bytes": 27406
+    },
+    "reload-warm": {
+      "startedAt": 1796406374344,
+      "http": 52,
+      "calls": 300,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 300
+      },
+      "byMethod": {
+        "eth_blockNumber": 5,
+        "eth_chainId": 3,
+        "eth_getBlockByNumber": 34,
+        "eth_getBalance": 2,
+        "eth_getCode": 23,
+        "eth_call": 202,
+        "eth_getLogs": 18,
+        "eth_getTransactionByHash": 13
+      },
+      "duplicates": 107,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 10,
+        "eth_blockNumber": 4,
+        "eth_chainId": 2,
+        "eth_call": 85,
+        "eth_getCode": 5,
+        "eth_getBalance": 1
+      },
+      "errors": 0,
+      "errorSamples": [],
+      "failedHttp": 0,
+      "bytes": 55044
+    }
+  }
+}

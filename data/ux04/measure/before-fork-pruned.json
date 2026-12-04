@@ -1,0 +1,202 @@
+{
+  "mode": "fork",
+  "steps": [
+    {
+      "step": "overview live",
+      "ms": 608
+    },
+    {
+      "step": "overview idle",
+      "seconds": 130
+    },
+    {
+      "step": "account cold",
+      "lp": 6598,
+      "activity": 8,
+      "lpVerified": false,
+      "activityComplete": false
+    },
+    {
+      "step": "reload warm",
+      "overview": 571,
+      "lp": 2027,
+      "activity": 6,
+      "lpVerified": false,
+      "activityComplete": false
+    }
+  ],
+  "screenshots": [],
+  "blockedExternal": [],
+  "consoleErrors": [],
+  "overflow": {},
+  "faults": [
+    {
+      "kind": "prune",
+      "endpoint": "ethereum-sepolia-rpc.publicnode.com",
+      "value": "12259733",
+      "at": "start"
+    }
+  ],
+  "fork": {
+    "source": "sepolia.gateway.tenderly.co",
+    "block": 12270832,
+    "hash": "0x1ec44cd6ae5f87b0ae524427ead97843d09bf3ca0ef58561ef732be9b282bf6c"
+  },
+  "warmup": {
+    "verifiedAt": 12270833
+  },
+  "timings": {
+    "overview-live": 608,
+    "lp-resolved-cold": 6598,
+    "activity-resolved-cold": 8,
+    "overview-live-warm": 571,
+    "lp-resolved-warm": 2027,
+    "activity-resolved-warm": 6
+  },
+  "lpVerifiedCold": false,
+  "activityCompleteCold": false,
+  "lpVerifiedWarm": false,
+  "activityCompleteWarm": false,
+  "passed": true,
+  "label": "before",
+  "account": "0xac0a549a286bb3b1037e66a026847c35fc1d6e36",
+  "measuredAt": "2026-12-04T17:49:05.803Z",
+  "rpc": {
+    "overview-cold": {
+      "startedAt": 1796406395912,
+      "http": 22,
+      "calls": 114,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 114
+      },
+      "byMethod": {
+        "eth_blockNumber": 1,
+        "eth_getBlockByNumber": 6,
+        "eth_chainId": 1,
+        "eth_getCode": 18,
+        "eth_call": 88
+      },
+      "duplicates": 9,
+      "duplicateByMethod": {
+        "eth_call": 5,
+        "eth_getCode": 1,
+        "eth_getBlockByNumber": 3
+      },
+      "errors": 0,
+      "errorSamples": [],
+      "failedHttp": 0,
+      "bytes": 17164
+    },
+    "overview-idle": {
+      "startedAt": 1796406396521,
+      "http": 12,
+      "calls": 58,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 58
+      },
+      "byMethod": {
+        "eth_blockNumber": 2,
+        "eth_call": 48,
+        "eth_getCode": 2,
+        "eth_getBlockByNumber": 6
+      },
+      "duplicates": 5,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 4,
+        "eth_blockNumber": 1
+      },
+      "errors": 0,
+      "errorSamples": [],
+      "failedHttp": 0,
+      "bytes": 9948
+    },
+    "account-cold": {
+      "startedAt": 1796406526524,
+      "http": 49,
+      "calls": 174,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 174
+      },
+      "byMethod": {
+        "eth_chainId": 1,
+        "eth_blockNumber": 4,
+        "eth_getBlockByNumber": 27,
+        "eth_getLogs": 75,
+        "eth_getBalance": 2,
+        "eth_getCode": 2,
+        "eth_call": 50,
+        "eth_getTransactionByHash": 13
+      },
+      "duplicates": 47,
+      "duplicateByMethod": {
+        "eth_blockNumber": 3,
+        "eth_getBlockByNumber": 4,
+        "eth_getLogs": 27,
+        "eth_call": 12,
+        "eth_getBalance": 1
+      },
+      "errors": 54,
+      "errorSamples": [
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable"
+      ],
+      "failedHttp": 0,
+      "bytes": 54483
+    },
+    "reload-warm": {
+      "startedAt": 1796406538191,
+      "http": 67,
+      "calls": 356,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 356
+      },
+      "byMethod": {
+        "eth_blockNumber": 5,
+        "eth_chainId": 3,
+        "eth_getBlockByNumber": 33,
+        "eth_getBalance": 2,
+        "eth_getCode": 23,
+        "eth_call": 202,
+        "eth_getLogs": 75,
+        "eth_getTransactionByHash": 13
+      },
+      "duplicates": 133,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 9,
+        "eth_blockNumber": 4,
+        "eth_chainId": 2,
+        "eth_call": 85,
+        "eth_getCode": 5,
+        "eth_getLogs": 27,
+        "eth_getBalance": 1
+      },
+      "errors": 54,
+      "errorSamples": [
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable"
+      ],
+      "failedHttp": 0,
+      "bytes": 82028
+    }
+  }
+}
