@@ -1,0 +1,34 @@
+
+> @porkfolio/sdk@0.3.0-rc2 examples:fork
+> bash scripts/run-examples-fork.sh
+
+Sepolia fork block: 12268588
+== examples/live02/read-reserve.ts
+Deployment verified at block 12268588; snapshot block 12268588
+Physical backing: 125503.416715 pUSD + 2.901637269132729926 pETH
+Reserve value: 129994.487823 pUSD equivalent
+Available for new trades: 112855.951808 pUSD
+Committed to open trades: 971.23234 pUSD in 2 commitments
+Liquidity providers: 3
+Lending sleeve: not enabled
+== examples/live02/prepare-trade.ts
+Hook A · quote block 12268588 · edge 0 pips
+  pays 0.5 pETH, at most 0.5
+  receives 772.183023 pUSD, at least 768.322108
+  transaction to 0x7e4f6c5e954da5c61b3423d81e2277431ac043f3 · 1156 bytes · deadline 1796375232
+Hook B · quote block 12268588 · edge 18 pips
+  pays 1.295053074793449762 pETH, at most 1.30152834016741701
+  receives 2000 pUSD exactly
+  transaction to 0x7e4f6c5e954da5c61b3423d81e2277431ac043f3 · 1220 bytes · deadline 1796375232
+== examples/live02/lp-position.ts
+LP 0xac0A549A286Bb3b1037e66a026847C35fc1d6e36 at block 12268588 (block time 1796375112)
+Free: 9654.108979 pUSD + 0.174841763220136926 pETH; committed: 74.71018 pUSD
+  lot from block 12261152: mature
+Withdrawal now: withdrawable (open-commitments)
+  redeem(100%) would pay 9654.108979 pUSD + 0.174841763220136926 pETH
+== examples/live02/execute-on-fork.ts
+Hook A sale: commitment #5 open, funded by 3 LPs
+Recycle of #5: recycled
+  0xac0A549A286Bb3b1037e66a026847C35fc1d6e36 funded 23.759478 pUSD, credited 23.864373 pUSD
+  0x17C86FC823d1dFc04905214C40ab048CFdd263dd funded 47.518955 pUSD, credited 47.728745 pUSD
+  0x7A2Dc5e677e6e15364fDE967A878aC3eD2586192 funded 237.594776 pUSD, credited 238.643726 pUSD

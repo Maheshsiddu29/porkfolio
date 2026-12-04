@@ -2,6 +2,22 @@
 
 A standalone marketing app built with Vite, semantic HTML, native controls and CSS. Its production output is a static directory. The page, recorded figures, stage controls and FAQ work without JavaScript. The hero and shared footer show the same coin drop. Either pause control stops both pigs and the background. Reduced-motion preferences keep the page still.
 
+## Documentation
+
+`/docs/` holds seven static pages: overview, using the app, protocol, SDK guide, building a compatible hook, evidence and reference. They are rendered at build time by `src/docs/`, with the same header, tokens and `DASHBOARD_URL` handling as the landing page. `build/docs-data.js` reads their inputs from the repository:
+
+- addresses and parameters from the SDK's pinned manifests (`sdk/src/deployments/`);
+- code samples verbatim from `sdk/examples/live02/`;
+- example output from the recorded `npm --prefix sdk run examples:fork` run in `data/docs02/sdk-examples-fork.log`;
+- the shard interface from `src/rc/interfaces/IRcShard.sol`.
+
+The supplied protocol diagrams and research charts are in `public/docs/figures/`, with their editable Excalidraw sources, plot data and the Kalam font licence. `test/docs.test.js` checks that:
+
+- the examples and their output appear verbatim;
+- every documented SDK function is exported;
+- every internal link and figure resolves;
+- every source link exists at the pinned revision.
+
 ## Local preview
 
 Use Node 22.12 or later. From this directory:
