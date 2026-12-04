@@ -17,3 +17,6 @@ keystore/
 # Python
 __pycache__/
 .venv/
+
+# Vite dependency cache created when the replay dashboard is previewed from its own directory
+frontend/rc1-dashboard/node_modules/
