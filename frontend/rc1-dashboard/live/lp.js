@@ -77,7 +77,7 @@ export function renderLp(lp, clock, trading) {
       ${'queuedExitCompletesAt' in withdrawal ? row('Queued exit started now completes', `≥ ${utc(maturity.timestamp + 3_600n)}`) : ''}
     </dl>
     <h3>Earnings</h3><dl class="kv">
-    ${row('Trading proceeds · verified recycles this session', trading ? amount(trading.proceeds, funded) : 'Unavailable')}
+    ${row('Trading proceeds · verified recycles from this browser', trading ? amount(trading.proceeds, funded) : 'Unavailable')}
     ${row('Trading earnings · proceeds less original funding', trading ? amount(trading.earnings, funded) : 'Unavailable')}
     ${row('Lending income', 'Inactive on public Sepolia')}</dl>`;
 }

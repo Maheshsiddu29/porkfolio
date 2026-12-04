@@ -4,6 +4,9 @@ import { getLive02Commitment } from '../../../sdk/src/live02-reads.ts';
 import { esc } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
 import { defaultRelease, deployment, explorer, releaseLabel, router02 } from './deployments.js';
+import { renderCommitmentCards } from './commitments.js';
+import { guidePlan, renderGuide } from './guided.js';
+import { renderMessage } from './messages.js';
 
 const { funded, counter } = deployment.tokens;
 const amount = (value, token) => `${units(value, token.decimals)} ${token.symbol}`;
@@ -103,9 +106,10 @@ export function mountTrades(root, options) {
     </form>
     <p class="note" id="trade-message" role="status"></p><div id="trade-quote"></div>
     <details class="disclosure"><summary>Market conditions</summary><p class="note" id="trade-market"></p></details>
-    <a class="text-link" href="#approvals">Wallet &amp; approvals</a></section>
-    <section class="commitments"><h2>Open commitments</h2>
-    <div id="known-commitments"></div>
+    <details class="disclosure"><summary>Manual approvals</summary><p class="note">The steps above ask only for missing approvals.
+      To set an approval yourself, use <a href="#approvals">Wallet &amp; approvals</a>.</p></details></section>
+    <section class="commitments"><h2>Your commitments</h2>
+    <div id="known-commitments"></div><div id="session-commitments"></div>
     <details id="commitment-lookup" class="disclosure"><summary>Find a commitment</summary>
       <p class="note">Use the hook, release and quote ID from the original trade receipt.</p>
       <form id="settlement-form" class="wallet-form">
@@ -115,23 +119,41 @@ export function mountTrades(root, options) {
         <label>Settlement transaction hash (optional)<input name="proof" maxlength="66"></label>${slippage}
         <button type="submit" class="btn btn-secondary">Check settlement</button></form>
       <p id="settlement-message" class="note" role="status"></p><div id="trade-leg"></div><div id="settlement-quote"></div></details></section>`;
-  const swap = mountQuote(root.querySelector('#swap'), options, false);
+  const swap = mountQuote(root.querySelector('#swap'), options, false, 'swap');
   const lookup = root.querySelector('#commitment-lookup');
-  const settlement = mountQuote(lookup, options, true);
+  const settlement = mountQuote(lookup, options, true, 'settlement');
   const known = root.querySelector('#known-commitments');
+  const sessionKnown = root.querySelector('#session-commitments');
   let last;
+  let lastSession;
   function render() {
     swap.render();
     settlement.render();
-    const items = options.commitments();
-    const html = items.length ? `<ul class="activity-list">${items.map(e => `<li><div><strong>${releaseLabel[e.release]} · Hook ${e.hook} · #${e.id}</strong>
-      <small>Opened at block ${int(e.block)}</small></div><button class="btn btn-secondary" data-lookup="${e.key}">Review settlement</button></li>`).join('')}</ul>` :
-      '<p class="note">No open commitments recorded for this wallet in this session. Look up an earlier trade by quote ID.</p>';
+    const { session, state } = options.wallet('cards');
+    const ready = !!session.account && session.chainId === BigInt(deployment.chainId) && state === 'idle';
+    const discovery = options.discovery();
+    const html = session.account ? renderCommitmentCards(discovery, { ready }) :
+      '<p class="note"><a href="#wallet">Connect a wallet</a> to see the commitments your trades opened.</p>';
     if (html !== last) known.innerHTML = last = html;
+    // Commitments confirmed in this session that the last scan has not reached yet.
+    const found = new Set(discovery?.result?.items.map(i => `${i.release}/${i.hook}/${i.quoteId}`) ?? []);
+    const pending = options.commitments().filter(e => !found.has(e.key));
+    const sessionHtml = pending.length ? `<p class="note">Opened in this session, not yet in the on-chain search:</p><ul class="activity-list">${pending.map(e =>
+      `<li><div><strong>${releaseLabel[e.release]} · Hook ${e.hook} · #${e.id}</strong><small>Opened at block ${int(e.block)}</small></div>
+      <button class="btn btn-secondary" data-lookup="${e.key}">Review settlement</button></li>`).join('')}</ul>` : '';
+    if (sessionHtml !== lastSession) sessionKnown.innerHTML = lastSession = sessionHtml;
   }
-  known.addEventListener('click', event => {
+  function settle(event) {
+    const button = event.target.closest('[data-trade-settle]');
+    if (button && !button.disabled) {
+      options.prepare({ kind: 'lp', action: button.dataset.tradeSettle, owner: options.wallet('cards').session.account,
+        release: button.dataset.release, hook: button.dataset.hook, quoteId: BigInt(button.dataset.quote) });
+    }
+  }
+  known.addEventListener('click', settle);
+  for (const list of [known, sessionKnown]) list.addEventListener('click', event => {
     const key = event.target.closest('[data-lookup]')?.dataset.lookup;
-    if (!key) return;
+    if (!key || event.target.closest('[data-lookup]').disabled) return;
     const [release, hook, id] = key.split('/');
     lookup.open = true;
     const form = lookup.querySelector('form');
@@ -146,13 +168,16 @@ export function mountTrades(root, options) {
   return { render, clearQuotes() { swap.clear(); settlement.clear(); } };
 }
 
-function mountQuote(root, { context, market, wallet, parseAmount, prepare }, recycle) {
+function mountQuote(root, { context, market, wallet: walletOf, parseAmount, prepare, guide }, recycle, panel) {
+  const wallet = () => walletOf(panel);
   const form = root.querySelector('form');
   const info = root.querySelector('#trade-market');
   const message = root.querySelector('[role="status"]');
   const result = root.querySelector(recycle ? '#settlement-quote' : '#trade-quote');
   const legInfo = root.querySelector('#trade-leg');
   let quote;
+  let selected;
+  let currentPlan = null;
   let commitment;
   let proved;
   let error = '';
@@ -181,7 +206,7 @@ function mountQuote(root, { context, market, wallet, parseAmount, prepare }, rec
     form.querySelector('.slippage output').textContent = percent;
     if (info) info.textContent = `Fundable: ${current ? amount(snapshot.reserve.active, funded) : 'Unavailable'} · Oracle: ${oracle ? 'Available' : 'Unavailable'}` +
       (oracle ? '' : '. Trades and recycles wait until the price reference is fresh; deposits, withdrawals and recovery do not use it. Confirmed receipts show completed trades.');
-    message.textContent = busy ? 'Reading the quote…' : error;
+    message.innerHTML = busy ? 'Reading the quote…' : renderMessage(error);
     let legHtml = '';
     if (commitment) {
       const { leg, block, hook, release } = commitment;
@@ -197,27 +222,25 @@ function mountQuote(root, { context, market, wallet, parseAmount, prepare }, rec
     if (renderedLeg !== legHtml) legInfo.innerHTML = renderedLeg = legHtml;
     let html = '';
     if (quote) {
-      const { session, state, balances } = wallet();
-      const valid = now < quote.intent.order.deadline;
-      const connected = session.account && session.chainId === BigInt(deployment.chainId);
-      const token = quote.intent.order.kind === 'recycle' ? 'funded' : 'counter';
-      const permits = balances?.[token];
-      const max = live02MaximumPayment(quote.intent.order);
-      const allowance = permits && permits.permit2ToRouter.expiration >= quote.intent.order.deadline &&
-        permits.permit2ToRouter.effectiveAmount >= max;
-      html = `${renderTradeQuote(quote)}
-        <p class="note">${!connected ? 'Connect a Sepolia wallet to review this trade.' : !valid ? 'Quote expired. Get a new quote.' :
-          allowance ? 'The last wallet snapshot covers the maximum payment.' :
-          `To spend up to ${amount(max, deployment.tokens[token])}, check the token allowance to Permit2 and the expiring router allowance.`}
-          <a href="#approvals">Wallet and approvals</a></p>
-        <button class="btn btn-primary" data-trade-review ${connected && valid && state === 'idle' ? '' : 'disabled'}>Review transaction</button>`;
+      const w = wallet();
+      const connected = !!w.session.account && w.session.chainId === BigInt(deployment.chainId);
+      let plan = null;
+      try {
+        plan = connected && w.balances ? guidePlan(quote, w.balances) : null;
+      } catch {
+        plan = null;
+      }
+      currentPlan = plan;
+      html = `${renderTradeQuote(quote)}${renderGuide({ quote, plan, connected, readError: w.readError, tx: w.tx,
+        guided: w.guided, done: w.done, txView: w.txView, now })}`;
     }
     if (rendered !== html) result.innerHTML = rendered = html;
   }
 
   function clear() {
     revision++;
-    quote = undefined;
+    quote = selected = undefined;
+    currentPlan = null;
     commitment = proved = undefined;
     error = '';
     busy = false;
@@ -262,7 +285,11 @@ function mountQuote(root, { context, market, wallet, parseAmount, prepare }, rec
         selection = { kind: strategy.kind, amount: parseAmount(amount.value, strategy.kind === 'sellA' ? counter.decimals : funded.decimals) };
       }
       const next = await quoteLive02Trade(pf, selection, BigInt(bps.value), block);
-      if (version === revision) quote = { ...next, release: strategy.release };
+      if (version === revision) {
+        quote = { ...next, release: strategy.release };
+        selected = { release: strategy.release, selection, bps: BigInt(bps.value) };
+        guide.reset(panel);
+      }
     } catch (err) {
       if (version === revision) error = err.shortMessage ?? err.message;
     } finally {
@@ -272,8 +299,38 @@ function mountQuote(root, { context, market, wallet, parseAmount, prepare }, rec
       }
     }
   });
+  // The swap is quoted again at the latest block before it is prepared for review; validateLive02Trade checks it again.
+  async function reviewFresh() {
+    if (!quote || !selected || busy) return;
+    const version = ++revision;
+    busy = true;
+    error = '';
+    render();
+    try {
+      const pf = await context(selected.release);
+      const fresh = await quoteLive02Trade(pf, selected.selection, selected.bps);
+      if (version !== revision) return;
+      quote = { ...fresh, release: selected.release };
+      guide.trade(panel, { ...quote.intent, release: quote.release });
+    } catch (err) {
+      if (version === revision) error = err.shortMessage ?? err.message;
+    } finally {
+      if (version === revision) {
+        busy = false;
+        render();
+      }
+    }
+  }
   root.addEventListener('click', event => {
-    if (event.target.closest('[data-trade-review]') && quote) prepare({ ...quote.intent, release: quote.release });
+    if (event.target.closest('[data-trade-review]') && quote) reviewFresh();
+    const step = event.target.closest('[data-guide-step]');
+    if (step && currentPlan) {
+      const intent = currentPlan.steps.find(s => s.kind === step.dataset.guideStep);
+      if (intent) guide.approve(panel, intent);
+    }
+    const action = event.target.closest('#swap [data-wallet-action], #commitment-lookup [data-wallet-action]')?.dataset.walletAction;
+    if (action === 'sign') guide.sign();
+    if (action === 'dismiss') guide.dismiss();
     const settle = event.target.closest('[data-trade-settle]');
     if (settle && !settle.disabled) {
       prepare({ kind: 'lp', action: settle.dataset.tradeSettle, owner: wallet().session.account, release: settle.dataset.release,

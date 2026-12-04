@@ -10,7 +10,8 @@ import { validateLive02Trade, verifyLive02Trade } from '../../../sdk/src/live02-
 import { esc } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
 import { defaultRelease, deployment, explorer, releases } from './deployments.js';
-import { knownCommitments, observeReceipt, renderActivity, verifiedTrading } from './activity.js';
+import { knownCommitments, loadActivity, observeReceipt, reconcileActivity, renderActivity, saveActivity, verifiedTrading } from './activity.js';
+import { discoverLive02Commitments } from '../../../sdk/src/live02-discovery.ts';
 import { mountStart } from './guide.js';
 import { mountLp } from './lp.js';
 import { accountType, makeTransactionManager } from './transaction.js';
@@ -150,6 +151,10 @@ function renderTransaction(state) {
 export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market, onTradeChange } = {}) {
   const entries = new Map();
   let returnRoute;
+  // Guided trading: which quote panel started the current wallet request, and which approval steps it completed.
+  const guide = { owner: null, active: false, done: new Set(), clearOnIdle: false };
+  let discovery;
+  let unverified = [];
   root.innerHTML = `<h1 id="wallet-title">Wallet</h1>
     <div id="wallet-connection" class="wallet-connection"></div>
     <p id="wallet-status" class="note" role="status"></p>
@@ -227,6 +232,34 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
     }
   }
 
+  // Commitments opened by transactions this wallet sent, re-scanned every two minutes and after each confirmed change.
+  async function refreshDiscovery(selected = active) {
+    if (!selected.account || selected.chainId !== BigInt(deployment.chainId) || discovery?.flight) return;
+    discovery = { ...(discovery?.account === selected.account ? discovery : {}), account: selected.account, loading: true, flight: true };
+    render();
+    try {
+      const result = await discoverLive02Commitments(await verifiedReleases(), selected.account);
+      if (active !== selected) return;
+      discovery = { account: selected.account, result, at: Date.now() };
+    } catch (error) {
+      if (active !== selected) return;
+      discovery = { account: selected.account, result: discovery?.result, at: discovery?.at,
+        error: error.shortMessage ?? error.message?.split('\n')[0] ?? 'network error' };
+    }
+    render();
+  }
+
+  // Saved transactions for this wallet are shown only after each is re-verified against the chain.
+  async function restoreActivity(selected) {
+    const saved = loadActivity(localStorage, deployment.chainId, selected.account);
+    if (!saved.length) return;
+    const checked = await reconcileActivity(client, saved, selected.account);
+    if (active !== selected) return;
+    for (const record of checked) if (record.verification === 'verified' && !entries.has(record.hash)) entries.set(record.hash, record);
+    unverified = checked.filter(record => record.verification !== 'verified');
+    render();
+  }
+
   function renderConnection() {
     document.getElementById('wallet-link').textContent = active.account ? `${active.account.slice(0, 6)}…${active.account.slice(-4)}` : 'Connect wallet';
     if (active.account) {
@@ -266,15 +299,22 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       transaction.innerHTML = renderedTx = html;
       transaction.hidden = !html;
     }
-    const activity = renderActivity(entries, correctChain ? active.account : null);
+    const activity = renderActivity(entries, correctChain ? active.account : null,
+      { discovery: discovery?.account === active.account ? discovery : undefined, unverified });
     if (activity !== activityHtml) document.getElementById('session-activity').innerHTML = activityHtml = activity;
     trades?.render();
     lpPanel?.render();
     start?.render();
   }
 
-  async function refreshWallet() {
+  let walletFlight;
+  async function refreshWallet(fresh = false) {
+    if (fresh && walletFlight) await walletFlight.catch(() => {});
     if (document.hidden || !active.account || active.chainId !== BigInt(deployment.chainId) || readFlight === active) return;
+    walletFlight = readWallet();
+    return walletFlight;
+  }
+  async function readWallet() {
     const selected = readFlight = active;
     try {
       const fresh = await getLive02Wallet(client, deployment, selected.account);
@@ -304,10 +344,17 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       formError = '';
       lp = lpWallet = lpAccount = undefined;
       lpReadAt = 0;
+      discovery = undefined;
+      unverified = [];
+      guide.done = new Set();
       balances.replaceChildren();
       renderConnection();
       render();
       refreshWallet();
+      if (next.account && next.chainId === BigInt(deployment.chainId)) {
+        restoreActivity(next);
+        refreshDiscovery(next);
+      }
     },
   });
 
@@ -340,10 +387,30 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
     publish(next) {
       const before = state?.status;
       state = next;
-      observeReceipt(entries, next);
-      if (before !== next.status && ['success', 'reorg'].includes(next.status)) trades?.clearQuotes();
+      const observed = before !== next.status ? observeReceipt(entries, next) : null;
+      if (observed) saveActivity(localStorage, deployment.chainId, observed.account, entries);
+      const intent = next.preview?.intent ?? next.journal?.intent;
+      if (before !== next.status && ['success', 'reorg'].includes(next.status)) {
+        if (guide.active) guide.clearOnIdle = intent?.kind === 'trade' || intent?.kind === 'lp';
+        else trades?.clearQuotes();
+      }
+      if (next.status === 'idle') {
+        guide.active = false;
+        if (guide.clearOnIdle) {
+          guide.clearOnIdle = false;
+          trades?.clearQuotes();
+        }
+      }
+      // A guided approval advances only after the manager verified it and the wallet snapshot shows the new allowance.
+      if (guide.active && before !== next.status && next.status === 'success' && ['erc20', 'permit2'].includes(intent?.kind)) {
+        guide.done.add(intent.kind);
+        refreshWallet(true).finally(() => manager.dismiss());
+      }
+      if (before !== next.status && ['success', 'revert'].includes(next.status) && ['trade', 'lp'].includes(intent?.kind)) {
+        refreshDiscovery();
+      }
       render();
-      if (before !== next.status && ['preparing', 'submitted', 'error', 'ready'].includes(next.status)) {
+      if (!guide.active && before !== next.status && ['preparing', 'submitted', 'error', 'ready'].includes(next.status)) {
         if (location.hash !== '#wallet') {
           returnRoute = location.hash || '#overview';
           location.hash = 'wallet';
@@ -379,9 +446,36 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
     start = mountStart(startRoot, { wallet: () => ({ wallets: wallets.length, session: active,
       snapshot: active.chainId === BigInt(deployment.chainId) ? snapshot : undefined, readError }) });
   }
+  const guided = {
+    reset(owner) {
+      if (guide.owner === owner && !guide.active) guide.done = new Set();
+    },
+    approve(owner, intent) {
+      if (state.status !== 'idle') return;
+      if (guide.owner !== owner) guide.done = new Set();
+      guide.owner = owner;
+      guide.active = true;
+      manager.prepare(intent);
+    },
+    trade(owner, intent) {
+      if (state.status !== 'idle') return;
+      guide.owner = owner;
+      guide.active = true;
+      manager.prepare(intent);
+    },
+    async sign() {
+      await manager.submit();
+      await manager.poll();
+    },
+    dismiss: () => manager.dismiss(),
+  };
   if (tradeRoot) {
     trades = mountTrades(tradeRoot, { context, market, commitments: () => knownCommitments(entries, active.chainId === BigInt(deployment.chainId) ? active.account : null), parseAmount: approvalAmount,
-      wallet: () => ({ session: active, state: state.status, balances: readError ? null : snapshot }),
+      discovery: () => discovery?.account === active.account ? discovery : undefined,
+      guide: guided,
+      wallet: panel => ({ session: active, state: state.status, balances: readError ? null : snapshot, readError,
+        tx: state, guided: guide.active && guide.owner === panel, done: guide.owner === panel ? guide.done : new Set(),
+        txView: guide.active && guide.owner === panel ? renderTransaction(state) : '' }),
       prepare: intent => intent.kind === 'lp' ? prepareLp(intent) : manager.prepare(intent) });
   }
 
@@ -445,6 +539,7 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
     if (document.hidden) return;
     await manager.poll();
     if (Date.now() - lastRefresh >= 60_000) await refreshWallet();
+    if (active.account && (!discovery || Date.now() - (discovery.at ?? 0) >= 120_000)) refreshDiscovery();
     render();
     if (!document.hidden) timer = setTimeout(tick, 12_000);
   }
