@@ -1,0 +1,33 @@
+## 2026-12-04T20:26:15Z HEAD e323ffd
+### sdk test
+# tests 78
+# pass 78
+# fail 0
+### sdk typecheck
+exit 0
+### sdk abi:check
+exit 0
+### sdk examples:check (includes build)
+exit 0
+### app test
+# tests 69
+# pass 69
+# fail 0
+### app build
+live/dist/assets/render-CeA_kz6u.js                      70.05 kB │ gzip:  24.02 kB
+live/dist/assets/live-PojjfXDC.js                       681.32 kB │ gzip: 187.83 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+✓ built in 1.17s
+### app abi:check
+exit 0
+### website test/lint/build
+# pass 14
+# fail 0
+lint exit 0
+build exit 0
+### solidity diff vs 08acfb9 (src test script foundry.toml lib)
+       0
+# tests 5
+# pass 5
+# fail 0
+(sdk test:fork above)

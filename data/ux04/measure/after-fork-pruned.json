@@ -1,0 +1,453 @@
+{
+  "mode": "fork",
+  "steps": [
+    {
+      "step": "overview live",
+      "ms": 791
+    },
+    {
+      "step": "overview idle",
+      "seconds": 130
+    },
+    {
+      "step": "overview steady",
+      "seconds": 130
+    },
+    {
+      "step": "account cold",
+      "lp": 1773,
+      "activity": 6,
+      "lpVerified": true,
+      "activityComplete": true
+    },
+    {
+      "step": "reload warm",
+      "overview": 619,
+      "lp": 8,
+      "activity": 3,
+      "lpVerified": true,
+      "activityComplete": true
+    }
+  ],
+  "screenshots": [],
+  "blockedExternal": [],
+  "consoleErrors": [],
+  "overflow": {},
+  "faults": [
+    {
+      "kind": "prune",
+      "endpoint": "ethereum-sepolia-rpc.publicnode.com",
+      "value": "12259733",
+      "at": "start"
+    }
+  ],
+  "fork": {
+    "source": "sepolia.gateway.tenderly.co",
+    "block": 12270832,
+    "hash": "0x1ec44cd6ae5f87b0ae524427ead97843d09bf3ca0ef58561ef732be9b282bf6c"
+  },
+  "warmup": {
+    "verifiedAt": 12270833
+  },
+  "timings": {
+    "overview-live": 791,
+    "lp-resolved-cold": 1773,
+    "activity-resolved-cold": 6,
+    "overview-live-warm": 619,
+    "lp-resolved-warm": 8,
+    "activity-resolved-warm": 3
+  },
+  "lpVerifiedCold": true,
+  "activityCompleteCold": true,
+  "lpVerifiedWarm": true,
+  "activityCompleteWarm": true,
+  "passed": true,
+  "label": "after",
+  "account": "0xac0a549a286bb3b1037e66a026847c35fc1d6e36",
+  "measuredAt": "2026-12-04T20:22:47.491Z",
+  "rpc": {
+    "overview-cold": {
+      "startedAt": 1796415494183,
+      "http": 24,
+      "calls": 115,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 115
+      },
+      "byMethod": {
+        "eth_blockNumber": 1,
+        "eth_getBlockByNumber": 7,
+        "eth_chainId": 1,
+        "eth_getCode": 18,
+        "eth_call": 88
+      },
+      "duplicates": 9,
+      "duplicateByMethod": {
+        "eth_call": 5,
+        "eth_getCode": 1,
+        "eth_getBlockByNumber": 3
+      },
+      "errors": 1,
+      "errorSamples": [
+        "ethereum-sepolia-rpc.publicnode.com eth_call: execution reverted: custom error 0x64fde173: \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      ],
+      "failedHttp": 0,
+      "bytes": 17339,
+      "unansweredAtEnd": [
+        {
+          "ageMs": 77,
+          "methods": "eth_getBlockByNumber"
+        }
+      ],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3cf7\",false]",
+          4
+        ],
+        [
+          "eth_call [{\"data\":\"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x27E50cFb75CF66eA57623814efeA0a824123fD1c\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0xb2c21dd9000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0xf581662414Da28C6f6857412264bA61A42103CA8\"},\"0x",
+          2
+        ],
+        [
+          "eth_getCode [\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\",\"0xbb3cf7\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x55e28b9c\",\"to\":\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\"},\"0xbb3cf7\"]",
+          2
+        ]
+      ]
+    },
+    "overview-idle": {
+      "startedAt": 1796415494974,
+      "http": 60,
+      "calls": 180,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 173,
+        "sepolia.gateway.tenderly.co": 7
+      },
+      "byMethod": {
+        "eth_getBlockByNumber": 52,
+        "eth_getLogs": 18,
+        "eth_chainId": 1,
+        "eth_getCode": 4,
+        "eth_getTransactionByHash": 21,
+        "eth_call": 82,
+        "eth_blockNumber": 2
+      },
+      "duplicates": 23,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 18,
+        "eth_call": 4,
+        "eth_blockNumber": 1
+      },
+      "errors": 5,
+      "errorSamples": [
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_call: execution reverted: custom error 0x64fde173: \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+        "ethereum-sepolia-rpc.publicnode.com eth_call: execution reverted: custom error 0x64fde173: \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      ],
+      "failedHttp": 0,
+      "bytes": 32530,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3cf7\",false]",
+          7
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3d15\",false]",
+          6
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3d33\",false]",
+          5
+        ],
+        [
+          "eth_getBlockByNumber [\"finalized\",false]",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          2
+        ],
+        [
+          "eth_blockNumber []",
+          2
+        ],
+        [
+          "eth_getBlockByNumber [\"latest\",false]",
+          2
+        ]
+      ]
+    },
+    "overview-steady": {
+      "startedAt": 1796415624977,
+      "http": 28,
+      "calls": 82,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 82
+      },
+      "byMethod": {
+        "eth_blockNumber": 2,
+        "eth_call": 56,
+        "eth_getCode": 2,
+        "eth_getBlockByNumber": 16,
+        "eth_getLogs": 6
+      },
+      "duplicates": 16,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 11,
+        "eth_call": 4,
+        "eth_blockNumber": 1
+      },
+      "errors": 2,
+      "errorSamples": [
+        "ethereum-sepolia-rpc.publicnode.com eth_call: execution reverted: custom error 0x64fde173: \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+        "ethereum-sepolia-rpc.publicnode.com eth_call: execution reverted: custom error 0x64fde173: \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      ],
+      "failedHttp": 0,
+      "bytes": 15048,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3d51\",false]",
+          6
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3d6f\",false]",
+          5
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          2
+        ],
+        [
+          "eth_blockNumber []",
+          2
+        ],
+        [
+          "eth_getBlockByNumber [\"latest\",false]",
+          2
+        ],
+        [
+          "eth_getBlockByNumber [\"finalized\",false]",
+          2
+        ]
+      ]
+    },
+    "account-cold": {
+      "startedAt": 1796415754980,
+      "http": 39,
+      "calls": 156,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 155,
+        "sepolia.gateway.tenderly.co": 1
+      },
+      "byMethod": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 41,
+        "eth_blockNumber": 3,
+        "eth_getLogs": 7,
+        "eth_getBalance": 3,
+        "eth_getCode": 3,
+        "eth_call": 98
+      },
+      "duplicates": 65,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 12,
+        "eth_blockNumber": 2,
+        "eth_call": 48,
+        "eth_getBalance": 2,
+        "eth_getCode": 1
+      },
+      "errors": 3,
+      "errorSamples": [
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_call: execution reverted: custom error 0x64fde173: \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+        "ethereum-sepolia-rpc.publicnode.com eth_call: execution reverted: custom error 0x64fde173: \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      ],
+      "failedHttp": 0,
+      "bytes": 35974,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3d79\",false]",
+          12
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a08231000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e36\",\"to\":\"0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39\"},\"0x",
+          4
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a08231000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e36\",\"to\":\"0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1\"},\"0x",
+          4
+        ],
+        [
+          "eth_blockNumber []",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0xdd62ed3e000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e360000000000000000000000004b293c106efadff1ea599b625ee87209",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e3600000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x598af9e7000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e36000000000000000000000000efe420a72f39a365f1583fff8539674f",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x598af9e7000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e360000000000000000000000004b293c106efadff1ea599b625ee87209",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e3600000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          3
+        ],
+        [
+          "eth_getBalance [\"0xac0A549A286Bb3b1037e66a026847C35fc1d6e36\",\"0xbb3d79\"]",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0xce40e6710000000000000000000000002ba6917a877c01081023003f1ffb64443d36488800000000000000000000000000000000000000000000000000000000",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0xce40e6710000000000000000000000001a898e6626e6123ba48d97c0567a1984a773c88800000000000000000000000000000000000000000000000000000000",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0xb2c21dd9000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0xf581662414Da28C6f6857412264bA61A42103CA8\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x55e28b9c\",\"to\":\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\"},\"0xbb3d79\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x1b63d815\",\"to\":\"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629\"},\"0xbb3d79\"]",
+          2
+        ]
+      ]
+    },
+    "reload-warm": {
+      "startedAt": 1796415761855,
+      "http": 45,
+      "calls": 241,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 241
+      },
+      "byMethod": {
+        "eth_blockNumber": 3,
+        "eth_chainId": 2,
+        "eth_getBlockByNumber": 63,
+        "eth_getBalance": 2,
+        "eth_getCode": 20,
+        "eth_call": 143,
+        "eth_getLogs": 8
+      },
+      "duplicates": 53,
+      "duplicateByMethod": {
+        "eth_blockNumber": 2,
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 35,
+        "eth_call": 12,
+        "eth_getCode": 2,
+        "eth_getBalance": 1
+      },
+      "errors": 1,
+      "errorSamples": [
+        "ethereum-sepolia-rpc.publicnode.com eth_call: execution reverted: custom error 0x64fde173: \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      ],
+      "failedHttp": 0,
+      "bytes": 41981,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3d7c\",false]",
+          9
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3d7d\",false]",
+          4
+        ],
+        [
+          "eth_blockNumber []",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0xb2c21dd9000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0xf581662414Da28C6f6857412264bA61A42103CA8\"},\"0x",
+          3
+        ],
+        [
+          "eth_getCode [\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\",\"0xbb3d7c\"]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1ca9\",false]",
+          3
+        ],
+        [
+          "eth_chainId []",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x27E50cFb75CF66eA57623814efeA0a824123fD1c\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a08231000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e36\",\"to\":\"0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a08231000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e36\",\"to\":\"0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x55e28b9c\",\"to\":\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\"},\"0xbb3d7c\"]",
+          2
+        ]
+      ]
+    }
+  }
+}

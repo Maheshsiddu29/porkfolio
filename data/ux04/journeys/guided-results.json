@@ -1,0 +1,112 @@
+{
+  "steps": [
+    {
+      "step": "fork-only setup cleared both approval layers for pETH and pUSD",
+      "before": {
+        "0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1": {
+          "erc20": "114678851792463214",
+          "permit2": "114678851792463214"
+        },
+        "0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39": {
+          "erc20": "1033085986",
+          "permit2": "1033085986"
+        }
+      }
+    },
+    {
+      "step": "wallet connected with no approvals"
+    },
+    {
+      "step": "the guide shows the missing token approval first"
+    },
+    {
+      "step": "token approval confirmed, verified on-chain and the guide advanced",
+      "allowance": "0.1 pETH"
+    },
+    {
+      "step": "router authorization confirmed and verified; Review swap is next"
+    },
+    {
+      "step": "a rejected wallet confirmation is explained and nothing is sent"
+    },
+    {
+      "step": "Hook A sale reviewed with a fresh quote, confirmed and verified inside Trade",
+      "quoteId": "5"
+    },
+    {
+      "step": "discovery lists the new open commitment and the expired public ones by hook and quote ID",
+      "cards": 14
+    },
+    {
+      "step": "recycle from the card: hook and quote ID filled in, fresh quote, guided approvals, verified settlement",
+      "quoteId": "5",
+      "asked": [
+        "erc20",
+        "permit2"
+      ]
+    },
+    {
+      "step": "expired commitment recovered from its card after review; it is shown as settled"
+    },
+    {
+      "step": "after a reload, saved transactions are re-verified and on-chain activity is discovered separately"
+    },
+    {
+      "step": "switching wallets shows only that wallet's saved history"
+    },
+    {
+      "step": "during an RPC outage, saved history is withheld rather than shown unverified",
+      "shown": "Transactions\nType\nAll types\nHook\nAll\nHook A\nHook B\nNo hook\nStatus\nAll\nConfirmed\n"
+    },
+    {
+      "step": "mobile guide and cards without horizontal overflow"
+    },
+    {
+      "step": "a stale oracle pauses quoting with a plain explanation"
+    }
+  ],
+  "screenshots": [
+    "desktop-guide-approve.jpg",
+    "desktop-guide-authorize.jpg",
+    "desktop-guide-rejected.jpg",
+    "desktop-guide-confirmed.jpg",
+    "desktop-commitment-cards.jpg",
+    "desktop-recycle-confirmed.jpg",
+    "desktop-activity-reloaded.jpg",
+    "desktop-activity-rpc-down.jpg",
+    "mobile-guide.jpg",
+    "mobile-commitment-cards.jpg",
+    "desktop-oracle-paused.jpg"
+  ],
+  "blockedExternal": [],
+  "consoleErrors": [],
+  "overflow": {
+    "mobile-trade": {
+      "scroll": 390,
+      "width": 390
+    },
+    "desktop-final": {
+      "scroll": 1280,
+      "width": 1280
+    }
+  },
+  "rpcIssues": [
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    }
+  ],
+  "rpcCount": 2370,
+  "fork": {
+    "block": 12271256,
+    "hash": "0x27b2c23b314f7dec087a12f2097d1084f2e2e2c5b9db7e3903dca0467e20a6a0"
+  },
+  "warmup": {
+    "verifiedAt": 12271257
+  },
+  "ignored": [
+    "favicon.ico 404 (no icon declared)"
+  ],
+  "passed": true
+}

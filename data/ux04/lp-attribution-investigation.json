@@ -1,0 +1,156 @@
+{
+  "lp": "0xac0a549a286bb3b1037e66a026847c35fc1d6e36",
+  "rpc": "sepolia.gateway.tenderly.co",
+  "tip": "12271641",
+  "commitmentsScanned": 13,
+  "lpCommitments": 13,
+  "open": 2,
+  "results": [
+    {
+      "hook": "0xcac2f07af4687660513483ef4dF6AD38611f4888",
+      "quoteId": "1",
+      "part": "60549542",
+      "settledAt": "12261857",
+      "kind": "recovered or lapsed",
+      "ambiguous": false,
+      "delta": {
+        "funded": "-60549542",
+        "counter": "38461538314952058"
+      }
+    },
+    {
+      "hook": "0x586768A703150915cf8065f0fCb21f9978750888",
+      "quoteId": "1",
+      "part": "153846154",
+      "settledAt": "12261869",
+      "kind": "recovered or lapsed",
+      "ambiguous": false,
+      "delta": {
+        "funded": "-153846154",
+        "counter": "97918686343810508"
+      }
+    },
+    {
+      "hook": "0xcac2f07af4687660513483ef4dF6AD38611f4888",
+      "quoteId": "2",
+      "part": "59268859",
+      "settledAt": "12262384",
+      "kind": "recovered or lapsed",
+      "ambiguous": false,
+      "delta": {
+        "funded": "-59268859",
+        "counter": "38461538561374360"
+      }
+    },
+    {
+      "hook": "0xcac2f07af4687660513483ef4dF6AD38611f4888",
+      "quoteId": "3",
+      "part": "58787639",
+      "settledAt": "12262494",
+      "kind": "recycled",
+      "ambiguous": false,
+      "delta": {
+        "funded": "300458",
+        "counter": "0"
+      }
+    },
+    {
+      "hook": "0x586768A703150915cf8065f0fCb21f9978750888",
+      "quoteId": "2",
+      "part": "153846154",
+      "settledAt": "12262569",
+      "kind": "recycled",
+      "ambiguous": false,
+      "delta": {
+        "funded": "294052",
+        "counter": "0"
+      }
+    },
+    {
+      "hook": "0x2bA6917A877C01081023003f1fFB64443D364888",
+      "quoteId": "1",
+      "part": "61346556",
+      "settledAt": "12266756",
+      "kind": "recycled",
+      "ambiguous": false,
+      "delta": {
+        "funded": "98038",
+        "counter": "0"
+      }
+    },
+    {
+      "hook": "0x1a898E6626E6123BA48d97c0567a1984A773C888",
+      "quoteId": "1",
+      "part": "153846154",
+      "settledAt": "12266786",
+      "kind": "recycled",
+      "ambiguous": false,
+      "delta": {
+        "funded": "749769",
+        "counter": "0"
+      }
+    },
+    {
+      "hook": "0x2bA6917A877C01081023003f1fFB64443D364888",
+      "quoteId": "3",
+      "part": "59507163",
+      "settledAt": "12267821",
+      "kind": "recycled",
+      "ambiguous": false,
+      "delta": {
+        "funded": "430291",
+        "counter": "0"
+      }
+    },
+    {
+      "hook": "0x1a898E6626E6123BA48d97c0567a1984A773C888",
+      "quoteId": "3",
+      "part": "15384615",
+      "settledAt": "12267883",
+      "kind": "recycled",
+      "ambiguous": false,
+      "delta": {
+        "funded": "71046",
+        "counter": "0"
+      }
+    },
+    {
+      "hook": "0x2bA6917A877C01081023003f1fFB64443D364888",
+      "quoteId": "4",
+      "part": "59983287",
+      "settledAt": "12267922",
+      "kind": "recycled",
+      "ambiguous": false,
+      "delta": {
+        "funded": "445562",
+        "counter": "0"
+      }
+    },
+    {
+      "hook": "0x1a898E6626E6123BA48d97c0567a1984A773C888",
+      "quoteId": "4",
+      "part": "15384615",
+      "settledAt": "12267938",
+      "kind": "recycled",
+      "ambiguous": false,
+      "delta": {
+        "funded": "94498",
+        "counter": "0"
+      }
+    }
+  ],
+  "sumOfParts": {
+    "funded": "-271180841",
+    "counter": "174841763220136926"
+  },
+  "verifiedNet": {
+    "status": "verified",
+    "reason": null,
+    "net": {
+      "funded": "-271180841",
+      "counter": "174841763220136926"
+    }
+  },
+  "reconciles": true,
+  "rpcRequests": 359
+}

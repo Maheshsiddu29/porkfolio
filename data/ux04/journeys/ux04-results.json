@@ -1,0 +1,1006 @@
+{
+  "mode": "fork",
+  "steps": [
+    {
+      "step": "cold load: live snapshot, then history indexed through the verified secondary",
+      "ms": 6235,
+      "calls": 213,
+      "secondary": 7
+    },
+    {
+      "step": "per-hook trades and pUSD volume equal an independent count of the same hook logs",
+      "A": "5443991931",
+      "B": "6600000000"
+    },
+    {
+      "step": "activity: complete on-chain history for the wallet, one row per transaction, filters, separate commitment status",
+      "rows": 39,
+      "hookB": 10
+    },
+    {
+      "step": "an approval confirmed in the browser and found in the logs is one row with both labels",
+      "hash": "0xd6540c8254cec77f579e260fbda4057a0a89950e584dea465a5fb2557dfb83d2"
+    },
+    {
+      "step": "FORK-ONLY reorganization: the indexed approval disappears and the replaced blocks are scanned again",
+      "depth": 1
+    },
+    {
+      "step": "reload: history from the browser cache plus new blocks only",
+      "ms": 3057,
+      "getLogsCold": 12,
+      "getLogsWarm": 4
+    },
+    {
+      "step": "LP settlement from indexed logs equals a full direct scan of the fork",
+      "shown": "−271.180841 pUSD · +0.174841763220136926 pETH",
+      "net": {
+        "funded": "-271180841",
+        "counter": "174841763220136926"
+      }
+    },
+    {
+      "step": "network and wallet switching show only the connected wallet's history on Sepolia"
+    },
+    {
+      "step": "outage: the last verified snapshot stays with its block and time, trading gets no market data, a reload shows the saved snapshot"
+    },
+    {
+      "step": "with the secondary down and the primary pruned, missing blocks are named and historical charts withheld; restored afterwards"
+    },
+    {
+      "step": "tablet 820 px and mobile 390 px without horizontal overflow"
+    }
+  ],
+  "screenshots": [
+    "desktop-overview-indexing.jpg",
+    "desktop-overview.jpg",
+    "desktop-shared-capital.jpg",
+    "desktop-hook-activity.jpg",
+    "desktop-reserve-history.jpg",
+    "desktop-activity-hook-b.jpg",
+    "desktop-activity.jpg",
+    "desktop-activity-reconciled.jpg",
+    "desktop-lp-settlement.jpg",
+    "desktop-overview-stale.jpg",
+    "desktop-overview-restored.jpg",
+    "desktop-history-incomplete.jpg",
+    "tablet-overview.jpg",
+    "tablet-activity.jpg",
+    "mobile-overview.jpg",
+    "mobile-activity.jpg"
+  ],
+  "blockedExternal": [],
+  "consoleErrors": [],
+  "overflow": {
+    "desktop-overview": {
+      "scroll": 1280,
+      "width": 1280
+    },
+    "tablet-overview": {
+      "scroll": 820,
+      "width": 820
+    },
+    "tablet-activity": {
+      "scroll": 820,
+      "width": 820
+    },
+    "mobile-overview": {
+      "scroll": 390,
+      "width": 390
+    },
+    "mobile-activity": {
+      "scroll": 390,
+      "width": 390
+    }
+  },
+  "faults": [
+    {
+      "kind": "prune",
+      "endpoint": "ethereum-sepolia-rpc.publicnode.com",
+      "value": "12259733",
+      "at": "start"
+    },
+    {
+      "kind": "down",
+      "endpoint": "ethereum-sepolia-rpc.publicnode.com",
+      "value": "true",
+      "at": "outage"
+    },
+    {
+      "kind": "down",
+      "endpoint": "sepolia.gateway.tenderly.co",
+      "value": "true",
+      "at": "outage"
+    },
+    {
+      "kind": "down",
+      "endpoint": "ethereum-sepolia-rpc.publicnode.com",
+      "value": "false",
+      "at": "outage"
+    },
+    {
+      "kind": "down",
+      "endpoint": "sepolia.gateway.tenderly.co",
+      "value": "false",
+      "at": "outage"
+    },
+    {
+      "kind": "down",
+      "endpoint": "sepolia.gateway.tenderly.co",
+      "value": "true",
+      "at": "incomplete"
+    },
+    {
+      "kind": "down",
+      "endpoint": "sepolia.gateway.tenderly.co",
+      "value": "false",
+      "at": "incomplete"
+    }
+  ],
+  "fork": {
+    "source": "sepolia.gateway.tenderly.co",
+    "block": 12271404,
+    "hash": "0xbde35aecb05028d8aeb6798e744a42204f0d971013297409708157c7abfe3225"
+  },
+  "warmup": {
+    "verifiedAt": 12271405
+  },
+  "timings": {
+    "overview-live-cold": 849,
+    "history-ready-cold": 6235,
+    "history-ready-warm": 3057
+  },
+  "reorg": {
+    "depth": 1,
+    "block": 12271429,
+    "hash": "0x9af249fcdc167c7127880707a9bcf97fcbc3f7aeb8b30b4bd5823ba5ff31a59c"
+  },
+  "passed": true,
+  "rpc": {
+    "cold": {
+      "startedAt": 1796413828533,
+      "http": 56,
+      "calls": 213,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 206,
+        "sepolia.gateway.tenderly.co": 7
+      },
+      "byMethod": {
+        "eth_blockNumber": 1,
+        "eth_getBlockByNumber": 43,
+        "eth_chainId": 2,
+        "eth_getCode": 20,
+        "eth_call": 114,
+        "eth_getLogs": 12,
+        "eth_getTransactionByHash": 21
+      },
+      "duplicates": 18,
+      "duplicateByMethod": {
+        "eth_call": 7,
+        "eth_getCode": 1,
+        "eth_getBlockByNumber": 10
+      },
+      "errors": 3,
+      "errorSamples": [
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable"
+      ],
+      "failedHttp": 0,
+      "bytes": 34821,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3f37\",false]",
+          10
+        ],
+        [
+          "eth_call [{\"data\":\"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x27E50cFb75CF66eA57623814efeA0a824123fD1c\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0xb2c21dd9000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0xf581662414Da28C6f6857412264bA61A42103CA8\"},\"0x",
+          2
+        ],
+        [
+          "eth_getCode [\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\",\"0xbb3f37\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x55e28b9c\",\"to\":\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\"},\"0xbb3f37\"]",
+          2
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1ca9\",false]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          2
+        ]
+      ]
+    },
+    "activity": {
+      "startedAt": 1796413836432,
+      "http": 36,
+      "calls": 151,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 150,
+        "sepolia.gateway.tenderly.co": 1
+      },
+      "byMethod": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 55,
+        "eth_blockNumber": 3,
+        "eth_getLogs": 7,
+        "eth_getBalance": 3,
+        "eth_getCode": 3,
+        "eth_call": 79
+      },
+      "duplicates": 48,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 11,
+        "eth_blockNumber": 2,
+        "eth_call": 32,
+        "eth_getBalance": 2,
+        "eth_getCode": 1
+      },
+      "errors": 1,
+      "errorSamples": [
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable"
+      ],
+      "failedHttp": 0,
+      "bytes": 30438,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3f3b\",false]",
+          12
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a082310000000000000000000000003a0428c3eb806dbc2bb1816526c4374055013648\",\"to\":\"0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39\"},\"0x",
+          4
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a082310000000000000000000000003a0428c3eb806dbc2bb1816526c4374055013648\",\"to\":\"0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1\"},\"0x",
+          4
+        ],
+        [
+          "eth_blockNumber []",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x598af9e70000000000000000000000003a0428c3eb806dbc2bb1816526c43740550136480000000000000000000000004b293c106efadff1ea599b625ee87209",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0xdd62ed3e0000000000000000000000003a0428c3eb806dbc2bb1816526c43740550136480000000000000000000000004b293c106efadff1ea599b625ee87209",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e0000000000000000000000003a0428c3eb806dbc2bb1816526c437405501364800000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x598af9e70000000000000000000000003a0428c3eb806dbc2bb1816526c4374055013648000000000000000000000000efe420a72f39a365f1583fff8539674f",
+          3
+        ],
+        [
+          "eth_getBalance [\"0x3A0428c3eB806DbC2bB1816526c4374055013648\",\"0xbb3f3b\"]",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e0000000000000000000000003a0428c3eb806dbc2bb1816526c437405501364800000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          3
+        ],
+        [
+          "eth_getCode [\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\",\"0xbb3f3b\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0xb2c21dd9000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0xf581662414Da28C6f6857412264bA61A42103CA8\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x55e28b9c\",\"to\":\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\"},\"0xbb3f3b\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x1b63d815\",\"to\":\"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629\"},\"0xbb3f3b\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x194393930000000000000000000000003a0428c3eb806dbc2bb1816526c4374055013648\",\"to\":\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\"},\"0x",
+          2
+        ]
+      ]
+    },
+    "reconcile": {
+      "startedAt": 1796413839474,
+      "http": 59,
+      "calls": 147,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 147
+      },
+      "byMethod": {
+        "eth_chainId": 6,
+        "eth_getBlockByNumber": 44,
+        "eth_getCode": 11,
+        "eth_getBalance": 3,
+        "eth_call": 61,
+        "eth_estimateGas": 2,
+        "eth_maxPriorityFeePerGas": 2,
+        "eth_sendTransaction": 1,
+        "eth_blockNumber": 5,
+        "eth_getTransactionByHash": 3,
+        "eth_getTransactionReceipt": 3,
+        "eth_getTransactionCount": 2,
+        "eth_getLogs": 4
+      },
+      "duplicates": 38,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 16,
+        "eth_chainId": 5,
+        "eth_estimateGas": 1,
+        "eth_maxPriorityFeePerGas": 1,
+        "eth_blockNumber": 4,
+        "eth_getTransactionByHash": 2,
+        "eth_getTransactionReceipt": 2,
+        "eth_getTransactionCount": 1,
+        "eth_call": 6
+      },
+      "errors": 0,
+      "errorSamples": [],
+      "failedHttp": 0,
+      "bytes": 25073,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3f43\",false]",
+          8
+        ],
+        [
+          "eth_chainId []",
+          6
+        ],
+        [
+          "eth_getBlockByNumber [\"latest\",false]",
+          5
+        ],
+        [
+          "eth_blockNumber []",
+          5
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3f3e\",false]",
+          4
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1ca9\",false]",
+          3
+        ],
+        [
+          "eth_getTransactionByHash [\"0xd6540c8254cec77f579e260fbda4057a0a89950e584dea465a5fb2557dfb83d2\"]",
+          3
+        ],
+        [
+          "eth_getTransactionReceipt [\"0xd6540c8254cec77f579e260fbda4057a0a89950e584dea465a5fb2557dfb83d2\"]",
+          3
+        ],
+        [
+          "eth_estimateGas [{\"data\":\"0x095ea7b3000000000000000000000000000000000022d473030f116ddee9f6b43ac78ba300000000000000000000000000000000000000000000000000000000",
+          2
+        ],
+        [
+          "eth_maxPriorityFeePerGas []",
+          2
+        ],
+        [
+          "eth_getTransactionCount [\"0x3A0428c3eB806DbC2bB1816526c4374055013648\",\"0xbb3f3d\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a082310000000000000000000000003a0428c3eb806dbc2bb1816526c4374055013648\",\"to\":\"0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a082310000000000000000000000003a0428c3eb806dbc2bb1816526c4374055013648\",\"to\":\"0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          2
+        ]
+      ]
+    },
+    "reorg": {
+      "startedAt": 1796413854246,
+      "http": 43,
+      "calls": 158,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 158
+      },
+      "byMethod": {
+        "eth_blockNumber": 2,
+        "eth_call": 82,
+        "eth_getCode": 2,
+        "eth_getBlockByNumber": 64,
+        "eth_getLogs": 8
+      },
+      "duplicates": 69,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 37,
+        "eth_call": 30,
+        "eth_blockNumber": 1,
+        "eth_getCode": 1
+      },
+      "errors": 0,
+      "errorSamples": [],
+      "failedHttp": 0,
+      "bytes": 27823,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3f45\",false]",
+          11
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3f46\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3f3e\",false]",
+          3
+        ],
+        [
+          "eth_blockNumber []",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0xce40e6710000000000000000000000001a898e6626e6123ba48d97c0567a1984a773c88800000000000000000000000000000000000000000000000000000000",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0xce40e6710000000000000000000000002ba6917a877c01081023003f1ffb64443d36488800000000000000000000000000000000000000000000000000000000",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0xb2c21dd9000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0xf581662414Da28C6f6857412264bA61A42103CA8\"},\"0x",
+          2
+        ],
+        [
+          "eth_getCode [\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\",\"0xbb3f45\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x0da00a6b\",\"to\":\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\"},\"0xbb3f45\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x5db06726\",\"to\":\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\"},\"0xbb3f45\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x2bdb43e5\",\"to\":\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\"},\"0xbb3f45\"]",
+          2
+        ]
+      ]
+    },
+    "warm": {
+      "startedAt": 1796413863197,
+      "http": 34,
+      "calls": 176,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 176
+      },
+      "byMethod": {
+        "eth_blockNumber": 3,
+        "eth_chainId": 2,
+        "eth_getTransactionReceipt": 1,
+        "eth_getBlockByNumber": 37,
+        "eth_getTransactionByHash": 1,
+        "eth_getCode": 19,
+        "eth_getBalance": 1,
+        "eth_call": 108,
+        "eth_getLogs": 4
+      },
+      "duplicates": 20,
+      "duplicateByMethod": {
+        "eth_blockNumber": 2,
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 9,
+        "eth_call": 7,
+        "eth_getCode": 1
+      },
+      "errors": 0,
+      "errorSamples": [],
+      "failedHttp": 0,
+      "bytes": 27887,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3f48\",false]",
+          7
+        ],
+        [
+          "eth_blockNumber []",
+          3
+        ],
+        [
+          "eth_chainId []",
+          2
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3f3e\",false]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x27E50cFb75CF66eA57623814efeA0a824123fD1c\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0xb2c21dd9000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0xf581662414Da28C6f6857412264bA61A42103CA8\"},\"0x",
+          2
+        ],
+        [
+          "eth_getCode [\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\",\"0xbb3f48\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab\"},\"0x",
+          2
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1ca9\",false]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x55e28b9c\",\"to\":\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\"},\"0xbb3f48\"]",
+          2
+        ],
+        [
+          "eth_getBlockByNumber [\"latest\",false]",
+          2
+        ]
+      ]
+    },
+    "lp": {
+      "startedAt": 1796413866266,
+      "http": 40,
+      "calls": 160,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 155,
+        "sepolia.gateway.tenderly.co": 5
+      },
+      "byMethod": {
+        "eth_chainId": 2,
+        "eth_call": 98,
+        "eth_blockNumber": 3,
+        "eth_getBlockByNumber": 41,
+        "eth_getLogs": 8,
+        "eth_getBalance": 3,
+        "eth_getCode": 5
+      },
+      "duplicates": 61,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 11,
+        "eth_call": 45,
+        "eth_blockNumber": 2,
+        "eth_getBalance": 2,
+        "eth_getCode": 1
+      },
+      "errors": 1,
+      "errorSamples": [
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable"
+      ],
+      "failedHttp": 0,
+      "bytes": 36551,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3f4a\",false]",
+          11
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a08231000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e36\",\"to\":\"0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39\"},\"0x",
+          6
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a08231000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e36\",\"to\":\"0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1\"},\"0x",
+          5
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e3600000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          5
+        ],
+        [
+          "eth_call [{\"data\":\"0xdd62ed3e000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e360000000000000000000000004b293c106efadff1ea599b625ee87209",
+          4
+        ],
+        [
+          "eth_call [{\"data\":\"0x598af9e7000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e36000000000000000000000000efe420a72f39a365f1583fff8539674f",
+          4
+        ],
+        [
+          "eth_call [{\"data\":\"0x598af9e7000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e360000000000000000000000004b293c106efadff1ea599b625ee87209",
+          4
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e3600000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          4
+        ],
+        [
+          "eth_blockNumber []",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0xce40e6710000000000000000000000002ba6917a877c01081023003f1ffb64443d36488800000000000000000000000000000000000000000000000000000000",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0xce40e6710000000000000000000000001a898e6626e6123ba48d97c0567a1984a773c88800000000000000000000000000000000000000000000000000000000",
+          3
+        ],
+        [
+          "eth_getBalance [\"0xac0A549A286Bb3b1037e66a026847C35fc1d6e36\",\"0xbb3f4a\"]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"finalized\",false]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          2
+        ]
+      ]
+    },
+    "switching": {
+      "startedAt": 1796413871015,
+      "http": 19,
+      "calls": 95,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 95
+      },
+      "byMethod": {
+        "eth_chainId": 1,
+        "eth_getTransactionReceipt": 1,
+        "eth_getBlockByNumber": 29,
+        "eth_blockNumber": 3,
+        "eth_getTransactionByHash": 1,
+        "eth_getBalance": 3,
+        "eth_getCode": 3,
+        "eth_call": 50,
+        "eth_getLogs": 4
+      },
+      "duplicates": 40,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 6,
+        "eth_blockNumber": 2,
+        "eth_call": 29,
+        "eth_getBalance": 2,
+        "eth_getCode": 1
+      },
+      "errors": 0,
+      "errorSamples": [],
+      "failedHttp": 0,
+      "bytes": 20058,
+      "unansweredAtEnd": [
+        {
+          "ageMs": 159,
+          "methods": "eth_getBlockByNumber,eth_getBlockByNumber,eth_getBlockByNumber,eth_call,eth_call,eth_call,eth_call,eth_call"
+        }
+      ],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3f4c\",false]",
+          6
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a082310000000000000000000000003a0428c3eb806dbc2bb1816526c4374055013648\",\"to\":\"0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39\"},\"0x",
+          5
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a082310000000000000000000000003a0428c3eb806dbc2bb1816526c4374055013648\",\"to\":\"0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1\"},\"0x",
+          4
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e0000000000000000000000003a0428c3eb806dbc2bb1816526c437405501364800000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          4
+        ],
+        [
+          "eth_blockNumber []",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0xdd62ed3e0000000000000000000000003a0428c3eb806dbc2bb1816526c43740550136480000000000000000000000004b293c106efadff1ea599b625ee87209",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x598af9e70000000000000000000000003a0428c3eb806dbc2bb1816526c4374055013648000000000000000000000000efe420a72f39a365f1583fff8539674f",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x598af9e70000000000000000000000003a0428c3eb806dbc2bb1816526c43740550136480000000000000000000000004b293c106efadff1ea599b625ee87209",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e0000000000000000000000003a0428c3eb806dbc2bb1816526c437405501364800000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          3
+        ],
+        [
+          "eth_getBalance [\"0x3A0428c3eB806DbC2bB1816526c4374055013648\",\"0xbb3f4c\"]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3f3e\",false]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0xb2c21dd9000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0xf581662414Da28C6f6857412264bA61A42103CA8\"},\"0x",
+          2
+        ],
+        [
+          "eth_getCode [\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\",\"0xbb3f4c\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x55e28b9c\",\"to\":\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\"},\"0xbb3f4c\"]",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x1b63d815\",\"to\":\"0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629\"},\"0xbb3f4c\"]",
+          2
+        ]
+      ]
+    },
+    "outage": {
+      "startedAt": 1796413871536,
+      "http": 49,
+      "calls": 258,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 258
+      },
+      "byMethod": {
+        "eth_getBlockByNumber": 67,
+        "eth_call": 159,
+        "eth_chainId": 2,
+        "eth_getTransactionReceipt": 1,
+        "eth_getTransactionByHash": 1,
+        "eth_blockNumber": 2,
+        "eth_getBalance": 2,
+        "eth_getCode": 20,
+        "eth_getLogs": 4
+      },
+      "duplicates": 84,
+      "duplicateByMethod": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 40,
+        "eth_call": 39,
+        "eth_getCode": 2,
+        "eth_blockNumber": 1,
+        "eth_getBalance": 1
+      },
+      "errors": 0,
+      "errorSamples": [],
+      "failedHttp": 39,
+      "bytes": 42569,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3f4e\",false]",
+          12
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3f3e\",false]",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0xb2c21dd9000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0xf581662414Da28C6f6857412264bA61A42103CA8\"},\"0x",
+          3
+        ],
+        [
+          "eth_getCode [\"0xEfE420a72F39A365f1583Fff8539674F8f08be06\",\"0xbb3f4e\"]",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a082310000000000000000000000003a0428c3eb806dbc2bb1816526c4374055013648\",\"to\":\"0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39\"},\"0x",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a082310000000000000000000000003a0428c3eb806dbc2bb1816526c4374055013648\",\"to\":\"0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1\"},\"0x",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3192\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb319c\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb31a2\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1ca9\",false]",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000049d5e60035e13b3736e5d26ef7eceaba",
+          3
+        ],
+        [
+          "eth_call [{\"data\":\"0x00fdd58e000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be0600000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca",
+          3
+        ],
+        [
+          "eth_chainId []",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x4ba29093000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x27E50cFb75CF66eA57623814efeA0a824123fD1c\"},\"0x",
+          2
+        ],
+        [
+          "eth_call [{\"data\":\"0x9f8a13d7000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06\",\"to\":\"0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab\"},\"0x",
+          2
+        ]
+      ]
+    },
+    "incomplete": {
+      "startedAt": 1796413875060,
+      "http": 131,
+      "calls": 296,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 288,
+        "sepolia.gateway.tenderly.co": 8
+      },
+      "byMethod": {
+        "eth_getBlockByNumber": 118,
+        "eth_getLogs": 72,
+        "eth_getTransactionByHash": 21,
+        "eth_call": 80,
+        "eth_blockNumber": 1,
+        "eth_getCode": 3,
+        "eth_chainId": 1
+      },
+      "duplicates": 87,
+      "duplicateByMethod": {
+        "eth_getBlockByNumber": 66,
+        "eth_call": 17,
+        "eth_getLogs": 4
+      },
+      "errors": 36,
+      "errorSamples": [
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable",
+        "ethereum-sepolia-rpc.publicnode.com eth_getLogs: pruned history unavailable"
+      ],
+      "failedHttp": 32,
+      "bytes": 66335,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb3f53\",false]",
+          12
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3f4e\",false]",
+          10
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb3f3e\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb199d\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb19bc\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1bad\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1c5c\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1c5e\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1c88\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1ca9\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb2cec\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb2d04\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb2d1a\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb2d22\",false]",
+          3
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb30dd\",false]",
+          3
+        ]
+      ]
+    }
+  }
+}

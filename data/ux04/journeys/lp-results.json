@@ -1,0 +1,345 @@
+{
+  "steps": [
+    {
+      "step": "fork-only: fresh LP account funded by the impersonated trader",
+      "newLp": "0x0000000000000000000000000000000000ab0003"
+    },
+    {
+      "step": "existing public LP: mature lots, two open trades reconciled to the committed balance, verified net settlement",
+      "publicLp": "0xac0a549a286bb3b1037e66a026847c35fc1d6e36"
+    },
+    {
+      "step": "a new LP sees an empty portfolio with the minimum and holding period explained"
+    },
+    {
+      "step": "below-minimum deposit refused before any wallet request"
+    },
+    {
+      "step": "the guided deposit lists only the steps the wallet needs"
+    },
+    {
+      "step": "step 1 confirmed and verified: exact 1,500 pUSD gateway approval"
+    },
+    {
+      "step": "interrupted after step 1 (reload): the remaining steps are rebuilt from chain state"
+    },
+    {
+      "step": "interrupted after step 2 (wallet switch and back): only this wallet sees its plan, which resumes at the claim approval"
+    },
+    {
+      "step": "interrupted after step 3 (reload): only the deposit remains"
+    },
+    {
+      "step": "a rejected deposit sends nothing and keeps the claims; the step is offered again"
+    },
+    {
+      "step": "step 4 confirmed; after a reload the position and its 24 h maturity are verified from the chain",
+      "lotBlock": 12271527
+    },
+    {
+      "step": "before maturity the withdrawal is not offered, and the panel says why and until when"
+    },
+    {
+      "step": "another account's trade commits part of the new LP's capital; the exposure reconciles to the committed balance",
+      "committed": "Committed to open trades ≈18.22 pUSD 1 open trade"
+    },
+    {
+      "step": "FORK-ONLY time advance of 7200 s: give the second deposit a later maturity than the first"
+    },
+    {
+      "step": "two deposits with different maturities are listed separately with block-time progress"
+    },
+    {
+      "step": "FORK-ONLY time advance of 79119 s: mature the first lot only"
+    },
+    {
+      "step": "first lot mature, second not: partially withdrawable; the stale price withholds combined values, quantities stay"
+    },
+    {
+      "step": "the expired trade is recovered in kind from the LP view; the settlement result is negative pUSD with pETH received",
+      "settlement": "−18.22585 pUSD · +0.011820749895256664 pETH"
+    },
+    {
+      "step": "50% of the eligible amount: previewed by simulation, reviewed, confirmed and paid exactly as claims",
+      "estimate": "372.55951 pUSD · 0.128686067504664592 pETH"
+    },
+    {
+      "step": "claims converted to tokens: pUSD after an exact claim approval, pETH with an existing allowance and no extra request"
+    },
+    {
+      "step": "FORK-ONLY time advance of 7210 s: mature the second lot"
+    },
+    {
+      "step": "after both lots mature the whole eligible balance is withdrawn"
+    },
+    {
+      "step": "a deposit from claims already held skips the conversion steps",
+      "steps": [
+        "approve-claims/funded:next",
+        "approve-claims/counter:pending",
+        "deposit:pending",
+        "verify:pending"
+      ]
+    },
+    {
+      "step": "during an RPC outage the last verified snapshot stays, labelled with its block"
+    },
+    {
+      "step": "wrong network blocks LP actions with a plain instruction"
+    },
+    {
+      "step": "tablet (820 px) and mobile (390 px) layouts without horizontal overflow"
+    }
+  ],
+  "screenshots": [
+    "desktop-lp-existing-public.jpg",
+    "desktop-lp-new.jpg",
+    "desktop-deposit-plan.jpg",
+    "desktop-deposit-resumed.jpg",
+    "desktop-deposit-rejected.jpg",
+    "desktop-deposit-verified.jpg",
+    "desktop-withdraw-before-maturity.jpg",
+    "desktop-lp-committed.jpg",
+    "desktop-lp-two-lots.jpg",
+    "desktop-lp-partially-mature.jpg",
+    "desktop-lp-settlement.jpg",
+    "desktop-withdraw-preview.jpg",
+    "desktop-claims-plan.jpg",
+    "desktop-claims-converted.jpg",
+    "desktop-withdraw-full.jpg",
+    "desktop-deposit-existing-claims.jpg",
+    "desktop-lp-rpc-down.jpg",
+    "desktop-lp-wrong-network.jpg",
+    "tablet-lp.jpg",
+    "tablet-withdraw.jpg",
+    "mobile-lp.jpg",
+    "mobile-withdraw.jpg"
+  ],
+  "blockedExternal": [],
+  "consoleErrors": [],
+  "overflow": {
+    "tablet-lp": {
+      "scroll": 820,
+      "width": 820
+    },
+    "tablet-withdraw": {
+      "scroll": 820,
+      "width": 820
+    },
+    "mobile-lp": {
+      "scroll": 390,
+      "width": 390
+    },
+    "mobile-withdraw": {
+      "scroll": 390,
+      "width": 390
+    },
+    "desktop-final": {
+      "scroll": 1280,
+      "width": 1280
+    }
+  },
+  "rpcIssues": [
+    {
+      "method": "eth_call",
+      "ms": 3,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 4,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 8,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 3,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 4,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 16,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 4,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 0,
+      "error": "execution reverted: custom error 0x64fde173: "
+    }
+  ],
+  "rpcCount": 6327,
+  "fork": {
+    "block": 12271487,
+    "hash": "0xe41ad3a64a838d40d066e2ea0f0b86e4c5c843a1804cd665882369bf024e2eeb"
+  },
+  "warmup": {
+    "verifiedAt": 12271488
+  },
+  "timeAdvances": [
+    {
+      "seconds": 7200,
+      "why": "give the second deposit a later maturity than the first",
+      "chainTime": 1796422251
+    },
+    {
+      "seconds": 79119,
+      "why": "mature the first lot only",
+      "chainTime": 1796501421
+    },
+    {
+      "seconds": 7210,
+      "why": "mature the second lot",
+      "chainTime": 1796508691
+    }
+  ],
+  "forkSetup": [
+    {
+      "label": "fund new LP with 6,000 pUSD",
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "hash": "0x88011f06e9b6216374b86721eb3d407b5d1bba212cbc0874f89418b0e6f50c32"
+    },
+    {
+      "label": "fund new LP with 1 pETH",
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "hash": "0x20c62bbc9396591a464ce79204a5f653c560a5907494d459970c468e4b56d8f6"
+    },
+    {
+      "label": "trader pETH approval (fork-only)",
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "hash": "0xb1843539f47525f42381f19a480259ccbfa36d5fc7b589e0eebe54b1afa2808a"
+    },
+    {
+      "label": "trader Permit2 authorization (fork-only)",
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "hash": "0x5fa4212dea9c7c64dc8edb4fb50f64f086d29f43876ff4d9d8154d27121eab21"
+    },
+    {
+      "label": "trader sells 1 pETH through Hook A (fork-only)",
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "hash": "0xc124a06a7140fc8a20b0ea451e0e718f330e5637d1b1ef874509d614b869516b"
+    },
+    {
+      "label": "fork-only: pre-existing pETH claim allowance to the gateway (sufficient-allowance case)",
+      "from": "0x0000000000000000000000000000000000ab0003",
+      "hash": "0x77f210f3483544fef502854d1f7933dd5716483c67ef8e42c15d68f7878430a3"
+    }
+  ],
+  "ignored": [
+    "favicon.ico 404 (no icon declared)"
+  ],
+  "passed": true
+}
