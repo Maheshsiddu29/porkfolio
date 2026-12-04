@@ -1,0 +1,98 @@
+{
+  "steps": [
+    {
+      "step": "wallet connected with no approvals"
+    },
+    {
+      "step": "the guide shows the missing token approval first"
+    },
+    {
+      "step": "token approval confirmed, verified on-chain and the guide advanced",
+      "allowance": "0.1 pETH"
+    },
+    {
+      "step": "router authorization confirmed and verified; Review swap is next"
+    },
+    {
+      "step": "a rejected wallet confirmation is explained and nothing is sent"
+    },
+    {
+      "step": "Hook A sale reviewed with a fresh quote, confirmed and verified inside Trade",
+      "quoteId": "5"
+    },
+    {
+      "step": "discovery lists the new open commitment and the expired public ones by hook and quote ID",
+      "cards": 14
+    },
+    {
+      "step": "recycle from the card: hook and quote ID filled in, fresh quote, guided approvals, verified settlement",
+      "quoteId": "5",
+      "asked": [
+        "permit2"
+      ]
+    },
+    {
+      "step": "expired commitment recovered from its card after review; it is shown as settled"
+    },
+    {
+      "step": "after a reload, saved transactions are re-verified and on-chain activity is discovered separately"
+    },
+    {
+      "step": "switching wallets shows only that wallet's saved history"
+    },
+    {
+      "step": "during an RPC outage, saved history is withheld rather than shown unverified",
+      "shown": "From this browser\n\nTransactions you confirmed here, kept for this wallet on this"
+    },
+    {
+      "step": "mobile guide and cards without horizontal overflow"
+    },
+    {
+      "step": "a stale oracle pauses quoting with a plain explanation"
+    }
+  ],
+  "screenshots": [
+    "desktop-guide-approve.jpg",
+    "desktop-guide-authorize.jpg",
+    "desktop-guide-rejected.jpg",
+    "desktop-guide-confirmed.jpg",
+    "desktop-commitment-cards.jpg",
+    "desktop-recycle-confirmed.jpg",
+    "desktop-activity-reloaded.jpg",
+    "desktop-activity-rpc-down.jpg",
+    "mobile-guide.jpg",
+    "mobile-commitment-cards.jpg",
+    "desktop-oracle-paused.jpg"
+  ],
+  "blockedExternal": [],
+  "consoleErrors": [],
+  "overflow": {
+    "mobile-trade": {
+      "scroll": 390,
+      "width": 390
+    },
+    "desktop-final": {
+      "scroll": 1280,
+      "width": 1280
+    }
+  },
+  "rpcIssues": [
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    }
+  ],
+  "rpcCount": 1951,
+  "fork": {
+    "block": 12268983,
+    "hash": "0x9bb19cd20f36db81b4685606623c2a4f7af017f5962b5c52e5bbd7759594126e"
+  },
+  "warmup": {
+    "verifiedAt": 12268984
+  },
+  "ignored": [
+    "favicon.ico 404 (no icon declared)"
+  ],
+  "passed": true
+}
