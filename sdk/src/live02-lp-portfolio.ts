@@ -201,7 +201,8 @@ async function canonicalHeaders(client: Client, numbers: readonly bigint[]) {
  * - `exposures`: open commitments the LP funds; `verified` means their parts add up to the committed balance.
  * - `settlement`: the net settlement result (see the module notes), only when the scan is complete and lending is off.
  * - `valuation`: pUSD-equivalent values at the oracle reference mid of this block, or null when the reference is not
- *   valid at this block or exceeds the hook uncertainty limit. The fixed admission reference price is never used here.
+ *   valid at this block, exceeds the hook uncertainty limit or is refused by the adapter (`reference-invalid`), or could
+ *   not be read (`reference-unavailable`). The fixed admission reference price is never used here.
  */
 export async function getLive02LpPortfolio(r: Router02, lp: Address, { blockNumber, chunk, minChunk,
   commitmentLimit = PORTFOLIO_COMMITMENT_LIMIT }: { blockNumber?: bigint; chunk?: bigint; minChunk?: bigint; commitmentLimit?: number } = {}) {
@@ -217,7 +218,10 @@ export async function getLive02LpPortfolio(r: Router02, lp: Address, { blockNumb
     getLive02LpWallet(pf, lp, blockNumber),
     client.readContract({ address: shard, abi: abi.shard, functionName: 'sleeve', blockNumber }),
     client.getBalance({ address: lp, blockNumber }),
-    getLive02Oracle(pf, blockNumber).then(value => ({ value, error: null }), (error: Error) => ({ value: null, error })),
+    // The adapter fails closed: with too few fresh sources (or the sequencer down) `currentReference` reverts. A revert
+    // is a refused price, not an unreadable one; only a transport error means the reference could not be read.
+    getLive02Oracle(pf, blockNumber).then(value => ({ value, refused: false }), (error: Error & { walk?: (f: (e: unknown) => boolean) => unknown }) =>
+      ({ value: null, refused: !!error.walk?.(e => (e as Error).name === 'ContractFunctionRevertedError') || /revert/i.test(error.message ?? '') })),
     scanLive02Logs(client, { address: shard, events: SHARD_EVENTS }, start, blockNumber, { chunk, minChunk }),
     scanLive02Logs(client, { address: m.poolManager.address, event: CLAIM_TRANSFER, args: { from: shard, to: lp } },
       start, blockNumber, { chunk, minChunk }),
@@ -342,7 +346,7 @@ export async function getLive02LpPortfolio(r: Router02, lp: Address, { blockNumb
   const reservedParts = exposures.filter(e => e.state === 'reserved').reduce((s, e) => s + e.inKind.funded, 0n)
   const filledShares = exposures.filter(e => e.state === 'filled').reduce((s, e) => s + e.inKind.counter, 0n)
   const valuation = {
-    status: priced ? 'priced' as const : reference ? 'reference-invalid' as const : 'reference-unavailable' as const,
+    status: priced ? 'priced' as const : reference || oracle.refused ? 'reference-invalid' as const : 'reference-unavailable' as const,
     oracle: reference ? { priceX96: reference.priceX96, validUntil: reference.validUntil, uncertaintyPips: reference.uncertaintyPips,
       validAtBlock: reference.validAtBlock, withinHookLimit: reference.withinHookLimit } : null,
     free: value({ funded: position.freeFunded, counter: position.freeCounter }),

@@ -221,7 +221,10 @@ test('a stale or unreadable price keeps token quantities and withholds every equ
   assert.equal(stale.capital.counter.unlocked, ETH, 'quantities are unaffected')
   const uncertain = await getLive02LpPortfolio(fakeRouter({ oracle: { validUntil: NOW + 60n, uncertaintyPips: 10n ** 9n } }), lp)
   assert.equal(uncertain.valuation.status, 'reference-invalid')
-  const down = await getLive02LpPortfolio(fakeRouter({ oracle: Error('execution reverted') }), lp)
+  // The adapter fails closed by reverting (InsufficientSources) when its sources are stale: a refused price.
+  const refused = await getLive02LpPortfolio(fakeRouter({ oracle: Error('execution reverted: InsufficientSources(0, 1)') }), lp)
+  assert.equal(refused.valuation.status, 'reference-invalid')
+  const down = await getLive02LpPortfolio(fakeRouter({ oracle: Error('HTTP request failed. Status: 503') }), lp)
   assert.equal(down.valuation.status, 'reference-unavailable')
   const priced = await getLive02LpPortfolio(fakeRouter({ index: 1n, free0: 1_000n * USD, free1: ETH, instant: [1_000n * USD, ETH] }), lp)
   const expected = valueLive02Reserve(m, [1_000n * USD, ETH], { priceX96: PRICE, validAtBlock: true, withinHookLimit: true })!
