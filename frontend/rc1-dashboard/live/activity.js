@@ -127,14 +127,15 @@ export function renderActivity(entries, account, { discovery, unverified = [] } 
     <small>${e.key ? `${releaseLabel[e.release]} · Hook ${e.hook} · #${e.id} · ` : ''}${e.status === 'revert' ? 'Reverted' : 'Confirmed'}
       · <span class="source-tag">${e.source === 'saved' ? 'Saved in this browser · re-verified' : 'This session'}</span></small></div>
     ${txLink(e.hash, `Block ${int(e.block)}`)}</li>`).join('')}</ul>`
-    : '<p class="empty-state">No transactions from this browser for this wallet yet.</p>';
+    : '';
   const skipped = unverified.filter(r => r.verification !== 'verified');
   const notice = skipped.length ? `<p class="note">${skipped.length} saved transaction${skipped.length > 1 ? 's' : ''} could not be re-verified
     ${skipped.some(r => r.verification === 'unavailable') ? '(the network could not be reached; retrying later)' : '(not found on the current chain)'} and
     ${skipped.length > 1 ? 'are' : 'is'} not shown.</p>` : '';
+  const empty = !items.length && !skipped.length ? '<p class="empty-state">No transactions from this browser for this wallet yet.</p>' : '';
   return `<h2>From this browser</h2>
     <p class="note">Transactions you confirmed here, kept for this wallet on this device and re-checked against Sepolia each time the page loads.</p>
-    ${own}${notice}
+    ${own}${empty}${notice}
     <h2>Found on-chain</h2>${renderDiscoveredActivity(discovery)}`;
 }
 

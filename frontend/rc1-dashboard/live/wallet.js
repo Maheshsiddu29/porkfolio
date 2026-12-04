@@ -250,7 +250,9 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   }
 
   // Saved transactions for this wallet are shown only after each is re-verified against the chain.
+  let restoredAt = 0;
   async function restoreActivity(selected) {
+    restoredAt = Date.now();
     const saved = loadActivity(localStorage, deployment.chainId, selected.account);
     if (!saved.length) return;
     const checked = await reconcileActivity(client, saved, selected.account);
@@ -540,6 +542,8 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
     await manager.poll();
     if (Date.now() - lastRefresh >= 60_000) await refreshWallet();
     if (active.account && (!discovery || Date.now() - (discovery.at ?? 0) >= 120_000)) refreshDiscovery();
+    // Saved records the RPC could not check are tried again; they stay hidden until verified.
+    if (active.account && unverified.some(r => r.verification === 'unavailable') && Date.now() - restoredAt >= 120_000) restoreActivity(active);
     render();
     if (!document.hidden) timer = setTimeout(tick, 12_000);
   }

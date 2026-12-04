@@ -177,4 +177,7 @@ test('an incomplete on-chain search is never presented as complete', () => {
   assert.match(html, /data-complete="false"/);
   assert.match(html, /1 block range could not be read/);
   assert.match(renderActivity(new Map(), alice, { discovery: { error: 'timeout' } }), /on-chain search is unavailable/);
+  const outage = renderActivity(new Map(), alice, { unverified: [{ verification: 'unavailable' }, { verification: 'unavailable' }] });
+  assert.match(outage, /2 saved transactions could not be re-verified\s+\(the network could not be reached/);
+  assert.doesNotMatch(outage, /No transactions from this browser/, 'unchecked records are not described as no history');
 });
