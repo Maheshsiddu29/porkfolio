@@ -8,7 +8,7 @@ document.getElementById('why').innerHTML = renderWhy();
 document.getElementById('receipts').innerHTML = renderReceipts();
 const content = document.getElementById('live-content');
 const nav = document.getElementById('site-nav');
-const menu = document.querySelector('[data-action="menu"]');
+
 const client = makeClient();
 const read = makeReader(client);
 const state = { snapshot: null, error: null, busy: false };
@@ -20,31 +20,48 @@ let nextRefresh = 0;
 let wallet;
 
 function render(now = Date.now()) {
-  const restoreFocus = document.activeElement?.id === 'refresh-live';
+  const open = [...content.querySelectorAll('details[open]')].map(el => el.id);
+  const focus = document.activeElement;
+  const focusId = content.contains(focus) && (focus.id || focus.closest('details')?.id);
   content.innerHTML = renderLive(state, now);
-  if (restoreFocus) document.getElementById('refresh-live').focus({ preventScroll: true });
+  for (const id of open) document.getElementById(id).open = true;
+  if (focusId) {
+    const el = document.getElementById(focusId);
+    (focus.tagName === 'SUMMARY' ? el?.querySelector('summary') : el)?.focus({ preventScroll: true });
+  }
   lastStatus = freshness(state, now);
   lastOracle = currentOracle(state.snapshot, lastStatus, now);
   wallet?.render();
 }
 
+const pages = Array.from(document.querySelectorAll('[data-page]'));
+const aliases = { approvals: 'wallet', lp: 'liquidity', deposit: 'liquidity', start: 'research', why: 'research',
+  receipts: 'activity', network: 'overview', lending: 'overview', hooks: 'overview', legacy: 'overview' };
+
 function selectSection() {
-  const active = location.hash || '#overview';
-  for (const link of nav.querySelectorAll('a[href^="#"]')) {
-    if (link.hash === active) link.setAttribute('aria-current', 'location');
+  const key = location.hash.slice(1);
+  const selected = Object.hasOwn(aliases, key) ? aliases[key] :
+    pages.some(el => el.dataset.page === key) ? key : 'overview';
+  for (const el of pages) el.hidden = el.dataset.page !== selected;
+  for (const link of nav.querySelectorAll('a')) {
+    if (link.hash === `#${selected}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
+  const title = pages.find(el => !el.hidden)?.querySelector('h1')?.textContent ?? 'Overview';
+  document.title = `${title} · Porkfolio`;
+  const disclosures = { approvals: 'wallet-allowances', start: 'setup-guide', why: 'demo-notes', receipts: 'recorded-evidence',
+    hooks: 'deployment-details', network: 'deployment-details', lending: 'deployment-details', legacy: 'deployment-details',
+    deposit: 'deposit-panel' };
+  const target = Object.hasOwn(disclosures, key) && disclosures[key];
+  if (target) document.getElementById(target).open = true;
+  document.getElementById('main').focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+  if (target) document.getElementById(target).scrollIntoView({ block: 'nearest' });
 }
 window.addEventListener('hashchange', selectSection);
-menu.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  menu.setAttribute('aria-expanded', String(open));
-});
-nav.addEventListener('click', (event) => {
-  if (event.target.closest('a[href^="#"]') && nav.classList.contains('open')) {
-    nav.classList.remove('open');
-    menu.setAttribute('aria-expanded', 'false');
-  }
+document.querySelector('.skip').addEventListener('click', event => {
+  event.preventDefault();
+  document.getElementById('main').focus();
 });
 
 function schedule() {
@@ -92,10 +109,10 @@ setInterval(() => {
   if (lastStatus !== status || lastOracle !== currentOracle(state.snapshot, status, now)) render(now);
 }, 5 * 1000);
 
-selectSection();
 render();
 wallet = mountWallet(document.getElementById('wallet'), client, {
   tradeRoot: document.getElementById('trade'), lpRoot: document.getElementById('lp'), startRoot: document.getElementById('start'),
   market: () => state.error ? null : state.snapshot, onTradeChange: refresh,
 });
 refresh();
+selectSection();

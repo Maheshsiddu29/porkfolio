@@ -1,12 +1,11 @@
-import { esc, pig, renderHeader } from '../lib/render.js';
+import { esc, pig } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
 import { valueLive02Reserve } from '../../../sdk/src/live02-reads.ts';
 import { defaultRelease, deployment, explorer, releaseLabel, releases, router02 } from './deployments.js';
 import { freshness } from './read.js';
 
 export const NAV = [
-  ['overview', 'Overview'], ['liquidity', 'Liquidity'], ['hooks', 'Hooks & Curators'],
-  ['lending', 'Lending & Earnings'], ['network', 'Network'], ['trade', 'Trade'], ['lp', 'Liquidity provider'], ['wallet', 'Wallet'],
+  ['overview', 'Overview'], ['trade', 'Trade'], ['liquidity', 'Liquidity'], ['activity', 'Activity'],
 ];
 
 const unavailable = '<span class="na">Unavailable</span>';
@@ -25,11 +24,12 @@ const row = (name, value) => `<div class="kv-row"><dt>${name}</dt><dd><span>${va
 const tile = (name, value) => `<div class="tile"><dt class="tile-label">${name}</dt><dd class="tile-value">${value}</dd></div>`;
 
 export function liveHeader() {
-  return renderHeader({
-    overview: '#overview',
-    primary: NAV.map(([key, label]) => [`#${key}`, label, key === 'overview']),
-    utility: [['../index.html', 'RC1 Replay']],
-  });
+  return `<header class="site-header"><div class="app-bar">
+    <a class="wordmark" href="#overview"><span class="wm-pig">${pig}</span>Porkfolio</a>
+    <nav id="site-nav" class="primary-nav" aria-label="Primary">${NAV.map(([key, label]) =>
+      `<a href="#${key}">${label}</a>`).join('')}</nav>
+    <a class="wallet-link" href="#wallet" id="wallet-link">Connect wallet</a>
+  </div></header>`;
 }
 
 export function currentOracle(snapshot, status, now) {
@@ -98,54 +98,54 @@ export function renderLive(state, now) {
   const retryScheduled = state.error || snapshot?.rateLimited;
   const refreshLabel = state.busy ? 'Refreshing…' : retryScheduled ? 'Retry scheduled' : 'Refresh';
   const notices = {
-    loading: ['tag-warn', 'Loading', 'Verifying the Sepolia deployment and reading its contracts.'],
-    live: ['tag-ok', 'Live', ''],
-    stale: ['tag-warn', 'Stale', state.error || 'The last verified snapshot is more than two minutes old.'],
-    unavailable: ['tag-bad', 'Unavailable', state.error || 'The live deployment could not be verified.'],
+    loading: ['Loading', 'Verifying the Sepolia deployment and reading its contracts.'],
+    live: ['Live', ''],
+    stale: ['Stale', state.error || 'The last verified snapshot is more than two minutes old.'],
+    unavailable: ['Unavailable', state.error || 'The live deployment could not be verified.'],
   };
-  const [tag, label, note] = notices[status];
+  const [label, note] = notices[status];
   const metadata = snapshot ? `<dl class="live-meta">
     <div><dt>Snapshot block</dt><dd data-metric="block">${block(reserve.blockNumber)}</dd></div>
     <div><dt>Last deployment verification</dt><dd>${block(snapshot.deploymentVerifiedAt.blockNumber)}</dd></div>
     <div><dt>Last refreshed</dt><dd>${esc(utc(BigInt(Math.floor(snapshot.refreshedAt / 1000))))}</dd></div>
   </dl>` : '';
-  return `<section id="overview" class="live-overview" aria-labelledby="live-title">
-    <div class="live-heading">
-      <div><p class="eyebrow">Ethereum Sepolia · LIVE-02 · ${releaseLabel[defaultRelease]} release</p><h1 id="live-title" class="page-title">Live overview</h1></div>
-      <div class="wallet-actions"><a class="btn btn-primary" href="#start">Start here</a>
-      <button id="refresh-live" class="btn btn-secondary" type="button"${(state.busy || retryScheduled) ? ' aria-disabled="true"' : ''}>${refreshLabel}</button></div>
+  return `<section id="overview" aria-labelledby="live-title">
+    <div class="section-head"><h1 id="live-title">Overview</h1>
+      <div class="live-status" data-status="${status}" role="status"><span class="network-dot"></span>Sepolia · ${label}
+        <button id="refresh-live" type="button" aria-label="${refreshLabel}" title="${refreshLabel}" ${(state.busy || retryScheduled) ? 'aria-disabled="true"' : ''}>↻</button>
+      </div></div>
+    ${note ? `<p class="status-note">${esc(note)}</p>` : ''}
+    <div class="reserve-hero">
+      <div class="reserve-copy"><h2>Total shared reserve</h2>
+        <p class="reserve-value">${value == null ? '<span aria-label="Value unavailable">—</span>' :
+          `<span data-metric="reserve-value" data-raw="${value}">${units(value, u.decimals)}</span>`} <small>pUSD equiv.</small></p>
+        <p class="reserve-caption">${value == null ? 'Valuation needs a fresh oracle price.' : 'Testnet-equivalent value at the oracle mid.'}</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#trade">Trade</a><a class="btn btn-secondary" href="#deposit">Add liquidity</a></div>
+      </div>
+      <figure class="reserve-map" aria-label="Hook A and Hook B draw from the same reserve">
+        <div class="reserve-node"><img src="${new URL('../../website/public/brand/pig.webp', import.meta.url).href}" alt=""><span>Shared reserve</span></div>
+        <div class="branches" aria-hidden="true"></div><div class="hook-nodes"><span>Hook A</span><span>Hook B</span></div>
+      </figure>
     </div>
-    <div class="live-status" data-status="${status}" role="status"><span class="tag ${tag}">${label}</span>
-      ${note ? `<span>${esc(note)}</span>` : ''}${metadata}
-    </div>
-    <section id="liquidity" aria-labelledby="liquidity-title" class="overview-grid live-reserve">
-      <article class="balance-card">
-        <div class="coin-art" aria-hidden="true"><div class="coin-face">${pig}</div></div>
-        <div class="balance-copy">
-          <h2 id="liquidity-title">Shared reserve</h2>
-          <p class="balance-amount">${value == null ? unavailable :
-            `<span data-metric="reserve-value" data-raw="${value}">${units(value, u.decimals)}</span><span class="sym">pUSD equiv.</span>`}</p>
-          <p class="balance-caption">Testnet-equivalent value at the oracle mid. The demo tokens have no redemption value.</p>
-        </div>
-        <dl class="balance-foot live-physical">
-          <div><dt>Physical pUSD backing</dt><dd>${token(reserve?.physical[0], u, 'physical-pusd')}</dd></div>
-          <div><dt>Physical pETH backing</dt><dd>${token(reserve?.physical[1], w, 'physical-peth')}</dd></div>
-        </dl>
-      </article>
-      <article class="panel snapshot">
-        <h2>Capital snapshot</h2>
-        <dl class="snapshot-grid">
-          ${tile('Fundable now', token(reserve?.active, u, 'fundable'))}
-          ${tile('Open commitments', count(reserve?.openCommitments, 'open'))}
-          ${tile('Committed pUSD', token(capital?.committedFunded, u, 'committed'))}
-          ${tile('Active LP accounts', count(reserve?.lpCount, 'lp-count'))}
-        </dl>
-        <p class="note live-locks">Queued exit locks
-          <span>${token(capital?.lockedFunded, u, 'locked-pusd')}</span>
-          <span>${token(capital?.lockedCounter, w, 'locked-peth')}</span></p>
-      </article>
-    </section>
+    <dl class="metrics">
+      ${tile('Available trading liquidity', token(reserve?.active, u, 'fundable'))}
+      ${tile('Committed capital', token(capital?.committedFunded, u, 'committed'))}
+      ${tile('Active liquidity providers', count(reserve?.lpCount, 'lp-count'))}
+    </dl>
   </section>
+  <details class="disclosure" id="accounting"><summary>Reserve accounting</summary><dl class="kv">
+    ${row('Physical pUSD backing', token(reserve?.physical[0], u, 'physical-pusd'))}
+    ${row('Physical pETH backing', token(reserve?.physical[1], w, 'physical-peth'))}
+    ${row('Available inventory', 'Active pUSD capacity at the snapshot block. Each quote still needs a fresh price and a valid route.')}
+    ${row('Committed capital', 'Original pUSD funding assigned to outstanding commitments.')}
+    ${row('Open commitments', count(reserve?.openCommitments, 'open'))}
+    ${row('Risk-restricted inventory', 'Risk limits hold back part of free pUSD. The SDK does not report an isolated balance.')}
+    ${row('Capacity awaiting activation', token(reserve?.pendingCapacity, u, 'pending'))}
+    ${row('Queued exit locks', token(capital?.lockedFunded, u, 'locked-pusd') + ' · ' + token(capital?.lockedCounter, w, 'locked-peth'))}
+    ${row('Lent capital', token(lending?.lentCapital, u, 'lent'))}
+  </dl><p class="note">pUSD and pETH are test tokens with no redemption value.</p></details>
+  <details id="deployment-details" class="disclosure"><summary>Contracts, pricing &amp; network</summary>
+    <p>${releaseLabel[defaultRelease]} release · Ethereum Sepolia</p>${metadata}
   <section id="hooks" aria-labelledby="hooks-title">
     <div class="live-section-heading live-section-title"><h2 id="hooks-title">Hooks &amp; Curators</h2>
       ${link(toAddress(deployment.contracts.shard.address), 'View shared shard', 'text-link')}</div>
@@ -158,7 +158,6 @@ export function renderLive(state, now) {
       <h2 id="lending-title">Lending &amp; Earnings</h2>
       <dl class="kv">
         ${row('Lending sleeve', lending ? '<span class="tag">Not enabled</span>' : unavailable)}
-        ${row('Lent capital', token(lending?.lentCapital, u, 'lent'))}
         ${row('Live lending income', token(lending?.realizedLendingIncome, u, 'lending-income'))}
       </dl>
     </section>
@@ -172,5 +171,5 @@ export function renderLive(state, now) {
         ${row('Deployment manifest', `ROUTER-02 v${router02.manifestVersion} · verified at block ${block(router02.verifiedAt.blockNumber)}`)}
       </dl>
     </section>
-  </div>`;
+  </div></details>`;
 }

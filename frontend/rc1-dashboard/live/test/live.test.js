@@ -37,7 +37,8 @@ test('live values retain the exact 6 and 18 decimal amounts and render the share
   assert.match(html, new RegExp(deployment.pools.poolIdA));
   assert.match(html, new RegExp(deployment.pools.poolIdB));
   assert.equal(html.match(/Funding path available/g).length, 2);
-  assert.match(liveHeader(), /RC1 Replay/);
+  assert.deepEqual([...liveHeader().matchAll(/<a href="#(\w+)">/g)].map(m => m[1]),
+    ['overview', 'trade', 'liquidity', 'activity']);
 });
 
 test('oracle mid uses raw sorted v4 currency units, with flooring in either direction', () => {

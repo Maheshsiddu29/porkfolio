@@ -161,5 +161,6 @@ async function main() {
   await loadManifest();
   if (ui.route === 'security') render();
 }
-
-main();
+// Historical hash links still open their exact recording and frame.
+if (!location.hash && location.pathname.endsWith('/')) location.replace('live/');
+else main();

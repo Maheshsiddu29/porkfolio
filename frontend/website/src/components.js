@@ -19,14 +19,14 @@ function brand(mark = '<img src="/brand/pig.svg" width="38" height="38" alt="">'
 function header(dashboard) {
   return `<header class="shell site-header">${brand()}
     <nav class="pill-nav" aria-label="Main navigation"><a href="#protocol">Protocol</a><a href="#judges">Try it</a><a href="#demo">Demo</a><a href="#questions">FAQ</a></nav>
-    <a class="button small" href="${escape(dashboardLink(dashboard))}">Open dashboard</a></header>`;
+    <a class="button small" href="${escape(liveLink(dashboard, 'overview'))}">Open app</a></header>`;
 }
-function hero() {
+function hero(dashboard) {
   return `<section class="hero shell" aria-labelledby="hero-title">
     <div class="hero-copy"><p class="kicker"><span aria-hidden="true"></span>Liquidity for Uniswap v4</p>
     <h1 id="hero-title">One reserve.<br><em>Many pools.</em></h1>
     <p class="intro">Porkfolio lets independent hooks draw from the same capital. Each pool keeps its own quotes.</p>
-    <div class="hero-actions"><a class="button pink" href="#judges">Try it on Sepolia</a><a class="quiet-link" href="#demo">Explore the recorded demo</a><a class="quiet-link" href="#protocol">How it works</a></div></div>
+    <div class="hero-actions"><a class="button pink" href="${escape(liveLink(dashboard, 'overview'))}">Open Sepolia app</a><a class="quiet-link" href="#demo">Explore the recorded demo</a><a class="quiet-link" href="#protocol">How it works</a></div></div>
     <div class="sculpture"><div class="orbits" aria-hidden="true"><i></i><i></i><i></i></div>
       ${mascot()}${motionControl()}
     </div></section>`;
@@ -90,7 +90,7 @@ function demo(data, dashboard) {
       ${data.phases.map(p => `<label><input type="radio" name="phase" value="${p.key}" aria-controls="panel-${p.key}" ${p.key === 'lend' ? 'checked' : ''}><span>${p.title}</span></label>`).join('')}</div></fieldset>
       ${data.phases.map(p => `<article class="phase" id="panel-${p.key}" aria-label="${p.title} stage">
         <div class="phase-story"><p class="block">Block ${escape(p.block)}</p><h3>${p.description}</h3>
-        <a class="quiet-link" href="${escape(dashboardLink(dashboard, p.index))}">View this stage in the dashboard</a></div>
+        <a class="quiet-link" href="${escape(dashboardLink(dashboard, p.index))}">View this stage in the research replay</a></div>
         <div class="ledger"><span class="ledger-label">LP capital at cost</span><strong class="total">${escape(p.total)} <small>tUSDC</small></strong>
         <div class="allocation" aria-hidden="true">${p.parts.map((part,i) => `<i class="series-${i}" style="width:${escape(part.share)}"></i>`).join('')}</div>
         <dl>${p.parts.map((part,i) => `<div><dt><i class="swatch series-${i}"></i>${part.name}</dt><dd>${escape(part.amount)} <small>tUSDC</small></dd></div>`).join('')}</dl></div></article>`).join('')}
@@ -109,6 +109,6 @@ function questions() {
 }
 export function renderPage(data, dashboard) {
   return `<div id="top"></div><a class="skip" href="#main">Skip to content</a>${header(dashboard)}
-    <main id="main">${hero()}${demoStats(data)}${protocol()}${judges(dashboard)}${demo(data,dashboard)}${questions()}</main>
+    <main id="main">${hero(dashboard)}${protocol()}${judges(dashboard)}${demo(data,dashboard)}${demoStats(data)}${questions()}</main>
     <footer class="shell">${brand(mascot())}<div class="footer-actions">${motionControl()}<a href="#top">Back to top</a></div></footer>`;
 }

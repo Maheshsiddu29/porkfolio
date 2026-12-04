@@ -99,7 +99,7 @@ export function renderWhy() {
 
 /** Confirmed receipts (no wallet needed): the accepted replacement trades, their settlement, and legacy recovery. */
 export function renderReceipts() {
-  return `<h2 id="receipts-title">Confirmed receipts</h2>
+  return `<h2 id="receipts-title">Historical acceptance receipts</h2>
     <p class="note">Public Ethereum Sepolia transactions from the LIVE-02 execution and the ROUTER-02 acceptance. They stay readable
       when pricing or the public RPC is unavailable.</p>
     <ol class="receipt-list">${RECEIPTS.map(r => `<li class="panel receipt" data-receipt="${r.key}">

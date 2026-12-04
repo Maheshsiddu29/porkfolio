@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050302">
-  <meta name="description" content="Porkfolio's shared test-token reserve and wallet on Ethereum Sepolia.">
-  <title>Live overview · Porkfolio</title>
+  <meta name="theme-color" content="#090809">
+  <meta name="description" content="Porkfolio’s shared liquidity reserve on Ethereum Sepolia.">
+  <title>Overview · Porkfolio</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="./live.css">
   <script type="module" src="./app.js"></script>
@@ -14,15 +14,29 @@
   <a class="skip" href="#main">Skip to content</a>
   <div id="live-header"></div>
   <main class="page live-page" id="main" tabindex="-1">
-    <div id="live-content"><h1 class="page-title">Live overview</h1><p role="status">Loading the Sepolia dashboard…</p></div>
-    <section id="start" class="panel live-wallet live-start" aria-labelledby="start-title"></section>
-    <section id="why" class="panel live-wallet" aria-labelledby="why-title"></section>
-    <section id="trade" class="panel live-wallet" aria-labelledby="trade-title"></section>
-    <section id="lp" class="panel live-wallet" aria-labelledby="lp-title"></section>
-    <section id="wallet" class="panel live-wallet" aria-labelledby="wallet-title"></section>
-    <section id="receipts" class="panel live-wallet" aria-labelledby="receipts-title"></section>
-    <noscript>The live dashboard needs JavaScript to read Ethereum Sepolia.</noscript>
+    <div data-page="overview" id="live-content"><h1>Overview</h1><p role="status">Reading Ethereum Sepolia…</p></div>
+    <section data-page="trade" id="trade" class="task-page live-wallet" aria-labelledby="trade-title" hidden></section>
+    <section data-page="liquidity" id="lp" class="task-page live-wallet" aria-labelledby="lp-title" hidden></section>
+    <section data-page="activity" id="activity" class="task-page" hidden>
+      <h1>Activity</h1>
+      <h2>Wallet transactions</h2>
+      <p class="note">Confirmed in this page session for your connected Sepolia account.</p>
+      <div id="session-activity"></div>
+      <details id="recorded-evidence" class="disclosure"><summary>Recorded deployment evidence</summary>
+        <section id="receipts" aria-labelledby="receipts-title"></section>
+      </details>
+    </section>
+    <section data-page="wallet" id="wallet" class="task-page live-wallet" aria-labelledby="wallet-title" hidden></section>
+    <section data-page="research" id="research" class="task-page" hidden>
+      <h1>Research &amp; demo</h1>
+      <h2>Recorded walkthrough</h2>
+      <p>Follow the reserve through the recorded Anvil and fork runs. Lending income in the replay is simulated.</p>
+      <a class="btn btn-secondary" href="../index.html#/walkthrough/0">Open RC1 Replay</a>
+      <details class="disclosure" id="demo-notes"><summary>What the demo shows</summary><div id="why"></div></details>
+      <details class="disclosure" id="setup-guide"><summary>Sepolia setup guide</summary><div id="start" class="live-start"></div></details>
+    </section>
+    <noscript>The Sepolia dashboard needs JavaScript to read the reserve.</noscript>
   </main>
-  <footer class="site-footer"><div class="page">Porkfolio <span>Ethereum Sepolia</span></div></footer>
+  <footer class="site-footer"><div class="page footer-links"><span>Ethereum Sepolia · Test tokens</span><a href="#research">Research &amp; demo</a></div></footer>
 </body>
 </html>
