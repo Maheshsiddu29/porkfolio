@@ -1,0 +1,82 @@
+{
+  "demand_class": "synthetic",
+  "comparison_partition": "val3",
+  "holdout_opened": false,
+  "sealed_holdout": {
+    "commit": "37f8c4011c730f788746a9b899dc28d45a590795",
+    "window_utc": [
+      "2026-11-15T00:00:00Z",
+      "2026-11-22T23:59:59Z"
+    ],
+    "sealed": true,
+    "pools": 7,
+    "files_in_checkout": false,
+    "note": "Manifest counts and hashes only. Parquet rows were not read."
+  },
+  "historical_unichain": {
+    "commit": "ebb21d910e6735b247e5a85b9eaf465f670afb9a",
+    "swap_rows": 199178,
+    "swap_pools": 35,
+    "swap_gz_sha256": "a7d66220547cc6000ce6f0dc0f2dca9cc525aa0caf71ce7723576805ffe8fd52",
+    "vault_samples": 337,
+    "vault_first_block": 64158811,
+    "vault_last_block": 65368411,
+    "vault_first_rate": 1107596,
+    "vault_last_rate": 1108125,
+    "vault_interval_return": 0.0004776109700648973,
+    "daily_events": 199178,
+    "daily_usdc_notional": 25455818.428394996,
+    "receipts": 200,
+    "receipt_median_gwei": 0.0027495485,
+    "window": {
+      "from": 64158812,
+      "to": 65368411,
+      "blocks": 1209600,
+      "from_block_hash": "0x5dcae39b10ab70362783dd9086a0b29d364ab09b267339b67464648a18a7361e",
+      "from_timestamp": 1794907171,
+      "to_block_hash": "0x139d033637895cc8ea35084c8213d406e66cb9e65142b3d42a7cc2e1b8e7cfd4",
+      "to_timestamp": 1796116770,
+      "to_is_pinned_finalized_block": true,
+      "finalized_head_when_manifest_built": 65393132
+    },
+    "chain_id": 130,
+    "raw_ethereum_logs_present": false,
+    "sealed_holdout_files_present": false
+  },
+  "ethereum_raw_logs": "Recorded in the V4SIM data manifest as sibling-worktree cache paths. Those directories are not in this checkout and were not fetched.",
+  "blobs": {
+    "RC1_WORLDS": {
+      "sha256": "0ddc140f80d5d219f9034e299400398c56ee107ec547e07517f78cde58fcb188",
+      "git": "00316f6555d84921a012ef1a909ddfde7fa59649"
+    },
+    "RC1_WORLDS_OBS": {
+      "sha256": "567a75ea995c48f8af34e5b0e8a8ded6ed52f55444a5d30dc6a8ee1bede7f35a",
+      "git": "4fb2299b401f66a27b81967a97391c31a51880ac"
+    },
+    "RC2_WORLDS": {
+      "sha256": "ef84de7c6f653770f4e7e92db9fd67380e5aa12d091fcf2518ee99a27d28322e",
+      "git": "194f3453d3ba53ff8f7d586ffa28f52856a7216c"
+    },
+    "RC2_WORLDS_OBS": {
+      "sha256": "f2d329784faa514c3e4c6d56dfac1c7a56ba4c1833670d2e7c68d25eff3e8a2f",
+      "git": "a427500eae527282639eee99e7de6c551c97388b"
+    }
+  },
+  "model_blobs": {
+    "research/rc1-econ-backtest": {
+      "research/rc1/rc1model.py": "0f791667ee5de5d751c5ce47259d464e7f128cc5",
+      "research/rc1/rc1run.py": "7ec7fa36295f6dbaf7956a5a4c36b830973f2e77",
+      "research/rc1/rc1summary.py": "75ad4486464222e48cbad62de9d92656add01eac",
+      "research/rc1/rc1gas.py": "55b9ef5c1c6f9f5a3051be5a098e9a14a7c450da",
+      "simulations/v4sim/p2/engine.py": "fb2f5fa6c1b80bbd74da0a3699eb4f94a7d0552c",
+      "simulations/v4sim/p2/core.py": "ecca6f1b69cc35f8cb91acebf905b79404be9129",
+      "simulations/v4sim/phase2_design.py": "5b9295ee5ae88ed8d11a9031fdb790bee49d7661"
+    },
+    "research/rc2-econ": {
+      "research/rc2/rc2model.py": "24bed2e4aee776367eb411eb402b1ee64888b618",
+      "research/rc2/rc2run.py": "322828947b0ddab63cdde74b0a9839992b96d4de",
+      "research/rc2/rc2summary.py": "dbc051c288a80a853b2ed620ce13569fab8972ef"
+    }
+  },
+  "router": "Headline designs are the shared reserve, isolated reserves, and lending on the shared reserve. Sharded honest-discovery and fair-router rows assume the router executes and are not used as the adversarial result."
+}

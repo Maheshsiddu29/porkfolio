@@ -1,0 +1,40 @@
+forge Version: 1.7.1
+Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8
+Build Timestamp: 2026-05-08T07:54:31.470926000Z (1778226871)
+Build Profile: dist
+Python 3.11.8
+
+$ forge fmt --check
+exit 0, no output
+
+$ env -u UNICHAIN_RPC_URL -u UNICHAIN_SEPOLIA_RPC_URL -u ETHEREUM_SEPOLIA_RPC_URL -u ROUTER01_SEPOLIA_RPC_URL forge build --offline
+exit 0
+No files changed, compilation skipped
+Pre-existing Forge lint warnings and a sandbox-denied Foundry signature-cache write.
+
+$ env -u UNICHAIN_RPC_URL -u UNICHAIN_SEPOLIA_RPC_URL -u ETHEREUM_SEPOLIA_RPC_URL -u ROUTER01_SEPOLIA_RPC_URL forge test -vvv --offline
+exit 0
+Ran 155 test suites in 77.59s (687.33s CPU time): 1134 tests passed, 0 failed, 177 skipped (1311 total tests)
+Live01TwoHookTest — Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 18.05s (18.04s CPU time)
+Live01AdversarialTest — Suite result: ok. 20 passed; 0 failed; 0 skipped; finished in 48.70ms (43.39ms CPU time)
+RcLendingTest — Suite result: ok. 28 passed; 0 failed; 0 skipped; finished in 4.93s (4.93s CPU time)
+Rc2PricingTest — Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 5.42ms (2.82ms CPU time)
+
+$ env -u UNICHAIN_RPC_URL -u UNICHAIN_SEPOLIA_RPC_URL -u ETHEREUM_SEPOLIA_RPC_URL -u ROUTER01_SEPOLIA_RPC_URL forge test -vvv --offline --match-contract '^(RcInvariantTest|Rc2InvariantTest)$'
+exit 0
+[PASS] invariant_backing() (runs: 64, calls: 4096, reverts: 0)
+[PASS] invariant_passSpreadBound() (runs: 64, calls: 4096, reverts: 0)
+[PASS] invariant_treeConsistent() (runs: 64, calls: 4096, reverts: 0)
+[PASS] invariant_lentNotBacking() (runs: 64, calls: 4096, reverts: 0)
+[PASS] invariant_shardBackingAndAccountIdentity() (runs: 64, calls: 4096, reverts: 0)
+[PASS] invariant_sleeveLedger() (runs: 64, calls: 4096, reverts: 0)
+Ran 2 test suites in 2.50s (4.78s CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+
+$ python3 -B -m unittest discover -s test/backtest03 -v
+exit 0, 5 tests passed
+
+$ python3 -B script/backtest03/replay.py
+exit 0, validated 199,178 historical swaps and reconciled 36 replay paths
+
+$ MPLCONFIGDIR=/private/tmp/mpl-porkfolio-backtest03 python3 -B script/backtest03/charts.py
+exit 0, Matplotlib 3.8.0

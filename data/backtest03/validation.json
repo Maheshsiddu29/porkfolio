@@ -1,0 +1,116 @@
+{
+  "observed": {
+    "historical_commit": "ebb21d910e6735b247e5a85b9eaf465f670afb9a",
+    "sha256": {
+      "pools.json": "2c8aaf219c76bba66aa33b643ede0102035c9e99362c7729d701f926fa224f67",
+      "swaps_usdc_eth_64158812_65368411.csv.gz": "a7d66220547cc6000ce6f0dc0f2dca9cc525aa0caf71ce7723576805ffe8fd52",
+      "vault_share_price.csv": "bb3ff550259cbc11a158c449f8061ad7ed0ee1212852be2964bb417958806d16",
+      "receipts_sample.csv": "adbdd54b00a7a86c451e3bb06ecf600039e97f38d4a1eda4fca9f2bf3770c192",
+      "erc4626_vault_verification.json": "175d4759602bf702ebe49379be212c3fa839dc36ee58f9e66382a3d78392297b",
+      "data/live02/public/execution/ledger.json": "988cf885e48fc68d486a26d8050dabc753d7db1dc08f3804b7fded262599158a"
+    },
+    "rows": 199178,
+    "pools": 35,
+    "vault_samples": 337,
+    "start_ts": 1794907171,
+    "end_ts": 1796116770,
+    "receipt_samples": 200,
+    "receipt_median_l2_gas_price_wei": 2749548,
+    "gas": {
+      "sell_A": 790815,
+      "sell_B": 793854,
+      "recycle_A": 444968,
+      "recycle_B": 448092,
+      "recover": 151629,
+      "lend": 3934015,
+      "recall": 2066479,
+      "base": 151162,
+      "l1_wei": 2991956234
+    },
+    "notional_usdc": 25455818.428395,
+    "zero_leg_rows": 20,
+    "hooked_rows": 11643,
+    "dominant_pool_prints": 165216,
+    "first_dominant_price": 1808.2539432033948,
+    "last_dominant_price": 1702.9394480457645,
+    "terminal_mark_age_s": 3,
+    "opening_vault_assets_usdc": 44057.845399,
+    "pin_vault_cash_raw": 26876398726,
+    "pin_vault_max_deposit_probe_raw": 149960119215494,
+    "initial_usdc_raw": 5000000000000,
+    "initial_weth_raw": 1666666666666666666666
+  },
+  "model": {
+    "qualified_source": "89a0ec0166fefb85813a16e2f8c392a9a395a0dc",
+    "v4_core": "59d3ecf53afa9264a16bba0e38f4c5d2231f80bc",
+    "scenarios": [
+      {
+        "name": "reference_missing",
+        "band": null,
+        "gas_price": 2749548,
+        "capture_all": false,
+        "cash": "quarter_aum"
+      },
+      {
+        "name": "band_sample_10pct",
+        "band": 8082,
+        "gas_price": 2749548,
+        "capture_all": false,
+        "cash": "quarter_aum"
+      },
+      {
+        "name": "band_sample_2gwei",
+        "band": 8082,
+        "gas_price": 2000000000,
+        "capture_all": false,
+        "cash": "quarter_aum"
+      },
+      {
+        "name": "zero_band_10pct",
+        "band": 0,
+        "gas_price": 2749548,
+        "capture_all": false,
+        "cash": "quarter_aum"
+      },
+      {
+        "name": "zero_band_2gwei",
+        "band": 0,
+        "gas_price": 2000000000,
+        "capture_all": false,
+        "cash": "quarter_aum"
+      },
+      {
+        "name": "band_all_eligible",
+        "band": 8082,
+        "gas_price": 2749548,
+        "capture_all": true,
+        "cash": "quarter_aum"
+      },
+      {
+        "name": "zero_band_all_eligible",
+        "band": 0,
+        "gas_price": 2749548,
+        "capture_all": true,
+        "cash": "quarter_aum"
+      },
+      {
+        "name": "band_recall_liquid",
+        "band": 8082,
+        "gas_price": 2749548,
+        "capture_all": false,
+        "cash": "liquid"
+      },
+      {
+        "name": "band_recall_blocked",
+        "band": 8082,
+        "gas_price": 2749548,
+        "capture_all": false,
+        "cash": "zero"
+      }
+    ],
+    "factory_cap_raw": 2500000000000,
+    "hysteresis_raw": 50000000000,
+    "min_weight_raw": 1000000000,
+    "recovery_delay_seconds": 601
+  }
+}

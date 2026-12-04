@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="70" y="28" font-family="Georgia, serif" font-size="16">Net contribution after fees and gas</text>
+<line x1="70" y1="310.55172413793105" x2="740" y2="310.55172413793105" stroke="#222"/>
+<text x="16" y="60" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(-90 16 128)">Mean net, $ million per world-week</text>
+<rect x="92.3" y="114.9" width="35.7" height="195.7" fill="#1f4e79"/>
+<rect x="137.0" y="127.6" width="35.7" height="182.9" fill="#c45911"/>
+<text x="137.0" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 137.0 362)">Isolated</text>
+<rect x="226.3" y="67.4" width="35.7" height="243.1" fill="#1f4e79"/>
+<rect x="271.0" y="84.2" width="35.7" height="226.4" fill="#c45911"/>
+<text x="271.0" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 271.0 362)">Shared</text>
+<rect x="360.3" y="80.7" width="35.7" height="229.8" fill="#1f4e79"/>
+<rect x="405.0" y="97.4" width="35.7" height="213.2" fill="#c45911"/>
+<text x="405.0" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 405.0 362)">Fixed 20%</text>
+<rect x="494.3" y="67.4" width="35.7" height="243.1" fill="#1f4e79"/>
+<rect x="539.0" y="84.2" width="35.7" height="226.4" fill="#c45911"/>
+<text x="539.0" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 539.0 362)">Conditional 2 gwei</text>
+<rect x="628.3" y="67.4" width="35.7" height="243.1" fill="#1f4e79"/>
+<rect x="673.0" y="84.2" width="35.7" height="226.4" fill="#c45911"/>
+<text x="673.0" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 673.0 362)">Conditional 0.01 gwei</text>
+<rect x="70" y="396" width="12" height="12" fill="#1f4e79"/>
+<text x="86" y="406" font-family="ui-sans-serif, sans-serif" font-size="11">Observed gas</text>
+<rect x="220" y="396" width="12" height="12" fill="#c45911"/>
+<text x="236" y="406" font-family="ui-sans-serif, sans-serif" font-size="11">2 gwei</text>
+</svg>

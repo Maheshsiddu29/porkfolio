@@ -1,0 +1,48 @@
+{
+  "checks": {
+    "swap_gz_sha256": "a7d66220547cc6000ce6f0dc0f2dca9cc525aa0caf71ce7723576805ffe8fd52",
+    "documented_sha_matches": true,
+    "rows": 199178,
+    "rows_match_199178": true,
+    "pools": 35,
+    "duplicate_block_tx_log": 0,
+    "duplicate_tx_log": 0,
+    "timestamp_mismatches": 0,
+    "file_already_chronological": true,
+    "out_of_order_rows": 0,
+    "zero_legs": 20,
+    "same_sign_legs": 0,
+    "usdc_notional": 25455818.428395,
+    "dominant_swapper_paid_usdc": 82652,
+    "dominant_swapper_received_usdc": 82564,
+    "price_ratio_p50": 0.9999921753040972,
+    "price_ratio_outside_50pct": 1,
+    "vault_samples": 337,
+    "vault_first_rate": 1107596,
+    "vault_last_rate": 1108125,
+    "vault_monotonic_time": true,
+    "vault_rate_never_zero": true,
+    "observed_median_tx_fee_usdc": 0.0009912004868119387,
+    "receipts": 200,
+    "holdout_opened": false,
+    "init_usdc_raw": 5000000000000,
+    "init_weth_raw": 1666666666666666666666
+  },
+  "books": {
+    "A": {
+      "pools": 7,
+      "swaps": 168253,
+      "notional": 25387580.555569842
+    },
+    "B": {
+      "pools": 17,
+      "swaps": 22416,
+      "notional": 52576.86838999983
+    },
+    "C": {
+      "pools": 11,
+      "swaps": 8509,
+      "notional": 15661.004434999937
+    }
+  }
+}

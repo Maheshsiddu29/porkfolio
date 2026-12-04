@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="70" y="28" font-family="Georgia, serif" font-size="16">Fixed lending, incremental net at 2 gwei</text>
+<line x1="70" y1="-52.17419008735146" x2="740" y2="-52.17419008735146" stroke="#222"/>
+<text x="16" y="60" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(-90 16 128)">Versus the shared reserve</text>
+<rect x="80.5" y="-52.2" width="16.8" height="122.0" fill="#1f4e79"/>
+<text x="90.9" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 90.9 362)">20% r0</text>
+<rect x="122.3" y="-52.2" width="16.8" height="122.3" fill="#1f4e79"/>
+<text x="132.8" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 132.8 362)">20% r2</text>
+<rect x="164.2" y="-52.2" width="16.8" height="121.6" fill="#1f4e79"/>
+<text x="174.7" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 174.7 362)">20% r4</text>
+<rect x="206.1" y="-52.2" width="16.8" height="119.6" fill="#1f4e79"/>
+<text x="216.6" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 216.6 362)">20% r6</text>
+<rect x="248.0" y="-52.2" width="16.8" height="156.6" fill="#1f4e79"/>
+<text x="258.4" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 258.4 362)">20% neg</text>
+<rect x="289.8" y="-52.2" width="16.8" height="121.9" fill="#1f4e79"/>
+<text x="300.3" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 300.3 362)">20% r4-F1</text>
+<rect x="331.7" y="-52.2" width="16.8" height="130.1" fill="#1f4e79"/>
+<text x="342.2" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 342.2 362)">20% r4-F2</text>
+<rect x="373.6" y="-52.2" width="16.8" height="121.3" fill="#1f4e79"/>
+<text x="384.1" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 384.1 362)">20% obs</text>
+<rect x="415.5" y="-52.2" width="16.8" height="291.4" fill="#1f4e79"/>
+<text x="425.9" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 425.9 362)">40% r0</text>
+<rect x="457.3" y="-52.2" width="16.8" height="290.0" fill="#1f4e79"/>
+<text x="467.8" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 467.8 362)">40% r2</text>
+<rect x="499.2" y="-52.2" width="16.8" height="289.0" fill="#1f4e79"/>
+<text x="509.7" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 509.7 362)">40% r4</text>
+<rect x="541.1" y="-52.2" width="16.8" height="287.6" fill="#1f4e79"/>
+<text x="551.6" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 551.6 362)">40% r6</text>
+<rect x="583.0" y="-52.2" width="16.8" height="362.7" fill="#1f4e79"/>
+<text x="593.4" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 593.4 362)">40% neg</text>
+<rect x="624.8" y="-52.2" width="16.8" height="290.5" fill="#1f4e79"/>
+<text x="635.3" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 635.3 362)">40% r4-F1</text>
+<rect x="666.7" y="-52.2" width="16.8" height="308.4" fill="#1f4e79"/>
+<text x="677.2" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 677.2 362)">40% r4-F2</text>
+<rect x="708.6" y="-52.2" width="16.8" height="289.6" fill="#1f4e79"/>
+<text x="719.1" y="362" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" transform="rotate(28 719.1 362)">40% obs</text>
+<rect x="70" y="396" width="12" height="12" fill="#1f4e79"/>
+<text x="86" y="406" font-family="ui-sans-serif, sans-serif" font-size="11">Incremental net, $000s</text>
+</svg>
