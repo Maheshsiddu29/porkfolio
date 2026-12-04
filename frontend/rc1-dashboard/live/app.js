@@ -1,9 +1,10 @@
 import { freshness, isRateLimited, makeClient, makeReader, refreshDelay } from './read.js';
-import { currentOracle, liveHeader, renderLive } from './view.js';
+import { currentOracle, liveFooterLinks, liveHeader, renderLive } from './view.js';
 import { renderReceipts, renderWhy } from './guide.js';
 import { mountWallet } from './wallet.js';
 
 document.getElementById('live-header').innerHTML = liveHeader();
+document.getElementById('site-links').innerHTML = liveFooterLinks();
 document.getElementById('why').innerHTML = renderWhy();
 document.getElementById('receipts').innerHTML = renderReceipts();
 const content = document.getElementById('live-content');

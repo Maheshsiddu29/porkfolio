@@ -3,6 +3,11 @@ import { int, units, utc } from '../lib/num.js';
 import { valueLive02Reserve } from '../../../sdk/src/live02-reads.ts';
 import { defaultRelease, deployment, explorer, releaseLabel, releases, router02 } from './deployments.js';
 import { freshness } from './read.js';
+import { siteLinks } from './site-links.js';
+
+/* global __PORKFOLIO_WEBSITE__ */
+// Replaced at build time; undefined when the module is loaded directly (unit tests).
+const website = typeof __PORKFOLIO_WEBSITE__ === 'string' ? __PORKFOLIO_WEBSITE__ : null;
 
 export const NAV = [
   ['overview', 'Overview'], ['trade', 'Trade'], ['liquidity', 'Liquidity'], ['activity', 'Activity'],
@@ -23,13 +28,19 @@ const count = (raw, name) => raw == null ? unavailable :
 const row = (name, value) => `<div class="kv-row"><dt>${name}</dt><dd><span>${value}</span></dd></div>`;
 const tile = (name, value) => `<div class="tile"><dt class="tile-label">${name}</dt><dd class="tile-value">${value}</dd></div>`;
 
-export function liveHeader() {
+export function liveHeader(site = website) {
   return `<header class="site-header"><div class="app-bar">
     <a class="wordmark" href="#overview"><span class="wm-pig">${pig}</span>Porkfolio</a>
     <nav id="site-nav" class="primary-nav" aria-label="Primary">${NAV.map(([key, label]) =>
       `<a href="#${key}">${label}</a>`).join('')}</nav>
+    ${siteLinks(site).slice(0, 1).map(([label, href]) => `<a class="docs-link" href="${esc(href)}">${label}</a>`).join('')}
     <a class="wallet-link" href="#wallet" id="wallet-link">Connect wallet</a>
   </div></header>`;
+}
+
+/** Footer links to the website and documentation, when the build knows the website origin. */
+export function liveFooterLinks(site = website) {
+  return siteLinks(site).map(([label, href]) => `<a href="${esc(href)}">${label}</a>`).join('');
 }
 
 export function currentOracle(snapshot, status, now) {

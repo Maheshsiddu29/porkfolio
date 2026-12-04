@@ -28,7 +28,7 @@ The dashboard Vite root is the parent `frontend/rc1-dashboard` directory. Its bu
 
 `vercel.json` in the dashboard project sets `cleanUrls: false` and `trailingSlash: true`. The live page's script and style URLs are relative (`../assets/...`). A rewrite of every path to `index.html` would hide `/live/` and the recording JSON, so there is no SPA rewrite. Hash routes do not need one.
 
-The website is one page. Its section links are hashes (`#protocol`, `#judges`, `#demo`, `#questions`). The judge quickstart links to `<DASHBOARD_URL>live/#start`, `#lp`, `#trade` and `#receipts`. It has no SPA rewrite. `DASHBOARD_URL` is read only while Vite builds the HTML. It is not a `VITE_` variable, and it is rejected when it contains a username or password.
+The website is a landing page plus static documentation pages at `/docs/`, `/docs/app/`, `/docs/protocol/`, `/docs/sdk/`, `/docs/hooks/`, `/docs/evidence/` and `/docs/reference/`. Each is its own `index.html` in `dist`, so direct navigation works without a rewrite. Figures and their editable sources are served from `/docs/figures/`. The landing page's section links are hashes (`#protocol`, `#judges`, `#demo`, `#questions`). The judge quickstart links to `<DASHBOARD_URL>live/#start`, `#lp`, `#trade` and `#receipts`. It has no SPA rewrite. `DASHBOARD_URL` is read only while Vite builds the HTML. It is not a `VITE_` variable, and it is rejected when it contains a username or password.
 
 ## Environment
 
@@ -45,6 +45,12 @@ A Vercel build with `VERCEL=1` and no `DASHBOARD_URL` fails. A local build witho
 Dashboard, `frontend/rc1-dashboard/live/.env.example`:
 
 No variable is required. Reads use `https://ethereum-sepolia-rpc.publicnode.com`, written in `frontend/rc1-dashboard/live/deployments.js`. Do not add a private RPC URL, API key, mnemonic, deployer key, or any `VITE_` variable. Vite copies `VITE_` values into the browser bundle.
+
+| Name | Required on Vercel | Example | Browser-visible |
+| --- | --- | --- | --- |
+| `WEBSITE_URL` | No | `https://<website-project>.vercel.app/` | The public website origin, used for the Docs, Developers and Website links |
+
+`WEBSITE_URL` is read only while Vite builds. It is not a `VITE_` variable, and it is rejected when it contains a username or password. A Vercel build without it succeeds and leaves the website and docs links out. A local build links to the website preview at `http://127.0.0.1:4175/`.
 
 Also leave these unset on both projects:
 

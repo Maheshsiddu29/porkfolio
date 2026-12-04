@@ -135,6 +135,10 @@
 .primary-nav a, .wallet-link { font-weight: 550; text-decoration: none; padding: .65rem 1rem; border-radius: 2rem; color: var(--text-2); }
 .primary-nav a[aria-current], .primary-nav a:hover { color: white; background: #272227; }
 .wallet-link { margin-left: auto; color: var(--accent); background: #34202a; }
+.docs-link { margin-left: auto; color: var(--text-2); text-decoration: none; font-weight: 550; padding: .65rem .4rem; }
+.docs-link:hover { color: white; }
+.docs-link + .wallet-link { margin-left: 0; }
+.footer-links nav, #site-links { display: inline-flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
 .live-page { min-height: calc(100vh - 10rem); padding-block: clamp(1.6rem, 4vw, 3.5rem); }
 .live-page h1 { font-size: clamp(2.15rem, 4vw, 3.25rem); line-height: 1.05; font-weight: 570; letter-spacing: -.055em; margin: 0 0 1.75rem; }
 .live-page h2 { font-size: 1.35rem; font-weight: 550; letter-spacing: -.025em; }
@@ -212,6 +216,7 @@
   .app-bar .primary-nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; }
   .primary-nav a { text-align: center; padding-inline: .5rem; flex: 1; }
   .wallet-link { grid-column: 2; grid-row: 1; }
+  .docs-link { display: none; }
   .reserve-hero { grid-template-columns: 1fr; gap: 1.6rem; }
   .reserve-map { width: min(100%, 24rem); justify-self: center; }
   .reserve-node img { width: 5.8rem; }

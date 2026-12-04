@@ -137,3 +137,17 @@ test('public RPC rate limiting applies a bounded backoff', () => {
   assert.deepEqual([0, 1, 2, 3, 9].map(refreshDelay),
     [POLL_MS, 2 * POLL_MS, 4 * POLL_MS, 5 * POLL_MS, 5 * POLL_MS]);
 });
+
+test('the app links to the website and docs only when the build knows the website origin', async () => {
+  const { resolveWebsiteUrl, siteLinks } = await import('../site-links.js');
+  const { liveHeader, liveFooterLinks } = await import('../view.js');
+  assert.equal(resolveWebsiteUrl(undefined, false), 'http://127.0.0.1:4175/');
+  assert.equal(resolveWebsiteUrl('', true), null);
+  assert.equal(resolveWebsiteUrl('https://porkfolio.example/app?x=1#y', true), 'https://porkfolio.example/app/');
+  for (const bad of ['javascript:alert(1)', 'https://user:pass@example.com/', 'not a url']) assert.throws(() => resolveWebsiteUrl(bad, true));
+  assert.deepEqual(siteLinks(null), []);
+  assert.match(liveHeader('https://porkfolio.example/'), /<a class="docs-link" href="https:\/\/porkfolio\.example\/docs\/">Docs<\/a>/);
+  assert.doesNotMatch(liveHeader(null), /docs-link/);
+  assert.equal(liveFooterLinks(null), '');
+  assert.match(liveFooterLinks('https://porkfolio.example/'), /docs\/sdk\/">Developers<\/a>.*>Website<\/a>/);
+});

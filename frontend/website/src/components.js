@@ -18,7 +18,7 @@ function brand(mark = '<img src="/brand/pig.svg" width="38" height="38" alt="">'
 }
 function header(dashboard) {
   return `<header class="shell site-header">${brand()}
-    <nav class="pill-nav" aria-label="Main navigation"><a href="#protocol">Protocol</a><a href="#judges">Try it</a><a href="#demo">Demo</a><a href="#questions">FAQ</a></nav>
+    <nav class="pill-nav" aria-label="Main navigation"><a href="#protocol">Protocol</a><a href="#judges">Try it</a><a href="#demo">Demo</a><a href="/docs/">Docs</a></nav>
     <a class="button small" href="${escape(liveLink(dashboard, 'overview'))}">Open app</a></header>`;
 }
 function hero(dashboard) {
@@ -26,7 +26,7 @@ function hero(dashboard) {
     <div class="hero-copy"><p class="kicker"><span aria-hidden="true"></span>Liquidity for Uniswap v4</p>
     <h1 id="hero-title">One reserve.<br><em>Many pools.</em></h1>
     <p class="intro">Porkfolio lets independent hooks draw from the same capital. Each pool keeps its own quotes.</p>
-    <div class="hero-actions"><a class="button pink" href="${escape(liveLink(dashboard, 'overview'))}">Open Sepolia app</a><a class="quiet-link" href="#demo">Explore the recorded demo</a><a class="quiet-link" href="#protocol">How it works</a></div></div>
+    <div class="hero-actions"><a class="button pink" href="${escape(liveLink(dashboard, 'overview'))}">Open Sepolia app</a><a class="quiet-link" href="/docs/">Read the docs</a><a class="quiet-link" href="#demo">Explore the recorded demo</a></div></div>
     <div class="sculpture"><div class="orbits" aria-hidden="true"><i></i><i></i><i></i></div>
       ${mascot()}${motionControl()}
     </div></section>`;
@@ -110,5 +110,5 @@ function questions() {
 export function renderPage(data, dashboard) {
   return `<div id="top"></div><a class="skip" href="#main">Skip to content</a>${header(dashboard)}
     <main id="main">${hero(dashboard)}${protocol()}${judges(dashboard)}${demo(data,dashboard)}${demoStats(data)}${questions()}</main>
-    <footer class="shell">${brand(mascot())}<div class="footer-actions">${motionControl()}<a href="#top">Back to top</a></div></footer>`;
+    <footer class="shell">${brand(mascot())}<div class="footer-actions">${motionControl()}<a href="/docs/">Docs</a><a href="/docs/sdk/">SDK</a><a href="#questions">FAQ</a><a href="#top">Back to top</a></div></footer>`;
 }
