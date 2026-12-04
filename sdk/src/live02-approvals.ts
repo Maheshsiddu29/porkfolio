@@ -103,3 +103,40 @@ export async function getLive02Wallet(client: PublicClient, m: Live02Manifest, o
   if (!block.hash || (await client.getBlock({ blockNumber })).hash !== block.hash) throw Error('Wallet block changed')
   return { eth, code, funded, counter, blockNumber, timestamp: block.timestamp }
 }
+
+/** How long a guided router authorization stays valid, seconds. Long enough to review a refreshed quote; never open-ended. */
+export const GUIDED_PERMIT2_WINDOW = 1_800n
+
+type TokenAllowance = Readonly<{ balance: bigint; erc20ToPermit2: bigint;
+  permit2ToRouter: Readonly<{ amount: bigint; expiration: bigint }> }>
+
+/**
+ * The approvals still missing before a trade can pay `need` raw units of `token` by `deadline`, judged from one wallet
+ * snapshot taken at block time `at`. Returns only missing steps, in the order Permit2 requires: the token allowance to
+ * Permit2 first, then the expiring Permit2 allowance to the UniversalRouter. Both are exact amounts (`need`), never
+ * unlimited, and the router authorization expires `window` seconds after `at`. An insufficient balance returns no
+ * steps, because no approval can fix it. `validateLive02Trade` repeats the allowance checks before signing.
+ */
+export function planLive02Approvals(token: 'funded' | 'counter', state: TokenAllowance, need: bigint, at: bigint,
+  deadline: bigint, window = GUIDED_PERMIT2_WINDOW) {
+  if (token !== 'funded' && token !== 'counter') throw Error('Unsupported approval token')
+  if (need <= 0n) throw Error('Nothing to approve')
+  if (window <= 0n || at + window <= deadline) throw Error('The authorization window must outlast the trade deadline')
+  const reasons: string[] = []
+  const steps: Live02Approval[] = []
+  if (state.balance < need) {
+    return { status: 'insufficient-balance' as const, need, reasons: ['insufficient-balance'], steps }
+  }
+  if (state.erc20ToPermit2 < need) {
+    reasons.push('token-allowance-low')
+    steps.push({ kind: 'erc20', token, amount: need })
+  }
+  const permit = state.permit2ToRouter
+  const expired = permit.expiration < deadline
+  if (expired || permit.amount < need) {
+    reasons.push(expired && permit.expiration !== 0n ? 'router-allowance-expired'
+      : permit.expiration === 0n ? 'router-allowance-unset' : 'router-allowance-low')
+    steps.push({ kind: 'permit2', token, amount: need, expiration: at + window })
+  }
+  return { status: steps.length ? 'approvals-needed' as const : 'ready' as const, need, reasons, steps }
+}
