@@ -15,8 +15,8 @@ import { extname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { createPublicClient, encodeFunctionData, http, parseAbi } from 'viem';
-import { connectRouter02 } from '../../../../sdk/src/router02.ts';
+import { createPublicClient, decodeFunctionResult, encodeFunctionData, http, parseAbi, parseUnits } from 'viem';
+import { connectRouter02, releaseManifest } from '../../../../sdk/src/router02.ts';
 import { quoteLive02Trade } from '../../../../sdk/src/live02-trades.ts';
 import { encodeLive02Trade } from '../../../../sdk/src/live02-transactions.ts';
 import { getLive02Capital, getLive02Lending, getLive02Lp, getLive02Oracle, getLive02Shard } from '../../../../sdk/src/live02-reads.ts';
@@ -34,6 +34,9 @@ const chromePath = process.env.CHROME ?? '/Applications/Google Chrome.app/Conten
 const publicRpc = 'https://ethereum-sepolia-rpc.publicnode.com';
 const anvilUrl = `http://127.0.0.1:${anvilPort}`;
 const trader = '0x3a0428c3eb806dbc2bb1816526c4374055013648';
+const manifest = releaseManifest('replacement');
+const permit2Abi = parseAbi(['function approve(address,address,uint160,uint48)',
+  'function allowance(address,address,address) view returns (uint160,uint48,uint48)']);
 const results = { steps: [], screenshots: [], blockedExternal: [], consoleErrors: [], overflow: {}, rpcIssues: [], rpcCount: 0 };
 mkdirSync(out, { recursive: true });
 
@@ -286,20 +289,32 @@ async function warp(seconds) {
 }
 
 try {
-  // Fork-only setup: clear the trader's pETH and pUSD approvals so the guide has to ask for both layers.
-  const permit2 = '0x000000000022d473030f116ddee9f6b43ac78ba3';
-  const universalRouter = '0x7e4f6c5e954da5c61b3423d81e2277431ac043f3';
-  const tokens = ['0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1', '0x49d5e60035e13b3736e5d26ef7ecebaa52f9cc39'];
+  // Fork-only setup: clear the trader's pETH and pUSD approvals so the guide has to ask for both layers of both tokens.
+  // Addresses come from the pinned, verified manifest (the same source as the app), never from duplicated literals.
+  const permit2 = manifest.permit2.address;
+  const universalRouter = manifest.universalRouter.address;
+  const tokens = [manifest.tokens.counter.address, manifest.tokens.funded.address];
+  const erc20Allowance = async token => BigInt(await rpc('eth_call', [{ to: token, data: encodeFunctionData({
+    abi: parseAbi(['function allowance(address,address) view returns (uint256)']), functionName: 'allowance', args: [trader, permit2] }) }, 'latest']));
+  const permit2Allowance = async token => decodeFunctionResult({ abi: permit2Abi, functionName: 'allowance',
+    data: await rpc('eth_call', [{ to: permit2, data: encodeFunctionData({ abi: permit2Abi, functionName: 'allowance',
+      args: [trader, token, universalRouter] }) }, 'latest']) })[0];
+  const before = {};
   for (const token of tokens) {
+    // A wrong address has no code and would make every reset below a silent no-op.
+    assert.notEqual(await rpc('eth_getCode', [token, 'latest']), '0x', `token ${token} has code on the fork`);
+    before[token] = { erc20: (await erc20Allowance(token)).toString(), permit2: (await permit2Allowance(token)).toString() };
     await rpc('eth_sendTransaction', [{ from: trader, to: token, data: encodeFunctionData({
       abi: parseAbi(['function approve(address,uint256) returns (bool)']), functionName: 'approve', args: [permit2, 0n] }) }]);
     await rpc('eth_sendTransaction', [{ from: trader, to: permit2, data: encodeFunctionData({
-      abi: parseAbi(['function approve(address,address,uint160,uint48)']), functionName: 'approve', args: [token, universalRouter, 0n, 1] }) }]);
+      abi: permit2Abi, functionName: 'approve', args: [token, universalRouter, 0n, 1] }) }]);
   }
   await sleep(3000);
-  const allowanceOf = async token => BigInt(await rpc('eth_call', [{ to: token, data: encodeFunctionData({
-    abi: parseAbi(['function allowance(address,address) view returns (uint256)']), functionName: 'allowance', args: [trader, permit2] }) }, 'latest']));
-  assert.equal(await allowanceOf(tokens[0]), 0n);
+  for (const token of tokens) {
+    assert.equal(await erc20Allowance(token), 0n, `ERC-20 allowance to Permit2 cleared: ${token}`);
+    assert.equal(await permit2Allowance(token), 0n, `Permit2 allowance to the Universal Router cleared: ${token}`);
+  }
+  log('fork-only setup cleared both approval layers for pETH and pUSD', { before });
 
   await viewport(1280, 900);
   await cdp('Page.navigate', { url: `${origin}/live/#trade` });
@@ -338,7 +353,7 @@ try {
   const approveReview = await signInline('#swap', 'pETH approval');
   assert.match(approveReview, /Exact allowance\s+0\.1 pETH/);
   await waitFor(`${guide('[data-step="erc20"]')}?.dataset.state === 'done' && !!${guide('[data-guide-step="permit2"]')}`, 'token approval verified', 180_000);
-  assert.equal(await allowanceOf(tokens[0]), 10n ** 17n, 'bounded: exactly the maximum payment');
+  assert.equal(await erc20Allowance(tokens[0]), 10n ** 17n, 'bounded: exactly the maximum payment');
   log('token approval confirmed, verified on-chain and the guide advanced', { allowance: '0.1 pETH' });
 
   await shot('desktop-guide-authorize', '#swap');
@@ -368,8 +383,8 @@ try {
   log('Hook A sale reviewed with a fresh quote, confirmed and verified inside Trade', { quoteId: idA });
 
   // ---------------------------------------------------------------- discovered commitments
-  const replA = '0x2ba6917a877c01081023003f1ffb64443d364888';
-  const replB = '0x1a898e6626e6123ba48d97c0567a1984a773c888';
+  const replA = manifest.contracts.hookA.address.toLowerCase();
+  const replB = manifest.contracts.hookB.address.toLowerCase();
   await waitFor(`!!document.querySelector('[data-commitment="11155111:${replA}:${idA}"][data-status="open"]')`, 'new commitment card', 180_000);
   const cards = await evaluate(`[...document.querySelectorAll('#known-commitments [data-commitment]')].map(c => c.dataset.commitment + '|' + c.dataset.status)`);
   // The fork trader also opened the public replacement quotes #2 on both hooks; they are distinct, expired commitments.
@@ -386,16 +401,23 @@ try {
   assert.equal(await evaluate(`document.querySelector('#settlement-form [name="quoteId"]').value`), idA);
   assert.equal(await evaluate(`document.querySelector('#settlement-form [name="kind"]').value`), 'recycleA');
   // Follow exactly the steps the guide asks for: each is one wallet confirmation, verified before the next appears.
+  // Both pUSD layers were cleared during setup, so the guide must ask for the ERC-20 approval and then the Permit2
+  // authorization, each for exactly the recycle payment.
   const asked = [];
+  const pUSD = manifest.tokens.funded.address;
   for (let i = 0; i < 2 && await evaluate(`!!${sguide('[data-guide-step]')}`); i++) {
     const kind = await evaluate(`${sguide('[data-guide-step]')}.dataset.guideStep`);
     asked.push(kind);
     await click(`#commitment-lookup [data-guide-step="${kind}"]`);
     const review = await signInline('#commitment-lookup', `pUSD ${kind}`);
-    assert.match(review, /Exact allowance\s+155\.\d+ pUSD|Exact allowance\s+1\d\d\.\d+ pUSD/, 'bounded to the recycle payment');
+    const exact = review.match(/Exact allowance\s+([\d,]+\.\d+) pUSD/);
+    assert.ok(exact, 'bounded to the recycle payment');
+    assert.match(review, kind === 'erc20' ? /Allowance for\s+Permit2/ : /Allowance for\s+Universal Router/);
     await waitFor(`${sguide(`[data-step="${kind}"]`)}?.dataset.state === 'done'`, `pUSD ${kind} verified`, 180_000);
+    const raw = parseUnits(exact[1].replace(/,/g, ''), manifest.tokens.funded.decimals);
+    assert.equal(kind === 'erc20' ? await erc20Allowance(pUSD) : await permit2Allowance(pUSD), raw, `pUSD ${kind} allowance is exactly the reviewed amount`);
   }
-  assert.ok(asked.length >= 1, 'pUSD authorization was required');
+  assert.deepEqual(asked, ['erc20', 'permit2'], 'both cleared pUSD approval layers were required');
   await waitFor(`!!${sguide('[data-trade-review]')}`, 'recycle ready for review', 180_000);
   await click('#commitment-lookup [data-trade-review]');
   await signInline('#commitment-lookup', 'Hook A recycle');
@@ -421,7 +443,7 @@ try {
   await click('.primary-nav a[href="#activity"]');
   await waitFor(`/Saved in this browser · re-verified/.test(document.querySelector('#session-activity').innerText)`, 'saved activity re-verified', 180_000);
   const activity = await text('#session-activity');
-  for (const label of ['Approve pETH for Permit2', 'Authorize pETH trading', 'Authorize pUSD trading', 'Trade', 'Recycle commitment', 'Recover an expired commitment in kind']) assert.match(activity, new RegExp(label));
+  for (const label of ['Approve pETH for Permit2', 'Authorize pETH trading', 'Approve pUSD for Permit2', 'Authorize pUSD trading', 'Trade', 'Recycle commitment', 'Recover an expired commitment in kind']) assert.match(activity, new RegExp(label));
   assert.doesNotMatch(activity, /This session/, 'after a reload nothing is presented as this session');
   await waitFor(`/Trade opened commitment #${idA}/.test(document.querySelector('#session-activity').innerText)`, 'discovered activity', 180_000);
   await shot('desktop-activity-reloaded', '#activity');
