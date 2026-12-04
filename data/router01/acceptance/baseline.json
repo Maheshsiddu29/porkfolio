@@ -1,0 +1,264 @@
+{
+  "block": 12266580,
+  "maturity": {
+    "lp1": {
+      "idx": 1,
+      "trancheCursors": [
+        1,
+        1
+      ],
+      "live": true,
+      "lotCursors": [
+        0,
+        1
+      ],
+      "tranches": [
+        [
+          1796274720,
+          10000000000
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "lots": [
+        [
+          1796361120,
+          10000000000,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "lp2": {
+      "idx": 2,
+      "trancheCursors": [
+        1,
+        1
+      ],
+      "live": true,
+      "lotCursors": [
+        0,
+        1
+      ],
+      "tranches": [
+        [
+          1796279892,
+          20000000000
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "lots": [
+        [
+          1796366292,
+          20000000000,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "lp3": {
+      "idx": 3,
+      "trancheCursors": [
+        1,
+        1
+      ],
+      "live": true,
+      "lotCursors": [
+        0,
+        1
+      ],
+      "tranches": [
+        [
+          1796280084,
+          100000000000
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "lots": [
+        [
+          1796366484,
+          100000000000,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "legacy": {
+    "oldRouterPass": [
+      54959
+    ],
+    "oldRouterPos": [
+      1
+    ],
+    "oldRouterActive": [
+      true
+    ],
+    "oldRouterMembers": [
+      1
+    ],
+    "oldAId": [
+      1
+    ],
+    "oldARouter": [
+      "0x27e50cfb75cf66ea57623814efea0a824123fd1c"
+    ],
+    "oldBId": [
+      2
+    ],
+    "oldBRouter": [
+      "0x27e50cfb75cf66ea57623814efea0a824123fd1c"
+    ],
+    "newAId": [
+      3
+    ],
+    "newARouter": [
+      "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab"
+    ],
+    "newBId": [
+      4
+    ],
+    "newBRouter": [
+      "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab"
+    ],
+    "oldACommitment1": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "oldACommitment2": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "oldACommitment3": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "oldBCommitment1": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "oldBCommitment2": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "oldNonceA": [
+      3
+    ],
+    "oldNonceB": [
+      2
+    ]
+  },
+  "legacyQuotes": {
+    "oldASellQuote": 800768719
+  },
+  "router": {
+    "pass": 0,
+    "pos": 1,
+    "active": true,
+    "members": 1,
+    "floor": 0,
+    "weight": 113805080469
+  },
+  "blockHash": "0x85ec63738f74e09b31b66e1226a65596ecd192e594969bffac104f68eeae7350",
+  "traderNonce": 29,
+  "physicalPUSDRaw": 126450089411,
+  "physicalPETHRaw": 2272942921196593689,
+  "fundablePUSDRaw": 113805080469,
+  "totals": [
+    [
+      126450089411,
+      2272942921196593689
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    0,
+    3
+  ],
+  "lpState": {
+    "lp1": [
+      9726929955,
+      174841763220136926,
+      0,
+      0,
+      0,
+      false
+    ],
+    "lp2": [
+      19453859908,
+      349683527075481602,
+      0,
+      0,
+      0,
+      false
+    ],
+    "lp3": [
+      97269299548,
+      1748417630900975161,
+      0,
+      0,
+      0,
+      false
+    ]
+  },
+  "replacement": {
+    "router": "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab",
+    "hookA": "0x2ba6917a877c01081023003f1ffb64443d364888",
+    "hookB": "0x1a898e6626e6123ba48d97c0567a1984a773c888",
+    "poolA": "0x52b063f0f914c9175f67ee52005892784f67d827704d3af911b386e091472186",
+    "poolB": "0x86817bbf2848d1ded30192f5f9075b929345ee8472024f8d0173953b13921cf7"
+  },
+  "cutoverLedgerSha256": "b82f48f826e1636f5024cd73a0f01e9a9c9109d2fc5b3e6cb2a192219ab0b1e6",
+  "finalizedCutoverBlock": {
+    "number": 12266502,
+    "timestamp": 1796347476,
+    "baseFeePerGas": 3483,
+    "gasLimit": 200000000,
+    "hash": "0xf45e49f9d6d5b9b9e4e23857cb868a30fdf91d68f31c39461fb2ea0e3dcc9670"
+  }
+}

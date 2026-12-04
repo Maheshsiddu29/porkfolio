@@ -1,0 +1,518 @@
+{
+  "hooks": {
+    "A": {
+      "transactionHash": "0x07822a707abcaf2c06476f57d06edf467a2438d6e0e2ff6b649869a26fe3bd07",
+      "status": 1,
+      "block": 12266756,
+      "gasUsed": 444547,
+      "effectiveGasPriceWei": 10005796,
+      "feeWei": 4448046594412,
+      "ledgerTraderNonce": 34,
+      "hook": "A",
+      "stage": "router02_accept_recycle_hookA",
+      "action": "recycle",
+      "reconciledAfterOperatorStop": true,
+      "closedCommitmentId": 1,
+      "originalFunders": {
+        "lp1": {
+          "address": "0xac0a549a286bb3b1037e66a026847c35fc1d6e36",
+          "originalFundingPUSDRaw": 61346556,
+          "creditedPUSDRaw": 61444594,
+          "creditedPETHRaw": 0,
+          "remainingCommitmentPUSDRaw": 0,
+          "realizedPUSDRaw": 98038
+        },
+        "lp2": {
+          "address": "0x17c86fc823d1dfc04905214c40ab048cfdd263dd",
+          "originalFundingPUSDRaw": 122693111,
+          "creditedPUSDRaw": 122889186,
+          "creditedPETHRaw": 0,
+          "remainingCommitmentPUSDRaw": 0,
+          "realizedPUSDRaw": 196075
+        },
+        "lp3": {
+          "address": "0x7a2dc5e677e6e15364fde967a878ac3ed2586192",
+          "originalFundingPUSDRaw": 613465558,
+          "creditedPUSDRaw": 614445933,
+          "creditedPETHRaw": 0,
+          "remainingCommitmentPUSDRaw": 0,
+          "realizedPUSDRaw": 980375
+        }
+      },
+      "physicalPUSDRaw": 126451363899,
+      "physicalPETHRaw": 2272942921196593689,
+      "fundablePUSDRaw": 113806227507,
+      "openCommitments": 0,
+      "traderPUSDPaidRaw": 798779713,
+      "traderPETHReceivedRaw": 500000000000000000,
+      "roundtripLPPUSDRaw": 1274488,
+      "roundtripTraderPUSDRaw": -1274488,
+      "roundtripTraderPETHRaw": 0,
+      "roundtripSwapHash": "0xd5a7ac12e7e08b9b2613dfc3e134d4edf236510ecd1ee3a3c35ef8c7bbc01c07",
+      "routerWeightBefore": 113007575244,
+      "routerWeightAfter": 113806227507,
+      "replacementRouterUnchanged": true,
+      "lpMaturityUnchanged": true,
+      "legacySettlementUnchanged": true
+    },
+    "B": {
+      "transactionHash": "0xce5f4289f5fb49ebf260d9ebf80797ca939db6393f03c6aaa59df3c34896fa3d",
+      "status": 1,
+      "block": 12266786,
+      "gasUsed": 447595,
+      "effectiveGasPriceWei": 10005399,
+      "feeWei": 4478366565405,
+      "ledgerTraderNonce": 36,
+      "hook": "B",
+      "stage": "router02_accept_recycle_hookB",
+      "action": "recycle",
+      "closedCommitmentId": 1,
+      "originalFunders": {
+        "lp1": {
+          "address": "0xac0a549a286bb3b1037e66a026847c35fc1d6e36",
+          "originalFundingPUSDRaw": 153846154,
+          "creditedPUSDRaw": 154595923,
+          "creditedPETHRaw": 0,
+          "remainingCommitmentPUSDRaw": 0,
+          "realizedPUSDRaw": 749769
+        },
+        "lp2": {
+          "address": "0x17c86fc823d1dfc04905214c40ab048cfdd263dd",
+          "originalFundingPUSDRaw": 307692308,
+          "creditedPUSDRaw": 309191845,
+          "creditedPETHRaw": 0,
+          "remainingCommitmentPUSDRaw": 0,
+          "realizedPUSDRaw": 1499537
+        },
+        "lp3": {
+          "address": "0x7a2dc5e677e6e15364fde967a878ac3ed2586192",
+          "originalFundingPUSDRaw": 1538461538,
+          "creditedPUSDRaw": 1545959224,
+          "creditedPETHRaw": 0,
+          "remainingCommitmentPUSDRaw": 0,
+          "realizedPUSDRaw": 7497686
+        }
+      },
+      "physicalPUSDRaw": 126461110891,
+      "physicalPETHRaw": 2272942921196593689,
+      "fundablePUSDRaw": 113814999801,
+      "openCommitments": 0,
+      "traderPUSDPaidRaw": 2009746992,
+      "traderPETHReceivedRaw": 1252757552158713585,
+      "roundtripLPPUSDRaw": 9746992,
+      "roundtripTraderPUSDRaw": -9746992,
+      "roundtripTraderPETHRaw": 0,
+      "roundtripSwapHash": "0xe9755ba402f7618a9f1bd89d5d4e6bbcee6f27f49438978b6519f28e91a0c355",
+      "routerWeightBefore": 111806227507,
+      "routerWeightAfter": 113814999801,
+      "replacementRouterUnchanged": true,
+      "lpMaturityUnchanged": true,
+      "legacySettlementUnchanged": true
+    }
+  },
+  "swaps": {
+    "A": {
+      "transactionHash": "0xd5a7ac12e7e08b9b2613dfc3e134d4edf236510ecd1ee3a3c35ef8c7bbc01c07",
+      "status": 1,
+      "block": 12266732,
+      "gasUsed": 967805,
+      "effectiveGasPriceWei": 10002765,
+      "feeWei": 9680725980825,
+      "ledgerTraderNonce": 33,
+      "hook": "A",
+      "stage": "router02_accept_swap_hookA",
+      "action": "swap",
+      "commitment": [
+        2,
+        797505225,
+        0,
+        500000000000000000,
+        3,
+        1796351112
+      ],
+      "fundingPartsRaw": [
+        61346556,
+        122693111,
+        613465558
+      ],
+      "commitmentKey": "0x00e65b3b74e62bc22176adcd94395949ebdaccbc7ca4376696c11961b7cce6b2",
+      "commitmentDeadlinePacific": "2026-12-03T18:25:12-08:00",
+      "traderPUSDRaw": 797505225,
+      "traderPETHRaw": -500000000000000000,
+      "physicalPUSDRaw": 125652584186,
+      "physicalPETHRaw": 2772942921196593689,
+      "fundablePUSDRaw": 113007575244,
+      "replacementRouterLeg": {
+        "router": "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab",
+        "hook": "0x2ba6917a877c01081023003f1ffb64443d364888",
+        "quoteId": 1,
+        "shard": "0xefe420a72f39a365f1583fff8539674f8f08be06",
+        "got": 797505225,
+        "weight": 113805080469,
+        "charge": 7008,
+        "passBefore": 0,
+        "passAfter": 7008
+      },
+      "lpMaturityUnchanged": true,
+      "legacySettlementUnchanged": true,
+      "legacyHookAQuote": 797505225
+    },
+    "B": {
+      "transactionHash": "0xe9755ba402f7618a9f1bd89d5d4e6bbcee6f27f49438978b6519f28e91a0c355",
+      "status": 1,
+      "block": 12266778,
+      "gasUsed": 872768,
+      "effectiveGasPriceWei": 10006864,
+      "feeWei": 8733670679552,
+      "ledgerTraderNonce": 35,
+      "hook": "B",
+      "stage": "router02_accept_swap_hookB",
+      "action": "swap",
+      "commitment": [
+        2,
+        2000000000,
+        0,
+        1252757552158713585,
+        3,
+        1796351712
+      ],
+      "fundingPartsRaw": [
+        153846154,
+        307692308,
+        1538461538
+      ],
+      "commitmentKey": "0x2b3581dd53e8f7f7be1f6c142494b30f8778c775c80ac9dbb62b66001c28197a",
+      "commitmentDeadlinePacific": "2026-12-03T18:35:12-08:00",
+      "traderPUSDRaw": 2000000000,
+      "traderPETHRaw": -1252757552158713585,
+      "physicalPUSDRaw": 124451363899,
+      "physicalPETHRaw": 3525700473355307274,
+      "fundablePUSDRaw": 111806227507,
+      "replacementRouterLeg": {
+        "router": "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab",
+        "hook": "0x1a898e6626e6123ba48d97c0567a1984a773c888",
+        "quoteId": 1,
+        "shard": "0xefe420a72f39a365f1583fff8539674f8f08be06",
+        "got": 2000000000,
+        "weight": 113806227507,
+        "charge": 17574,
+        "passBefore": 7008,
+        "passAfter": 24582
+      },
+      "lpMaturityUnchanged": true,
+      "legacySettlementUnchanged": true,
+      "legacyHookAQuote": 798253419
+    }
+  },
+  "ledgerTraderNonce": 36,
+  "publicTransactions": [
+    {
+      "stage": "router02_accept_erc20_peth",
+      "hash": "0xce2c86aedee9e1cb0c676f74465f773223215347f3eac94d0c4ed0e62784657c",
+      "nonce": 29,
+      "status": 1,
+      "blockNumber": 12266623,
+      "blockHash": "0x5bd2ed5957433abf0dc247eb6d9d6e825c180290fbf6aac24f792e52d480b353"
+    },
+    {
+      "stage": "router02_accept_permit2_peth_30",
+      "hash": "0x93bc51a06878a24557185b814a22321abd9ea0e6fcd5c6bb3e0e865b5dbacd37",
+      "nonce": 30,
+      "status": 1,
+      "blockNumber": 12266724,
+      "blockHash": "0x0bb228a8fcda28b81830bd247ddd3d7a6e23a130c26e73cd15cea934421afcc6"
+    },
+    {
+      "stage": "router02_accept_permit2_pusd_31",
+      "hash": "0x5895895aa368903f17fc36fa9a6154dca07feeae903669c0b2e51baa64c7bd4d",
+      "nonce": 31,
+      "status": 1,
+      "blockNumber": 12266729,
+      "blockHash": "0xad9d425730338b03899ef477d4fd32502cbc3bfdf6b959e613895d348d42e425"
+    },
+    {
+      "stage": "router02_accept_swap_hookA",
+      "hash": "0xd5a7ac12e7e08b9b2613dfc3e134d4edf236510ecd1ee3a3c35ef8c7bbc01c07",
+      "nonce": 32,
+      "status": 1,
+      "blockNumber": 12266732,
+      "blockHash": "0xeb9580521b960cfd2679f98836125df5b985b7bb48f5ccefa10f5d64d3c7e7f8"
+    },
+    {
+      "stage": "router02_accept_recycle_hookA",
+      "hash": "0x07822a707abcaf2c06476f57d06edf467a2438d6e0e2ff6b649869a26fe3bd07",
+      "nonce": 33,
+      "status": 1,
+      "blockNumber": 12266756,
+      "blockHash": "0x9784e4c4d377810832e6b7d483f518a1e0a007d4eeffc50a8f981a74f95582d3"
+    },
+    {
+      "stage": "router02_accept_swap_hookB",
+      "hash": "0xe9755ba402f7618a9f1bd89d5d4e6bbcee6f27f49438978b6519f28e91a0c355",
+      "nonce": 34,
+      "status": 1,
+      "blockNumber": 12266778,
+      "blockHash": "0x553f5cc139a4a9233a3e9400f2964fef261e39616fb04ad571e405732fd68536"
+    },
+    {
+      "stage": "router02_accept_recycle_hookB",
+      "hash": "0xce5f4289f5fb49ebf260d9ebf80797ca939db6393f03c6aaa59df3c34896fa3d",
+      "nonce": 35,
+      "status": 1,
+      "blockNumber": 12266786,
+      "blockHash": "0x1fa6361bfffaeaabbe3c9a26628ecab6adbeb121a2a06ff271908c3d8a5a1958"
+    }
+  ],
+  "totalTrialGasWei": 28273435500542,
+  "totalLPPUSDRaw": 11021480,
+  "totalTraderPUSDRaw": -11021480,
+  "totalTraderPETHRaw": 0,
+  "physicalPUSDRaw": 126461110891,
+  "physicalPETHRaw": 2272942921196593689,
+  "fundablePUSDRaw": 113814999801,
+  "slippageBasisPoints": 50,
+  "baseline": {
+    "block": 12266580,
+    "physicalPUSDRaw": 126450089411,
+    "physicalPETHRaw": 2272942921196593689
+  },
+  "final": {
+    "block": 12266786,
+    "maturity": {
+      "lp1": {
+        "idx": 1,
+        "trancheCursors": [
+          1,
+          1
+        ],
+        "live": true,
+        "lotCursors": [
+          0,
+          1
+        ],
+        "tranches": [
+          [
+            1796274720,
+            10000000000
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "lots": [
+          [
+            1796361120,
+            10000000000,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "lp2": {
+        "idx": 2,
+        "trancheCursors": [
+          1,
+          1
+        ],
+        "live": true,
+        "lotCursors": [
+          0,
+          1
+        ],
+        "tranches": [
+          [
+            1796279892,
+            20000000000
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "lots": [
+          [
+            1796366292,
+            20000000000,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "lp3": {
+        "idx": 3,
+        "trancheCursors": [
+          1,
+          1
+        ],
+        "live": true,
+        "lotCursors": [
+          0,
+          1
+        ],
+        "tranches": [
+          [
+            1796280084,
+            100000000000
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "lots": [
+          [
+            1796366484,
+            100000000000,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "legacy": {
+      "oldRouterPass": [
+        54959
+      ],
+      "oldRouterPos": [
+        1
+      ],
+      "oldRouterActive": [
+        true
+      ],
+      "oldRouterMembers": [
+        1
+      ],
+      "oldAId": [
+        1
+      ],
+      "oldARouter": [
+        "0x27e50cfb75cf66ea57623814efea0a824123fd1c"
+      ],
+      "oldBId": [
+        2
+      ],
+      "oldBRouter": [
+        "0x27e50cfb75cf66ea57623814efea0a824123fd1c"
+      ],
+      "newAId": [
+        3
+      ],
+      "newARouter": [
+        "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab"
+      ],
+      "newBId": [
+        4
+      ],
+      "newBRouter": [
+        "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab"
+      ],
+      "oldACommitment1": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oldACommitment2": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oldACommitment3": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oldBCommitment1": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oldBCommitment2": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oldNonceA": [
+        3
+      ],
+      "oldNonceB": [
+        2
+      ]
+    },
+    "legacyQuotes": {
+      "oldASellQuote": 798589165
+    },
+    "router": {
+      "pass": 24582,
+      "pos": 1,
+      "active": true,
+      "members": 1,
+      "floor": 24582,
+      "weight": 113814999801
+    }
+  },
+  "preservedFiles": [
+    "receipt-0x07822a707abcaf2c06476f57d06edf467a2438d6e0e2ff6b649869a26fe3bd07-independent.json",
+    "receipt-0x07822a707abcaf2c06476f57d06edf467a2438d6e0e2ff6b649869a26fe3bd07-primary.json",
+    "receipt-0x5895895aa368903f17fc36fa9a6154dca07feeae903669c0b2e51baa64c7bd4d-independent.json",
+    "receipt-0x5895895aa368903f17fc36fa9a6154dca07feeae903669c0b2e51baa64c7bd4d-primary.json",
+    "receipt-0x93bc51a06878a24557185b814a22321abd9ea0e6fcd5c6bb3e0e865b5dbacd37-independent.json",
+    "receipt-0x93bc51a06878a24557185b814a22321abd9ea0e6fcd5c6bb3e0e865b5dbacd37-primary.json",
+    "receipt-0xce2c86aedee9e1cb0c676f74465f773223215347f3eac94d0c4ed0e62784657c-independent.json",
+    "receipt-0xce2c86aedee9e1cb0c676f74465f773223215347f3eac94d0c4ed0e62784657c-primary.json",
+    "receipt-0xce5f4289f5fb49ebf260d9ebf80797ca939db6393f03c6aaa59df3c34896fa3d-independent.json",
+    "receipt-0xce5f4289f5fb49ebf260d9ebf80797ca939db6393f03c6aaa59df3c34896fa3d-primary.json",
+    "receipt-0xd5a7ac12e7e08b9b2613dfc3e134d4edf236510ecd1ee3a3c35ef8c7bbc01c07-independent.json",
+    "receipt-0xd5a7ac12e7e08b9b2613dfc3e134d4edf236510ecd1ee3a3c35ef8c7bbc01c07-primary.json",
+    "receipt-0xe9755ba402f7618a9f1bd89d5d4e6bbcee6f27f49438978b6519f28e91a0c355-independent.json",
+    "receipt-0xe9755ba402f7618a9f1bd89d5d4e6bbcee6f27f49438978b6519f28e91a0c355-primary.json",
+    "roundtrip-0x07822a707abcaf2c06476f57d06edf467a2438d6e0e2ff6b649869a26fe3bd07.json",
+    "roundtrip-0x5895895aa368903f17fc36fa9a6154dca07feeae903669c0b2e51baa64c7bd4d.json",
+    "roundtrip-0x93bc51a06878a24557185b814a22321abd9ea0e6fcd5c6bb3e0e865b5dbacd37.json",
+    "roundtrip-0xce2c86aedee9e1cb0c676f74465f773223215347f3eac94d0c4ed0e62784657c.json",
+    "roundtrip-0xce5f4289f5fb49ebf260d9ebf80797ca939db6393f03c6aaa59df3c34896fa3d.json",
+    "roundtrip-0xd5a7ac12e7e08b9b2613dfc3e134d4edf236510ecd1ee3a3c35ef8c7bbc01c07.json",
+    "roundtrip-0xe9755ba402f7618a9f1bd89d5d4e6bbcee6f27f49438978b6519f28e91a0c355.json",
+    "router02_accept_erc20_peth-signed-review.json",
+    "router02_accept_permit2_peth_30-signed-review.json",
+    "router02_accept_permit2_pusd_31-signed-review.json",
+    "router02_accept_recycle_hookA-signed-review.json",
+    "router02_accept_recycle_hookB-signed-review.json",
+    "router02_accept_swap_hookA-signed-review.json",
+    "router02_accept_swap_hookB-signed-review.json",
+    "submission-0x07822a707abcaf2c06476f57d06edf467a2438d6e0e2ff6b649869a26fe3bd07.json",
+    "submission-0x5895895aa368903f17fc36fa9a6154dca07feeae903669c0b2e51baa64c7bd4d.json",
+    "submission-0x93bc51a06878a24557185b814a22321abd9ea0e6fcd5c6bb3e0e865b5dbacd37.json",
+    "submission-0xce2c86aedee9e1cb0c676f74465f773223215347f3eac94d0c4ed0e62784657c.json",
+    "submission-0xce5f4289f5fb49ebf260d9ebf80797ca939db6393f03c6aaa59df3c34896fa3d.json",
+    "submission-0xd5a7ac12e7e08b9b2613dfc3e134d4edf236510ecd1ee3a3c35ef8c7bbc01c07.json",
+    "submission-0xe9755ba402f7618a9f1bd89d5d4e6bbcee6f27f49438978b6519f28e91a0c355.json"
+  ]
+}

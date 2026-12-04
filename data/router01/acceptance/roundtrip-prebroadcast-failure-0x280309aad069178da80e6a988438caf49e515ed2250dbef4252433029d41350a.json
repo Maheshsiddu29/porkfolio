@@ -1,0 +1,7 @@
+{
+  "signedHash": "0x280309aad069178da80e6a988438caf49e515ed2250dbef4252433029d41350a",
+  "stage": "router02_accept_recycle_hookA",
+  "atPacific": "2026-12-03T18:16:24.664294-08:00",
+  "broadcastAttempted": false,
+  "error": "Signed gas limit falls below the final 125% margin. signed_gas_limit=619622, minimum_gas_limit=619888, estimates={'primary': 495910, 'independent': 495910}"
+}

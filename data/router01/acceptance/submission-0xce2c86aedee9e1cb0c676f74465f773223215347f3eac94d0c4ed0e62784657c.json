@@ -1,0 +1,54 @@
+{
+  "action": "erc20-approve",
+  "stage": "router02_accept_erc20_peth",
+  "nonce": 29,
+  "block": 12266620,
+  "blockHash": "0xb1ba5dbf544c0901b459d8141b7a512b063bb4412a5dee5a1f30457b7e6a0bc7",
+  "anchorPacific": "2026-12-03T17:50:48-08:00",
+  "deadlineUnix": 1796349168,
+  "deadlinePacific": "2026-12-03T17:52:48-08:00",
+  "localReviewDeadlineOnly": true,
+  "token": "0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1",
+  "spender": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+  "amountRaw": 2000000000000000000,
+  "currentAllowanceRaw": 918500975964301634,
+  "traderPETHRaw": 2727057078803406311,
+  "purpose": "Cover the replacement-hook acceptance round (0.5 pETH Hook A sale plus Hook B 50 bps maximum).",
+  "gasLimit": 37727,
+  "estimates": {
+    "primary": 30181,
+    "independent": 30181
+  },
+  "maxFeePerGasWei": 2000000000,
+  "maxPriorityFeePerGasWei": 10000000,
+  "signedHash": "0xce2c86aedee9e1cb0c676f74465f773223215347f3eac94d0c4ed0e62784657c",
+  "signedEnvelope": {
+    "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+    "to": "0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1",
+    "value": "0x0",
+    "maxFeePerGas": "0x77359400",
+    "maxPriorityFeePerGas": "0x989680",
+    "accessList": [],
+    "data": "0x095ea7b3000000000000000000000000000000000022d473030f116ddee9f6b43ac78ba30000000000000000000000000000000000000000000000001bc16d674ec80000",
+    "gas": "0x935f",
+    "chainId": "0xaa36a7",
+    "nonce": "0x1d",
+    "type": "0x2"
+  },
+  "postSignCheck": {
+    "block": 12266621,
+    "blockHash": "0x1c5ac7e2c2ba52dd7ae174d34248fad67b4561e01c720387947f915a3daae097",
+    "estimates": {
+      "primary": 30181,
+      "independent": 30181
+    }
+  },
+  "finalCheck": {
+    "block": 12266622,
+    "blockHash": "0x128716657095a25b558b427c7ab6780ae04706df53e99b9a44daca68e7a430bb",
+    "estimates": {
+      "primary": 30181,
+      "independent": 30181
+    }
+  }
+}

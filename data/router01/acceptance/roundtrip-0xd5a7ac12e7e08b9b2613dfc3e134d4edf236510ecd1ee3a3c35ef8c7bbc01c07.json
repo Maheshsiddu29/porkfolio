@@ -1,0 +1,46 @@
+{
+  "transactionHash": "0xd5a7ac12e7e08b9b2613dfc3e134d4edf236510ecd1ee3a3c35ef8c7bbc01c07",
+  "status": 1,
+  "block": 12266732,
+  "gasUsed": 967805,
+  "effectiveGasPriceWei": 10002765,
+  "feeWei": 9680725980825,
+  "ledgerTraderNonce": 33,
+  "hook": "A",
+  "stage": "router02_accept_swap_hookA",
+  "action": "swap",
+  "commitment": [
+    2,
+    797505225,
+    0,
+    500000000000000000,
+    3,
+    1796351112
+  ],
+  "fundingPartsRaw": [
+    61346556,
+    122693111,
+    613465558
+  ],
+  "commitmentKey": "0x00e65b3b74e62bc22176adcd94395949ebdaccbc7ca4376696c11961b7cce6b2",
+  "commitmentDeadlinePacific": "2026-12-03T18:25:12-08:00",
+  "traderPUSDRaw": 797505225,
+  "traderPETHRaw": -500000000000000000,
+  "physicalPUSDRaw": 125652584186,
+  "physicalPETHRaw": 2772942921196593689,
+  "fundablePUSDRaw": 113007575244,
+  "replacementRouterLeg": {
+    "router": "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab",
+    "hook": "0x2ba6917a877c01081023003f1ffb64443d364888",
+    "quoteId": 1,
+    "shard": "0xefe420a72f39a365f1583fff8539674f8f08be06",
+    "got": 797505225,
+    "weight": 113805080469,
+    "charge": 7008,
+    "passBefore": 0,
+    "passAfter": 7008
+  },
+  "lpMaturityUnchanged": true,
+  "legacySettlementUnchanged": true,
+  "legacyHookAQuote": 797505225
+}

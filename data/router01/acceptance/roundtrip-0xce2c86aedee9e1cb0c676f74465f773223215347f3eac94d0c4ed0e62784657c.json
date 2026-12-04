@@ -1,0 +1,15 @@
+{
+  "transactionHash": "0xce2c86aedee9e1cb0c676f74465f773223215347f3eac94d0c4ed0e62784657c",
+  "status": 1,
+  "block": 12266623,
+  "gasUsed": 29831,
+  "effectiveGasPriceWei": 10003534,
+  "feeWei": 298415422754,
+  "ledgerTraderNonce": 30,
+  "stage": "router02_accept_erc20_peth",
+  "action": "erc20-approve",
+  "token": "0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1",
+  "spender": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+  "allowanceBeforeRaw": 918500975964301634,
+  "allowanceAfterRaw": 2000000000000000000
+}

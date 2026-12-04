@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "router02_accept_recycle_hookA",
+    "signedHash": "0x280309aad069178da80e6a988438caf49e515ed2250dbef4252433029d41350a",
+    "nonce": 33,
+    "broadcast": false,
+    "event": "Final check refused the signed transaction: gas limit 619,622 below the final 125% margin 619,888 (estimate rose 495,698 -> 495,910). Neither RPC knew the hash; nonce 33 unused.",
+    "evidence": "roundtrip-prebroadcast-failure-0x280309aad069178da80e6a988438caf49e515ed2250dbef4252433029d41350a.json",
+    "resolution": "Fresh review with a fresh 125% limit; mined as 0x07822a707abcaf2c06476f57d06edf467a2438d6e0e2ff6b649869a26fe3bd07 before the commitment deadline."
+  },
+  {
+    "stage": "router02_accept_recycle_hookA",
+    "transactionHash": "0x07822a707abcaf2c06476f57d06edf467a2438d6e0e2ff6b649869a26fe3bd07",
+    "nonce": 33,
+    "broadcast": true,
+    "status": 1,
+    "event": "Post-receipt stop from an acceptance-only check that compared the shard's routerWeight (fundable capacity, which a recycle restores) as router state. Established recycle accounting, log scope, LP maturity, legacy and no-router-log checks had already passed.",
+    "resolution": "Check corrected to compare router fields only and require routerWeight == verified fundable capacity; read-only reconcile re-verified the receipt on both RPCs and wrote the evidence (reconciledAfterOperatorStop: true)."
+  }
+]

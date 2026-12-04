@@ -1,0 +1,287 @@
+{
+  "finalizedBlock": {
+    "number": 12266502,
+    "timestamp": 1796347476,
+    "baseFeePerGas": 3483,
+    "gasLimit": 200000000,
+    "hash": "0xf45e49f9d6d5b9b9e4e23857cb868a30fdf91d68f31c39461fb2ea0e3dcc9670"
+  },
+  "providers": [
+    "PublicNode",
+    "Tenderly"
+  ],
+  "transactions": [
+    {
+      "step": "router",
+      "nonce": 28,
+      "transactionHash": "0x26395164d10e9386ffcef4c31497a0c46067daf0d2d78253b00dddc72286fd53",
+      "blockNumber": 12266153,
+      "blockHash": "0xf801c99eccde144986c24d2b730abdac572666df62d3d0627bd17998d2b2f53a",
+      "gasUsed": 13262958,
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      }
+    },
+    {
+      "step": "hookA",
+      "nonce": 29,
+      "transactionHash": "0x69f4e26d2297ee596fea78e85dc1c3a18c1fc35f9ca79fcc0e29023b826fb2c4",
+      "blockNumber": 12266198,
+      "blockHash": "0xc0d266357adc81f5f2bcc62dcbeca10223c7297316119cf62afa3796f92d81c7",
+      "gasUsed": 15940769,
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      }
+    },
+    {
+      "step": "hookB",
+      "nonce": 30,
+      "transactionHash": "0x8af79e58f7b7519b20bafcc93e64cce88f8f9931e0267fa9265387100783fe46",
+      "blockNumber": 12266232,
+      "blockHash": "0xe97d9f403d58e0a002067fc012790429e1e3586c2d578f4ec36c877fde8da017",
+      "gasUsed": 16957948,
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      }
+    },
+    {
+      "step": "registerA",
+      "nonce": 31,
+      "transactionHash": "0x917bc87ea9e7fab3714306049a3ffc4734b5bfed533a3b47664a20e1e33195d7",
+      "blockNumber": 12266423,
+      "blockHash": "0x8978a907c40eee3d4c2f295218ea1613d655f16ac159a624b123340df9893f93",
+      "gasUsed": 252633,
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      }
+    },
+    {
+      "step": "registerB",
+      "nonce": 32,
+      "transactionHash": "0x26994b7e245bd3ed52d25fab0c7e2461034dce75f9d7205b99e0314e2884fcd3",
+      "blockNumber": 12266439,
+      "blockHash": "0xb413d84069af5a8de9d0538af8bd779304ca373cec819da7c390ca9d2fc0576c",
+      "gasUsed": 252645,
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      }
+    },
+    {
+      "step": "poolA",
+      "nonce": 33,
+      "transactionHash": "0x6f3b8c73d0e76493e3076f7300d1ddf144bfac17773299d47e48af7f00702093",
+      "blockNumber": 12266456,
+      "blockHash": "0x1d90fcfc0df238d8296a3e68eb64901207f167af336e7318d512f5f8f4f0fc97",
+      "gasUsed": 133735,
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      }
+    },
+    {
+      "step": "poolB",
+      "nonce": 34,
+      "transactionHash": "0x8ca4f293a626264b40870d0e1f9c87fa123e079a22306a57bf1d21e5285a0c28",
+      "blockNumber": 12266472,
+      "blockHash": "0xe1734f73c0d585d60724601e36343f33206a76325051e34e5045f1f840d9fa1f",
+      "gasUsed": 133747,
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      }
+    },
+    {
+      "step": "join",
+      "nonce": 35,
+      "transactionHash": "0x59f51ab26f8f607d5fd7f29241c858ded6988fd46f78bd6f716ba8e9b631eb34",
+      "blockNumber": 12266486,
+      "blockHash": "0xfdfafafef3602de6492efdf0f867391eec8d01f2c9782cd3c63564b89cfdee6e",
+      "gasUsed": 927257,
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      }
+    }
+  ],
+  "cutoverLedgerSha256": "b82f48f826e1636f5024cd73a0f01e9a9c9109d2fc5b3e6cb2a192219ab0b1e6",
+  "runtimeHashes": {
+    "router": "0x8d4936ae2802135ada4ca4aec9c38d4c54d9e626409807f9b061244d94bf3cfd",
+    "hookA": "0x0ebb6169d0253a1bff259877dd7c5bbf33b0605bf52105f93ec010a00ece3191",
+    "hookB": "0x02cc44ae9e383aee01339c71f915920a3c550836bf02b074f053e5d94513d46b",
+    "oldHookA": "0x5fa430fefa7fa53a0c337e08d778867063399d91d4a9e7e8db08666180dc1736",
+    "oldHookB": "0x673e04986fc9de52ffe46981b4dd95d5177542d9810deb24e1410fbe0a3c716f",
+    "factory": "0x064f7f341205dc2f91d3458e82dde2437bc7548105d32264a15784e358bb2c4b",
+    "adapter": "0x9522fa8da0b142dd309d1582d82f05a7f91d09d447a979f6e235141c83812d27",
+    "manager": "0x09930125a49f5b95caf8052991cc14d1240dca8b43f42b899115b86867e4bce1",
+    "shard": "0xccf5a45d4de4430ff1023377d2bafe458cead7fe7831bb23b591aac0ab4b5564",
+    "oldRouter": "0xaab09f3bb719b675d1ee645292ae6a82ff5ced249c43cf9f28df8c5db0e3f99b"
+  },
+  "bindings": {
+    "hookA": {
+      "manager": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543",
+      "registry": "0xf581662414da28c6f6857412264ba61a42103ca8",
+      "router": "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab",
+      "adapter": "0x2bccf8a0d2e2f22a939afe2c8ef8aeb88cc59629",
+      "U": "0x49d5e60035e13b3736e5d26ef7eceaba52f9cc39",
+      "W": "0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1",
+      "maxLegs": 8,
+      "maxVisits": 12,
+      "maxUncertaintyPips": 20000,
+      "edgePips": 0,
+      "TTL": 600,
+      "nonce": 0,
+      "idU": 421526420894810164461371794068639526172042579001,
+      "idW": 320622898062256501113868921879142322061929000129
+    },
+    "hookB": {
+      "manager": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543",
+      "registry": "0xf581662414da28c6f6857412264ba61a42103ca8",
+      "router": "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab",
+      "adapter": "0x2bccf8a0d2e2f22a939afe2c8ef8aeb88cc59629",
+      "U": "0x49d5e60035e13b3736e5d26ef7eceaba52f9cc39",
+      "W": "0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1",
+      "maxLegs": 8,
+      "maxVisits": 12,
+      "maxUncertaintyPips": 20000,
+      "baseEdgePips": 10,
+      "impactPips": 40,
+      "impactSize": 10000000000,
+      "maxEdgePips": 200,
+      "TTL": 600,
+      "nonce": 0,
+      "idU": 421526420894810164461371794068639526172042579001,
+      "idW": 320622898062256501113868921879142322061929000129
+    }
+  },
+  "oldHooksRouter": "0x27e50cfb75cf66ea57623814efea0a824123fd1c",
+  "registryIds": {
+    "oldHookA": 1,
+    "oldHookB": 2,
+    "hookA": 3,
+    "hookB": 4
+  },
+  "poolSqrtPriceX96": {
+    "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb": 79228162514264337593543950336,
+    "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356": 79228162514264337593543950336,
+    "0x52b063f0f914c9175f67ee52005892784f67d827704d3af911b386e091472186": 79228162514264337593543950336,
+    "0x86817bbf2848d1ded30192f5f9075b929345ee8472024f8d0173953b13921cf7": 79228162514264337593543950336
+  },
+  "poolIds": {
+    "oldPoolA": "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb",
+    "oldPoolB": "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356",
+    "poolA": "0x52b063f0f914c9175f67ee52005892784f67d827704d3af911b386e091472186",
+    "poolB": "0x86817bbf2848d1ded30192f5f9075b929345ee8472024f8d0173953b13921cf7"
+  },
+  "routerState": {
+    "members": 1,
+    "position": 1,
+    "floor": 0,
+    "peek": "0xefe420a72f39a365f1583fff8539674f8f08be06",
+    "pass": 0,
+    "active": 1,
+    "weight": 113805080469,
+    "minWeight": 1000000000,
+    "isShard": 1
+  },
+  "shardSettings": {
+    "totals": "0x0000000000000000000000000000000000000000000000000000001d71033dc30000000000000000000000000000000000000000000000001f8b1d8b54a96219000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+    "curator": "0x000000000000000000000000a5b709025224ba08b8efff1b0d1d28e970a34cf3",
+    "acceptAll": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "acceptMask": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "paused": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "sleeve": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "fundedClaims": "0x0000000000000000000000000000000000000000000000000000001d71033dc3",
+    "counterClaims": "0x0000000000000000000000000000000000000000000000001f8b1d8b54a96219"
+  },
+  "shardStorageRoots": {
+    "PublicNode": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+  },
+  "shardAccountsUnchangedSinceJoinReview": true,
+  "deployerNonce": 36,
+  "note": "Read-only verification at one finalized block on PublicNode and Tenderly. Not a client manifest."
+}

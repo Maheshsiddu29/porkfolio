@@ -1,0 +1,16 @@
+{
+  "transactionHash": "0x5895895aa368903f17fc36fa9a6154dca07feeae903669c0b2e51baa64c7bd4d",
+  "status": 1,
+  "block": 12266729,
+  "gasUsed": 31678,
+  "effectiveGasPriceWei": 10002974,
+  "feeWei": 316874210372,
+  "ledgerTraderNonce": 32,
+  "hook": "A",
+  "stage": "router02_accept_permit2_pusd_31",
+  "action": "approve",
+  "token": "pUSD",
+  "amountRaw": 3000000000,
+  "expiration": 1796354004,
+  "spender": "0x7e4f6c5e954da5c61b3423d81e2277431ac043f3"
+}

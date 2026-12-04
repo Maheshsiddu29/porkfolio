@@ -1,0 +1,1132 @@
+{
+  "schema": "router02-cutover-ledger/1",
+  "chainId": 11155111,
+  "baseLive02ManifestSha256": "293f0b26c292ee201e7c68f116b355e492bc5d6c1a5f9cea3382840f1f460a0e",
+  "baseLive02LedgerSha256": "988cf885e48fc68d486a26d8050dabc753d7db1dc08f3804b7fded262599158a",
+  "releaseFingerprintsSha256": "56cf0486c83b4b0faab4f8de4d0aaa46bff96a0c2f9ebb74df750a4d01c928d9",
+  "approvalSha256": "3ef435c89f92aea99e5be748447db39ea2907eeab1e5535d380587fcbde8904f",
+  "signer": "0xa5b709025224ba08b8efff1b0d1d28e970a34cf3",
+  "startingNonce": 28,
+  "confirmedNextNonce": 36,
+  "nextUnexecutedAction": "complete",
+  "broadcastPreflight": {
+    "approvalSha256": "3ef435c89f92aea99e5be748447db39ea2907eeab1e5535d380587fcbde8904f",
+    "transactionHash": "0x26395164d10e9386ffcef4c31497a0c46067daf0d2d78253b00dddc72286fd53",
+    "simulationBlock": {
+      "number": 12266151,
+      "timestamp": 1796342880,
+      "baseFeePerGas": 49,
+      "gasLimit": 200000000,
+      "hash": "0xc7c64aa98d205fe7381eaf1e26c6169ecd6a35195de7d8476170b419e4429a6a"
+    },
+    "finalReadBlock": {
+      "number": 12266151,
+      "timestamp": 1796342880,
+      "baseFeePerGas": 49,
+      "gasLimit": 200000000,
+      "hash": "0xc7c64aa98d205fe7381eaf1e26c6169ecd6a35195de7d8476170b419e4429a6a"
+    },
+    "oracle": {
+      "priceX96": 127688909504724410832,
+      "uncertaintyPips": 2205,
+      "validUntil": 1796348088,
+      "liveSources": 2,
+      "remainingSeconds": 5208
+    },
+    "estimate": 13369387
+  },
+  "confirmed": [
+    {
+      "step": "router",
+      "nonce": 28,
+      "transactionHash": "0x26395164d10e9386ffcef4c31497a0c46067daf0d2d78253b00dddc72286fd53",
+      "transactionType": 2,
+      "valueWei": 0,
+      "createdAddress": "0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab",
+      "inputHash": "0x7cbef75fb270b30ced76465181e40d9d19b5e1c103f862cfdf783959973d67d2",
+      "runtimeHash": "0x8d4936ae2802135ada4ca4aec9c38d4c54d9e626409807f9b061244d94bf3cfd",
+      "blockNumber": 12266153,
+      "blockHash": "0xf801c99eccde144986c24d2b730abdac572666df62d3d0627bd17998d2b2f53a",
+      "receiptStatus": 1,
+      "gasLimit": 16711734,
+      "maxFeePerGasWei": 2000000000,
+      "maxPriorityFeePerGasWei": 10000000,
+      "gasUsed": 13262958,
+      "effectiveGasPriceWei": 10000049,
+      "paidWei": "132630229884942",
+      "rpcChecks": {
+        "PublicNode": {
+          "receiptBlock": {
+            "number": 12266153,
+            "timestamp": 1796342904,
+            "baseFeePerGas": 49,
+            "gasLimit": 200000000,
+            "hash": "0xf801c99eccde144986c24d2b730abdac572666df62d3d0627bd17998d2b2f53a"
+          },
+          "runtimeHash": "0x8d4936ae2802135ada4ca4aec9c38d4c54d9e626409807f9b061244d94bf3cfd",
+          "runtimeSizeBytes": 8447,
+          "factory": "0xf581662414Da28C6f6857412264bA61A42103CA8",
+          "depth": 7,
+          "size": 128,
+          "minWeight": 1000000000,
+          "confirmedNonce": 29,
+          "pendingNonce": 29,
+          "deployerBalanceWei": "2548433958691892207",
+          "hookAHasCode": false,
+          "hookBHasCode": false,
+          "registryCount": 2,
+          "members": 0
+        },
+        "Tenderly": {
+          "receiptBlock": {
+            "number": 12266153,
+            "timestamp": 1796342904,
+            "baseFeePerGas": 49,
+            "gasLimit": 200000000,
+            "hash": "0xf801c99eccde144986c24d2b730abdac572666df62d3d0627bd17998d2b2f53a"
+          },
+          "runtimeHash": "0x8d4936ae2802135ada4ca4aec9c38d4c54d9e626409807f9b061244d94bf3cfd",
+          "runtimeSizeBytes": 8447,
+          "factory": "0xf581662414Da28C6f6857412264bA61A42103CA8",
+          "depth": 7,
+          "size": 128,
+          "minWeight": 1000000000,
+          "confirmedNonce": 29,
+          "pendingNonce": 29,
+          "deployerBalanceWei": "2548433958691892207",
+          "hookAHasCode": false,
+          "hookBHasCode": false,
+          "registryCount": 2,
+          "members": 0
+        }
+      }
+    },
+    {
+      "step": "hookA",
+      "approvalSha256": "2823939e44860763a36047a9d6c0b9c76a904679237e8767ae7939a3daab3f44",
+      "nonce": 29,
+      "transactionHash": "0x69f4e26d2297ee596fea78e85dc1c3a18c1fc35f9ca79fcc0e29023b826fb2c4",
+      "transactionType": 2,
+      "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+      "valueWei": 0,
+      "createdAddress": "0x2ba6917a877c01081023003f1ffb64443d364888",
+      "inputHash": "0x18c56c3cdb4b8385a61e041107a059ae89a45d8959e65643694b516c6742c04b",
+      "initcodeHash": "0x2f9c606c8e21b535f2b769c269dfe11515b67c35e43efb2af6293cf9c4017fce",
+      "salt": "0x000000000000000000000000000000000000000000000000000000000000122d",
+      "runtimeHash": "0x0ebb6169d0253a1bff259877dd7c5bbf33b0605bf52105f93ec010a00ece3191",
+      "runtimeSizeBytes": 10165,
+      "permissionBits": 2184,
+      "bindings": {
+        "manager": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543",
+        "registry": "0xf581662414da28c6f6857412264ba61a42103ca8",
+        "router": "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab",
+        "adapter": "0x2bccf8a0d2e2f22a939afe2c8ef8aeb88cc59629",
+        "U": "0x49d5e60035e13b3736e5d26ef7eceaba52f9cc39",
+        "W": "0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1",
+        "maxLegs": 8,
+        "maxVisits": 12,
+        "maxUncertaintyPips": 20000,
+        "edgePips": 0,
+        "TTL": 600,
+        "nonce": 0,
+        "idU": 421526420894810164461371794068639526172042579001,
+        "idW": 320622898062256501113868921879142322061929000129
+      },
+      "blockNumber": 12266198,
+      "blockHash": "0xc0d266357adc81f5f2bcc62dcbeca10223c7297316119cf62afa3796f92d81c7",
+      "receiptStatus": 1,
+      "gasLimit": 20245167,
+      "maxFeePerGasWei": 2000000000,
+      "maxPriorityFeePerGasWei": 10000000,
+      "gasUsed": 15940769,
+      "effectiveGasPriceWei": 10000656,
+      "paidWei": "159418147144464",
+      "deployerBalanceWei": "2548274540544747743",
+      "confirmedNextNonce": 30,
+      "pendingNonce": 30,
+      "postDeployHookId": 0,
+      "hookBHasCode": false,
+      "registryHookCount": 2,
+      "shardPreservation": {
+        "beforeBlock": 12266197,
+        "beforeBlockHash": "0x4fadb901b4d3f77d1fe1bbfa8b4179da924d4a365347cd9fb7eff1b813e53414",
+        "afterBlock": 12266198,
+        "afterBlockHash": "0xc0d266357adc81f5f2bcc62dcbeca10223c7297316119cf62afa3796f92d81c7",
+        "observedStateUnchanged": true,
+        "storageRootsBefore": {
+          "PublicNode": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92",
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "storageRootsAfter": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "comparedStorageRootProviders": [
+          "Tenderly"
+        ]
+      },
+      "broadcastPreflight": {
+        "approvalSha256": "2823939e44860763a36047a9d6c0b9c76a904679237e8767ae7939a3daab3f44",
+        "transactionHash": "0x69f4e26d2297ee596fea78e85dc1c3a18c1fc35f9ca79fcc0e29023b826fb2c4",
+        "simulationBlock": {
+          "number": 12266196,
+          "timestamp": 1796343468,
+          "baseFeePerGas": 628,
+          "gasLimit": 200000000,
+          "hash": "0x84d677c96a24661301acff16cd9c0bfd6c3aacce9a0e406f5133bef81a2bd5cc"
+        },
+        "finalReadBlock": {
+          "number": 12266197,
+          "timestamp": 1796343480,
+          "baseFeePerGas": 600,
+          "gasLimit": 200000000,
+          "hash": "0x4fadb901b4d3f77d1fe1bbfa8b4179da924d4a365347cd9fb7eff1b813e53414"
+        },
+        "oracle": {
+          "priceX96": 127696080981891381262,
+          "uncertaintyPips": 2205,
+          "validUntil": 1796348088,
+          "liveSources": 2,
+          "remainingSeconds": 4608
+        },
+        "gasEstimates": {
+          "PublicNode": 16196133,
+          "Tenderly": 16196133
+        },
+        "shardBefore": {
+          "totals": "0x0000000000000000000000000000000000000000000000000000001d71033dc30000000000000000000000000000000000000000000000001f8b1d8b54a96219000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+          "curator": "0x000000000000000000000000a5b709025224ba08b8efff1b0d1d28e970a34cf3",
+          "acceptAll": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "acceptMask": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "paused": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "sleeve": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "fundedClaims": "0x0000000000000000000000000000000000000000000000000000001d71033dc3",
+          "counterClaims": "0x0000000000000000000000000000000000000000000000001f8b1d8b54a96219"
+        },
+        "shardStorageRoots": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "deployerBalanceWei": "2548433958691892207"
+      }
+    },
+    {
+      "step": "hookB",
+      "approvalSha256": "48382396514920040cabb2e8e6b3b74c72ad9890e85de78a3fc41b80fd730146",
+      "nonce": 30,
+      "transactionHash": "0x8af79e58f7b7519b20bafcc93e64cce88f8f9931e0267fa9265387100783fe46",
+      "transactionType": 2,
+      "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+      "valueWei": 0,
+      "createdAddress": "0x1a898e6626e6123ba48d97c0567a1984a773c888",
+      "inputHash": "0x28c9b24abe9732cde01045070675abf8899cafa6db4b511c2fe21b8fbd6d9c87",
+      "initcodeHash": "0x34aa88a6c3a38e4714e16c91ffb9dd314e45f7770462135f33e5dfad309ef858",
+      "salt": "0x000000000000000000000000000000000000000000000000000000000000053b",
+      "runtimeHash": "0x02cc44ae9e383aee01339c71f915920a3c550836bf02b074f053e5d94513d46b",
+      "runtimeSizeBytes": 10820,
+      "permissionBits": 2184,
+      "bindings": {
+        "manager": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543",
+        "registry": "0xf581662414da28c6f6857412264ba61a42103ca8",
+        "router": "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab",
+        "adapter": "0x2bccf8a0d2e2f22a939afe2c8ef8aeb88cc59629",
+        "U": "0x49d5e60035e13b3736e5d26ef7eceaba52f9cc39",
+        "W": "0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1",
+        "maxLegs": 8,
+        "maxVisits": 12,
+        "maxUncertaintyPips": 20000,
+        "baseEdgePips": 10,
+        "impactPips": 40,
+        "impactSize": 10000000000,
+        "maxEdgePips": 200,
+        "TTL": 600,
+        "nonce": 0,
+        "idU": 421526420894810164461371794068639526172042579001,
+        "idW": 320622898062256501113868921879142322061929000129
+      },
+      "pricingChecks": {
+        "zero": {
+          "quoteSizeRaw": 0,
+          "edgePips": 10,
+          "accepted": true
+        },
+        "referenceSize": {
+          "quoteSizeRaw": 10000000000,
+          "edgePips": 50,
+          "accepted": true
+        },
+        "atCap": {
+          "quoteSizeRaw": 47500000000,
+          "edgePips": 200,
+          "accepted": true
+        },
+        "oneRawUnitAboveCap": {
+          "quoteSizeRaw": 47500000001,
+          "edgePips": 201,
+          "accepted": false
+        }
+      },
+      "blockNumber": 12266232,
+      "blockHash": "0xe97d9f403d58e0a002067fc012790429e1e3586c2d578f4ec36c877fde8da017",
+      "receiptStatus": 1,
+      "gasLimit": 21536823,
+      "maxFeePerGasWei": 2000000000,
+      "maxPriorityFeePerGasWei": 10000000,
+      "gasUsed": 16957948,
+      "effectiveGasPriceWei": 10002929,
+      "paidWei": "169629149829692",
+      "deployerBalanceWei": "2548104911394918051",
+      "confirmedNextNonce": 31,
+      "pendingNonce": 31,
+      "postDeployHookId": 0,
+      "hookARegisteredId": 0,
+      "hookBRegisteredId": 0,
+      "registryHookCount": 2,
+      "shardPreservation": {
+        "beforeBlock": 12266231,
+        "beforeBlockHash": "0xfb5531bb0560332647f9f416336d707a8020ed91b06a337121da3da2d33e0143",
+        "afterBlock": 12266232,
+        "afterBlockHash": "0xe97d9f403d58e0a002067fc012790429e1e3586c2d578f4ec36c877fde8da017",
+        "observedStateUnchanged": true,
+        "storageRootsBefore": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "storageRootsAfter": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "comparedStorageRootProviders": [
+          "Tenderly"
+        ]
+      },
+      "broadcastPreflight": {
+        "approvalSha256": "48382396514920040cabb2e8e6b3b74c72ad9890e85de78a3fc41b80fd730146",
+        "transactionHash": "0x8af79e58f7b7519b20bafcc93e64cce88f8f9931e0267fa9265387100783fe46",
+        "simulationBlock": {
+          "number": 12266229,
+          "timestamp": 1796343864,
+          "baseFeePerGas": 3121,
+          "gasLimit": 199999809,
+          "hash": "0x67471aa27d3a4bacdfe9f1f9850a6434b70bc827b16ecd3effcf57f2db2025cb"
+        },
+        "finalReadBlock": {
+          "number": 12266231,
+          "timestamp": 1796343888,
+          "baseFeePerGas": 3117,
+          "gasLimit": 200000000,
+          "hash": "0xfb5531bb0560332647f9f416336d707a8020ed91b06a337121da3da2d33e0143"
+        },
+        "oracle": {
+          "priceX96": 127999407647597514322,
+          "uncertaintyPips": 2205,
+          "validUntil": 1796348088,
+          "liveSources": 2,
+          "remainingSeconds": 4200
+        },
+        "gasEstimates": {
+          "PublicNode": 17229458,
+          "Tenderly": 17229458
+        },
+        "shardBefore": {
+          "totals": "0x0000000000000000000000000000000000000000000000000000001d71033dc30000000000000000000000000000000000000000000000001f8b1d8b54a96219000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+          "curator": "0x000000000000000000000000a5b709025224ba08b8efff1b0d1d28e970a34cf3",
+          "acceptAll": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "acceptMask": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "paused": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "sleeve": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "fundedClaims": "0x0000000000000000000000000000000000000000000000000000001d71033dc3",
+          "counterClaims": "0x0000000000000000000000000000000000000000000000001f8b1d8b54a96219"
+        },
+        "shardStorageRoots": {
+          "PublicNode": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92",
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "deployerBalanceWei": "2548274540544747743"
+      }
+    },
+    {
+      "step": "registerA",
+      "approvalSha256": "3660e77f665121a9197a828a1d1d556f8e2dc903464b3afd69d7c62d86ac0ad0",
+      "nonce": 31,
+      "transactionHash": "0x917bc87ea9e7fab3714306049a3ffc4734b5bfed533a3b47664a20e1e33195d7",
+      "transactionType": 2,
+      "to": "0xf581662414da28c6f6857412264ba61a42103ca8",
+      "valueWei": 0,
+      "inputHash": "0xf47c31b2bcd3d8077629a3888204a6ce6bc3491f99ca4460cdfc589289173c95",
+      "blockNumber": 12266423,
+      "blockHash": "0x8978a907c40eee3d4c2f295218ea1613d655f16ac159a624b123340df9893f93",
+      "receiptStatus": 1,
+      "gasLimit": 319757,
+      "maxFeePerGasWei": 2000000000,
+      "maxPriorityFeePerGasWei": 10000000,
+      "gasUsed": 252633,
+      "effectiveGasPriceWei": 10004174,
+      "paidWei": "2527384490142",
+      "deployerBalanceWei": "2548102384010427909",
+      "confirmedNextNonce": 32,
+      "pendingNonce": 32,
+      "event": {
+        "signature": "HookRegistered(address,uint8)",
+        "address": "0xf581662414da28c6f6857412264ba61a42103ca8",
+        "topics": [
+          "0x8f042a7bce11493a1b44e1ba176fd81976ca1e7d78a65efd68413b568271f95a",
+          "0x0000000000000000000000002ba6917a877c01081023003f1ffb64443d364888"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000003",
+        "logIndex": "0x9b"
+      },
+      "registryHookCount": 3,
+      "registryIds": {
+        "oldHookA": 1,
+        "oldHookB": 2,
+        "hookA": 3,
+        "hookB": 0
+      },
+      "poolSqrtPriceX96": {
+        "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb": 79228162514264337593543950336,
+        "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356": 79228162514264337593543950336,
+        "0x52b063f0f914c9175f67ee52005892784f67d827704d3af911b386e091472186": 0,
+        "0x86817bbf2848d1ded30192f5f9075b929345ee8472024f8d0173953b13921cf7": 0
+      },
+      "routerStateBefore": {
+        "members": 0,
+        "position": 0,
+        "floor": 0,
+        "peek": "0x0000000000000000000000000000000000000000",
+        "pass": 0,
+        "active": 0,
+        "weight": 113805080469,
+        "minWeight": 1000000000,
+        "isShard": 1
+      },
+      "routerStateAfter": {
+        "members": 0,
+        "position": 0,
+        "floor": 0,
+        "peek": "0x0000000000000000000000000000000000000000",
+        "pass": 0,
+        "active": 0,
+        "weight": 113805080469,
+        "minWeight": 1000000000,
+        "isShard": 1
+      },
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      },
+      "shardPreservation": {
+        "beforeBlock": 12266422,
+        "beforeBlockHash": "0xc47925a2c7d5df831b6c059dafdcf7fff02b1fef0933f1397a778d76ae50aba8",
+        "afterBlock": 12266423,
+        "afterBlockHash": "0x8978a907c40eee3d4c2f295218ea1613d655f16ac159a624b123340df9893f93",
+        "observedStateUnchanged": true,
+        "accountsUnchanged": true,
+        "storageRootsBefore": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "storageRootsAfter": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "comparedStorageRootProviders": [
+          "Tenderly"
+        ]
+      },
+      "broadcastPreflight": {
+        "approvalSha256": "3660e77f665121a9197a828a1d1d556f8e2dc903464b3afd69d7c62d86ac0ad0",
+        "action": "registerA",
+        "nonce": 31,
+        "transactionHash": "0x917bc87ea9e7fab3714306049a3ffc4734b5bfed533a3b47664a20e1e33195d7",
+        "simulationBlock": {
+          "number": 12266421,
+          "timestamp": 1796346408,
+          "baseFeePerGas": 4657,
+          "gasLimit": 199024970,
+          "hash": "0x3dd0d24ef316c8ad346ea152560076a6afd2886cb25377c358c466886de4af0a"
+        },
+        "finalReadBlock": {
+          "number": 12266422,
+          "timestamp": 1796346420,
+          "baseFeePerGas": 4374,
+          "gasLimit": 199219329,
+          "hash": "0xc47925a2c7d5df831b6c059dafdcf7fff02b1fef0933f1397a778d76ae50aba8"
+        },
+        "oracle": {
+          "priceX96": 127858482145980708077,
+          "uncertaintyPips": 2205,
+          "validUntil": 1796351712,
+          "liveSources": 2,
+          "remainingSeconds": 5292
+        },
+        "gasEstimates": {
+          "PublicNode": 255805,
+          "Tenderly": 255805
+        },
+        "requiredGasLimit": 319757,
+        "routerState": {
+          "members": 0,
+          "position": 0,
+          "floor": 0,
+          "peek": "0x0000000000000000000000000000000000000000",
+          "pass": 0,
+          "active": 0,
+          "weight": 113805080469,
+          "minWeight": 1000000000,
+          "isShard": 1
+        },
+        "shardBefore": {
+          "totals": "0x0000000000000000000000000000000000000000000000000000001d71033dc30000000000000000000000000000000000000000000000001f8b1d8b54a96219000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+          "curator": "0x000000000000000000000000a5b709025224ba08b8efff1b0d1d28e970a34cf3",
+          "acceptAll": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "acceptMask": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "paused": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "sleeve": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "fundedClaims": "0x0000000000000000000000000000000000000000000000000000001d71033dc3",
+          "counterClaims": "0x0000000000000000000000000000000000000000000000001f8b1d8b54a96219"
+        },
+        "shardStorageRoots": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "deployerBalanceWei": "2548104911394918051"
+      }
+    },
+    {
+      "step": "registerB",
+      "approvalSha256": "e7313f8378d593fb01c29d0a3235a5598408e4e8281cf82fde471343c6607ab3",
+      "nonce": 32,
+      "transactionHash": "0x26994b7e245bd3ed52d25fab0c7e2461034dce75f9d7205b99e0314e2884fcd3",
+      "transactionType": 2,
+      "to": "0xf581662414da28c6f6857412264ba61a42103ca8",
+      "valueWei": 0,
+      "inputHash": "0x2764544e1e8b2a6c74ee1db1d60b6bd27e0336159f697af37b65d1766c7940a1",
+      "blockNumber": 12266439,
+      "blockHash": "0xb413d84069af5a8de9d0538af8bd779304ca373cec819da7c390ca9d2fc0576c",
+      "receiptStatus": 1,
+      "gasLimit": 319772,
+      "maxFeePerGasWei": 2000000000,
+      "maxPriorityFeePerGasWei": 10000000,
+      "gasUsed": 252645,
+      "effectiveGasPriceWei": 10003252,
+      "paidWei": "2527271601540",
+      "deployerBalanceWei": "2548099856738826369",
+      "confirmedNextNonce": 33,
+      "pendingNonce": 33,
+      "event": {
+        "signature": "HookRegistered(address,uint8)",
+        "address": "0xf581662414da28c6f6857412264ba61a42103ca8",
+        "topics": [
+          "0x8f042a7bce11493a1b44e1ba176fd81976ca1e7d78a65efd68413b568271f95a",
+          "0x0000000000000000000000001a898e6626e6123ba48d97c0567a1984a773c888"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000004",
+        "logIndex": "0x71"
+      },
+      "registryHookCount": 4,
+      "registryIds": {
+        "oldHookA": 1,
+        "oldHookB": 2,
+        "hookA": 3,
+        "hookB": 4
+      },
+      "poolSqrtPriceX96": {
+        "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb": 79228162514264337593543950336,
+        "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356": 79228162514264337593543950336,
+        "0x52b063f0f914c9175f67ee52005892784f67d827704d3af911b386e091472186": 0,
+        "0x86817bbf2848d1ded30192f5f9075b929345ee8472024f8d0173953b13921cf7": 0
+      },
+      "routerStateBefore": {
+        "members": 0,
+        "position": 0,
+        "floor": 0,
+        "peek": "0x0000000000000000000000000000000000000000",
+        "pass": 0,
+        "active": 0,
+        "weight": 113805080469,
+        "minWeight": 1000000000,
+        "isShard": 1
+      },
+      "routerStateAfter": {
+        "members": 0,
+        "position": 0,
+        "floor": 0,
+        "peek": "0x0000000000000000000000000000000000000000",
+        "pass": 0,
+        "active": 0,
+        "weight": 113805080469,
+        "minWeight": 1000000000,
+        "isShard": 1
+      },
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      },
+      "shardPreservation": {
+        "beforeBlock": 12266438,
+        "beforeBlockHash": "0x986ccb4d591bbd05652437100fc8bcc90c1eecd79401825544028a8c17287d23",
+        "afterBlock": 12266439,
+        "afterBlockHash": "0xb413d84069af5a8de9d0538af8bd779304ca373cec819da7c390ca9d2fc0576c",
+        "observedStateUnchanged": true,
+        "accountsUnchanged": true,
+        "storageRootsBefore": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "storageRootsAfter": {
+          "PublicNode": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92",
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "comparedStorageRootProviders": [
+          "Tenderly"
+        ]
+      },
+      "broadcastPreflight": {
+        "approvalSha256": "e7313f8378d593fb01c29d0a3235a5598408e4e8281cf82fde471343c6607ab3",
+        "action": "registerB",
+        "nonce": 32,
+        "transactionHash": "0x26994b7e245bd3ed52d25fab0c7e2461034dce75f9d7205b99e0314e2884fcd3",
+        "simulationBlock": {
+          "number": 12266435,
+          "timestamp": 1796346612,
+          "baseFeePerGas": 3485,
+          "gasLimit": 200000000,
+          "hash": "0xf349c3fb7be883989795bd441d8b33f490630fb25430872504a3d6c42950b87b"
+        },
+        "finalReadBlock": {
+          "number": 12266437,
+          "timestamp": 1796346636,
+          "baseFeePerGas": 3163,
+          "gasLimit": 200000000,
+          "hash": "0xaf7b596d8ce633e07586f4fab8f08f843db347542f76ae678d5dd903b97e545f"
+        },
+        "oracle": {
+          "priceX96": 128405351921670097430,
+          "uncertaintyPips": 2205,
+          "validUntil": 1796351712,
+          "liveSources": 2,
+          "remainingSeconds": 5076
+        },
+        "gasEstimates": {
+          "PublicNode": 255817,
+          "Tenderly": 255817
+        },
+        "requiredGasLimit": 319772,
+        "routerState": {
+          "members": 0,
+          "position": 0,
+          "floor": 0,
+          "peek": "0x0000000000000000000000000000000000000000",
+          "pass": 0,
+          "active": 0,
+          "weight": 113805080469,
+          "minWeight": 1000000000,
+          "isShard": 1
+        },
+        "shardBefore": {
+          "totals": "0x0000000000000000000000000000000000000000000000000000001d71033dc30000000000000000000000000000000000000000000000001f8b1d8b54a96219000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+          "curator": "0x000000000000000000000000a5b709025224ba08b8efff1b0d1d28e970a34cf3",
+          "acceptAll": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "acceptMask": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "paused": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "sleeve": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "fundedClaims": "0x0000000000000000000000000000000000000000000000000000001d71033dc3",
+          "counterClaims": "0x0000000000000000000000000000000000000000000000001f8b1d8b54a96219"
+        },
+        "shardStorageRoots": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "deployerBalanceWei": "2548102384010427909"
+      }
+    },
+    {
+      "step": "poolA",
+      "approvalSha256": "4d41de13bb4fb28cc62cc29805bb636f1ee98a721978c459ae68a63adc407586",
+      "nonce": 33,
+      "transactionHash": "0x6f3b8c73d0e76493e3076f7300d1ddf144bfac17773299d47e48af7f00702093",
+      "transactionType": 2,
+      "to": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543",
+      "valueWei": 0,
+      "inputHash": "0xf2b9e0c7130279ddf2addfbe7e681f8c1d0aa5c3af322415dfb17fa100a7b353",
+      "blockNumber": 12266456,
+      "blockHash": "0x1d90fcfc0df238d8296a3e68eb64901207f167af336e7318d512f5f8f4f0fc97",
+      "receiptStatus": 1,
+      "gasLimit": 168562,
+      "maxFeePerGasWei": 2000000000,
+      "maxPriorityFeePerGasWei": 10000000,
+      "gasUsed": 133735,
+      "effectiveGasPriceWei": 10002401,
+      "paidWei": "1337671097735",
+      "deployerBalanceWei": "2548098519067728634",
+      "confirmedNextNonce": 34,
+      "pendingNonce": 34,
+      "event": {
+        "signature": "Initialize(bytes32,address,address,uint24,int24,address,uint160,int24)",
+        "address": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543",
+        "topics": [
+          "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438",
+          "0x52b063f0f914c9175f67ee52005892784f67d827704d3af911b386e091472186",
+          "0x00000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca82f6acc1",
+          "0x00000000000000000000000049d5e60035e13b3736e5d26ef7eceaba52f9cc39"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003c0000000000000000000000002ba6917a877c01081023003f1ffb64443d36488800000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": "0x79"
+      },
+      "registryHookCount": 4,
+      "registryIds": {
+        "oldHookA": 1,
+        "oldHookB": 2,
+        "hookA": 3,
+        "hookB": 4
+      },
+      "poolSqrtPriceX96": {
+        "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb": 79228162514264337593543950336,
+        "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356": 79228162514264337593543950336,
+        "0x52b063f0f914c9175f67ee52005892784f67d827704d3af911b386e091472186": 79228162514264337593543950336,
+        "0x86817bbf2848d1ded30192f5f9075b929345ee8472024f8d0173953b13921cf7": 0
+      },
+      "routerStateBefore": {
+        "members": 0,
+        "position": 0,
+        "floor": 0,
+        "peek": "0x0000000000000000000000000000000000000000",
+        "pass": 0,
+        "active": 0,
+        "weight": 113805080469,
+        "minWeight": 1000000000,
+        "isShard": 1
+      },
+      "routerStateAfter": {
+        "members": 0,
+        "position": 0,
+        "floor": 0,
+        "peek": "0x0000000000000000000000000000000000000000",
+        "pass": 0,
+        "active": 0,
+        "weight": 113805080469,
+        "minWeight": 1000000000,
+        "isShard": 1
+      },
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      },
+      "shardPreservation": {
+        "beforeBlock": 12266455,
+        "beforeBlockHash": "0xe2f545b466df9d1123c41ce631910366a652454e617329bea064ca93cb5b685f",
+        "afterBlock": 12266456,
+        "afterBlockHash": "0x1d90fcfc0df238d8296a3e68eb64901207f167af336e7318d512f5f8f4f0fc97",
+        "observedStateUnchanged": true,
+        "accountsUnchanged": true,
+        "storageRootsBefore": {
+          "PublicNode": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92",
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "storageRootsAfter": {
+          "PublicNode": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92",
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "comparedStorageRootProviders": [
+          "PublicNode",
+          "Tenderly"
+        ]
+      },
+      "broadcastPreflight": {
+        "approvalSha256": "4d41de13bb4fb28cc62cc29805bb636f1ee98a721978c459ae68a63adc407586",
+        "action": "poolA",
+        "nonce": 33,
+        "transactionHash": "0x6f3b8c73d0e76493e3076f7300d1ddf144bfac17773299d47e48af7f00702093",
+        "simulationBlock": {
+          "number": 12266452,
+          "timestamp": 1796346828,
+          "baseFeePerGas": 2444,
+          "gasLimit": 199804689,
+          "hash": "0x41a60691382558f5f31654b7aae308b870631cdbcdcf5309eb21d329a6fdbee9"
+        },
+        "finalReadBlock": {
+          "number": 12266455,
+          "timestamp": 1796346864,
+          "baseFeePerGas": 2363,
+          "gasLimit": 200000000,
+          "hash": "0xe2f545b466df9d1123c41ce631910366a652454e617329bea064ca93cb5b685f"
+        },
+        "oracle": {
+          "priceX96": 127855391940386549420,
+          "uncertaintyPips": 2205,
+          "validUntil": 1796351712,
+          "liveSources": 2,
+          "remainingSeconds": 4848
+        },
+        "gasEstimates": {
+          "PublicNode": 134849,
+          "Tenderly": 134849
+        },
+        "requiredGasLimit": 168562,
+        "routerState": {
+          "members": 0,
+          "position": 0,
+          "floor": 0,
+          "peek": "0x0000000000000000000000000000000000000000",
+          "pass": 0,
+          "active": 0,
+          "weight": 113805080469,
+          "minWeight": 1000000000,
+          "isShard": 1
+        },
+        "shardBefore": {
+          "totals": "0x0000000000000000000000000000000000000000000000000000001d71033dc30000000000000000000000000000000000000000000000001f8b1d8b54a96219000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+          "curator": "0x000000000000000000000000a5b709025224ba08b8efff1b0d1d28e970a34cf3",
+          "acceptAll": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "acceptMask": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "paused": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "sleeve": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "fundedClaims": "0x0000000000000000000000000000000000000000000000000000001d71033dc3",
+          "counterClaims": "0x0000000000000000000000000000000000000000000000001f8b1d8b54a96219"
+        },
+        "shardStorageRoots": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "deployerBalanceWei": "2548099856738826369"
+      }
+    },
+    {
+      "step": "poolB",
+      "approvalSha256": "516ae588edac133f4641ee444c85accda90ccdba75f6cbaa06092993d666ede6",
+      "nonce": 34,
+      "transactionHash": "0x8ca4f293a626264b40870d0e1f9c87fa123e079a22306a57bf1d21e5285a0c28",
+      "transactionType": 2,
+      "to": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543",
+      "valueWei": 0,
+      "inputHash": "0x6b65e29eb9b38bd04c246802537e95641ea4ac7e1d927e78cacf90bc33f8a350",
+      "blockNumber": 12266472,
+      "blockHash": "0xe1734f73c0d585d60724601e36343f33206a76325051e34e5045f1f840d9fa1f",
+      "receiptStatus": 1,
+      "gasLimit": 168577,
+      "maxFeePerGasWei": 2000000000,
+      "maxPriorityFeePerGasWei": 10000000,
+      "gasUsed": 133747,
+      "effectiveGasPriceWei": 10003266,
+      "paidWei": "1337906817702",
+      "deployerBalanceWei": "2548097181160910932",
+      "confirmedNextNonce": 35,
+      "pendingNonce": 35,
+      "event": {
+        "signature": "Initialize(bytes32,address,address,uint24,int24,address,uint160,int24)",
+        "address": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543",
+        "topics": [
+          "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438",
+          "0x86817bbf2848d1ded30192f5f9075b929345ee8472024f8d0173953b13921cf7",
+          "0x00000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca82f6acc1",
+          "0x00000000000000000000000049d5e60035e13b3736e5d26ef7eceaba52f9cc39"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003c0000000000000000000000001a898e6626e6123ba48d97c0567a1984a773c88800000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": "0xbb"
+      },
+      "registryHookCount": 4,
+      "registryIds": {
+        "oldHookA": 1,
+        "oldHookB": 2,
+        "hookA": 3,
+        "hookB": 4
+      },
+      "poolSqrtPriceX96": {
+        "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb": 79228162514264337593543950336,
+        "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356": 79228162514264337593543950336,
+        "0x52b063f0f914c9175f67ee52005892784f67d827704d3af911b386e091472186": 79228162514264337593543950336,
+        "0x86817bbf2848d1ded30192f5f9075b929345ee8472024f8d0173953b13921cf7": 79228162514264337593543950336
+      },
+      "routerStateBefore": {
+        "members": 0,
+        "position": 0,
+        "floor": 0,
+        "peek": "0x0000000000000000000000000000000000000000",
+        "pass": 0,
+        "active": 0,
+        "weight": 113805080469,
+        "minWeight": 1000000000,
+        "isShard": 1
+      },
+      "routerStateAfter": {
+        "members": 0,
+        "position": 0,
+        "floor": 0,
+        "peek": "0x0000000000000000000000000000000000000000",
+        "pass": 0,
+        "active": 0,
+        "weight": 113805080469,
+        "minWeight": 1000000000,
+        "isShard": 1
+      },
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      },
+      "shardPreservation": {
+        "beforeBlock": 12266471,
+        "beforeBlockHash": "0x209da46650e2fceba6f33350120a5b6cc2284fa85d7f296d059f4edac0ad34af",
+        "afterBlock": 12266472,
+        "afterBlockHash": "0xe1734f73c0d585d60724601e36343f33206a76325051e34e5045f1f840d9fa1f",
+        "observedStateUnchanged": true,
+        "accountsUnchanged": true,
+        "storageRootsBefore": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "storageRootsAfter": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "comparedStorageRootProviders": [
+          "Tenderly"
+        ]
+      },
+      "broadcastPreflight": {
+        "approvalSha256": "516ae588edac133f4641ee444c85accda90ccdba75f6cbaa06092993d666ede6",
+        "action": "poolB",
+        "nonce": 34,
+        "transactionHash": "0x8ca4f293a626264b40870d0e1f9c87fa123e079a22306a57bf1d21e5285a0c28",
+        "simulationBlock": {
+          "number": 12266468,
+          "timestamp": 1796347032,
+          "baseFeePerGas": 3464,
+          "gasLimit": 200000000,
+          "hash": "0x407e1039c709c3d10b066b61a85744d26bce0b66e115f33533c61d5d3290872a"
+        },
+        "finalReadBlock": {
+          "number": 12266471,
+          "timestamp": 1796347068,
+          "baseFeePerGas": 3411,
+          "gasLimit": 200000000,
+          "hash": "0x209da46650e2fceba6f33350120a5b6cc2284fa85d7f296d059f4edac0ad34af"
+        },
+        "oracle": {
+          "priceX96": 127596475544324996589,
+          "uncertaintyPips": 2205,
+          "validUntil": 1796351712,
+          "liveSources": 2,
+          "remainingSeconds": 4644
+        },
+        "gasEstimates": {
+          "PublicNode": 134861,
+          "Tenderly": 134861
+        },
+        "requiredGasLimit": 168577,
+        "routerState": {
+          "members": 0,
+          "position": 0,
+          "floor": 0,
+          "peek": "0x0000000000000000000000000000000000000000",
+          "pass": 0,
+          "active": 0,
+          "weight": 113805080469,
+          "minWeight": 1000000000,
+          "isShard": 1
+        },
+        "shardBefore": {
+          "totals": "0x0000000000000000000000000000000000000000000000000000001d71033dc30000000000000000000000000000000000000000000000001f8b1d8b54a96219000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+          "curator": "0x000000000000000000000000a5b709025224ba08b8efff1b0d1d28e970a34cf3",
+          "acceptAll": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "acceptMask": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "paused": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "sleeve": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "fundedClaims": "0x0000000000000000000000000000000000000000000000000000001d71033dc3",
+          "counterClaims": "0x0000000000000000000000000000000000000000000000001f8b1d8b54a96219"
+        },
+        "shardStorageRoots": {
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "deployerBalanceWei": "2548098519067728634"
+      }
+    },
+    {
+      "step": "join",
+      "approvalSha256": "cfb3abfb31fc0bcce499519316e379d1c71cc827859270bb70386e761af69fd3",
+      "nonce": 35,
+      "transactionHash": "0x59f51ab26f8f607d5fd7f29241c858ded6988fd46f78bd6f716ba8e9b631eb34",
+      "transactionType": 2,
+      "to": "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab",
+      "valueWei": 0,
+      "inputHash": "0x95810cff29f1ae5e9b50dffa3aef585da29d36876d4d317ce4d167b0ca48eb3e",
+      "blockNumber": 12266486,
+      "blockHash": "0xfdfafafef3602de6492efdf0f867391eec8d01f2c9782cd3c63564b89cfdee6e",
+      "receiptStatus": 1,
+      "gasLimit": 1169729,
+      "maxFeePerGasWei": 2000000000,
+      "maxPriorityFeePerGasWei": 10000000,
+      "gasUsed": 927257,
+      "effectiveGasPriceWei": 10003284,
+      "paidWei": "9275615111988",
+      "deployerBalanceWei": "2548087905545798944",
+      "confirmedNextNonce": 36,
+      "pendingNonce": 36,
+      "event": {
+        "signature": "Joined(address,uint256,uint256)",
+        "address": "0x2e6b4f69ee5b02d0e49f0b6bac9d8f4f7d7891ab",
+        "topics": [
+          "0x16a5410c80ce4d4082839ea17ff9fae01b3924da3e586c0e4ba3cdb1c9f7dae2",
+          "0x000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": "0xb"
+      },
+      "registryHookCount": 4,
+      "registryIds": {
+        "oldHookA": 1,
+        "oldHookB": 2,
+        "hookA": 3,
+        "hookB": 4
+      },
+      "poolSqrtPriceX96": {
+        "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb": 79228162514264337593543950336,
+        "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356": 79228162514264337593543950336,
+        "0x52b063f0f914c9175f67ee52005892784f67d827704d3af911b386e091472186": 79228162514264337593543950336,
+        "0x86817bbf2848d1ded30192f5f9075b929345ee8472024f8d0173953b13921cf7": 79228162514264337593543950336
+      },
+      "routerStateBefore": {
+        "members": 0,
+        "position": 0,
+        "floor": 0,
+        "peek": "0x0000000000000000000000000000000000000000",
+        "pass": 0,
+        "active": 0,
+        "weight": 113805080469,
+        "minWeight": 1000000000,
+        "isShard": 1
+      },
+      "routerStateAfter": {
+        "members": 1,
+        "position": 1,
+        "floor": 0,
+        "peek": "0xefe420a72f39a365f1583fff8539674f8f08be06",
+        "pass": 0,
+        "active": 1,
+        "weight": 113805080469,
+        "minWeight": 1000000000,
+        "isShard": 1
+      },
+      "rpcOptionalFields": {
+        "PublicNode": {
+          "transactionOnly": [
+            "blockTimestamp"
+          ],
+          "receiptOnly": []
+        },
+        "Tenderly": {
+          "transactionOnly": [],
+          "receiptOnly": [
+            "blobGasUsed"
+          ]
+        }
+      },
+      "shardPreservation": {
+        "beforeBlock": 12266485,
+        "beforeBlockHash": "0xfb886f7c0312fb73019c8648902d0b73af398f4ab380f67920ce3360ee883a6a",
+        "afterBlock": 12266486,
+        "afterBlockHash": "0xfdfafafef3602de6492efdf0f867391eec8d01f2c9782cd3c63564b89cfdee6e",
+        "observedStateUnchanged": true,
+        "accountsUnchanged": true,
+        "storageRootsBefore": {
+          "PublicNode": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92",
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "storageRootsAfter": {
+          "PublicNode": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92",
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "comparedStorageRootProviders": [
+          "PublicNode",
+          "Tenderly"
+        ]
+      },
+      "broadcastPreflight": {
+        "approvalSha256": "cfb3abfb31fc0bcce499519316e379d1c71cc827859270bb70386e761af69fd3",
+        "action": "join",
+        "nonce": 35,
+        "transactionHash": "0x59f51ab26f8f607d5fd7f29241c858ded6988fd46f78bd6f716ba8e9b631eb34",
+        "simulationBlock": {
+          "number": 12266482,
+          "timestamp": 1796347224,
+          "baseFeePerGas": 3333,
+          "gasLimit": 199999809,
+          "hash": "0xd9ae957154ae067f915666d3a14fad6f57fcc005bd86480dff113edfa8d4938e"
+        },
+        "finalReadBlock": {
+          "number": 12266484,
+          "timestamp": 1796347260,
+          "baseFeePerGas": 3405,
+          "gasLimit": 200000000,
+          "hash": "0x0b9850047624831cdd91e58a5e4ffe626606cb687b2372de0b59ebfafc65e115"
+        },
+        "oracle": {
+          "priceX96": 127424697394975366113,
+          "uncertaintyPips": 2205,
+          "validUntil": 1796351712,
+          "liveSources": 2,
+          "remainingSeconds": 4452
+        },
+        "gasEstimates": {
+          "PublicNode": 935783,
+          "Tenderly": 935783
+        },
+        "requiredGasLimit": 1169729,
+        "routerState": {
+          "members": 0,
+          "position": 0,
+          "floor": 0,
+          "peek": "0x0000000000000000000000000000000000000000",
+          "pass": 0,
+          "active": 0,
+          "weight": 113805080469,
+          "minWeight": 1000000000,
+          "isShard": 1
+        },
+        "shardBefore": {
+          "totals": "0x0000000000000000000000000000000000000000000000000000001d71033dc30000000000000000000000000000000000000000000000001f8b1d8b54a96219000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+          "curator": "0x000000000000000000000000a5b709025224ba08b8efff1b0d1d28e970a34cf3",
+          "acceptAll": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "acceptMask": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "paused": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "sleeve": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "fundedClaims": "0x0000000000000000000000000000000000000000000000000000001d71033dc3",
+          "counterClaims": "0x0000000000000000000000000000000000000000000000001f8b1d8b54a96219"
+        },
+        "shardStorageRoots": {
+          "PublicNode": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92",
+          "Tenderly": "0xd787c2de8065a65ee98e89ce0dd7b4a8f65d6dbdd7cc92ee431022d2781cdd92"
+        },
+        "deployerBalanceWei": "2548097181160910932"
+      }
+    }
+  ]
+}
