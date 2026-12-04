@@ -1,0 +1,236 @@
+{
+  "judge": "0x3e0af1b9f555670ff56a91909d462cce88957ee5",
+  "steps": [
+    {
+      "step": "website quickstart: six steps, token disclaimer, links into the live dashboard",
+      "liveLp": "http://127.0.0.1:18671/live/#lp"
+    },
+    {
+      "step": "read-only: live reserve, both quotes, six confirmed receipts; a quote above fundable capital is refused",
+      "fundablePUSD": "112855951808",
+      "refusedPUSD": "112856"
+    },
+    {
+      "step": "fresh judge: connected; wrong network flagged and LP actions hidden; restored"
+    },
+    {
+      "step": "no Sepolia ETH: the approval is refused before the wallet opens"
+    },
+    {
+      "step": "no test tokens: the guide refuses the Hook A sale before any approval",
+      "ethWei": "50000000000000000"
+    },
+    {
+      "step": "judge funded through fund_judge.py (preview, sign, re-checked broadcast, verified receipt): all six steps done",
+      "transfers": [
+        "Verified 0x3a1e0de9a6ee7c608a577feae9f06d7cdf9a1e6f186fa8cab9474b2159e3b82c: block 12269874, gas 51,126, 3,000 pUSD to 0x3E0aF1b9f555670fF56A91909d462ccE88957EE5; exact at receipt block vs previous block. Ledger entries: 1.",
+        "Verified 0x143c0b4df82ee5d3093bfa222ca602d61564ddd07ff81707db2a8a1f4e01f3c9: block 12269877, gas 51,162, 1 pETH to 0x3E0aF1b9f555670fF56A91909d462ccE88957EE5; exact at receipt block vs previous block. Ledger entries: 2."
+      ]
+    },
+    {
+      "step": "four exact approvals confirmed (pETH and pUSD to Permit2, Permit2 to the Universal Router, 7-day expiry)"
+    },
+    {
+      "step": "below-minimum deposit refused before any transaction; a wallet rejection is reported and nothing recorded"
+    },
+    {
+      "step": "1,000 pUSD deposited in four verified steps; 24 h countdown shown; early withdrawal refused with its reason",
+      "steps": [
+        "Approve the claim gateway",
+        "Mint ERC-6909 claims",
+        "Approve the shard for claims",
+        "Deposit to the shared shard"
+      ]
+    },
+    {
+      "step": "Hook A exact-input sale opened a commitment funded by the shared reserve, including the judge",
+      "quoteId": "5",
+      "pUSDOut": "791693301",
+      "committedDelta": "791693301",
+      "fundableDelta": "-108306699"
+    },
+    {
+      "step": "Hook A recycle settled commitment to its original funders; committed pUSD returned to its prior value",
+      "quoteId": "5"
+    },
+    {
+      "step": "Hook B exact-output buy from the same reserve, then recycled to its original funders",
+      "quoteId": "5"
+    },
+    {
+      "step": "stale oracle after 24 h of fork time: trading pauses with an explanation; receipts stay available"
+    },
+    {
+      "step": "matured withdrawal previewed and executed without the oracle; claims converted back to pUSD"
+    },
+    {
+      "step": "public RPC failure: the dashboard reports Unavailable and retries; receipts and guidance stay readable",
+      "status": "The Sepolia RPC could not return a verified snapshot. Retrying automatically."
+    },
+    {
+      "step": "mobile 390 x 844: dashboard and website without horizontal overflow"
+    }
+  ],
+  "screenshots": [
+    "desktop-website-quickstart.jpg",
+    "desktop-readonly-start.jpg",
+    "desktop-why.jpg",
+    "desktop-receipts.jpg",
+    "desktop-readonly-quote-hook-a.jpg",
+    "desktop-readonly-quote-hook-b.jpg",
+    "desktop-start-empty-wallet.jpg",
+    "desktop-start-wrong-network.jpg",
+    "desktop-insufficient-gas.jpg",
+    "desktop-insufficient-tokens.jpg",
+    "desktop-start-ready.jpg",
+    "desktop-deposit-below-minimum.jpg",
+    "desktop-wallet-rejected.jpg",
+    "desktop-deposit-success.jpg",
+    "desktop-lp-countdown.jpg",
+    "desktop-withdraw-refused.jpg",
+    "desktop-hook-a-quote.jpg",
+    "desktop-hook-a-sale.jpg",
+    "desktop-committed-capital.jpg",
+    "desktop-hook-a-recycle.jpg",
+    "desktop-hook-b-quote.jpg",
+    "desktop-hook-b-buy.jpg",
+    "desktop-hook-b-recycle.jpg",
+    "desktop-session-activity.jpg",
+    "desktop-lp-mature.jpg",
+    "desktop-stale-oracle.jpg",
+    "desktop-withdraw-success.jpg",
+    "desktop-claims-converted.jpg",
+    "desktop-rpc-failure.jpg",
+    "mobile-start.jpg",
+    "mobile-receipts.jpg",
+    "mobile-trade.jpg",
+    "mobile-lp.jpg",
+    "mobile-website-quickstart.jpg"
+  ],
+  "blockedExternal": [],
+  "consoleErrors": [],
+  "overflow": {
+    "desktop-website": {
+      "scroll": 1280,
+      "width": 1280
+    },
+    "desktop-live-readonly": {
+      "scroll": 1280,
+      "width": 1280
+    },
+    "desktop-live": {
+      "scroll": 1280,
+      "width": 1280
+    },
+    "mobile-live": {
+      "scroll": 390,
+      "width": 390
+    },
+    "mobile-website": {
+      "scroll": 390,
+      "width": 390
+    }
+  },
+  "rpcIssues": [
+    {
+      "method": "eth_call",
+      "ms": 125,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 123,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 0,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 240,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 153,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 0,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 148,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    }
+  ],
+  "rpcCount": 5166,
+  "fork": {
+    "block": 12269854,
+    "hash": "0x43a129058e107d14874c743424e649a80f77b6e14546694ca408b4bd63b7bf5f"
+  },
+  "warmup": {
+    "verifiedAt": 12269855
+  },
+  "ignored": [
+    "favicon.ico 404 (no icon declared)"
+  ],
+  "funding": [
+    {
+      "asset": "pUSD",
+      "approvalHash": "9eb12dea489819c9876d61ebbe29b38524a6c52d923fdc74d18855cdffafa8a4",
+      "preview": [
+        "Call             pUSD 0x49d5e60035e13b3736e5d26ef7eceaba52f9cc39.transfer(0x3E0aF1b9f555670fF56A91909d462ccE88957EE5, 3000000000)",
+        "Amount           3,000 pUSD (allocation 3,000; recipient holds 0)",
+        "Gas limit        63,908 (estimates 51,126 / 51,126, +25%)"
+      ],
+      "verified": "Verified 0x3a1e0de9a6ee7c608a577feae9f06d7cdf9a1e6f186fa8cab9474b2159e3b82c: block 12269874, gas 51,126, 3,000 pUSD to 0x3E0aF1b9f555670fF56A91909d462ccE88957EE5; exact at receipt block vs previous block. Ledger entries: 1."
+    },
+    {
+      "asset": "pETH",
+      "approvalHash": "784ae0530f9e99315ae7af1c7fd09f43e2b08241588beade56b0c16968b8dca8",
+      "preview": [
+        "Call             pETH 0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1.transfer(0x3E0aF1b9f555670fF56A91909d462ccE88957EE5, 1000000000000000000)",
+        "Amount           1 pETH (allocation 1; recipient holds 0)",
+        "Gas limit        63,953 (estimates 51,162 / 51,162, +25%)"
+      ],
+      "verified": "Verified 0x143c0b4df82ee5d3093bfa222ca602d61564ddd07ff81707db2a8a1f4e01f3c9: block 12269877, gas 51,162, 1 pETH to 0x3E0aF1b9f555670fF56A91909d462ccE88957EE5; exact at receipt block vs previous block. Ledger entries: 2."
+    }
+  ],
+  "rpcDownRequests": 3,
+  "passed": true
+}

@@ -1,0 +1,775 @@
+{
+  "steps": [
+    {
+      "step": "fork-only: fresh LP account funded by the impersonated trader",
+      "newLp": "0x0000000000000000000000000000000000ab0003"
+    },
+    {
+      "step": "existing public LP: mature lots, two open trades reconciled to the committed balance, verified net settlement",
+      "publicLp": "0xac0a549a286bb3b1037e66a026847c35fc1d6e36"
+    },
+    {
+      "step": "a new LP sees an empty portfolio with the minimum and holding period explained"
+    },
+    {
+      "step": "below-minimum deposit refused before any wallet request"
+    },
+    {
+      "step": "the guided deposit lists only the steps the wallet needs"
+    },
+    {
+      "step": "step 1 confirmed and verified: exact 1,500 pUSD gateway approval"
+    },
+    {
+      "step": "interrupted after step 1 (reload): the remaining steps are rebuilt from chain state"
+    },
+    {
+      "step": "interrupted after step 2 (wallet switch and back): only this wallet sees its plan, which resumes at the claim approval"
+    },
+    {
+      "step": "interrupted after step 3 (reload): only the deposit remains"
+    },
+    {
+      "step": "a rejected deposit sends nothing and keeps the claims; the step is offered again"
+    },
+    {
+      "step": "step 4 confirmed; after a reload the position and its 24 h maturity are verified from the chain",
+      "lotBlock": 12269887
+    },
+    {
+      "step": "before maturity the withdrawal is not offered, and the panel says why and until when"
+    },
+    {
+      "step": "another account's trade commits part of the new LP's capital; the exposure reconciles to the committed balance",
+      "committed": "Committed to open trades ≈18.71 pUSD 1 open trade"
+    },
+    {
+      "step": "FORK-ONLY time advance of 7200 s: give the second deposit a later maturity than the first"
+    },
+    {
+      "step": "two deposits with different maturities are listed separately with block-time progress"
+    },
+    {
+      "step": "FORK-ONLY time advance of 79117 s: mature the first lot only"
+    },
+    {
+      "step": "first lot mature, second not: partially withdrawable; the stale price withholds combined values, quantities stay"
+    },
+    {
+      "step": "the expired trade is recovered in kind from the LP view; the settlement result is negative pUSD with pETH received",
+      "settlement": "−18.716817 pUSD · +0.011820749889103836 pETH"
+    },
+    {
+      "step": "50% of the eligible amount: previewed by simulation, reviewed, confirmed and paid exactly as claims",
+      "estimate": "372.375335 pUSD · 0.128665082852372146 pETH"
+    },
+    {
+      "step": "claims converted to tokens: pUSD after an exact claim approval, pETH with an existing allowance and no extra request"
+    },
+    {
+      "step": "FORK-ONLY time advance of 7214 s: mature the second lot"
+    },
+    {
+      "step": "after both lots mature the whole eligible balance is withdrawn"
+    },
+    {
+      "step": "a deposit from claims already held skips the conversion steps",
+      "steps": [
+        "approve-claims/funded:next",
+        "approve-claims/counter:pending",
+        "deposit:pending",
+        "verify:pending"
+      ]
+    },
+    {
+      "step": "during an RPC outage the last verified snapshot stays, labelled with its block"
+    },
+    {
+      "step": "wrong network blocks LP actions with a plain instruction"
+    },
+    {
+      "step": "tablet (820 px) and mobile (390 px) layouts without horizontal overflow"
+    }
+  ],
+  "screenshots": [
+    "desktop-lp-existing-public.jpg",
+    "desktop-lp-new.jpg",
+    "desktop-deposit-plan.jpg",
+    "desktop-deposit-resumed.jpg",
+    "desktop-deposit-rejected.jpg",
+    "desktop-deposit-verified.jpg",
+    "desktop-withdraw-before-maturity.jpg",
+    "desktop-lp-committed.jpg",
+    "desktop-lp-two-lots.jpg",
+    "desktop-lp-partially-mature.jpg",
+    "desktop-lp-settlement.jpg",
+    "desktop-withdraw-preview.jpg",
+    "desktop-claims-plan.jpg",
+    "desktop-claims-converted.jpg",
+    "desktop-withdraw-full.jpg",
+    "desktop-deposit-existing-claims.jpg",
+    "desktop-lp-rpc-down.jpg",
+    "desktop-lp-wrong-network.jpg",
+    "tablet-lp.jpg",
+    "tablet-withdraw.jpg",
+    "mobile-lp.jpg",
+    "mobile-withdraw.jpg"
+  ],
+  "blockedExternal": [],
+  "consoleErrors": [],
+  "overflow": {
+    "tablet-lp": {
+      "scroll": 820,
+      "width": 820
+    },
+    "tablet-withdraw": {
+      "scroll": 820,
+      "width": 820
+    },
+    "mobile-lp": {
+      "scroll": 390,
+      "width": 390
+    },
+    "mobile-withdraw": {
+      "scroll": 390,
+      "width": 390
+    },
+    "desktop-final": {
+      "scroll": 1280,
+      "width": 1280
+    }
+  },
+  "rpcIssues": [
+    {
+      "method": "eth_getLogs",
+      "ms": 748,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 107,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 104,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 110,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 94,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 100,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 115,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 113,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 132,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 175,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 96,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 100,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 170,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 114,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 97,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 133,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 102,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 92,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 92,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 135,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 100,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 109,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 103,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 102,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 100,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 104,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 163,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 165,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 124,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 98,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 151,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 152,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 122,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 197,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 196,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 97,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 212,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 95,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 97,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 101,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 118,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 92,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 109,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 180,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 185,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 103,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 125,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 285,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 232,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 140,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 196,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 110,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 172,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 133,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 3,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 109,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 153,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 112,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 184,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 184,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 101,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 0,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 92,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 92,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 128,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 97,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 99,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 103,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 106,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 106,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 100,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 96,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 106,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 138,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 141,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 115,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 115,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 123,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 223,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 214,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 95,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 146,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 146,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 152,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 125,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 93,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 93,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 94,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 97,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 102,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 101,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 101,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 106,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 93,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 125,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 125,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 190,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 1,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 117,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 59,
+      "error": "execution reverted: custom error 0x64fde173: "
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    }
+  ],
+  "rpcCount": 5747,
+  "fork": {
+    "block": 12269854,
+    "hash": "0x43a129058e107d14874c743424e649a80f77b6e14546694ca408b4bd63b7bf5f"
+  },
+  "warmup": {
+    "verifiedAt": 12269855
+  },
+  "timeAdvances": [
+    {
+      "seconds": 7200,
+      "why": "give the second deposit a later maturity than the first",
+      "chainTime": 1796400366
+    },
+    {
+      "seconds": 79117,
+      "why": "mature the first lot only",
+      "chainTime": 1796479532
+    },
+    {
+      "seconds": 7214,
+      "why": "mature the second lot",
+      "chainTime": 1796486806
+    }
+  ],
+  "forkSetup": [
+    {
+      "label": "fund new LP with 6,000 pUSD",
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "hash": "0x9aa632ed8881a77b862ae8d0fdb08da46018c0321cc5ae3ab39c8069ea6b2856"
+    },
+    {
+      "label": "fund new LP with 1 pETH",
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "hash": "0x870fc773c96a0b62a8207a2d1de25043034417b496e464bf309a47f26aba7662"
+    },
+    {
+      "label": "trader pETH approval (fork-only)",
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "hash": "0xb1843539f47525f42381f19a480259ccbfa36d5fc7b589e0eebe54b1afa2808a"
+    },
+    {
+      "label": "trader Permit2 authorization (fork-only)",
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "hash": "0xe1a54d0293b3bce48f8ba314093e6d8050aa7a8061c61d3c2e5f04c4ecfdb61f"
+    },
+    {
+      "label": "trader sells 1 pETH through Hook A (fork-only)",
+      "from": "0x3a0428c3eb806dbc2bb1816526c4374055013648",
+      "hash": "0x2022ab74498ba7dc776da0a80724bc72bd8d560d2f297b31b6355c76ad5ca62b"
+    },
+    {
+      "label": "fork-only: pre-existing pETH claim allowance to the gateway (sufficient-allowance case)",
+      "from": "0x0000000000000000000000000000000000ab0003",
+      "hash": "0x77f210f3483544fef502854d1f7933dd5716483c67ef8e42c15d68f7878430a3"
+    }
+  ],
+  "ignored": [
+    "favicon.ico 404 (no icon declared)"
+  ],
+  "passed": true
+}

@@ -53,7 +53,8 @@ export function overview({ router02 }, dashboard) {
           ['LP deposit, withdrawal, claim conversion, recovery and lapse', '<span class="status ok">Supported</span>', '<code>encodeLive02LpAction</code> and the live app'],
           [`Settle commitments of the legacy release (registry IDs ${router02.legacy.hookIds.A} and ${router02.legacy.hookIds.B})`, '<span class="status ok">Supported</span>', '<code>releaseContext(releases, \'legacy\')</code>'],
           ['Find the commitments a wallet opened', '<span class="status ok">Supported</span>', '<code>discoverLive02Commitments</code>: trades sent directly from the wallet; relayed trades are not covered'],
-          ['Complete LP earnings history', '<span class="status no">Not available</span>', 'The app keeps re-verified history from this browser and the on-chain trade search; no indexer'],
+          ['LP net settlement result over the scanned blocks', '<span class="status ok">Supported</span>', '<code>getLive02LpPortfolio</code>: token quantities from deposits, shard payouts and current balances; withheld when the scan is incomplete'],
+          ['Per-trade LP earnings history and valuation change', '<span class="status no">Not available</span>', 'Settlement emits no per-LP event; needs an indexer of historical state and prices'],
           ['Register a new hook on the public deployment', '<span class="status owner">Owner only</span>', '<code>ShardFactory.registerHook</code> is restricted to the admin'],
           ['Routing across several public shards', '<span class="status future">Not exercised</span>', `One shard on Sepolia; the replacement router has ${router02.replacement.router.size} positions`],
           ['Lending idle capital', '<span class="status future">Disabled on Sepolia</span>', 'Tested on a Unichain mainnet fork only'],
@@ -86,7 +87,8 @@ export function app({ live02, router02 }, dashboard) {
         ${figure({ src: `${R}safeguards.svg`, size: [1200, 700], evidence: 'conceptual',
           alt: 'Timeline: a deposit gets a 24-hour reference-value floor, then reaches maturity, after which available assets and existing commitments still determine withdrawals. Trade commitments: apply the 90% exposure cap and require full funding, record the original funders, then credit them at settlement or expiry.',
           caption: 'When capital can move. The 90% exposure cap applies when a trade is funded.' })}
-        <p>Open ${a('liquidity', 'Liquidity')} to see deposited, free and committed balances, a block-time countdown and the exact amount a withdrawal would pay now.</p>` },
+        <p>Open ${a('liquidity', 'Liquidity')} to see, from one verified block: your position, what a withdrawal would pay now (simulated by the contract), capital committed to open trades, each deposit's maturity in block time, and the net settlement result over the scanned blocks. pUSD and pETH are combined only at the oracle reference of that block, never at the fixed admission reference.</p>
+        <p>Deposits are guided: the app works out which of the four transactions your wallet still needs (approve the claim converter, convert tokens to claims, approve the reserve, deposit), reuses claims and allowances you already have, and asks for each one separately with an exact amount. If you reload or reconnect midway, the remaining steps are rebuilt from the chain. Withdrawals are chosen as a share of what you can withdraw now and arrive as claims; convert claims back to tokens at any time.</p>` },
       { id: 'trading', title: 'Trading', html: `
         ${table(['', 'Hook A · fixed edge', 'Hook B · size-dependent edge'], [
           ['Instruction', 'Sell an exact amount of pETH', 'Receive an exact amount of pUSD'],

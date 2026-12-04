@@ -1,0 +1,253 @@
+{
+  "steps": [
+    {
+      "step": "wallet connected with no approvals"
+    },
+    {
+      "step": "the guide shows the missing token approval first"
+    },
+    {
+      "step": "token approval confirmed, verified on-chain and the guide advanced",
+      "allowance": "0.1 pETH"
+    },
+    {
+      "step": "router authorization confirmed and verified; Review swap is next"
+    },
+    {
+      "step": "a rejected wallet confirmation is explained and nothing is sent"
+    },
+    {
+      "step": "Hook A sale reviewed with a fresh quote, confirmed and verified inside Trade",
+      "quoteId": "5"
+    },
+    {
+      "step": "discovery lists the new open commitment and the expired public ones by hook and quote ID",
+      "cards": 14
+    },
+    {
+      "step": "recycle from the card: hook and quote ID filled in, fresh quote, guided approvals, verified settlement",
+      "quoteId": "5",
+      "asked": [
+        "permit2"
+      ]
+    },
+    {
+      "step": "expired commitment recovered from its card after review; it is shown as settled"
+    },
+    {
+      "step": "after a reload, saved transactions are re-verified and on-chain activity is discovered separately"
+    },
+    {
+      "step": "switching wallets shows only that wallet's saved history"
+    },
+    {
+      "step": "during an RPC outage, saved history is withheld rather than shown unverified",
+      "shown": "From this browser\n\nTransactions you confirmed here, kept for this wallet on this"
+    },
+    {
+      "step": "mobile guide and cards without horizontal overflow"
+    },
+    {
+      "step": "a stale oracle pauses quoting with a plain explanation"
+    }
+  ],
+  "screenshots": [
+    "desktop-guide-approve.jpg",
+    "desktop-guide-authorize.jpg",
+    "desktop-guide-rejected.jpg",
+    "desktop-guide-confirmed.jpg",
+    "desktop-commitment-cards.jpg",
+    "desktop-recycle-confirmed.jpg",
+    "desktop-activity-reloaded.jpg",
+    "desktop-activity-rpc-down.jpg",
+    "mobile-guide.jpg",
+    "mobile-commitment-cards.jpg",
+    "desktop-oracle-paused.jpg"
+  ],
+  "blockedExternal": [],
+  "consoleErrors": [],
+  "overflow": {
+    "mobile-trade": {
+      "scroll": 390,
+      "width": 390
+    },
+    "desktop-final": {
+      "scroll": 1280,
+      "width": 1280
+    }
+  },
+  "rpcIssues": [
+    {
+      "method": "eth_getLogs",
+      "ms": 115,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 99,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 413,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 109,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 116,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 216,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 100,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 99,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 96,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 102,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 171,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 97,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 98,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 89,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 103,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 350,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 100,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 134,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 154,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 104,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 106,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 126,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 112,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 115,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 161,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 98,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 102,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 251,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 114,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 127,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_getLogs",
+      "ms": 111,
+      "error": "pruned history unavailable"
+    },
+    {
+      "method": "eth_call",
+      "ms": 2,
+      "error": "execution reverted: custom error 0x64fde173: "
+    }
+  ],
+  "rpcCount": 2064,
+  "fork": {
+    "block": 12269825,
+    "hash": "0xd8265bd9426c53772ac3f72c652774acec27cf95da57179129534ec5cc075d87"
+  },
+  "warmup": {
+    "verifiedAt": 12269826
+  },
+  "ignored": [
+    "favicon.ico 404 (no icon declared)"
+  ],
+  "passed": true
+}

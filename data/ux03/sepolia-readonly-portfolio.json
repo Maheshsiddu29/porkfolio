@@ -1,0 +1,83 @@
+{
+ "lp": "0xac0A549A286Bb3b1037e66a026847C35fc1d6e36",
+ "ms": 1752,
+ "block": "12269956",
+ "capital": {
+  "funded": {
+   "unlocked": "9654108979",
+   "queuedExit": "0",
+   "committed": "74710180",
+   "owed": "0",
+   "total": "9728819159"
+  },
+  "counter": {
+   "unlocked": "174841763220136926",
+   "queuedExit": "0",
+   "owed": "0",
+   "total": "174841763220136926"
+  }
+ },
+ "withdrawal": {
+  "status": "withdrawable",
+  "instant": {
+   "funded": "9654108979",
+   "counter": "174841763220136926"
+  },
+  "err": null
+ },
+ "lots": {
+  "n": 1,
+  "verified": true,
+  "floor": "0",
+  "fromLogs": "0"
+ },
+ "exposures": {
+  "n": 2,
+  "verified": true,
+  "items": [
+   [
+    "replacement",
+    "A",
+    "2",
+    "filled",
+    "59325565",
+    true
+   ],
+   [
+    "replacement",
+    "B",
+    "2",
+    "filled",
+    "15384615",
+    true
+   ]
+  ]
+ },
+ "history": {
+  "complete": true,
+  "gaps": 0,
+  "requests": 16,
+  "deposits": 1,
+  "payouts": 0,
+  "deposited": {
+   "funded": "10000000000",
+   "counter": "0"
+  },
+  "paid": {
+   "funded": "0",
+   "counter": "0"
+  }
+ },
+ "settlement": {
+  "status": "verified",
+  "reason": null,
+  "net": {
+   "funded": "-271180841",
+   "counter": "174841763220136926"
+  }
+ },
+ "valuation": {
+  "status": "priced",
+  "position": "10007870800"
+ }
+}
