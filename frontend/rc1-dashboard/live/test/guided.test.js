@@ -166,7 +166,7 @@ test('reloaded records are re-verified; missing, replaced, mismatched or unreach
   assert.match(html, /Saved in this browser · re-verified/);
   assert.match(html, /This session/);
   assert.match(html, /4 saved transactions could not be re-verified/);
-  assert.match(html, /Found on-chain/);
+  assert.match(html, /Your commitments/, 'discovered commitment status stays a separate section');
   assert.match(html, /Trades sent through another account or relayer are not included/);
   assert.deepEqual(walletEntries(entries, alice).map(e => e.block), [9n, 7n], 're-verified records take the receipt block');
 });

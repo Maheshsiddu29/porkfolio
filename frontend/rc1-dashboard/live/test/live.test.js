@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { getLive02Capital, valueLive02Reserve } from '../../../../sdk/src/live02-reads.ts';
 import { readFileSync } from 'node:fs';
-import { defaultRelease, deployment, publicRpc, releases, router02 } from '../deployments.js';
+import { defaultRelease, deployment, publicRpc, releases, router02, secondaryRpc } from '../deployments.js';
 import { freshness, isRateLimited, makeClient, POLL_MS, refreshDelay } from '../read.js';
 import { liveHeader, renderLive } from '../view.js';
 
@@ -109,8 +109,12 @@ test('hosted reads stay on public Sepolia; new trades use the accepted replaceme
   assert.equal(rpc.href, 'https://ethereum-sepolia-rpc.publicnode.com/');
   const client = makeClient();
   assert.equal(client.chain.id, 11155111);
-  assert.equal(client.transport.url, publicRpc);
+  assert.equal(client.rpcActive(), 'ethereum-sepolia-rpc.publicnode.com', 'reads start on the public primary');
   assert.deepEqual(client.chain.rpcUrls.default.http, [publicRpc]);
+  for (const url of [publicRpc, secondaryRpc]) {
+    const u = new URL(url);
+    assert.deepEqual([u.protocol, u.username, u.password, u.search], ['https:', '', '', ''], 'credential-free public endpoints');
+  }
   assert.equal(rpc.username, '');
   assert.equal(rpc.password, '');
   assert.equal(rpc.search, '');

@@ -1,9 +1,12 @@
 import { LP_ACTION_LABEL } from '../../../sdk/src/live02-lp.ts';
 import { esc } from '../lib/render.js';
-import { int, units } from '../lib/num.js';
+import { int, units, utc } from '../lib/num.js';
 import { deployment, explorer, releaseLabel } from './deployments.js';
 
 const MAX_SAVED = 200;
+const LP_TYPE = { 'approve-gateway': 'approval', 'approve-claims': 'approval', 'approve-claims-gateway': 'approval',
+  'mint-claims': 'conversion', 'redeem-claims': 'conversion', deposit: 'deposit', redeem: 'withdrawal', recover: 'recovery',
+  lapse: 'recovery' };
 const txLink = (hash, text) => `<a href="${explorer}/tx/${esc(hash)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
 
 // Receipts enter here only after the transaction manager has confirmed and verified them (or confirmed a revert).
@@ -26,7 +29,9 @@ export function observeReceipt(entries, state) {
   const hook = trade ? result?.hook : intent.hook;
   const id = trade ? result?.id : intent.quoteId;
   const key = hook && id != null ? `${release}/${hook}/${id}` : null;
-  const entry = { chainId: deployment.chainId, account, hash, block: state.receipt.blockNumber,
+  const type = trade ? (intent.order.kind === 'recycle' ? 'recycle' : 'swap')
+    : intent.kind === 'lp' ? LP_TYPE[intent.action] ?? 'other' : 'approval';
+  const entry = { chainId: deployment.chainId, account, hash, block: state.receipt.blockNumber, type,
     blockHash: state.receipt.blockHash, status: state.status, label, key, hook, id, release,
     open: result?.status === 'open', settled: result?.settled ?? null, source: 'session' };
   entries.set(hash, entry);
@@ -117,43 +122,171 @@ export async function reconcileActivity(client, records, account) {
   }));
 }
 
-// ------------------------------------------------------------------ rendering
-const strategy = hook => hook === 'A' ? 'Hook A · fixed edge' : 'Hook B · size-based edge';
+// ------------------------------------------------------------------ unified feed
 
-export function renderActivity(entries, account, { discovery, unverified = [] } = {}) {
+export const TYPE_LABEL = { swap: 'Trade', recycle: 'Recycle', deposit: 'Deposit', withdrawal: 'Withdrawal', payout: 'Payout',
+  approval: 'Approval', conversion: 'Claim conversion', recovery: 'Recovery', other: 'Other' };
+const HOOK_NAME = { A: 'Hook A', B: 'Hook B' };
+
+/** The activity type of a receipt this browser observed, from its label (saved records predate the `type` field). */
+export function typeOfEntry(entry) {
+  if (entry.type) return entry.type;
+  const l = entry.label ?? '';
+  if (l === 'Trade') return 'swap';
+  if (/^Recycle/.test(l)) return 'recycle';
+  if (/^(Recover|Lapse)/.test(l)) return 'recovery';
+  if (/^Deposit/.test(l)) return 'deposit';
+  if (/^Withdraw/.test(l)) return 'withdrawal';
+  if (/^(Convert|Mint)/.test(l)) return 'conversion';
+  if (/^(Approve|Authorize)/.test(l)) return 'approval';
+  return 'other';
+}
+
+/**
+ * One row per transaction. Rows found in the indexed logs (`chain`) are verified on-chain wallet activity; receipts this
+ * browser confirmed are merged into the same row by transaction hash, never shown twice. A browser receipt with no
+ * matching log is kept as its own row and says why: a reverted transaction emits no logs, recovery and lapse emit no
+ * event at all, and a transaction newer than the indexed blocks has not been indexed yet.
+ */
+export function mergeActivity(chainRows, entries, account, { indexedTo = null, pending = null } = {}) {
+  const rows = new Map();
+  for (const row of chainRows ?? []) rows.set(row.hash.toLowerCase(), { ...row, status: 'confirmed', sources: ['chain'] });
+  for (const e of walletEntries(entries, account)) {
+    const key = e.hash.toLowerCase();
+    const browser = e.source === 'saved' ? 'saved' : 'session';
+    const found = rows.get(key);
+    if (found) {
+      found.sources = [...found.sources, browser];
+      continue;
+    }
+    const block = Number(e.block);
+    const type = typeOfEntry(e);
+    const why = e.status === 'revert' ? 'Reverted transactions emit no events.'
+      : type === 'recovery' ? 'Recovery and lapse emit no event; only this browser\'s receipt shows it.'
+      : indexedTo !== null && block > indexedTo ? 'Newer than the indexed blocks.'
+      : 'Not found in the indexed logs.';
+    rows.set(key, { hash: e.hash, blockNumber: block, timestamp: null, type, title: e.label,
+      hook: e.hook ? { strategy: e.hook, release: e.release } : null, quoteId: e.id ?? null, amounts: [], details: [why],
+      final: false, role: 'sender', status: e.status === 'revert' ? 'reverted' : 'confirmed', sources: [browser] });
+  }
+  if (pending?.hash && !rows.has(pending.hash.toLowerCase())) {
+    rows.set(pending.hash.toLowerCase(), { hash: pending.hash, blockNumber: Infinity, timestamp: null, type: pending.type ?? 'other',
+      title: pending.label, hook: null, quoteId: null, amounts: [], details: ['Waiting for confirmation.'], final: false,
+      role: 'sender', status: 'pending', sources: ['session'] });
+  }
+  return [...rows.values()].sort((a, b) => b.blockNumber - a.blockNumber || (a.hash < b.hash ? -1 : 1));
+}
+
+export const PERIOD_SECONDS = { '24h': 86_400, '7d': 7 * 86_400 };
+
+/** Filters by type, hook (A, B or none), status and period. A row with no known time is kept only by "All time". */
+export function filterActivity(rows, { type = 'all', hook = 'all', status = 'all', period = 'all' } = {}, nowSeconds) {
+  return rows.filter(r => (type === 'all' || r.type === type) &&
+    (hook === 'all' || (hook === 'none' ? !r.hook : r.hook?.strategy === hook)) &&
+    (status === 'all' || r.status === status) &&
+    (period === 'all' || (r.timestamp != null && r.timestamp >= nowSeconds - PERIOD_SECONDS[period])) || (period !== 'all' &&
+      r.status === 'pending' && (type === 'all' || r.type === type)));
+}
+
+const SOURCE = { chain: 'On-chain', saved: 'Saved in this browser · re-verified', session: 'This session' };
+const signed = (a) => {
+  const t = deployment.tokens[a.token];
+  return `${a.direction === 'in' ? '+' : a.direction === 'out' ? '−' : ''}${units(a.amount, t.decimals)} ${t.symbol}`;
+};
+
+function row(r) {
+  const when = r.timestamp != null ? utc(BigInt(r.timestamp)) : Number.isFinite(r.blockNumber) ? `Block ${int(r.blockNumber)}` : 'Pending';
+  const state = r.status === 'pending' ? ['warn', 'Pending'] : r.status === 'reverted' ? ['bad', 'Reverted']
+    : r.final === false && r.sources.includes('chain') ? ['ok', 'Confirmed · recent'] : ['ok', 'Confirmed'];
+  const amounts = r.amounts.filter(a => a.direction !== 'allowance').map(a => `<span class="${a.direction}">${esc(signed(a))}</span>`)
+    .concat(r.amounts.filter(a => a.direction === 'allowance').map(a => `<span>Allowance ${esc(signed(a))}</span>`));
+  return `<li class="feed-row" data-type="${r.type}" data-status="${r.status}" data-hash="${esc(r.hash)}" data-sources="${r.sources.join(' ')}">
+    <span class="feed-type">${TYPE_LABEL[r.type] ?? 'Other'}</span>
+    <div class="feed-main"><strong>${esc(r.title)}</strong>
+      <small>${r.hook ? `${HOOK_NAME[r.hook.strategy]}${r.hook.release ? ` · ${esc(releaseLabel[r.hook.release] ?? r.hook.release)}` : ''}${r.quoteId != null ? ` · #${r.quoteId}` : ''} · ` : ''}${esc(when)}
+        ${r.sources.map(s => `· <span class="source-tag">${SOURCE[s]}</span>`).join(' ')}</small>
+      ${r.details.length ? `<small class="feed-detail">${r.details.map(esc).join(' · ')}</small>` : ''}</div>
+    <div class="feed-amounts">${amounts.join('')}</div>
+    <div class="feed-end"><span class="tag tag-${state[0]}">${state[1]}</span>
+      ${Number.isFinite(r.blockNumber) || r.status === 'pending' ? txLink(r.hash, 'Explorer') : ''}</div></li>`;
+}
+
+function filterControls(f, rows) {
+  const opt = (value, label, current) => `<option value="${value}"${value === current ? ' selected' : ''}>${label}</option>`;
+  const types = ['all', ...Object.keys(TYPE_LABEL).filter(t => rows.some(r => r.type === t))];
+  return `<form id="activity-filters" class="feed-filters" aria-label="Filter transactions">
+    <label>Type<select name="type">${types.map(t => opt(t, t === 'all' ? 'All types' : TYPE_LABEL[t], f.type)).join('')}</select></label>
+    <label>Hook<select name="hook">${[['all', 'All'], ['A', 'Hook A'], ['B', 'Hook B'], ['none', 'No hook']].map(([v, l]) => opt(v, l, f.hook)).join('')}</select></label>
+    <label>Status<select name="status">${[['all', 'All'], ['confirmed', 'Confirmed'], ['pending', 'Pending'], ['reverted', 'Reverted']].map(([v, l]) => opt(v, l, f.status)).join('')}</select></label>
+    <label>Date<select name="period">${[['all', 'All time'], ['24h', 'Last 24 hours'], ['7d', 'Last 7 days']].map(([v, l]) => opt(v, l, f.period)).join('')}</select></label>
+  </form>`;
+}
+
+/** Scope and completeness of the indexed history behind the feed, in plain language. */
+export function feedCoverage(chain, historyState) {
+  if (!chain) {
+    if (historyState?.status === 'error') return `<p class="note coverage" data-complete="false">The on-chain history is unavailable right now (${esc(historyState.error ?? 'network error')}). It will retry. Only transactions confirmed in this browser are shown.</p>`;
+    return '<p class="note coverage" data-loading="true">Reading this wallet\'s on-chain history…</p>';
+  }
+  const missing = Object.values(chain.coverage).filter(c => !c.complete)
+    .flatMap(c => c.missing.map(([a, b]) => `${int(a)}–${int(b)}`));
+  return `<p class="note coverage" data-complete="${chain.complete}">On-chain activity of this wallet in blocks ${int(chain.startBlock)}–${int(chain.head.tip.number)}${
+    chain.complete ? '' : `. <strong>The history is incomplete:</strong> blocks ${[...new Set(missing)].join(', ')} could not be read yet, so transactions may be missing`}.
+    ${chain.unreadSenders ? `${chain.unreadSenders} trade${chain.unreadSenders > 1 ? 's' : ''} could not be attributed because the sender was unreadable.` : ''}</p>`;
+}
+
+export function renderActivity(entries, account, { discovery, unverified = [], chain = null, history = null, filters = {}, pending = null,
+  nowSeconds = Math.floor(Date.now() / 1000) } = {}) {
   if (!account) return '<p class="empty-state"><a href="#wallet">Connect a wallet</a> to see its transactions.</p>';
-  const items = walletEntries(entries, account);
-  const own = items.length ? `<ul class="activity-list">${items.map(e => `<li><div><strong>${esc(e.label)}</strong>
-    <small>${e.key ? `${releaseLabel[e.release]} · Hook ${e.hook} · #${e.id} · ` : ''}${e.status === 'revert' ? 'Reverted' : 'Confirmed'}
-      · <span class="source-tag">${e.source === 'saved' ? 'Saved in this browser · re-verified' : 'This session'}</span></small></div>
-    ${txLink(e.hash, `Block ${int(e.block)}`)}</li>`).join('')}</ul>`
-    : '';
+  const all = mergeActivity(chain?.rows, entries, account, { indexedTo: chain?.head.tip.number ?? null, pending });
+  const shown = filterActivity(all, filters, nowSeconds);
   const skipped = unverified.filter(r => r.verification !== 'verified');
   const notice = skipped.length ? `<p class="note">${skipped.length} saved transaction${skipped.length > 1 ? 's' : ''} could not be re-verified
     ${skipped.some(r => r.verification === 'unavailable') ? '(the network could not be reached; retrying later)' : '(not found on the current chain)'} and
     ${skipped.length > 1 ? 'are' : 'is'} not shown.</p>` : '';
-  const empty = !items.length && !skipped.length ? '<p class="empty-state">No transactions from this browser for this wallet yet.</p>' : '';
-  return `<h2>From this browser</h2>
-    <p class="note">Transactions you confirmed here, kept for this wallet on this device and re-checked against Sepolia each time the page loads.</p>
-    ${own}${empty}${notice}
-    <h2>Found on-chain</h2>${renderDiscoveredActivity(discovery)}`;
+  // Saved records that could not be checked are not "no history": say nothing until they are verified or rejected.
+  const empty = !all.length && skipped.length ? ''
+    : !all.length ? `<p class="empty-state">${chain ? 'No transactions from this wallet were found.' : 'No transactions from this browser for this wallet yet.'}</p>`
+    : !shown.length ? '<p class="empty-state">No transactions match these filters.</p>' : '';
+  return `<div class="feed-head"><h2>Transactions</h2>${filterControls(filters, all)}</div>
+    ${feedCoverage(chain, history)}
+    <ul class="feed" data-account="${esc(account.toLowerCase())}">${shown.map(row).join('')}</ul>${empty}${notice}
+    <details class="disclosure" id="activity-scope"><summary>What this list can and cannot show</summary><ul class="note-list">
+      <li><b>On-chain</b> rows come from the indexed logs: trades and recycles this wallet sent, its deposits, withdrawals,
+        payouts, claim conversions and approvals. Logs exist only for successful transactions.</li>
+      <li>Trades sent through a relayer or smart account are not found: the trader is identified only as the sender of
+        the transaction.</li>
+      <li>Recovering or lapsing a commitment emits no event, so those, and reverted transactions, appear only when this
+        browser saw the receipt.</li>
+      <li>A transaction confirmed in this browser that is also on-chain appears once, with both labels.</li>
+    </ul></details>
+    <h2>Your commitments <small class="note">status read from the shard</small></h2>${renderDiscoveredActivity(discovery)}`;
 }
 
-/** Trades this wallet sent directly, and their recycles, from the commitment scan. Never presented as exhaustive. */
+const STATUS_TEXT = { open: 'Open', expired: 'Expired, recoverable', reserved: 'Reserved', 'reservation-expired': 'Reservation expired',
+  unverified: 'Status unknown' };
+
+/**
+ * Status of the commitments this wallet opened, read from the shard at the discovery block. This is inferred state, not
+ * a transaction list: the transactions themselves are in the feed above. "Recovered or released" is all the chain can
+ * say about a commitment that was settled without a `Recycled` event.
+ */
 export function renderDiscoveredActivity(discovery) {
-  if (!discovery || discovery.loading && !discovery.result) return '<p class="note">Searching Sepolia for trades sent from this wallet…</p>';
-  if (!discovery.result) return `<p class="note">The on-chain search is unavailable right now (${esc(discovery.error ?? 'network error')}). It will retry.</p>`;
+  if (!discovery || discovery.loading && !discovery.result) return '<p class="note">Reading the commitments this wallet opened…</p>';
+  if (!discovery.result) return `<p class="note">The on-chain search is unavailable right now (${esc(discovery.error ?? 'network error')}); commitment status will retry.</p>`;
   const d = discovery.result;
-  const rows = d.items.flatMap(item => {
-    const opened = `<li><div><strong>Trade opened commitment #${item.quoteId}</strong><small>${releaseLabel[item.release]} ${strategy(item.hook)} ·
-      ${units(item.opened.fundedOut, deployment.tokens.funded.decimals)} pUSD</small></div>${txLink(item.opened.transactionHash, `Block ${int(item.opened.blockNumber)}`)}</li>`;
-    const settled = item.settlement?.kind === 'recycled' ? `<li><div><strong>Commitment #${item.quoteId} recycled</strong>
-      <small>${releaseLabel[item.release]} ${strategy(item.hook)} · settled to its original funders</small></div>${txLink(item.settlement.transactionHash,
-      `Block ${int(item.settlement.blockNumber)}`)}</li>` : '';
-    return [opened, settled];
+  const rows = d.items.map(item => {
+    const status = item.status === 'settled'
+      ? item.settlement?.kind === 'recycled' ? 'Recycled' : 'Recovered or released (no event records which)'
+      : STATUS_TEXT[item.status] ?? item.status;
+    return `<li data-commitment-status="${esc(item.key)}"><div><strong>Commitment #${item.quoteId}</strong>
+      <small>${releaseLabel[item.release]} ${strategy(item.hook)} · ${units(item.opened.fundedOut, deployment.tokens.funded.decimals)} pUSD funded ·
+        opened in block ${int(item.opened.blockNumber)}</small></div><span class="tag ${item.status === 'settled' ? '' : 'tag-warn'}">${esc(status)}</span></li>`;
   }).join('');
-  return `${coverage(d)}${rows ? `<ul class="activity-list">${rows}</ul>` : '<p class="empty-state">No trades from this wallet were found in the scanned blocks.</p>'}`;
+  return `${coverage(d)}${rows ? `<ul class="activity-list">${rows}</ul>` : '<p class="empty-state">No commitments opened by this wallet were found.</p>'}`;
 }
+
+const strategy = hook => hook === 'A' ? 'Hook A · fixed edge' : 'Hook B · size-based edge';
 
 /** Scope and completeness of a discovery result, in plain language. */
 export function coverage(d) {

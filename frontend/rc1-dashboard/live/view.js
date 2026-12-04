@@ -2,8 +2,9 @@ import { esc, pig } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
 import { valueLive02Reserve } from '../../../sdk/src/live02-reads.ts';
 import { defaultRelease, deployment, explorer, releaseLabel, releases, router02 } from './deployments.js';
-import { freshness } from './read.js';
+import { freshness, rpcStats } from './read.js';
 import { siteLinks } from './site-links.js';
+import { renderCapital, renderHistoryCache, renderHookActivity, renderReserveHistory } from './analytics.js';
 
 /* global __PORKFOLIO_WEBSITE__ */
 // Replaced at build time; undefined when the module is loaded directly (unit tests).
@@ -26,7 +27,6 @@ const token = (raw, asset, metric = '') => raw == null ? unavailable :
 const count = (raw, name) => raw == null ? unavailable :
   `<span class="amt" data-metric="${name}" data-raw="${raw}">${int(raw)}</span>`;
 const row = (name, value) => `<div class="kv-row"><dt>${name}</dt><dd><span>${value}</span></dd></div>`;
-const tile = (name, value) => `<div class="tile"><dt class="tile-label">${name}</dt><dd class="tile-value">${value}</dd></div>`;
 
 export function liveHeader(site = website) {
   return `<header class="site-header"><div class="app-bar">
@@ -95,6 +95,21 @@ function legacyPanel() {
   </section>`;
 }
 
+const ago = (ms) => ms < 90_000 ? `${Math.max(1, Math.round(ms / 1000))} s ago` : ms < 5_400_000 ? `${Math.round(ms / 60_000)} min ago`
+  : `${Math.round(ms / 3_600_000)} h ago`;
+
+/** Why prices are missing, kept apart from chain connectivity: the chain can be live while the oracle refuses a price. */
+function oracleNote(snapshot, status) {
+  if (status !== 'live' || !snapshot) return '';
+  const text = {
+    refused: 'The price adapter refused a price at this block (its sources are stale or the sequencer check failed). Chain data is live; only valuations and new quotes wait for a fresh price.',
+    unreadable: 'The oracle could not be read at this block. Chain data is live; valuations are hidden until it can be read.',
+    expired: 'The last oracle reference has expired. Chain data is live; valuations and new quotes wait for a fresh price.',
+    uncertain: 'The oracle reference is too uncertain for the hooks. Chain data is live; valuations are hidden.',
+  }[snapshot.oracleStatus];
+  return text ? `<p class="status-note oracle-note" data-oracle="${snapshot.oracleStatus}">${esc(text)}</p>` : '';
+}
+
 export function renderLive(state, now) {
   const status = freshness(state, now);
   const snapshot = state.snapshot;
@@ -108,10 +123,13 @@ export function renderLive(state, now) {
   const availability = execution(reserve, status, oracle);
   const retryScheduled = state.error || snapshot?.rateLimited;
   const refreshLabel = state.busy ? 'Refreshing…' : retryScheduled ? 'Retry scheduled' : 'Refresh';
+  const read = snapshot ? `block ${int(reserve.blockNumber)}, read ${utc(BigInt(Math.floor(snapshot.refreshedAt / 1000)))} (${ago(now - snapshot.refreshedAt)})` : '';
   const notices = {
     loading: ['Loading', 'Verifying the Sepolia deployment and reading its contracts.'],
     live: ['Live', ''],
-    stale: ['Stale', state.error || 'The last verified snapshot is more than two minutes old.'],
+    stale: ['Stale', snapshot?.restored
+      ? `Showing the snapshot saved in this browser: ${read}. It is not current and cannot be used for transactions.${state.error ? ` ${state.error}` : ' Refreshing…'}`
+      : `Showing the last verified snapshot: ${read}. ${state.error || 'It is more than two minutes old.'} Transactions read the chain again before review.`],
     unavailable: ['Unavailable', state.error || 'The live deployment could not be verified.'],
   };
   const [label, note] = notices[status];
@@ -122,15 +140,16 @@ export function renderLive(state, now) {
   </dl>` : '';
   return `<section id="overview" aria-labelledby="live-title">
     <div class="section-head"><h1 id="live-title">Overview</h1>
-      <div class="live-status" data-status="${status}" role="status"><span class="network-dot"></span>Sepolia · ${label}
+      <div class="live-status" data-status="${status}" ${snapshot?.restored ? 'data-restored="true"' : ''} role="status"><span class="network-dot"></span>Sepolia · ${label}
         <button id="refresh-live" type="button" aria-label="${refreshLabel}" title="${refreshLabel}" ${(state.busy || retryScheduled) ? 'aria-disabled="true"' : ''}>↻</button>
       </div></div>
-    ${note ? `<p class="status-note">${esc(note)}</p>` : ''}
+    ${note ? `<p class="status-note" data-stale-at="${snapshot ? reserve.blockNumber : ''}">${esc(note)}</p>` : ''}
+    ${oracleNote(snapshot, status)}
     <div class="reserve-hero">
       <div class="reserve-copy"><h2>Total shared reserve</h2>
         <p class="reserve-value">${value == null ? '<span aria-label="Value unavailable">—</span>' :
           `<span data-metric="reserve-value" data-raw="${value}">${units(value, u.decimals)}</span>`} <small>pUSD equiv.</small></p>
-        <p class="reserve-caption">${value == null ? 'Valuation needs a fresh oracle price.' : 'Testnet-equivalent value at the oracle mid.'}</p>
+        <p class="reserve-caption">${value == null ? 'Valuation needs a fresh oracle price. Token amounts below do not.' : 'Testnet-equivalent value at the oracle mid.'}</p>
         <div class="hero-actions"><a class="btn btn-primary" href="#trade">Trade</a><a class="btn btn-secondary" href="#deposit">Add liquidity</a></div>
       </div>
       <figure class="reserve-map" aria-label="Hook A and Hook B draw from the same reserve">
@@ -138,18 +157,15 @@ export function renderLive(state, now) {
         <div class="branches" aria-hidden="true"></div><div class="hook-nodes"><span>Hook A</span><span>Hook B</span></div>
       </figure>
     </div>
-    <dl class="metrics">
-      ${tile('Available trading liquidity', token(reserve?.active, u, 'fundable'))}
-      ${tile('Committed capital', token(capital?.committedFunded, u, 'committed'))}
-      ${tile('Active liquidity providers', count(reserve?.lpCount, 'lp-count'))}
-    </dl>
+    ${renderCapital(snapshot)}
   </section>
+  ${snapshot ? renderHookActivity(state.history, state.period) + renderReserveHistory(state.history, state.period) : ''}
   <details class="disclosure" id="accounting"><summary>Reserve accounting</summary><dl class="kv">
     ${row('Physical pUSD backing', token(reserve?.physical[0], u, 'physical-pusd'))}
     ${row('Physical pETH backing', token(reserve?.physical[1], w, 'physical-peth'))}
     ${row('Available inventory', 'Active pUSD capacity at the snapshot block. Each quote still needs a fresh price and a valid route.')}
     ${row('Committed capital', 'Original pUSD funding assigned to outstanding commitments.')}
-    ${row('Open commitments', count(reserve?.openCommitments, 'open'))}
+    ${row('Open commitments', count(reserve?.openCommitments, 'open-accounting'))}
     ${row('Risk-restricted inventory', 'Risk limits hold back part of free pUSD. The SDK does not report an isolated balance.')}
     ${row('Capacity awaiting activation', token(reserve?.pendingCapacity, u, 'pending'))}
     ${row('Queued exit locks', token(capital?.lockedFunded, u, 'locked-pusd') + ' · ' + token(capital?.lockedCounter, w, 'locked-peth'))}
@@ -180,7 +196,9 @@ export function renderLive(state, now) {
         ${row('PoolManager', address(deployment.poolManager.address))}
         ${row('Router for new trades', address(deployment.contracts.router.address))}
         ${row('Deployment manifest', `ROUTER-02 v${router02.manifestVersion} · verified at block ${block(router02.verifiedAt.blockNumber)}`)}
+        ${row('RPC', `Primary publicnode; secondary Tenderly gateway after it proves this chain and deployment${rpcStats.switch || rpcStats.failover
+          ? ` · ${int(rpcStats.failover)} failed-over and ${int(rpcStats.switch)} switched requests this session` : ''}`)}
       </dl>
     </section>
-  </div></details>`;
+  </div>${renderHistoryCache(state.history, now)}</details>`;
 }

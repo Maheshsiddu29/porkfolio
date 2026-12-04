@@ -154,13 +154,25 @@ function renderTransaction(state) {
     </div>`;
 }
 
-export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market, onTradeChange } = {}) {
+export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market, onTradeChange, history, verifiedContext } = {}) {
   const entries = new Map();
   let returnRoute;
   // Guided trading: which quote panel started the current wallet request, and which approval steps it completed.
   const guide = { owner: null, active: false, done: new Set(), clearOnIdle: false };
   let discovery;
   let unverified = [];
+  let activityFilters = { type: 'all', hook: 'all', status: 'all', period: 'all' };
+  // The indexed history (history.js) is used when it is current; otherwise the SDK scans as before.
+  const indexed = () => history?.state.view && history.state.status !== 'error' ? history : null;
+  /**
+   * Brings the index up to the chain tip for this account (or reuses a sync under 30 s old unless `fresh`); false if it
+   * could not, and callers then scan directly.
+   */
+  async function synced(selected, fresh = false) {
+    if (!history) return false;
+    await history.sync(selected.account, { maxAge: fresh ? 0 : 30_000 });
+    return !!indexed() && history.state.view.account?.toLowerCase() === selected.account.toLowerCase();
+  }
   root.innerHTML = `<h1 id="wallet-title">Wallet</h1>
     <div id="wallet-connection" class="wallet-connection"></div>
     <p id="wallet-status" class="note" role="status"></p>
@@ -206,6 +218,8 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   let start;
   async function verifiedReleases() {
     if (market()?.verifiedContext) return market().verifiedContext;
+    // Shares the Overview reader's verification (one connect for the whole app) when it is available.
+    if (verifiedContext) return verifiedContext();
     verified ??= connectRouter02(client).catch(error => {
       verified = undefined;
       throw error;
@@ -232,8 +246,14 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       }
     }
     if (!force && lpAccount === selected.account && Date.now() - lpReadAt < 300_000) return;
+    let lpFailed = false;
     try {
-      const fresh = await getLive02LpPortfolio(await verifiedReleases(), selected.account);
+      // From the index when it reached the tip for this account (so a just-confirmed deposit is included); the portfolio
+      // is then read at the index's block. Otherwise the SDK's own full scan.
+      const useIndex = await synced(selected, force).catch(() => false);
+      const releases = await verifiedReleases();
+      const fresh = await getLive02LpPortfolio(releases, selected.account,
+        useIndex ? { history: history.portfolio(selected.account) } : {});
       if (active !== selected) return;
       lp = fresh;
       lpError = null;
@@ -242,21 +262,25 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       const text = error.shortMessage ?? error.message?.split('\n')[0] ?? 'network error';
       if (lpAccount !== selected.account || !lp || lp.error) lp = { error: text };
       else lpError = text;
+      // A failed read is retried at the next minute's wallet refresh, as the message says, not after five minutes.
+      if (active === selected) lpFailed = true;
     } finally {
       if (active === selected) {
         lpAccount = selected.account;
-        lpReadAt = Date.now();
+        lpReadAt = lpFailed ? Date.now() - 240_000 : Date.now();
       }
     }
   }
 
   // Commitments opened by transactions this wallet sent, re-scanned every two minutes and after each confirmed change.
-  async function refreshDiscovery(selected = active) {
+  async function refreshDiscovery(selected = active, fresh = false) {
     if (!selected.account || selected.chainId !== BigInt(deployment.chainId) || discovery?.flight) return;
     discovery = { ...(discovery?.account === selected.account ? discovery : {}), account: selected.account, loading: true, flight: true };
     render();
     try {
-      const result = await discoverLive02Commitments(await verifiedReleases(), selected.account);
+      const useIndex = await synced(selected, fresh).catch(() => false);
+      const result = await discoverLive02Commitments(await verifiedReleases(), selected.account,
+        useIndex ? { history: history.discovery() } : {});
       if (active !== selected) return;
       discovery = { account: selected.account, result, at: Date.now() };
     } catch (error) {
@@ -319,8 +343,12 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       transaction.innerHTML = renderedTx = html;
       transaction.hidden = !html;
     }
+    const pendingJob = ['submitted', 'pending'].includes(state?.status) && state.journal?.hash ? { hash: state.journal.hash,
+      label: (state.journal.intent?.kind === 'trade' ? 'Trade' : 'Transaction'), type: state.journal.intent?.kind === 'trade' ? 'swap' : 'other' } : null;
     const activity = renderActivity(entries, correctChain ? active.account : null,
-      { discovery: discovery?.account === active.account ? discovery : undefined, unverified });
+      { discovery: discovery?.account === active.account ? discovery : undefined, unverified,
+        chain: correctChain && active.account ? history?.activity(active.account) : null, history: history?.state,
+        filters: activityFilters, pending: pendingJob });
     if (activity !== activityHtml) document.getElementById('session-activity').innerHTML = activityHtml = activity;
     trades?.render();
     lpPanel?.render();
@@ -429,7 +457,7 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
         refreshWallet(true).finally(() => manager.dismiss());
       }
       if (before !== next.status && ['success', 'revert'].includes(next.status) && ['trade', 'lp'].includes(intent?.kind)) {
-        refreshDiscovery();
+        refreshDiscovery(active, true);
       }
       // A guided LP step advances only after the manager verified its receipt and the LP balances were read again.
       const guidedLp = guide.active && LP_OWNERS.includes(guide.owner) && intent?.kind === 'lp';
@@ -595,7 +623,8 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
     if (document.hidden) return;
     await manager.poll();
     if (Date.now() - lastRefresh >= 60_000) await refreshWallet();
-    if (active.account && (!discovery || Date.now() - (discovery.at ?? 0) >= 120_000)) refreshDiscovery();
+    // With the index, discovery follows each history sync (historyChanged); without it, it rescans every two minutes.
+    if (active.account && !indexed() && (!discovery || Date.now() - (discovery.at ?? 0) >= 120_000)) refreshDiscovery();
     // A lot reaching maturity in block time changes what is withdrawable: read the portfolio again at that point.
     const due = lp?.lots?.nextMaturityAt;
     if (due && snapshot && snapshot.timestamp >= due && lp.block.timestamp < due && active.account) await refreshLp(active, true);
@@ -606,5 +635,27 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   }
   document.addEventListener('visibilitychange', tick);
   tick();
-  return { render };
+  document.getElementById('session-activity').addEventListener('change', event => {
+    const form = event.target.closest('#activity-filters');
+    if (!form) return;
+    activityFilters = Object.fromEntries(['type', 'hook', 'status', 'period'].map(name => [name, form.elements[name].value]));
+    render();
+  });
+  let lastSync = 0;
+  return {
+    render,
+    account: () => active.chainId === BigInt(deployment.chainId) ? active.account ?? undefined : undefined,
+    /** A completed history sync for the current account refreshes discovery (cheap: no log scan) and, when due, the LP view. */
+    historyChanged(h) {
+      if (h.status !== 'ready' || !h.syncedAt || h.syncedAt === lastSync) return render();
+      lastSync = h.syncedAt;
+      const selected = active;
+      if (selected.account && selected.chainId === BigInt(deployment.chainId) &&
+          h.view?.account?.toLowerCase() === selected.account.toLowerCase()) {
+        if (!discovery?.flight) refreshDiscovery(selected);
+        if (lpAccount !== selected.account || Date.now() - lpReadAt >= 300_000) refreshLp(selected).then(render);
+      }
+      render();
+    },
+  };
 }
