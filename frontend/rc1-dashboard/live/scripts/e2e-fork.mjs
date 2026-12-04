@@ -130,9 +130,9 @@ handlers.push(async msg => {
   if (msg.method === 'Fetch.requestPaused') {
     const { requestId, request } = msg.params;
     try {
-      if (request.url.startsWith(origin)) return cdp('Fetch.continueRequest', { requestId });
+      if (request.url.startsWith(origin)) return await cdp('Fetch.continueRequest', { requestId });
       if (request.url.startsWith(publicRpc)) {
-        if (request.method === 'OPTIONS') return cdp('Fetch.fulfillRequest', { requestId, responseCode: 204, responseHeaders: cors });
+        if (request.method === 'OPTIONS') return await cdp('Fetch.fulfillRequest', { requestId, responseCode: 204, responseHeaders: cors });
         const started = Date.now();
         const body = await (await fetch(anvilUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: request.postData })).text();
         try {
@@ -147,13 +147,14 @@ handlers.push(async msg => {
           }
           results.rpcCount += calls.length;
         } catch { results.rpcIssues.push({ unparsed: (request.postData ?? '').slice(0, 80) }); }
-        return cdp('Fetch.fulfillRequest', { requestId, responseCode: 200,
+        return await cdp('Fetch.fulfillRequest', { requestId, responseCode: 200,
           responseHeaders: [...cors, { name: 'Content-Type', value: 'application/json' }], body: Buffer.from(body).toString('base64') });
       }
       results.blockedExternal.push(request.url);
-      return cdp('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+      return await cdp('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
     } catch (error) {
-      results.consoleErrors.push(`interceptor: ${error.message}`);
+      // A navigation cancels requests still paused here; Chrome then rejects the reply as an invalid interception.
+      if (!/Invalid InterceptionId/.test(error.message)) results.consoleErrors.push(`interceptor: ${error.message}`);
     }
   }
   if (msg.method === 'Runtime.exceptionThrown') results.consoleErrors.push(msg.params.exceptionDetails.exception?.description ?? msg.params.exceptionDetails.text);
@@ -345,16 +346,17 @@ try {
   await select('#settlement-form [name="kind"]', 'recycleA');
   await type('#settlement-form [name="quoteId"]', quoteId);
   await click('#settlement-form button[type="submit"]');
-  await waitFor(`document.querySelector('#settlement-quote [data-trade-review]') !== null`, 'recycle quote before deadline');
-  assert.equal(await evaluate(`document.querySelector('[data-trade-settle]')`), null);
+  // The trader holds no pUSD approval on the fork, so the guide shows its approval step instead of Review swap.
+  await waitFor(`document.querySelector('#settlement-quote .guide') !== null`, 'recycle quote before deadline');
+  assert.equal(await evaluate(`document.querySelector('#trade-leg [data-trade-settle]')`), null);
   log('no recovery action before the commitment deadline');
 
   await warp(601);
   await type('#settlement-form [name="quoteId"]', quoteId);
   await click('#settlement-form button[type="submit"]');
-  await waitFor(`document.querySelector('[data-trade-settle="recover"]') !== null`, 'recovery action after deadline');
+  await waitFor(`document.querySelector('#trade-leg [data-trade-settle="recover"]') !== null`, 'recovery action after deadline');
   await shot('desktop-recovery-eligible', '#trade');
-  await click('[data-trade-settle="recover"]');
+  await click('#trade-leg [data-trade-settle="recover"]');
   const recoverReview = await confirm('replacement recovery');
   assert.match(recoverReview, /Recover an expired commitment in kind/);
   assert.match(await txText(), /Settled in kind/);
@@ -366,9 +368,9 @@ try {
   await select('#settlement-form [name="kind"]', 'legacy-recycleA');
   await type('#settlement-form [name="quoteId"]', legacyId);
   await click('#settlement-form button[type="submit"]');
-  await waitFor(`document.querySelector('[data-trade-settle="recover"][data-release="legacy"]') !== null`, 'legacy recovery action');
+  await waitFor(`document.querySelector('#trade-leg [data-trade-settle="recover"][data-release="legacy"]') !== null`, 'legacy recovery action');
   assert.match(await evaluate(`document.querySelector('#trade-leg').innerText`), /Legacy · registry ID 1/);
-  await click('[data-trade-settle="recover"]');
+  await click('#trade-leg [data-trade-settle="recover"]');
   assert.match(await confirm('legacy recovery'), /Legacy Hook A · #/);
   assert.match(await txText(), /Settled in kind/);
   await dismiss();

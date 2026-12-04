@@ -143,13 +143,13 @@ handlers.push(async msg => {
   if (msg.method === 'Fetch.requestPaused') {
     const { requestId, request } = msg.params;
     try {
-      if (request.url.startsWith(origin) || request.url.startsWith(siteOrigin)) return cdp('Fetch.continueRequest', { requestId });
+      if (request.url.startsWith(origin) || request.url.startsWith(siteOrigin)) return await cdp('Fetch.continueRequest', { requestId });
       if (request.url.startsWith(publicRpc) && rpcDown) {
         results.rpcDownRequests = (results.rpcDownRequests ?? 0) + 1;
-        return cdp('Fetch.failRequest', { requestId, errorReason: 'ConnectionFailed' });
+        return await cdp('Fetch.failRequest', { requestId, errorReason: 'ConnectionFailed' });
       }
       if (request.url.startsWith(publicRpc)) {
-        if (request.method === 'OPTIONS') return cdp('Fetch.fulfillRequest', { requestId, responseCode: 204, responseHeaders: cors });
+        if (request.method === 'OPTIONS') return await cdp('Fetch.fulfillRequest', { requestId, responseCode: 204, responseHeaders: cors });
         const started = Date.now();
         const body = await (await fetch(anvilUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: request.postData })).text();
         try {
@@ -164,13 +164,14 @@ handlers.push(async msg => {
           }
           results.rpcCount += calls.length;
         } catch { results.rpcIssues.push({ unparsed: (request.postData ?? '').slice(0, 80) }); }
-        return cdp('Fetch.fulfillRequest', { requestId, responseCode: 200,
+        return await cdp('Fetch.fulfillRequest', { requestId, responseCode: 200,
           responseHeaders: [...cors, { name: 'Content-Type', value: 'application/json' }], body: Buffer.from(body).toString('base64') });
       }
       results.blockedExternal.push(request.url);
-      return cdp('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+      return await cdp('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
     } catch (error) {
-      results.consoleErrors.push(`interceptor: ${error.message}`);
+      // A navigation cancels requests still paused here; Chrome then rejects the reply as an invalid interception.
+      if (!/Invalid InterceptionId/.test(error.message)) results.consoleErrors.push(`interceptor: ${error.message}`);
     }
   }
   if (msg.method === 'Runtime.exceptionThrown') results.consoleErrors.push(msg.params.exceptionDetails.exception?.description ?? msg.params.exceptionDetails.text);
@@ -252,7 +253,8 @@ async function type(selector, value) {
     el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); })()`);
 }
 async function select(selector, value) { await type(selector, value); }
-const txText = () => evaluate(`document.querySelector('#wallet-transaction')?.innerText ?? ''`);
+// Guided trades are reviewed inside Trade; other transactions on the Wallet page.
+const txText = () => evaluate(`(document.querySelector('.guide-transaction')?.innerText || document.querySelector('#wallet-transaction')?.innerText) ?? ''`);
 const text = selector => evaluate(`document.querySelector(${q(selector)})?.innerText ?? ''`);
 const metric = name => evaluate(`document.querySelector('[data-metric="${name}"]')?.dataset.raw ?? null`);
 const startStates = () => evaluate(`[...document.querySelectorAll('[data-start-step]')].map(e => e.dataset.startStep + ':' + e.dataset.state).join(' ')`);
@@ -277,7 +279,7 @@ async function overflow(label) {
 /** Review -> wallet confirmation -> two confirmations -> verified success, then dismiss. */
 async function confirm(label, { reject = false } = {}) {
   await waitFor(`document.querySelector('[data-wallet-action="sign"]') !== null`, `${label} review`);
-  await evaluate(`document.querySelector('#wallet-transaction details')?.setAttribute('open', '')`);
+  await evaluate(`document.querySelectorAll('.guide-transaction details, #wallet-transaction details').forEach(d => d.setAttribute('open', ''))`);
   const review = await txText();
   if (reject) await evaluate('window.__walletReject = true');
   await click('[data-wallet-action="sign"]');
@@ -368,11 +370,12 @@ try {
   await shot('desktop-receipts', '#receipts');
   const fundable = BigInt(await metric('fundable'));
   await quote('sellA', { amount: '0.5' });
-  await waitFor(`!!document.querySelector('[data-trade-review]')`, 'read-only Hook A quote');
-  assert.equal(await evaluate(`document.querySelector('[data-trade-review]').disabled`), true);
+  // Without a wallet the quote shows the trade steps and a connect prompt; there is nothing to review or sign.
+  await waitFor(`!!document.querySelector('#trade-quote .guide')`, 'read-only Hook A quote');
+  assert.equal(await evaluate(`document.querySelector('[data-trade-review], [data-guide-step]')`), null);
   const quoteA = await text('#trade-quote');
   assert.match(quoteA, /Minimum pUSD output/);
-  assert.match(quoteA, /Connect a Sepolia wallet to review this trade/);
+  assert.match(quoteA, /Connect a Sepolia wallet to approve and confirm this trade/);
   await shot('desktop-readonly-quote-hook-a', '#trade');
   await quote('sellB', { amount: '500' });
   await waitFor(`/Maximum payment/.test(document.querySelector('#trade-quote').innerText)`, 'read-only Hook B quote');
@@ -381,7 +384,8 @@ try {
   await shot('desktop-readonly-quote-hook-b', '#trade');
   const tooLarge = (fundable / 10n ** 6n + 1n).toString();
   await quote('sellB', { amount: tooLarge });
-  await waitFor(`/exceeds fundable liquidity/.test(document.querySelector('#trade-message').innerText)`, 'over-capacity refusal');
+  await waitFor(`/not enough available liquidity/.test(document.querySelector('#trade-message').innerText) &&
+    /exceeds fundable liquidity/.test(document.querySelector('#trade-message').textContent)`, 'over-capacity refusal');
   log('read-only: live reserve, both quotes, six confirmed receipts; a quote above fundable capital is refused',
     { fundablePUSD: fundable.toString(), refusedPUSD: tooLarge });
 
@@ -412,12 +416,11 @@ try {
   await reloadLive('gas funding');
   await waitFor(`document.querySelector('[data-start-step="4"]')?.dataset.state === 'done'`, 'gas step done');
   await quote('sellA', { amount: '0.5' });
-  await waitFor(`document.querySelector('[data-trade-review]') && !document.querySelector('[data-trade-review]').disabled`, 'Hook A quote');
-  await click('[data-trade-review]');
-  await waitFor(`/Insufficient pETH balance/.test(document.querySelector('#wallet-transaction').innerText)`, 'no-token refusal');
-  await shot('desktop-insufficient-tokens', '#wallet');
-  await dismiss();
-  log('no test tokens: the Hook A sale is refused in preflight', { ethWei: '50000000000000000' });
+  // The guide reads the wallet balance first: with no pETH it explains why and offers no approval or review.
+  await waitFor(`/does not hold enough pETH/.test(document.querySelector('#trade-quote .guide')?.innerText ?? '')`, 'no-token refusal');
+  assert.equal(await evaluate(`document.querySelector('#trade-quote [data-trade-review], #trade-quote [data-guide-step]')`), null);
+  await shot('desktop-insufficient-tokens', '#trade');
+  log('no test tokens: the guide refuses the Hook A sale before any approval', { ethWei: '50000000000000000' });
 
   // ---------------------------------------------------------------- tokens through the owner funding workflow
   const dev0 = execFileSync('cast', ['wallet', 'address', '--mnemonic', 'test test test test test test test test test test test junk',
@@ -565,7 +568,8 @@ try {
   await reveal(evaluate, '#hooks');
   assert.match(await text('#hooks'), /Pricing unavailable/);
   await quote('sellA', { amount: '0.1' });
-  await waitFor(`/Oracle reference is (unavailable|stale)/.test(document.querySelector('#trade-message').innerText)`, 'stale quote refused');
+  await waitFor(`/Prices are paused/.test(document.querySelector('#trade-message').innerText) &&
+    /Oracle reference is (unavailable|stale)/.test(document.querySelector('#trade-message').textContent)`, 'stale quote refused');
   await shot('desktop-stale-oracle', '#trade');
   assert.equal(await evaluate(`document.querySelectorAll('[data-receipt]').length`), 6);
   log('stale oracle after 24 h of fork time: trading pauses with an explanation; receipts stay available');
