@@ -277,10 +277,14 @@ export async function canonicalHeaders(rpc: Live02IndexRpc, store: Live02IndexSt
  * Brings one stream up to `head.tip`. Returns its coverage report; `complete` is true only when every block from the
  * stream's start to the tip is covered.
  */
-export async function syncLive02Stream(rpc: Live02IndexRpc, store: Live02IndexStore, s: StreamSpec, head: ChainHead,
-  { chunk = 2_000, minChunk = 50, maxChunk = 50_000, maxRequests = 60, now = Date.now, onProgress, signal }: SyncOptions = {},
-): Promise<StreamCoverage> {
-  if (chunk < minChunk || minChunk < 1 || maxChunk < chunk) throw Error('Invalid index range sizes')
+type Prepared = { state: StreamState; reorg: StreamCoverage['reorg'] }
+type HeaderOf = (n: number) => Promise<BlockHeader | undefined>
+
+/**
+ * Loads (or resets) a stream's state and checks its tentative tail against the canonical header at the tail's end. A
+ * changed hash drops the tail's coverage and logs; a tail that is now final is promoted.
+ */
+async function prepareStream(store: Live02IndexStore, s: StreamSpec, head: ChainHead, now: () => number, headerOf: HeaderOf): Promise<Prepared> {
   const tip = head.tip.number
   const finalized = Math.min(head.finalized.number, tip)
   let state = await store.getStream(s.id)
@@ -288,12 +292,10 @@ export async function syncLive02Stream(rpc: Live02IndexRpc, store: Live02IndexSt
     state = { id: s.id, version: INDEX_VERSION, startBlock: s.startBlock, covered: [], tentative: null, updatedAt: now() }
     await store.commit(s.id, { state, dropFrom: 0 })
   }
-
-  // ---- reorganization check of the tentative tail
   let reorg: StreamCoverage['reorg'] = null
   if (state.tentative) {
     const t = state.tentative
-    const header = t.to <= tip ? (await canonicalHeaders(rpc, store, s.scope, [t.to], finalized)).get(t.to) : undefined
+    const header = t.to <= tip ? await headerOf(t.to) : undefined
     if (!header || header.hash !== t.hash) {
       reorg = { from: t.from, to: t.to }
       state = { ...state, covered: truncateRanges(state.covered, t.from), tentative: null, updatedAt: now() }
@@ -303,6 +305,19 @@ export async function syncLive02Stream(rpc: Live02IndexRpc, store: Live02IndexSt
       await store.commit(s.id, { state })
     }
   }
+  return { state, reorg }
+}
+
+export async function syncLive02Stream(rpc: Live02IndexRpc, store: Live02IndexStore, s: StreamSpec, head: ChainHead,
+  { chunk = 2_000, minChunk = 50, maxChunk = 50_000, maxRequests = 60, now = Date.now, onProgress, signal }: SyncOptions = {},
+  prepared?: Prepared,
+): Promise<StreamCoverage> {
+  if (chunk < minChunk || minChunk < 1 || maxChunk < chunk) throw Error('Invalid index range sizes')
+  const tip = head.tip.number
+  const finalized = Math.min(head.finalized.number, tip)
+  // ---- load the stream and check its tentative tail for a reorganization
+  let { state, reorg } = prepared ?? await prepareStream(store, s, head, now,
+    async n => (await canonicalHeaders(rpc, store, s.scope, [n], finalized)).get(n))
 
   // ---- fetch what is missing
   const gaps: { from: number; to: number; reason: string }[] = []
@@ -369,12 +384,71 @@ export async function syncLive02Stream(rpc: Live02IndexRpc, store: Live02IndexSt
     gaps, reorg, requests, added, partial }
 }
 
-/** Syncs several streams against one chain head (read once), one after another to bound concurrent requests. */
+/**
+ * Syncs several streams against one chain head (read once).
+ *
+ * The common case after the first sync is a short new tail on every stream. Then all streams share one check: the tip's
+ * hash is read before and after the streams' log reads (which run concurrently), each block's header is read once for
+ * all streams, and every stream's tail is committed only if the tip's hash did not change. Any other case (a first
+ * build, a long gap, a failed read) goes through `syncLive02Stream` per stream, one after another to bound concurrent
+ * requests.
+ */
 export async function syncLive02Index(rpc: Live02IndexRpc, store: Live02IndexStore, specs: readonly StreamSpec[],
   options: SyncOptions & { head?: ChainHead } = {}) {
   const head = options.head ?? await readChainHead(rpc)
-  const coverage: StreamCoverage[] = []
-  for (const s of specs) coverage.push(await syncLive02Stream(rpc, store, s, head, options))
+  const { chunk = 2_000, now = Date.now } = options
+  const tip = head.tip.number
+  const finalized = Math.min(head.finalized.number, tip)
+  const scope = specs[0]?.scope
+  // Tail checks at the start of the sync may share a header read: they all describe the chain as it is now.
+  const memo = new Map<number, Promise<BlockHeader | undefined>>()
+  const headerOf: HeaderOf = n => {
+    if (!memo.has(n)) memo.set(n, canonicalHeaders(rpc, store, scope, [n], finalized).then(m => m.get(n)))
+    return memo.get(n)!
+  }
+  const prepared: Prepared[] = []
+  for (const s of specs) prepared.push(await prepareStream(store, s, head, now, headerOf))
+  const missing = specs.map((s, i) => missingRanges(s.startBlock, tip, prepared[i].state.covered))
+  const incremental = specs.length > 0 && missing.every(m => m.length === 0 ||
+    (m.length === 1 && m[0][1] === tip && tip - m[0][0] + 1 <= chunk))
+  const coverage: StreamCoverage[] = new Array(specs.length)
+  if (incremental && tip > finalized) {
+    const work = specs.map((s, i) => ({ s, i, from: missing[i][0]?.[0] })).filter(w => w.from !== undefined)
+    const anchor = (await canonicalHeaders(rpc, store, scope, [tip], finalized)).get(tip)
+    const results = await Promise.all(work.map(w => rpc.request({ method: 'eth_getLogs', params: [{ address: w.s.address,
+      topics: w.s.topics, fromBlock: hex(w.from!), toBlock: hex(tip) }] }).then(raw => raw as RawRpcLog[], () => null)))
+    const blocks = results.map(raw => raw?.map(l => l.blockNumber === null ? NaN : Number(BigInt(l.blockNumber))) ?? [])
+    const after = anchor ? await canonicalHeaders(rpc, store, scope, [...new Set([tip, ...blocks.flat().filter(Number.isFinite)])], finalized)
+      .catch(() => null) : null
+    const stable = !!anchor && after?.get(tip)?.hash === anchor.hash
+    for (const [j, w] of work.entries()) {
+      const raw = results[j]
+      const sane = !!raw && raw.every((l, k) => !l.removed && l.blockHash && l.transactionHash && l.logIndex !== null &&
+        blocks[j][k] >= w.from! && blocks[j][k] <= tip)
+      if (!raw || !sane || !stable || !raw.every((l, k) => after!.get(blocks[j][k])?.hash === l.blockHash)) {
+        // Fall back to the careful per-stream path for this stream (it splits, retries and reports gaps).
+        coverage[w.i] = await syncLive02Stream(rpc, store, w.s, head, options, prepared[w.i])
+        continue
+      }
+      const st = prepared[w.i].state
+      const put: IndexedLog[] = raw.map((l, k) => ({ id: `${l.transactionHash}:${Number(BigInt(l.logIndex!))}`, stream: w.s.id,
+        blockNumber: blocks[j][k], blockHash: l.blockHash!, transactionHash: l.transactionHash!, logIndex: Number(BigInt(l.logIndex!)),
+        address: l.address, topics: l.topics, data: l.data }))
+      const covered = mergeRanges([...st.covered, [w.from!, tip]])
+      const state: StreamState = { ...st, covered, updatedAt: now(),
+        tentative: { from: Math.min(st.tentative?.from ?? tip, Math.max(w.from!, finalized + 1)), to: tip, hash: anchor!.hash } }
+      await store.commit(w.s.id, { state, put })
+      options.onProgress?.({ stream: w.s.id, covered, toBlock: tip })
+      coverage[w.i] = { stream: w.s.id, name: w.s.name, startBlock: w.s.startBlock, toBlock: tip, finalized, missing: [],
+        complete: true, gaps: [], reorg: prepared[w.i].reorg, requests: 1, added: put.length, partial: false }
+    }
+    specs.forEach((s, i) => {
+      coverage[i] ??= { stream: s.id, name: s.name, startBlock: s.startBlock, toBlock: tip, finalized, missing: [], complete: true,
+        gaps: [], reorg: prepared[i].reorg, requests: 0, added: 0, partial: false }
+    })
+  } else {
+    for (const [i, s] of specs.entries()) coverage[i] = await syncLive02Stream(rpc, store, s, head, options, prepared[i])
+  }
   return { head, coverage, complete: coverage.every(c => c.complete) }
 }
 

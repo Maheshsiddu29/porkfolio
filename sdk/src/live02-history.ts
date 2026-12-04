@@ -203,8 +203,6 @@ export function live02Activity(labels: Live02Labels, events: readonly Live02Even
   return { rows, unreadSenders }
 }
 
-const strategyName = (h: HookLabel) => `Hook ${h.strategy}`
-
 function classify(labels: Live02Labels, list: readonly Live02Event[], account: Address, tx: TxInfo | undefined):
   Omit<ActivityRow, 'hash' | 'blockNumber' | 'timestamp' | 'source' | 'final' | 'role'> | null {
   const me = (a: Address) => isAddressEqual(a, account)
@@ -216,14 +214,13 @@ function classify(labels: Live02Labels, list: readonly Live02Event[], account: A
   if (sale && tx && me(tx.from)) {
     return { type: 'swap', title: `Sold pETH for pUSD`, hook: sale.hook, quoteId: sale.quoteId,
       amounts: [{ token: 'counter', amount: sale.counterIn, direction: 'out' }, { token: 'funded', amount: sale.fundedOut, direction: 'in' }],
-      details: [`${strategyName(sale.hook)} · ${sale.hook.release} release · opened commitment #${sale.quoteId}`,
-        `Routed over ${sale.legs} shard leg${sale.legs === 1n ? '' : 's'}`] }
+      details: [`Opened commitment #${sale.quoteId}, funded over ${sale.legs} shard leg${sale.legs === 1n ? '' : 's'}`] }
   }
   const recycle = find('recycle')
   if (recycle && tx && me(tx.from)) {
-    return { type: 'recycle', title: `Recycled commitment #${recycle.quoteId}`, hook: recycle.hook, quoteId: recycle.quoteId,
+    return { type: 'recycle', title: `Recycle commitment #${recycle.quoteId}`, hook: recycle.hook, quoteId: recycle.quoteId,
       amounts: [{ token: 'funded', amount: recycle.fundedIn, direction: 'out' }, { token: 'counter', amount: recycle.counterOut, direction: 'in' }],
-      details: [`${strategyName(recycle.hook)} · ${recycle.hook.release} release · settled to its original funders`] }
+      details: ['Settled to its original funders'] }
   }
   const deposit = list.find(e => e.kind === 'deposit' && me(e.lp)) as Extract<Live02Event, { kind: 'deposit' }> | undefined
   if (deposit) {
@@ -287,7 +284,7 @@ function classify(labels: Live02Labels, list: readonly Live02Event[], account: A
       if (!token) return null
       return { type: 'approval', title: `Authorize ${symbol(token)} trading`, hook: null, quoteId: null,
         amounts: [{ token, amount: a.amount, direction: 'allowance' }],
-        details: [`Permit2 allowance for ${spender(a.spender)}, expiring at Unix time ${a.expiration}`] }
+        details: [`Permit2 allowance for ${spender(a.spender)}, expiring ${new Date(Number(a.expiration) * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC`] }
     }
     if (a.kind === 'claims-operator') {
       return { type: 'approval', title: `${a.approved ? 'Grant' : 'Revoke'} claims operator ${spender(a.operator)}`, hook: null,

@@ -249,3 +249,42 @@ test('a log whose block hash differs from the canonical header is rejected with 
   assert.equal((await store.getLogs(s.id)).length, 0)
 })
 
+
+test('an incremental sync of several streams shares one tip check and one header read per block', async () => {
+  const c = chain({ tip: 1_000, finalizedLag: 64 })
+  const B = '0x00000000000000000000000000000000000000b1' as Address
+  add(c, 300); add(c, 990)
+  c.logs.push({ address: B, topics: [topic], data: '0x', blockNumber: 995, logIndex: 0, transactionHash: keccak256(toHex('b995')) })
+  const store = memoryIndexStore()
+  const specs: StreamSpec[] = [stream(100), { ...stream(100), id: '1:test:b', address: [B] }, { ...stream(100), id: '1:test:c', address: [A, B] }]
+  await syncLive02Index(c.rpc, store, specs)
+  c.state.tip = 1_030
+  add(c, 1_020)
+  c.calls.length = 0
+  const next = await syncLive02Index(c.rpc, store, specs)
+  assert.equal(next.complete, true)
+  const headerReads = c.calls.filter(x => x.method === 'eth_getBlockByNumber').length
+  // latest + finalized + the old tail end (shared by 3 streams) + the tip before and after the logs + block 1,020
+  assert.ok(headerReads <= 6, `header reads ${headerReads}`)
+  assert.deepEqual(c.calls.filter(x => x.method === 'eth_getLogs').map(x => [x.from, x.to]), [[1001, 1030], [1001, 1030], [1001, 1030]])
+  assert.deepEqual((await store.getLogs(specs[0].id)).map(l => l.blockNumber), [300, 990, 1020])
+  assert.deepEqual((await store.getLogs(specs[2].id)).map(l => l.blockNumber), [300, 990, 995, 1020])
+})
+
+test('a reorganization during the shared incremental read is never committed from that read', async () => {
+  const c = chain({ tip: 1_000, finalizedLag: 64 })
+  add(c, 990)
+  const store = memoryIndexStore()
+  const specs: StreamSpec[] = [stream(100), { ...stream(100), id: '1:test:b' }]
+  await syncLive02Index(c.rpc, store, specs)
+  c.state.tip = 1_020
+  add(c, 1_010)
+  // The first log read of this sync is followed by a reorganization from block 1,005: the 1,010 log disappears.
+  c.faults.onLogs = () => { c.faults.onLogs = undefined; c.reorg(1_005) }
+  const next = await syncLive02Index(c.rpc, store, specs, { chunk: 100, minChunk: 50, maxChunk: 100 })
+  for (const s of specs) {
+    const blocks = (await store.getLogs(s.id)).map(l => l.blockNumber)
+    assert.ok(!blocks.includes(1_010), `${s.id}: the replaced log was not stored`)
+  }
+  assert.ok(next.coverage.every(cov => cov.complete || cov.gaps.length > 0))
+})
