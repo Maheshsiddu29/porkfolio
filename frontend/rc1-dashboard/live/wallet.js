@@ -10,6 +10,7 @@ import { validateLive02Trade, verifyLive02Trade } from '../../../sdk/src/live02-
 import { esc } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
 import { defaultRelease, deployment, explorer, releases } from './deployments.js';
+import { knownCommitments, observeReceipt, renderActivity, verifiedTrading } from './activity.js';
 import { mountStart } from './guide.js';
 import { mountLp } from './lp.js';
 import { accountType, makeTransactionManager } from './transaction.js';
@@ -114,15 +115,12 @@ function renderTransaction(state) {
   const account = preview?.request.account ?? state.journal?.account;
   const receipt = state.receipt;
   const hash = state.journal?.replacement?.hash ?? state.journal?.hash;
-  return `<h3>${trade && state.status === 'ready' ? 'Review trade' : statuses[state.status]}</h3>
+  return `<h3>${state.status === 'ready' && (trade || lp) ? (trade ? 'Review trade' : 'Review liquidity action') : statuses[state.status]}</h3>
     ${state.message ? `<p class="note">${esc(state.message)}</p>` : ''}
     ${tx ? `<dl class="kv">
       ${row('Network', 'Ethereum Sepolia · 11155111')}
-      ${row('Account', addressLink(account))}
-      ${trade || lp ? '' : row('Token', `${deployment.tokens[intent.token].symbol} · ${addressLink(deployment.tokens[intent.token].address)}`) +
-        row('Spender', `${intent.kind === 'erc20' ? 'Permit2' : 'Universal Router'} · ${addressLink(tx.spender)}`)}
-      ${lp && tx.spender ? row('Spender', addressLink(tx.spender)) : ''}
-      ${row('Transaction destination', addressLink(tx.to))}
+      ${row('Wallet account', esc(`${account.slice(0, 6)}…${account.slice(-4)}`))}
+      ${!trade && !lp ? row('Allowance for', intent.kind === 'erc20' ? 'Permit2' : 'Universal Router') : ''}
       ${lp ? renderLpRows(intent, preview?.details, state.status === 'success' ? state.result : null) : ''}
       ${trade || lp ? '' : row('Exact allowance', tokenUnits(intent.amount, deployment.tokens[intent.token])) +
         row('Expiration', intent.kind === 'permit2' ? expiryTime(intent.expiration) : 'No on-chain ERC-20 expiry')}
@@ -135,6 +133,13 @@ function renderTransaction(state) {
       intent: { ...details.intent, order: intent.order } }) : ''}
     ${trade && state.status === 'ready' ? '<p class="note">The preflight passed at the displayed block. Execution can still fail if chain state changes before inclusion.</p>' : ''}
     ${trade && state.status === 'success' ? renderTradeResult({ ...state.result, release: intentRelease(intent) }, receipt.blockNumber) : ''}
+    ${tx ? `<details class="disclosure"><summary>Transaction addresses</summary><dl class="kv">
+      ${row('Account', addressLink(account))}
+      ${trade || lp ? '' : row('Token', `${deployment.tokens[intent.token].symbol} · ${addressLink(deployment.tokens[intent.token].address)}`) +
+        row('Spender', `${intent.kind === 'erc20' ? 'Permit2' : 'Universal Router'} · ${addressLink(tx.spender)}`)}
+      ${lp && tx.spender ? row('Spender', addressLink(tx.spender)) : ''}
+      ${row('Transaction destination', addressLink(tx.to))}
+    </dl></details>` : ''}
     ${hash ? `<p><a href="${explorer}/tx/${esc(hash)}" target="_blank" rel="noopener noreferrer">View ${state.journal.replacement ? 'replacement' : 'transaction'} on Sepolia</a></p>` : ''}
     <div class="wallet-actions">
       ${state.status === 'ready' ? '<button class="btn btn-primary" data-wallet-action="sign">Request wallet confirmation</button>' : ''}
@@ -143,9 +148,13 @@ function renderTransaction(state) {
 }
 
 export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market, onTradeChange } = {}) {
-  root.innerHTML = `<h2 id="wallet-title">Wallet</h2>
+  const entries = new Map();
+  let returnRoute;
+  root.innerHTML = `<h1 id="wallet-title">Wallet</h1>
     <div id="wallet-connection" class="wallet-connection"></div>
     <p id="wallet-status" class="note" role="status"></p>
+    <article id="wallet-transaction" class="wallet-transaction" aria-live="polite" tabindex="-1" hidden></article>
+    <details id="wallet-allowances" class="disclosure"><summary>Balances &amp; token approvals</summary>
     <div id="wallet-balances"></div>
     <form id="approval-form" class="wallet-form" hidden>
       <h3>Prepare an approval</h3>
@@ -155,8 +164,8 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       <label>Exact amount<input name="amount" inputmode="decimal" maxlength="40" required></label>
       <label id="approval-expiry" hidden>Permit2 expiry (local time)<input name="expiry" type="datetime-local"></label>
       <button class="btn btn-secondary" type="submit">Preview approval</button>
-    </form>
-    <article id="wallet-transaction" class="wallet-transaction" aria-live="polite" hidden></article>`;
+    </form></details>
+    <a class="text-link" href="#start">Sepolia setup guide</a>`;
   const $ = id => root.querySelector(`#${id}`);
   const connection = $('wallet-connection');
   const balances = $('wallet-balances');
@@ -197,7 +206,9 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   // The eligibility read replays deposit logs and simulates redeem; refresh it at most every five minutes.
   async function refreshLp(selected, force = false) {
     try {
-      lpWallet = await getLive02LpWallet(await context(), selected.account);
+      const fresh = await getLive02LpWallet(await context(), selected.account);
+      if (active !== selected) return;
+      lpWallet = fresh;
     } catch {
       if (active === selected) lpWallet = undefined;
     }
@@ -217,6 +228,7 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   }
 
   function renderConnection() {
+    document.getElementById('wallet-link').textContent = active.account ? `${active.account.slice(0, 6)}…${active.account.slice(-4)}` : 'Connect wallet';
     if (active.account) {
       connection.innerHTML = `<div><strong>${esc(active.name)}</strong> ${addressLink(active.account)}
         <span class="tag ${active.chainId === BigInt(deployment.chainId) ? 'tag-ok' : 'tag-warn'}">
@@ -237,6 +249,7 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       '<button class="btn btn-secondary" data-wallet-action="disconnect">Disconnect</button>');
   }
 
+  let activityHtml;
   function render() {
     const correctChain = active.chainId === BigInt(deployment.chainId);
     const stale = snapshot && (readError || Date.now() - Number(snapshot.timestamp) * 1000 > 120_000);
@@ -253,6 +266,8 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       transaction.innerHTML = renderedTx = html;
       transaction.hidden = !html;
     }
+    const activity = renderActivity(entries, correctChain ? active.account : null);
+    if (activity !== activityHtml) document.getElementById('session-activity').innerHTML = activityHtml = activity;
     trades?.render();
     lpPanel?.render();
     start?.render();
@@ -325,7 +340,20 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
     publish(next) {
       const before = state?.status;
       state = next;
+      observeReceipt(entries, next);
+      if (before !== next.status && ['success', 'reorg'].includes(next.status)) trades?.clearQuotes();
       render();
+      if (before !== next.status && ['preparing', 'submitted', 'error', 'ready'].includes(next.status)) {
+        if (location.hash !== '#wallet') {
+          returnRoute = location.hash || '#overview';
+          location.hash = 'wallet';
+        }
+        transaction.focus({ preventScroll: true });
+      }
+      if (next.status === 'idle' && returnRoute) {
+        location.hash = returnRoute;
+        returnRoute = undefined;
+      }
       const kind = (next.preview?.intent ?? next.journal?.intent)?.kind;
       if (before !== next.status && (kind === 'trade' || kind === 'lp')) {
         if (next.status === 'ready' || next.status === 'error') transaction.scrollIntoView({ block: 'nearest' });
@@ -344,7 +372,7 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   const prepareLp = intent => manager.prepare({ ...intent, release: intent.release ?? defaultRelease });
   if (lpRoot) {
     lpPanel = mountLp(lpRoot, { parseAmount: approvalAmount, prepare: prepareLp, nextStep: nextDepositStep, nextClaims: nextClaimsStep,
-      lpData: () => ({ wallet: lpWallet, eligibility: lp }),
+      lpData: () => ({ wallet: lpWallet, eligibility: lp, trading: verifiedTrading(entries, active.account) }),
       wallet: () => ({ session: active, state: state.status, snapshot: readError ? null : snapshot }) });
   }
   if (startRoot) {
@@ -352,7 +380,7 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       snapshot: active.chainId === BigInt(deployment.chainId) ? snapshot : undefined, readError }) });
   }
   if (tradeRoot) {
-    trades = mountTrades(tradeRoot, { context, market, parseAmount: approvalAmount,
+    trades = mountTrades(tradeRoot, { context, market, commitments: () => knownCommitments(entries, active.chainId === BigInt(deployment.chainId) ? active.account : null), parseAmount: approvalAmount,
       wallet: () => ({ session: active, state: state.status, balances: readError ? null : snapshot }),
       prepare: intent => intent.kind === 'lp' ? prepareLp(intent) : manager.prepare(intent) });
   }

@@ -1,4 +1,4 @@
-import { lpMaturity, withdrawalEligibility } from '../../../sdk/src/live02-maturity.ts';
+import { LOT_TENURE, lpMaturity, withdrawalEligibility } from '../../../sdk/src/live02-maturity.ts';
 import { depositValue } from '../../../sdk/src/live02-lp.ts';
 import { esc } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
@@ -12,7 +12,7 @@ const reasonText = {
   'queued-exit-locks': 'queued exits lock part of the balance',
 };
 const statusText = {
-  withdrawable: ['tag-ok', 'Fully withdrawable now'],
+  withdrawable: ['tag-ok', 'Fully withdrawable now · unlocked balance only'],
   'partially-withdrawable': ['tag-warn', 'Partially withdrawable now'],
   'not-withdrawable': ['tag-warn', 'Not withdrawable now'],
   'nothing-unlocked': ['tag', 'No unlocked balance'],
@@ -38,7 +38,7 @@ export function duration(seconds) {
  * (`clock`, the wallet snapshot block), never from the device clock. The instant amounts are the exact simulated
  * redeem at the eligibility block, labelled with that block.
  */
-export function renderLp(lp, clock) {
+export function renderLp(lp, clock, trading) {
   if (!lp) return '<p class="note">Reading LP maturity…</p>';
   if (lp.error) return '<p class="note">LP maturity is unavailable. Retrying automatically.</p>';
   const { position, blockNumber } = lp;
@@ -53,10 +53,19 @@ export function renderLp(lp, clock) {
       <td data-label="Deposited">${utc(lot.depositedAt)}</td><td data-label="Matures">${utc(lot.maturesAt)}</td>
       <td data-label="Remaining">${lot.mature ? '<span class="tag tag-ok">Mature</span>' : esc(duration(lot.remaining))}</td>
       <td data-label="Amount">${amount(lot.funded, funded)} · ${amount(lot.counter, counter)}</td></tr>`).join('');
-  return `<h3>LP maturity and withdrawal</h3>
+  const deposits = position.deposits.reduce((sum, lot) => [sum[0] + lot.funded, sum[1] + lot.counter], [0n, 0n]);
+  return `<dl class="portfolio-balances kv">
+      ${row('Deposited since deployment', `${amount(deposits[0], funded)} · ${amount(deposits[1], counter)}`)}
+      ${row('Free balances · includes exit locks', `${amount(position.freeFunded, funded)} · ${amount(position.freeCounter, counter)}`)}
+      ${row('Committed balance', amount(position.exposedFunded, funded))}
+    </dl>
+    <h3>LP maturity and withdrawal</h3>
+    <p>${maturity.fullyMatureAt === null ? 'All deposits mature' : `Latest deposit matures in ${esc(duration(maturity.secondsUntilFullyMature))}`}</p>
+    ${maturity.lots.length ? `<progress aria-label="Latest deposit maturity" max="${LOT_TENURE}" value="${LOT_TENURE - maturity.secondsUntilFullyMature}"></progress>` : ''}
+    <details class="disclosure"><summary>Deposit lots &amp; block times</summary>
     <p class="note">Countdowns as of block ${int(at.blockNumber)} (${utc(at.timestamp)}). Each deposit matures 86,400 s after its block.</p>
     <table class="lp-lots"><thead><tr><th>Deposit block</th><th>Deposited</th><th>Matures</th><th>Remaining</th><th>Amount</th></tr></thead>
-      <tbody>${lots || '<tr><td colspan="5">No deposits found in the deployment window.</td></tr>'}</tbody></table>
+      <tbody>${lots || '<tr><td colspan="5">No deposits found in the deployment window.</td></tr>'}</tbody></table></details>
     <dl class="kv">
       ${row('Status', `<span class="tag ${tag}">${label}</span>`)}
       ${withdrawal.reasons.length ? row('Limited by', esc(withdrawal.reasons.map(r => reasonText[r] ?? r).join('; '))) : ''}
@@ -66,7 +75,11 @@ export function renderLp(lp, clock) {
       ${row('All lots mature', maturity.fullyMatureAt === null ? 'Now'
         : `${utc(maturity.fullyMatureAt)} · in ${esc(duration(maturity.secondsUntilFullyMature))}`)}
       ${'queuedExitCompletesAt' in withdrawal ? row('Queued exit started now completes', `≥ ${utc(maturity.timestamp + 3_600n)}`) : ''}
-    </dl>`;
+    </dl>
+    <h3>Earnings</h3><dl class="kv">
+    ${row('Trading proceeds · verified recycles this session', trading ? amount(trading.proceeds, funded) : 'Unavailable')}
+    ${row('Trading earnings · proceeds less original funding', trading ? amount(trading.earnings, funded) : 'Unavailable')}
+    ${row('Lending income', 'Inactive on public Sepolia')}</dl>`;
 }
 
 const stepNames = [['approve-gateway', 'Approve the claim gateway (exact amount)'], ['mint-claims', 'Mint ERC-6909 claims'],
@@ -95,8 +108,9 @@ export function depositPlan(next) {
  */
 export function mountLp(root, { lpData, wallet, parseAmount, prepare, nextStep, nextClaims }) {
   const { funded, counter } = deployment.tokens;
-  root.innerHTML = `<h2 id="lp-title">Liquidity provider</h2>
-    <details class="lp-why"><summary>Why does a new deposit mature over 24 hours?</summary>
+  root.innerHTML = `<h1 id="lp-title">Liquidity</h1>
+    <h2>Your portfolio</h2><p>Each deposit holds a value floor for 24 hours of block time.</p>
+    <details class="lp-why"><summary>How maturity affects withdrawals</summary>
       <p>Your deposit joins the shared reserve and can fund either hook's commitments at once. Without a holding period, an LP who can
         predict trades could deposit just before them, take a share of their result and leave at once, diluting the LPs who keep capital
         in the reserve all the time. The project's simulations measured this informed-timing loss and found that a 24-hour holding period
@@ -105,10 +119,10 @@ export function mountLp(root, { lpData, wallet, parseAmount, prepare, nextStep, 
         exits stays in place until they settle, and settlement can return pETH in kind. The panel shows what is withdrawable now and why.</p>
       <p>The guided demo deposits pUSD only. A pETH deposit is valued at the fixed 3,000 pUSD reference, not the market price (a known
         testnet limitation).</p></details>
+    <p class="note">Lending is inactive on public Sepolia.</p>
     <p class="note" id="lp-status" role="status"></p>
-    <div id="lp-position"></div>
+    <details class="disclosure lp-action" name="lp-operation" id="deposit-panel"><summary>Deposit</summary><p class="lp-connect"><a href="#wallet">Connect a Sepolia wallet</a> to deposit.</p>
     <form id="lp-deposit" class="wallet-form" hidden>
-      <h3>Deposit</h3>
       <label>pUSD amount<input name="funded" inputmode="decimal" maxlength="40" value="0"></label>
       <label>pETH amount<input name="counter" inputmode="decimal" maxlength="40" value="0"></label>
       <p class="note lp-hint">Deposits must be worth at least 1,000 pUSD at the reference price (1 pETH = 3,000 pUSD). Each deposit
@@ -116,14 +130,15 @@ export function mountLp(root, { lpData, wallet, parseAmount, prepare, nextStep, 
       <ol class="lp-steps" id="lp-steps"></ol>
       <button class="btn btn-secondary" type="submit" id="lp-deposit-next">Review next deposit step</button>
     </form>
+    </details><details class="disclosure lp-action" name="lp-operation" id="withdraw-panel"><summary>Withdraw</summary><p class="lp-connect"><a href="#wallet">Connect a Sepolia wallet</a> to withdraw.</p>
     <form id="lp-withdraw" class="wallet-form" hidden>
-      <h3>Withdraw</h3>
       <label>Share of unlocked balance (%)<input name="percent" inputmode="decimal" maxlength="9" value="100"></label>
       <p class="note lp-hint">The review shows the exact amounts a redeem pays at its block. Withdrawals arrive as ERC-6909 claims;
         convert them to tokens below.</p>
       <button class="btn btn-secondary" type="submit">Preview withdrawal</button>
     </form>
-    <p class="note lp-message" id="lp-message" role="status"></p>
+    </details><p class="note lp-message" id="lp-message" role="status"></p>
+    <div id="lp-position"></div>
     <div id="lp-claims"></div>`;
   const $ = id => root.querySelector(`#${id}`);
   const deposit = $('lp-deposit');
@@ -132,7 +147,10 @@ export function mountLp(root, { lpData, wallet, parseAmount, prepare, nextStep, 
   let rendered = {};
 
   const set = (id, html) => {
-    if (rendered[id] !== html) $(id).innerHTML = rendered[id] = html;
+    if (rendered[id] === html) return;
+    const detailsOpen = $(id).querySelector('details')?.open;
+    $(id).innerHTML = rendered[id] = html;
+    if (detailsOpen && $(id).querySelector('details')) $(id).querySelector('details').open = true;
   };
 
   function amounts() {
@@ -151,12 +169,14 @@ export function mountLp(root, { lpData, wallet, parseAmount, prepare, nextStep, 
     const data = lpData();
     const connected = !!session.account && session.chainId === BigInt(deployment.chainId);
     const idle = state === 'idle';
-    $('lp-status').textContent = !session.account ? 'Connect a Sepolia wallet to deposit or withdraw.'
+    $('lp-status').textContent = !session.account ? ''
       : !connected ? 'Switch to Ethereum Sepolia to manage liquidity.'
       : !idle ? 'A transaction is in review or pending in Wallet. LP actions resume once it settles.' : '';
+    for (const hint of root.querySelectorAll('.lp-connect')) hint.hidden = connected;
     deposit.hidden = withdraw.hidden = !connected;
     for (const button of root.querySelectorAll('button[type="submit"], [data-lp-claims]')) button.disabled = !connected || !idle;
-    set('lp-position', connected ? renderLp(data.eligibility, snapshot) : '');
+    set('lp-position', connected ? renderLp(data.eligibility, snapshot, data.trading) :
+      '<div class="empty-state"><h3>View your balances</h3><p>Connect your wallet to see deposits, earnings and withdrawal eligibility.</p><a class="btn btn-primary" href="#wallet">Open wallet</a></div>');
     let steps = '';
     if (connected && data.wallet) {
       try {
