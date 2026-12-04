@@ -25,6 +25,8 @@ export const API = [
     ['quoteLive02Trade(pf, selection, bps?, atBlock?, deadline?)', 'Quotes sellA, sellB or recycle with slippage bounds and a deadline at most 120 s ahead.'],
     ['live02MaximumPayment(order)', 'The most the trader can pay for an order.'],
     ['encodeLive02Approval(manifest, approval)', 'Exact ERC-20 to Permit2 or Permit2 to UniversalRouter approval; never unlimited.'],
+    ['planLive02Approvals(token, allowance, need, at, deadline)', 'Only the missing approvals for a payment, as exact amounts, with a 30-minute router authorization.'],
+    ['discoverLive02Commitments(releases, account)', 'Commitments opened by transactions the account sent, checked against current state; reports gaps and reorgs.'],
     ['validateLive02Trade(pf, account, intent, block)', 'Requotes and checks bounds, balance, both allowances and runtime code before signing.'],
     ['encodeLive02Trade(manifest, order)', 'Unsigned UniversalRouter v2.1.2 execute calldata.'],
     ['verifyLive02Trade(pf, account, intent, receipt)', 'Reconciles a receipt: commitment ID, status, per-LP funding or settlement.'],
@@ -62,7 +64,7 @@ npm install ../porkfolio/porkfolio-sdk-0.3.0-rc2.tgz viem@2.57.13`, { title: 'sh
           <li><strong>Verification comes first.</strong> <code>connectRouter02</code> compares on-chain bytecode and bindings with the receipt-backed manifest pinned in the package, and throws on any difference. Pass the client of the network you intend to use; the SDK never switches networks.</li>
           <li><strong>Raw units.</strong> Amounts are <code>bigint</code> raw units: pUSD has 6 decimals, pETH 18. Prices from the adapter are Q64.96.</li>
           <li><strong>One block per view.</strong> Reads take an optional block number. Pass the same one to every read that must reconcile.</li>
-          <li><strong>Commitments</strong> are identified by (hook, quote ID). The SDK cannot list them for an account.</li>
+          <li><strong>Commitments</strong> are identified by (chain, hook address, quote ID); a quote ID repeats across hooks.</li>
           <li><strong>Errors.</strong> A stale or too-uncertain oracle, a capacity shortfall or an expired deadline throws a plain <code>Error</code> with the reason. A transaction should not be offered after a throw.</li>
         </ul>` },
       { id: 'read', title: 'Tutorial 1: read the reserve', html: `
@@ -100,7 +102,7 @@ RPC_URL=http://127.0.0.1:8545 node --experimental-strip-types examples/live02/ex
         <p>Source: ${src('sdk/src/index.ts', 'sdk/src/index.ts')}. Constants: <code>DEFAULT_TRADE_BPS</code> (50), <code>MAX_TRADE_BPS</code> (500), <code>LOT_TENURE</code> (86,400 s), <code>EXIT_MATURITY</code> (3,600 s).</p>` },
       { id: 'limits', title: 'Limits', html: `
         <ul>
-          <li>No discovery of an account's commitments. Keep the quote ID from <code>verifyLive02Trade</code>, or read a known (hook, quote ID).</li>
+          <li>Commitments have no on-chain owner. <code>discoverLive02Commitments</code> finds those opened by transactions the account sent; trades sent through a relayer or smart account are not found, and the result says when any range could not be read.</li>
           <li>No durable history or complete LP earnings. Proceeds can be verified per receipt, but the SDK does not index past settlements.</li>
           <li>Queued exits emit no event, so their request IDs cannot be listed from logs.</li>
           <li>The manifests pin the four deployed hooks. The SDK does not verify or trade through any other hook.</li>
