@@ -2,7 +2,7 @@
   "name": "@porkfolio/sdk",
   "version": "0.3.0-rc2",
   "private": true,
-  "description": "Viem client for Porkfolio LIVE-02 and legacy RC1 Rule-X reserves.",
+  "description": "Viem client for Porkfolio LIVE-02 (replacement and legacy releases) and RC1 Rule-X reserves.",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22.6" },
@@ -11,13 +11,14 @@
   },
   "files": ["dist"],
   "scripts": {
-    "abi": "node scripts/gen-live02.mjs",
-    "abi:check": "node scripts/gen-live02.mjs --check",
+    "abi": "node scripts/gen-live02.mjs && node scripts/gen-router02.mjs",
+    "abi:check": "node scripts/gen-live02.mjs --check && node scripts/gen-router02.mjs --check",
     "abi:rc1": "node scripts/gen-abi.mjs",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/offline.test.ts test/live02.test.ts",
-    "test:anvil": "bash scripts/test-anvil.sh"
+    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/offline.test.ts test/live02.test.ts test/router02.test.ts test/lp.test.ts",
+    "test:anvil": "bash scripts/test-anvil.sh",
+    "test:fork": "bash scripts/test-router02-fork.sh"
   },
   "dependencies": { "viem": "2.57.13" },
   "devDependencies": { "@types/node": "22.20.5", "typescript": "5.9.3" }

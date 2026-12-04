@@ -1,0 +1,81 @@
+{
+  "projection": "porkfolio-router02-public/1",
+  "manifestVersion": 2,
+  "chainId": 11155111,
+  "network": "ethereum-sepolia-demo",
+  "manifestSha256": "6f2003eca3b2707875fe6119917c5ed156ce07bed35d7e91911d0174b650f366",
+  "parentLive02ManifestSha256": "293f0b26c292ee201e7c68f116b355e492bc5d6c1a5f9cea3382840f1f460a0e",
+  "clientDefault": "replacement",
+  "verifiedAt": {
+    "blockNumber": 12266792,
+    "blockHash": "0x1e8512cd55f8d74b7e376b3e15ecf2f0ee51cfda657ed84118819319f120bf6b"
+  },
+  "replacement": {
+    "router": {
+      "address": "0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab",
+      "codeHash": "0x8d4936ae2802135ada4ca4aec9c38d4c54d9e626409807f9b061244d94bf3cfd",
+      "codeSize": 8447,
+      "depth": 7,
+      "size": 128,
+      "minWeight": "1000000000"
+    },
+    "hookA": {
+      "address": "0x2bA6917A877C01081023003f1fFB64443D364888",
+      "codeHash": "0x0ebb6169d0253a1bff259877dd7c5bbf33b0605bf52105f93ec010a00ece3191",
+      "codeSize": 10165
+    },
+    "hookB": {
+      "address": "0x1a898E6626E6123BA48d97c0567a1984A773C888",
+      "codeHash": "0x02cc44ae9e383aee01339c71f915920a3c550836bf02b074f053e5d94513d46b",
+      "codeSize": 10820
+    },
+    "hookIds": {
+      "A": 3,
+      "B": 4
+    },
+    "pools": {
+      "poolIdA": "0x52b063f0f914c9175f67ee52005892784f67d827704d3af911b386e091472186",
+      "poolIdB": "0x86817bbf2848d1ded30192f5f9075b929345ee8472024f8d0173953b13921cf7"
+    },
+    "routerPosition": 1
+  },
+  "legacy": {
+    "router": {
+      "address": "0x27E50cFb75CF66eA57623814efeA0a824123fD1c",
+      "codeHash": "0xaab09f3bb719b675d1ee645292ae6a82ff5ced249c43cf9f28df8c5db0e3f99b",
+      "codeSize": 8192
+    },
+    "hookA": {
+      "address": "0xcac2f07af4687660513483ef4dF6AD38611f4888",
+      "codeHash": "0x5fa430fefa7fa53a0c337e08d778867063399d91d4a9e7e8db08666180dc1736",
+      "codeSize": 10165
+    },
+    "hookB": {
+      "address": "0x586768A703150915cf8065f0fCb21f9978750888",
+      "codeHash": "0x673e04986fc9de52ffe46981b4dd95d5177542d9810deb24e1410fbe0a3c716f",
+      "codeSize": 10820
+    },
+    "hookIds": {
+      "A": 1,
+      "B": 2
+    },
+    "pools": {
+      "poolIdA": "0x1fea89fdf4760263b409c6ca1b3eccda98b1c869b87b44bb93f10f0c4ae69afb",
+      "poolIdB": "0x4af57c9346af0e04d205398c7beff424fcaf869d2a65f79cf7616a2d3d165356"
+    },
+    "routerPosition": 1
+  },
+  "acceptance": {
+    "status": "passed",
+    "reportSha256": "7f98f5839185d9872db34067fa109bb60ada4e2b73e14c81646070cf6df29a43",
+    "transactions": [
+      "0xce2c86aedee9e1cb0c676f74465f773223215347f3eac94d0c4ed0e62784657c",
+      "0x93bc51a06878a24557185b814a22321abd9ea0e6fcd5c6bb3e0e865b5dbacd37",
+      "0x5895895aa368903f17fc36fa9a6154dca07feeae903669c0b2e51baa64c7bd4d",
+      "0xd5a7ac12e7e08b9b2613dfc3e134d4edf236510ecd1ee3a3c35ef8c7bbc01c07",
+      "0x07822a707abcaf2c06476f57d06edf467a2438d6e0e2ff6b649869a26fe3bd07",
+      "0xe9755ba402f7618a9f1bd89d5d4e6bbcee6f27f49438978b6519f28e91a0c355",
+      "0xce5f4289f5fb49ebf260d9ebf80797ca939db6393f03c6aaa59df3c34896fa3d"
+    ]
+  }
+}
