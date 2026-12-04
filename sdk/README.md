@@ -34,6 +34,27 @@ LP lifecycle transactions use `encodeLive02LpAction`, `validateLive02LpAction` a
 
 `npm --prefix sdk run test:fork` runs deposit, swap, recycle, withdrawal and legacy recycle/recovery against the deployed bytecode on a loopback anvil fork of Sepolia with impersonated accounts. It sends nothing to a public network.
 
+## Executable examples
+
+`examples/live02/` holds four programs that import `@porkfolio/sdk` exactly as an application would. The package
+resolves to `dist/` through its own `exports`, so build first.
+
+| Example | What it does | Network effect |
+| --- | --- | --- |
+| `read-reserve.ts` | Verifies both releases and reads reserve, capital, oracle and lending at one block | Read-only |
+| `prepare-trade.ts` | Quotes Hook A (exact input) and Hook B (exact output) and encodes unsigned UniversalRouter calldata | Read-only |
+| `lp-position.ts` | Reads one LP's balances, lots and withdrawal eligibility | Read-only |
+| `execute-on-fork.ts` | Approves, preflights, sends and verifies a Hook A sale and its recycle | Local anvil fork only; refuses any other RPC |
+
+```sh
+npm --prefix sdk run examples:check   # build, then typecheck the examples against dist/
+npm --prefix sdk run examples:fork    # build, start a loopback Sepolia fork, run all four
+RPC_URL=<Sepolia RPC> node --experimental-strip-types sdk/examples/live02/read-reserve.ts   # read-only, public RPC
+```
+
+The older `examples/read-local.ts`, `examples/swap.ts` and `examples/FixedPriceRc1Hook.sol` belong to the RC1 API.
+They need the SDK-02 fixture on commit `7974c2a`.
+
 ## Units and checks
 
 Amounts are raw `bigint` values. Hook A quotes exact pETH input and Hook B quotes exact pUSD output. A commitment needs both the hook and its quote ID. Reads accept an optional block number for reconciliation. A stale oracle or unavailable historical state rejects the affected read. See the [validation report](../docs/sdk/SDK03_VALIDATION_REPORT.md).

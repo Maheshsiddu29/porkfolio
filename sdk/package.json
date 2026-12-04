@@ -18,7 +18,9 @@
     "typecheck": "tsc --noEmit",
     "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/offline.test.ts test/live02.test.ts test/router02.test.ts test/lp.test.ts",
     "test:anvil": "bash scripts/test-anvil.sh",
-    "test:fork": "bash scripts/test-router02-fork.sh"
+    "test:fork": "bash scripts/test-router02-fork.sh",
+    "examples:check": "npm run build && tsc -p tsconfig.examples.json",
+    "examples:fork": "bash scripts/run-examples-fork.sh"
   },
   "dependencies": { "viem": "2.57.13" },
   "devDependencies": { "@types/node": "22.20.5", "typescript": "5.9.3" }
