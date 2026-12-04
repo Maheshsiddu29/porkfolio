@@ -4,7 +4,8 @@
 //   fork; every other external request is blocked and recorded. Nothing reaches a public network except anvil's reads
 //   from its fork source.
 // - An injected EIP-6963 test wallet forwards transactions to the fork as the impersonated trader.
-// Evidence (screenshots, results.json) is written to data/router01/app05/.
+// Regression evidence defaults to cache/ux01/fork; APP05_OUT overrides the directory.
+import { reveal } from './task-navigation.mjs';
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync, mkdtempSync } from 'node:fs';
@@ -22,7 +23,7 @@ const root = resolve(fileURLToPath(new URL('../../../../', import.meta.url)));
 const live = join(root, 'frontend/rc1-dashboard/live');
 const dist = join(live, 'dist');
 // APP05_OUT redirects evidence (for regression runs that must not overwrite the recorded APP-05 run).
-const out = process.env.APP05_OUT ? resolve(process.env.APP05_OUT) : join(root, 'data/router01/app05');
+const out = process.env.APP05_OUT ? resolve(process.env.APP05_OUT) : join(root, 'cache/ux01/fork');
 const anvilPort = Number(process.env.APP05_ANVIL_PORT ?? 18650);
 const webPort = Number(process.env.APP05_WEB_PORT ?? 18651);
 const forkSource = process.env.APP05_FORK_URL ?? 'https://sepolia.gateway.tenderly.co';
@@ -50,6 +51,7 @@ const anvil = spawn('anvil', ['--host', '127.0.0.1', '--port', String(anvilPort)
   '--fork-block-number', forkBlock, '--auto-impersonate', '--block-time', '2', '--no-storage-caching', '--retries', '8', '--timeout', '45000'],
 { stdio: ['ignore', 'pipe', 'pipe'] });
 let anvilOut = '';
+let legacyContext;
 anvil.stdout.on('data', d => { anvilOut += d; });
 const children = [anvil];
 process.on('exit', () => children.forEach(child => child.kill()));
@@ -67,7 +69,7 @@ await rpc('evm_mine');
 {
   const warm = createPublicClient({ transport: http(anvilUrl, { timeout: 180_000 }) });
   const releases = await connectRouter02(warm);
-  results.legacyContext = releases.legacy;
+  legacyContext = releases.legacy;
   for (const release of ['replacement', 'legacy']) {
     const pf = releases[release];
     const reserve = await getLive02Shard(pf);
@@ -222,10 +224,12 @@ async function waitFor(expression, label, timeout = 120_000) {
 }
 const q = selector => JSON.stringify(selector);
 async function click(selector) {
+  await reveal(evaluate, selector);
   await waitFor(`!!document.querySelector(${q(selector)}) && !document.querySelector(${q(selector)}).disabled`, `enabled ${selector}`);
   await evaluate(`document.querySelector(${q(selector)}).click()`);
 }
 async function type(selector, value) {
+  await reveal(evaluate, selector);
   await evaluate(`(() => { const el = document.querySelector(${q(selector)}); el.value = ${q(value)};
     el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); })()`);
 }
@@ -235,6 +239,7 @@ async function shot(name, selector) {
   await sleep(300);
   let clip;
   if (selector) {
+    await reveal(evaluate, selector);
     const box = await evaluate(`(() => { const el = document.querySelector(${q(selector)}); el.scrollIntoView({ block: 'start' });
       const r = el.getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, width: r.width, height: Math.min(r.height, 2600) }; })()`);
     clip = { ...box, scale: 1 };
@@ -251,6 +256,7 @@ async function overflow(label) {
 /** Review -> wallet confirmation -> two confirmations -> verified success, then dismiss. */
 async function confirm(label, { reject = false } = {}) {
   await waitFor(`document.querySelector('[data-wallet-action="sign"]') !== null`, `${label} review`);
+  await evaluate(`document.querySelector('#wallet-transaction details')?.setAttribute('open', '')`);
   const review = await txText();
   if (reject) await evaluate('window.__walletReject = true');
   await click('[data-wallet-action="sign"]');
@@ -276,19 +282,27 @@ try {
   const permit2 = '0x000000000022d473030f116ddee9f6b43ac78ba3';
   const universalRouter = '0x7e4f6c5e954da5c61b3423d81e2277431ac043f3';
   const pETH = '0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1';
+  // The fork fixture sells 0.1 pETH twice. Establish both allowance layers on loopback,
+  // independently of approvals consumed by public Sepolia trades since submission.
+  const allowance = encodeFunctionData({ abi: parseAbi(['function approve(address,uint256) returns (bool)']),
+    functionName: 'approve', args: [permit2, 2n * 10n ** 17n] });
+  await rpc('eth_sendTransaction', [{ from: trader, to: pETH, data: allowance }]);
   const data = encodeFunctionData({ abi: parseAbi(['function approve(address,address,uint160,uint48)']), functionName: 'approve',
-    args: [pETH, universalRouter, 10n ** 18n, Number(BigInt(latest.timestamp)) + 7 * 86_400] });
+    args: [pETH, universalRouter, 2n * 10n ** 17n, Number(BigInt(latest.timestamp)) + 7 * 86_400] });
   await rpc('eth_sendTransaction', [{ from: trader, to: permit2, data }]);
   await sleep(4000);
 
   await viewport(1280, 900);
   await cdp('Page.navigate', { url: `${origin}/live/` });
   await waitFor(`document.querySelector('.live-status')?.dataset.status === 'live'`, 'live status', 180_000);
+  await reveal(evaluate, '#hooks');
   assert.match(await evaluate(`document.body.innerText`), /Replacement release/);
+  await evaluate(`document.getElementById('deployment-details').open = false`);
   log('overview verified both releases', { status: 'live' });
   await shot('desktop-overview');
   await overflow('desktop-overview');
   await click('[data-connector="app05-fork-wallet"]');
+  await reveal(evaluate, '#wallet-balances');
   await waitFor(`/Wallet snapshot/.test(document.querySelector('#wallet').innerText)`, 'wallet balances');
   await waitFor(`/no LP position|LP maturity/.test(document.querySelector('#lp').innerText)`, 'LP panel');
   log('wallet connected', { lp: await evaluate(`document.querySelector('#lp-position').innerText.slice(0, 80)`) });
@@ -302,7 +316,7 @@ try {
   log('wrong network blocks LP actions with an explanation');
 
   // Replacement trade opens a commitment; it is recovered after its deadline.
-  await select('#trade-form [name="kind"]', 'sellA');
+  await click('#trade-form [value="sellA"]');
   await type('#trade-form [name="amount"]', '0.1');
   await click('#trade-form button[type="submit"]');
   await waitFor(`document.querySelector('[data-trade-review]') && !document.querySelector('[data-trade-review]').disabled`, 'trade quote');
@@ -316,29 +330,28 @@ try {
   log('replacement Hook A sale opened a commitment', { quoteId });
 
   // Fixture on the fork only: open a legacy Hook A commitment through the SDK, to recover it through the UI.
-  const legacyQuote = await quoteLive02Trade(results.legacyContext, { kind: 'sellA', amount: 10n ** 17n });
-  const legacyTx = encodeLive02Trade(results.legacyContext.manifest, legacyQuote.intent.order);
+  const legacyQuote = await quoteLive02Trade(legacyContext, { kind: 'sellA', amount: 10n ** 17n });
+  const legacyTx = encodeLive02Trade(legacyContext.manifest, legacyQuote.intent.order);
   const legacyHash = await rpc('eth_sendTransaction', [{ from: trader, to: legacyTx.to, data: legacyTx.data }]);
   let legacyReceipt;
   for (let i = 0; i < 30 && !legacyReceipt; i++) { await sleep(1000); legacyReceipt = await rpc('eth_getTransactionReceipt', [legacyHash]); }
   assert.equal(legacyReceipt?.status, '0x1', 'legacy fixture trade');
-  const legacyId = String(Number(await results.legacyContext.client.readContract({
-    address: results.legacyContext.manifest.contracts.hookA.address,
+  const legacyId = String(Number(await legacyContext.client.readContract({
+    address: legacyContext.manifest.contracts.hookA.address,
     abi: parseAbi(['function nonce() view returns (uint256)']), functionName: 'nonce' })));
-  delete results.legacyContext;
   log('legacy Hook A commitment opened on the fork (fixture)', { quoteId: legacyId });
 
   // Before the deadline the recovery action is absent.
-  await select('#trade-form [name="kind"]', 'recycleA');
-  await type('#trade-form [name="quoteId"]', quoteId);
-  await click('#trade-form button[type="submit"]');
-  await waitFor(`document.querySelector('[data-trade-review]') !== null`, 'recycle quote before deadline');
+  await select('#settlement-form [name="kind"]', 'recycleA');
+  await type('#settlement-form [name="quoteId"]', quoteId);
+  await click('#settlement-form button[type="submit"]');
+  await waitFor(`document.querySelector('#settlement-quote [data-trade-review]') !== null`, 'recycle quote before deadline');
   assert.equal(await evaluate(`document.querySelector('[data-trade-settle]')`), null);
   log('no recovery action before the commitment deadline');
 
   await warp(601);
-  await type('#trade-form [name="quoteId"]', quoteId);
-  await click('#trade-form button[type="submit"]');
+  await type('#settlement-form [name="quoteId"]', quoteId);
+  await click('#settlement-form button[type="submit"]');
   await waitFor(`document.querySelector('[data-trade-settle="recover"]') !== null`, 'recovery action after deadline');
   await shot('desktop-recovery-eligible', '#trade');
   await click('[data-trade-settle="recover"]');
@@ -350,9 +363,9 @@ try {
   log('expired replacement commitment recovered in kind', { quoteId });
 
   // Legacy compatibility: the legacy hook's own commitment is recovered through the legacy option.
-  await select('#trade-form [name="kind"]', 'legacy-recycleA');
-  await type('#trade-form [name="quoteId"]', legacyId);
-  await click('#trade-form button[type="submit"]');
+  await select('#settlement-form [name="kind"]', 'legacy-recycleA');
+  await type('#settlement-form [name="quoteId"]', legacyId);
+  await click('#settlement-form button[type="submit"]');
   await waitFor(`document.querySelector('[data-trade-settle="recover"][data-release="legacy"]') !== null`, 'legacy recovery action');
   assert.match(await evaluate(`document.querySelector('#trade-leg').innerText`), /Legacy · registry ID 1/);
   await click('[data-trade-settle="recover"]');
@@ -407,6 +420,7 @@ try {
   await sleep(2500);
   await cdp('Page.reload');
   await waitFor(`document.querySelector('.live-status')?.dataset.status === 'live'`, 'live after warp', 180_000);
+  await reveal(evaluate, '#wallet-balances');
   await waitFor(`/Wallet snapshot/.test(document.querySelector('#wallet').innerText)`, 'wallet after reload', 120_000);
   await waitFor(`/Fully withdrawable now|Partially withdrawable now/.test(document.querySelector('#lp-position').innerText)`, 'withdrawable', 180_000);
   await shot('desktop-lp-mature', '#lp');

@@ -4,7 +4,8 @@
 // by the fork and every other external request is blocked and recorded. The judge is a fresh address with no history:
 // it starts without ETH or tokens, receives 0.05 ETH (fork balance fixture) and its test tokens through
 // script/demo01/fund_judge.py in fork-rehearsal mode, then walks the whole journey in the browser through an injected
-// EIP-6963 test wallet (impersonation; no key). Evidence (screenshots, results.json) goes to data/demo01/e2e/.
+// EIP-6963 test wallet (impersonation; no key). New regression evidence goes to cache/ux01/judge unless DEMO01_OUT is set.
+import { reveal } from './task-navigation.mjs';
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync, mkdtempSync } from 'node:fs';
@@ -21,7 +22,7 @@ import { getLive02Capital, getLive02Lending, getLive02Lp, getLive02Oracle, getLi
 const root = resolve(fileURLToPath(new URL('../../../../', import.meta.url)));
 const live = join(root, 'frontend/rc1-dashboard/live');
 const dist = join(live, 'dist');
-const out = join(root, 'data/demo01/e2e');
+const out = resolve(process.env.DEMO01_OUT ?? join(root, 'cache/ux01/judge'));
 const siteDir = join(root, 'frontend/website');
 const anvilPort = Number(process.env.DEMO01_ANVIL_PORT ?? 18670);
 const webPort = Number(process.env.DEMO01_WEB_PORT ?? 18671);
@@ -241,10 +242,12 @@ async function waitFor(expression, label, timeout = 120_000) {
 }
 const q = selector => JSON.stringify(selector);
 async function click(selector) {
+  await reveal(evaluate, selector);
   await waitFor(`!!document.querySelector(${q(selector)}) && !document.querySelector(${q(selector)}).disabled`, `enabled ${selector}`);
   await evaluate(`document.querySelector(${q(selector)}).click()`);
 }
 async function type(selector, value) {
+  await reveal(evaluate, selector);
   await evaluate(`(() => { const el = document.querySelector(${q(selector)}); el.value = ${q(value)};
     el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); })()`);
 }
@@ -257,6 +260,7 @@ async function shot(name, selector) {
   await sleep(300);
   let clip;
   if (selector) {
+    await reveal(evaluate, selector);
     const box = await evaluate(`(() => { const el = document.querySelector(${q(selector)}); el.scrollIntoView({ block: 'start' });
       const r = el.getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, width: r.width, height: Math.min(r.height, 2600) }; })()`);
     clip = { ...box, scale: 1 };
@@ -273,6 +277,7 @@ async function overflow(label) {
 /** Review -> wallet confirmation -> two confirmations -> verified success, then dismiss. */
 async function confirm(label, { reject = false } = {}) {
   await waitFor(`document.querySelector('[data-wallet-action="sign"]') !== null`, `${label} review`);
+  await evaluate(`document.querySelector('#wallet-transaction details')?.setAttribute('open', '')`);
   const review = await txText();
   if (reject) await evaluate('window.__walletReject = true');
   await click('[data-wallet-action="sign"]');
@@ -304,10 +309,13 @@ async function approval(token, kind, amount) {
   await click('#approval-form button[type="submit"]');
 }
 async function quote(kind, { amount, quoteId } = {}) {
-  await select('#trade-form [name="kind"]', kind);
-  if (amount !== undefined) await type('#trade-form [name="amount"]', amount);
-  if (quoteId !== undefined) await type('#trade-form [name="quoteId"]', quoteId);
-  await click('#trade-form button[type="submit"]');
+  const recycle = kind.includes('recycle');
+  if (recycle) await select('#settlement-form [name="kind"]', kind);
+  else await click(`#trade-form [value="${kind}"]`);
+  const form = recycle ? '#settlement-form' : '#trade-form';
+  if (amount !== undefined) await type(form + ' [name="amount"]', amount);
+  if (quoteId !== undefined) await type(form + ' [name="quoteId"]', quoteId);
+  await click(form + ' button[type="submit"]');
 }
 async function refreshOverview() {
   await waitFor(`document.querySelector('#refresh-live') && document.querySelector('#refresh-live').getAttribute('aria-disabled') !== 'true'`, 'refresh enabled');
@@ -319,6 +327,7 @@ async function refreshOverview() {
 async function reloadLive(label) {
   await cdp('Page.reload');
   await waitFor(`document.querySelector('.live-status')?.dataset.status === 'live'`, `live after ${label}`, 180_000);
+  await reveal(evaluate, '#wallet-balances');
   await waitFor(`/Wallet snapshot/.test(document.querySelector('#wallet').innerText)`, `wallet after ${label}`, 120_000);
 }
 function fundJudge(asset) {
@@ -337,7 +346,8 @@ try {
   // ---------------------------------------------------------------- website quickstart
   await viewport(1280, 900);
   await cdp('Page.navigate', { url: `${siteOrigin}/` });
-  await waitFor(`!!document.querySelector('#judges .quick-steps')`, 'website quickstart');
+  // The page is static HTML: wait for the parser to finish, not just for the first node of the section to appear.
+  await waitFor(`document.readyState !== 'loading' && !!document.querySelector('#judges .token-note')`, 'website quickstart');
   assert.match(await text('#judges'), /pUSD and pETH are Porkfolio test tokens/);
   const liveLp = await evaluate(`document.querySelector('#judges a[href$="/live/#lp"]').href`);
   assert.equal(liveLp, `${origin}/live/#lp`);
@@ -366,6 +376,7 @@ try {
   await shot('desktop-readonly-quote-hook-a', '#trade');
   await quote('sellB', { amount: '500' });
   await waitFor(`/Maximum payment/.test(document.querySelector('#trade-quote').innerText)`, 'read-only Hook B quote');
+  await reveal(evaluate, '#trade-quote details dl');
   assert.match(await text('#trade-quote'), /Size-dependent edge/);
   await shot('desktop-readonly-quote-hook-b', '#trade');
   const tooLarge = (fundable / 10n ** 6n + 1n).toString();
@@ -378,6 +389,7 @@ try {
   await cdp('Page.navigate', { url: `${origin}/live/#start` });
   await waitFor(`document.querySelector('.live-status')?.dataset.status === 'live'`, 'live status', 180_000);
   await click('[data-connector="demo01-fork-wallet"]');
+  await reveal(evaluate, '#wallet-balances');
   await waitFor(`/Wallet snapshot/.test(document.querySelector('#wallet').innerText)`, 'wallet balances');
   await waitFor(`document.querySelector('[data-start-step="4"]')?.dataset.state === 'warn'`, 'no-gas state');
   assert.equal(await startStates(), '1:done 2:done 3:done 4:warn 5:todo 6:todo');
@@ -492,14 +504,14 @@ try {
   const committed1 = BigInt(await metric('committed'));
   const fundable1 = BigInt(await metric('fundable'));
   assert.equal(committed1 - committed0, outA, 'committed pUSD rises by exactly the funded amount');
-  await shot('desktop-committed-capital', '#liquidity');
+  await shot('desktop-committed-capital', '#overview');
   log('Hook A exact-input sale opened a commitment funded by the shared reserve, including the judge',
     { quoteId: idA, pUSDOut: outA.toString(), committedDelta: (committed1 - committed0).toString(), fundableDelta: (fundable0 - fundable1).toString() });
 
-  await quote('recycleA', { quoteId: idA });
-  await waitFor(`document.querySelector('[data-trade-review]') && !document.querySelector('[data-trade-review]').disabled`, 'recycle A quote');
-  assert.match(await text('#trade-quote'), /Maximum payment/);
-  await click('[data-trade-review]');
+  await click(`[data-lookup="replacement/A/${idA}"]`);
+  await waitFor(`document.querySelector('#settlement-quote [data-trade-review]') && !document.querySelector('#settlement-quote [data-trade-review]').disabled`, 'recycle A quote');
+  assert.match(await text('#settlement-quote'), /Maximum payment/);
+  await click('#settlement-quote [data-trade-review]');
   await confirm('Hook A recycle');
   const recycledA = await txText();
   assert.match(recycledA, /Original-funder settlement/);
@@ -512,7 +524,8 @@ try {
 
   // ---------------------------------------------------------------- trader: Hook B buy and recycle
   await quote('sellB', { amount: '500' });
-  await waitFor(`document.querySelector('[data-trade-review]') && !document.querySelector('[data-trade-review]').disabled`, 'Hook B quote');
+  await waitFor(`document.querySelector('#trade-quote [data-trade-review]') && !document.querySelector('[data-trade-review]').disabled`, 'Hook B quote');
+  await reveal(evaluate, '#trade-quote details dl');
   assert.match(await text('#trade-quote'), /Size-dependent edge/);
   await shot('desktop-hook-b-quote', '#trade');
   await click('[data-trade-review]');
@@ -526,8 +539,8 @@ try {
   await shot('desktop-hook-b-buy', '#wallet');
   await dismiss();
   await quote('recycleB', { quoteId: idB });
-  await waitFor(`document.querySelector('[data-trade-review]') && !document.querySelector('[data-trade-review]').disabled`, 'recycle B quote');
-  await click('[data-trade-review]');
+  await waitFor(`document.querySelector('#settlement-quote [data-trade-review]') && !document.querySelector('#settlement-quote [data-trade-review]').disabled`, 'recycle B quote');
+  await click('#settlement-quote [data-trade-review]');
   await confirm('Hook B recycle');
   const recycledB = await txText();
   assert.match(recycledB, /Original-funder settlement/);
@@ -536,6 +549,12 @@ try {
   log('Hook B exact-output buy from the same reserve, then recycled to its original funders', { quoteId: idB });
 
   // ---------------------------------------------------------------- maturity, stale oracle, withdrawal, claims
+  await click('.primary-nav a[href="#activity"]');
+  const activity = await text('#session-activity');
+  assert.match(activity, /Recycle commitment/);
+  assert.match(activity, new RegExp('Hook B · #' + idB));
+  assert.equal(await evaluate(`document.querySelectorAll('#session-activity [data-receipt]').length`), 0);
+  await shot('desktop-session-activity', '#activity');
   await warp(86_401);
   await sleep(2500);
   await reloadLive('maturity warp');
@@ -543,6 +562,7 @@ try {
   await shot('desktop-lp-mature', '#lp');
   await waitFor(`/Oracle: Unavailable/.test(document.querySelector('#trade-market').innerText)`, 'stale oracle notice');
   assert.match(await text('#trade-market'), /Trades and recycles wait until the price reference is fresh/);
+  await reveal(evaluate, '#hooks');
   assert.match(await text('#hooks'), /Pricing unavailable/);
   await quote('sellA', { amount: '0.1' });
   await waitFor(`/Oracle reference is (unavailable|stale)/.test(document.querySelector('#trade-message').innerText)`, 'stale quote refused');
@@ -570,7 +590,8 @@ try {
   rpcDown = true;
   await cdp('Page.reload');
   await waitFor(`document.querySelector('.live-status')?.dataset.status === 'unavailable'`, 'RPC failure state', 120_000);
-  const down = await text('.live-status');
+  assert.match(await text('.live-status'), /Unavailable/);
+  const down = await text('.status-note');
   assert.match(down, /could not|rate limiting|Retrying/);
   assert.equal(await evaluate(`document.querySelectorAll('[data-receipt]').length`), 6);
   await shot('desktop-rpc-failure');
