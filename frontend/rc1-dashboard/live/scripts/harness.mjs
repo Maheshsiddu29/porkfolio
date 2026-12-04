@@ -67,8 +67,9 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
   if (mode === 'fork') {
     forkBlock ??= execFileSync('cast', ['block', 'finalized', '--field', 'number', '--rpc-url', forkSource], { encoding: 'utf8' }).trim();
     const anvil = spawn('anvil', ['--host', '127.0.0.1', '--port', String(anvilPort), '--accounts', '0', '--fork-url', forkSource,
-      '--fork-block-number', String(forkBlock), '--auto-impersonate', '--block-time', '2', '--no-storage-caching', '--retries', '8',
-      '--timeout', '45000'], { stdio: ['ignore', 'pipe', 'pipe'] });
+      '--fork-block-number', String(forkBlock), '--auto-impersonate', '--block-time', '2', '--no-storage-caching', '--retries', '4',
+      // A stalled upstream fetch blocks every later request on the fork; fail it within ~1 min instead of ~6 min.
+      '--timeout', '15000'], { stdio: ['ignore', 'pipe', 'pipe'] });
     let anvilOut = '';
     const { createWriteStream } = await import('node:fs');
     const anvilLog = createWriteStream(join(out, 'anvil.log'));
@@ -119,12 +120,16 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
   // ---------------------------------------------------------------- RPC accounting and faults
   const faults = { down: new Set(), prunedBelow: new Map(), status429: new Set() };
   const stats = { phase: 'start', phases: {} };
+  /** Requests forwarded to the node and not answered yet: a stuck node shows up here, not as a slow answer. */
+  const inflight = new Set();
   const seen = new Map();
   function bucket() {
     return stats.phases[stats.phase] ??= { startedAt: Date.now(), http: 0, calls: 0, byEndpoint: {}, byMethod: {}, duplicates: 0,
       duplicateByMethod: {}, errors: 0, errorSamples: [], failedHttp: 0, bytes: 0 };
   }
   function setPhase(name) {
+    const previous = stats.phases[stats.phase];
+    if (previous) previous.unansweredAtEnd = [...inflight].map(t => ({ ageMs: Date.now() - t.started, methods: t.methods })).slice(0, 10);
     stats.phase = name;
     seen.clear();
     bucket();
@@ -171,11 +176,19 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
         replies.set(call.id, { jsonrpc: '2.0', id: call.id, error: { code: -32000, message: PRUNED } });
       } else forward.push(call);
     }
+    const started = Date.now();
     if (forward.length) {
       const target = mode === 'fork' ? anvilUrl : url;
-      const response = await fetch(target, { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(batch ? forward : forward[0]) });
-      const text = await response.text();
+      const ticket = { started, phase: stats.phase, methods: forward.map(c => c.method).join(',') };
+      inflight.add(ticket);
+      let response, text;
+      try {
+        response = await fetch(target, { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(batch ? forward : forward[0]) });
+        text = await response.text();
+      } finally {
+        inflight.delete(ticket);
+      }
       if (!response.ok && mode === 'live') {
         calls.forEach(call => count(endpoint, call, { error: { message: `HTTP ${response.status}` } }));
         return { status: response.status, body: text };
@@ -183,6 +196,12 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
       for (const reply of [].concat(JSON.parse(text))) replies.set(reply.id, reply);
     }
     const ordered = calls.map(call => replies.get(call.id) ?? { jsonrpc: '2.0', id: call.id, error: { code: -32603, message: 'no reply' } });
+    // Answers slower than the app's 8 s timeout reach the page too late to be used.
+    const ms = Date.now() - started;
+    if (ms > 4000) {
+      b.slow = (b.slow ?? 0) + 1;
+      if ((b.slowSamples ??= []).length < 10) b.slowSamples.push({ ms, methods: calls.map(c => c.method).join(',') });
+    }
     calls.forEach((call, i) => count(endpoint, call, ordered[i]));
     return { status: 200, body: JSON.stringify(batch ? ordered : ordered[0]) };
   }
@@ -365,6 +384,8 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
   async function close() {
     results.consoleErrors = [...new Set(results.consoleErrors)];
     results.blockedExternal = [...new Set(results.blockedExternal)];
+    const last = stats.phases[stats.phase];
+    if (last) last.unansweredAtEnd = [...inflight].map(t => ({ ageMs: Date.now() - t.started, methods: t.methods })).slice(0, 10);
     for (const b of Object.values(stats.phases)) {
       b.topRepeated = Object.entries(b.repeated ?? {}).sort((x, y) => y[1] - x[1]).slice(0, 15);
       delete b.repeated;

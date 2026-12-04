@@ -62,12 +62,12 @@ async function rpc(method, params = []) {
 execFileSync('npm', ['run', 'build'], { cwd: live, stdio: 'ignore' });
 const forkBlock = process.env.UX03_FORK_BLOCK ?? execFileSync('cast', ['block', 'finalized', '--field', 'number', '--rpc-url', forkSource], { encoding: 'utf8' }).trim();
 const anvil = spawn('anvil', ['--host', '127.0.0.1', '--port', String(anvilPort), '--accounts', '0', '--fork-url', forkSource,
-  '--fork-block-number', forkBlock, '--auto-impersonate', '--block-time', '2', '--no-storage-caching', '--retries', '8', '--timeout', '45000'],
+  '--fork-block-number', forkBlock, '--auto-impersonate', '--block-time', '2', '--no-storage-caching', '--retries', '4', '--timeout', '15000'],
 { stdio: ['ignore', 'pipe', 'pipe'] });
 let anvilOut = '';
 let legacyContext;
 let releasesCtx;
-anvil.stdout.on('data', d => { anvilOut += d; });
+anvil.stdout.on('data', d => { anvilOut += d; globalThis.__anvilTail = (globalThis.__anvilTail ?? '') .slice(-4000) + d; });
 const children = [anvil];
 process.on('exit', () => children.forEach(child => child.kill()));
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(130));
@@ -151,7 +151,11 @@ handlers.push(async msg => {
         if (rpcDown && request.method !== 'OPTIONS') return await cdp('Fetch.failRequest', { requestId, errorReason: 'ConnectionRefused' });
         if (request.method === 'OPTIONS') return await cdp('Fetch.fulfillRequest', { requestId, responseCode: 204, responseHeaders: cors });
         const started = Date.now();
-        const body = await (await fetch(anvilUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: request.postData })).text();
+        const ticket = { t: Date.now(), body: (request.postData ?? `<no postData, entries ${request.postDataEntries?.length}>`).slice(0, 200) };
+        globalThis.__inflight ??= new Set(); globalThis.__inflight.add(ticket);
+        let body;
+        try { body = await (await fetch(anvilUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: request.postData })).text(); }
+        finally { globalThis.__inflight.delete(ticket); }
         try {
           const calls = [].concat(JSON.parse(request.postData ?? 'null') ?? []);
           const replies = [].concat(JSON.parse(body));
@@ -341,6 +345,9 @@ const stepStates = () => evaluate(`[...document.querySelectorAll('#lp-steps [dat
 const snapshotBlock = () => evaluate(`document.querySelector('#lp-position .lp-snapshot a')?.textContent ?? ''`);
 async function refreshPortfolio(label) {
   const before = await snapshotBlock();
+  // UX-04: the portfolio is read at the index's newest block, which can be the block the previous read used when the
+  // refresh comes within the same 2 s fork block. Mine one block first so a newer snapshot exists to be read.
+  await rpc('evm_mine');
   await click('#lp-refresh');
   await waitFor(`(document.querySelector('#lp-position .lp-snapshot a')?.textContent ?? '') !== ${q(before)}`, `${label}: new snapshot`, 180_000);
 }
@@ -646,6 +653,8 @@ try {
 } catch (error) {
   results.passed = false;
   results.error = error.message;
+  results.diagInflight = [...(globalThis.__inflight ?? [])].map(x => ({ age: Date.now() - x.t, body: x.body }));
+  results.diagAnvilTail = (globalThis.__anvilTail ?? '').slice(-1500);
   await shot('failure').catch(() => {});
   console.error(error);
 } finally {
