@@ -1,0 +1,30 @@
+Figure,Series,x,x unit,y,y unit,Evidence
+Rule-X,LP1,0,returned USDC,0.0,credit USDC,Illustrative
+Rule-X,LP2,0,returned USDC,0.0,credit USDC,Illustrative
+Rule-X,LP1,30,returned USDC,21.0,credit USDC,Illustrative
+Rule-X,LP2,30,returned USDC,9.0,credit USDC,Illustrative
+Rule-X,LP1,60,returned USDC,42.0,credit USDC,Illustrative
+Rule-X,LP2,60,returned USDC,18.0,credit USDC,Illustrative
+Rule-X,LP1,90,returned USDC,63.0,credit USDC,Illustrative
+Rule-X,LP2,90,returned USDC,27.0,credit USDC,Illustrative
+Rule-X,LP1,100,returned USDC,70.0,credit USDC,Illustrative
+Rule-X,LP2,100,returned USDC,30.0,credit USDC,Illustrative
+Rule-X,LP1,110,returned USDC,77.0,credit USDC,Illustrative
+Rule-X,LP2,110,returned USDC,33.0,credit USDC,Illustrative
+Rule-X,LP1,120,returned USDC,84.0,credit USDC,Illustrative
+Rule-X,LP2,120,returned USDC,36.0,credit USDC,Illustrative
+Capacity,U + E = 100,0,existing USDC exposure,90,additional USDC headroom,Source-derived example
+Capacity,U + E = 100,20,existing USDC exposure,70,additional USDC headroom,Source-derived example
+Capacity,U + E = 100,40,existing USDC exposure,50,additional USDC headroom,Source-derived example
+Capacity,U + E = 100,60,existing USDC exposure,30,additional USDC headroom,Source-derived example
+Capacity,U + E = 100,80,existing USDC exposure,10,additional USDC headroom,Source-derived example
+Capacity,U + E = 100,90,existing USDC exposure,0,additional USDC headroom,Source-derived example
+Capacity,U + E = 100,100,existing USDC exposure,0,additional USDC headroom,Source-derived example
+Pricing,Hook B,0,requested pUSD,10.0,edge in pips,"Illustrative curve; 47,500 is the reported size boundary"
+Pricing,Hook B,10000,requested pUSD,50.0,edge in pips,"Illustrative curve; 47,500 is the reported size boundary"
+Pricing,Hook B,25000,requested pUSD,110.0,edge in pips,"Illustrative curve; 47,500 is the reported size boundary"
+Pricing,Hook B,47500,requested pUSD,200.0,edge in pips,"Illustrative curve; 47,500 is the reported size boundary"
+Capital comparison,Fill share,Isolated,strategy,14.2,percent,192 paired synthetic scenarios
+Capital comparison,Utilization,Isolated,strategy,29.5,percent,192 paired synthetic scenarios
+Capital comparison,Fill share,Shared,strategy,18.6,percent,192 paired synthetic scenarios
+Capital comparison,Utilization,Shared,strategy,48.5,percent,192 paired synthetic scenarios
