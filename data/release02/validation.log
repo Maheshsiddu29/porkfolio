@@ -1,0 +1,84 @@
+RELEASE-02 validation, started 2026-12-04T04:46:35Z, HEAD 89a0ec0 + release changes (pre-commit), node v22.21.0, Python 3.11.8
+
+$ npm --prefix sdk test
+# tests 25
+# pass 25
+# fail 0
+exit 0
+
+$ npm --prefix sdk run typecheck
+exit 0
+
+$ npm --prefix sdk run build
+exit 0
+
+$ npm --prefix frontend/rc1-dashboard/live test
+# Subtest: no position, loading and read errors stay distinct
+# tests 35
+# pass 35
+# fail 0
+exit 0
+
+$ npm --prefix frontend/website run lint
+exit 0
+
+$ npm --prefix frontend/website test
+# tests 6
+# pass 6
+# fail 0
+exit 0
+
+$ npm --prefix frontend/website run build
+✓ built in 140ms
+exit 0
+
+$ node frontend/rc1-dashboard/check.mjs
+100/100 checks passed
+exit 0
+
+$ python3 -I -m unittest discover -s test/backtest03 -p test_*.py
+Ran 5 tests in 0.000s
+OK
+exit 0
+
+$ python3 -I test/live02/ledger_guard_test.py
+0 failed
+exit 0
+
+$ python3 -m py_compile script/demo01/fund_judge.py script/release02/verify_onchain.py
+exit 0
+
+$ python3 -I script/live02/ledger.py validate --manifest data/live02/public/execution/manifest.json --schema docs/live02/manifest.schema.v3.json
+valid against docs/live02/manifest.schema.v3.json
+exit 0
+
+
+The first ABI checks after `forge build --force` failed with "Replacement router artifact changed" (whole-file artifact
+SHA-256). Diagnosis and fix: data/release02/abi-check-fix.log and docs/release/RELEASE02_REPORT.md section 6.
+Re-run after the fix to sdk/scripts/gen-router02.mjs:
+
+
+$ npm --prefix sdk run abi:check
+exit 0
+
+$ npm --prefix frontend/rc1-dashboard/live run abi:check
+exit 0
+
+$ npm --prefix sdk test
+# tests 25
+# pass 25
+# fail 0
+exit 0
+
+$ npm --prefix sdk run typecheck
+exit 0
+
+$ npm --prefix frontend/rc1-dashboard/live run build
+✓ built in 1.00s
+exit 0
+
+$ npm --prefix sdk run test:fork   (loopback anvil fork of Sepolia; impersonation, no key)
+# tests 5
+# pass 5
+# fail 0
+exit 0

@@ -1,0 +1,26 @@
+== sdk (npm audit, 2026-12-04)
+summary {'info': 0, 'low': 0, 'moderate': 0, 'high': 2, 'critical': 0, 'total': 2}
+- viem high direct=True installed-range=<=0.0.0-wagmiv2-20230628182101 || 0.2.2 - 2.58.8
+     via ws
+- ws high direct=False installed-range=8.0.0 - 8.22.2
+     ws: Memory exhaustion DoS via unbounded automatic pong responses https://github.com/advisories/GHSA-37g9-w4hg-h9qr >=8.0.0 <8.23.0
+== frontend_rc1-dashboard_live (npm audit, 2026-12-04)
+summary {'info': 0, 'low': 0, 'moderate': 0, 'high': 3, 'critical': 0, 'total': 3}
+- viem high direct=True installed-range=<=0.0.0-wagmiv2-20230628182101 || 0.2.2 - 2.58.8
+     via ws
+- vite high direct=True installed-range=7.0.0 - 7.3.6
+     launch-editor: escapeCmdArgs() omits % escaping on Windows https://github.com/advisories/GHSA-698v-4r3x-3vcv >=7.0.0 <=7.3.6
+     launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors https://github.com/advisories/GHSA-r825-w8mm-5pxw >=7.0.0 <=7.3.6
+     launch-editor: `fs.existsSync()` existence check can be bypassed on Windows https://github.com/advisories/GHSA-587h-7wmj-h5pm >=7.0.0 <=7.3.6
+     Vite: Cross origin script execution through Vite custom middleware https://github.com/advisories/GHSA-9jrq-w75r-8gcw >=7.0.0 <=7.3.6
+     Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine https://github.com/advisories/GHSA-rq7h-c2jc-7f22 >=7.0.0 <=7.3.6
+- ws high direct=False installed-range=8.0.0 - 8.22.2
+     ws: Memory exhaustion DoS via unbounded automatic pong responses https://github.com/advisories/GHSA-37g9-w4hg-h9qr >=8.0.0 <8.23.0
+== frontend_website (npm audit, 2026-12-04)
+summary {'info': 0, 'low': 0, 'moderate': 0, 'high': 1, 'critical': 0, 'total': 1}
+- vite high direct=True installed-range=7.0.0 - 7.3.6
+     launch-editor: escapeCmdArgs() omits % escaping on Windows https://github.com/advisories/GHSA-698v-4r3x-3vcv >=7.0.0 <=7.3.6
+     launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors https://github.com/advisories/GHSA-r825-w8mm-5pxw >=7.0.0 <=7.3.6
+     launch-editor: `fs.existsSync()` existence check can be bypassed on Windows https://github.com/advisories/GHSA-587h-7wmj-h5pm >=7.0.0 <=7.3.6
+     Vite: Cross origin script execution through Vite custom middleware https://github.com/advisories/GHSA-9jrq-w75r-8gcw >=7.0.0 <=7.3.6
+     Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine https://github.com/advisories/GHSA-rq7h-c2jc-7f22 >=7.0.0 <=7.3.6

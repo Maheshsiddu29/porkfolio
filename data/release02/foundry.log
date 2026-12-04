@@ -1,0 +1,17 @@
+$ forge --version
+forge Version: 1.7.1
+Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8
+
+$ forge fmt --check
+exit 0
+
+$ forge build --force --offline
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+exit 0 (lint notes only; re-checked with `forge build --offline`, exit 0)
+
+$ forge test --offline
+Ran 155 test suites in 51.88s (529.61s CPU time): 1134 tests passed, 0 failed, 177 skipped (1311 total tests)
+exit 0 (no failures; the enclosing background command exited 0)

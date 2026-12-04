@@ -1,21 +1,26 @@
 # Known limitations
 
-Everything here applies to the code deployed as LIVE-02 (`161f8b4`) unless marked otherwise. None of it is fixed in
-the current revision. IDs beginning `A01-` come from the [independent review](audit/AUDIT01_INDEPENDENT_REVIEW.md),
-which is an engineering review, not a formal audit.
+Everything here applies to the LIVE-02 code (`161f8b4`) and to the ROUTER-02 replacement router
+(`src/rc2/LegacyScanRouter.sol`) deployed on Ethereum Sepolia, unless marked otherwise. IDs beginning `A01-` come from
+the [independent review](audit/AUDIT01_INDEPENDENT_REVIEW.md), which is an engineering review, not a formal audit.
 
 ## Open findings from the independent review
 
-- **A01-H1, high: router liveness.** Anyone can create shards and join them to `FairRouter`; a curator can pause its
-  own shards at any time. If nine or more paused shards hold the lowest pass, every routed sale through Hook A and Hook
-  B reverts `Fragmented`. The revert also undoes the step that would have made them dormant, so the block persists.
-  - **Recovery:** anyone can restore service by calling `evict` on each paused shard. The attacker can re-join and
-    pause again.
-  - **Cost:** about 9 × 1,112 deposited USDC, which the attacker keeps.
-  - **Scope:** recycles, recoveries, exits and claims are unaffected, and no funds are at risk.
-  - **On LIVE-02:** the deployer holds the pUSD supply and a judge receives 2,000 pUSD, so no single judge can mount it.
-  - **Evidence:** reproduced by [`AUDIT01_RouterParkDoS.t.sol`](audit/poc/AUDIT01_RouterParkDoS.t.sol). The fairness
-    bound in the RC2 router report concerns routed volume, not liveness.
+- **A01-H1, high: router liveness. Fixed for new trades; still present in the legacy router.** In `FairRouter`, anyone
+  can create shards and join them, and a curator can pause its own shards at any time. If nine or more paused shards
+  hold the lowest pass, every routed sale reverts `Fragmented`. The revert also undoes the step that would have made
+  them dormant, so the block persists.
+  - **Fix:** the replacement `LegacyScanRouter` (ROUTER-01/02) checks up to its 128 configured positions without an
+    early stop. Below-floor members consume no funding visit or pass charge. It is the client default for new trades
+    since the public acceptance.
+  - **Bound:** the fix is qualified for the deployed configuration only: depth 7, 128 positions, 8 funded legs, 12
+    visits. Targeted swaps stayed under 15 M gas (largest 13,588,358, Cancun rules). At 256 positions both hooks exceed
+    15 M, so that size is unsupported. No exhaustive gas bound over all reachable states or future gas schedules exists.
+  - **Legacy:** the legacy router and hooks keep the flaw. Clients use them only to recycle or recover legacy
+    commitments, which do not route. Anyone can still call `evict` on paused shards there.
+  - **Evidence:** reproduced by [`AUDIT01_RouterParkDoS.t.sol`](audit/poc/AUDIT01_RouterParkDoS.t.sol);
+    [root cause](router01/ROOT_CAUSE.md); [qualification](router01/RELEASE_QUALIFICATION.md);
+    [independent review](router01/INDEPENDENT_REVIEW.md).
 - **A01-L1: single-shard SDK and app.** They verify trades against the one manifest shard. If another party's shard
   joins the router and funds part of a quote, a correct trade shows "Requires review", and a recycle can only buy back
   the manifest shard's leg. Trade prices are unaffected.
@@ -27,8 +32,9 @@ which is an engineering review, not a formal audit.
   registered hook mints, and routing requires shards to accept every hook the factory admin ever registers.
   Registration is permanent. The admin (one EOA on LIVE-02) cannot move tokens directly, but a hook it registers could
   fill quotes for dust. A production design needs a timelock, a guardian and a registration delay.
-- **A01-L4: PR-1 disclosure placement.** The fixed-valuation disclosure is in the README and the judge notes. The live
-  app currently shows only "the demo tokens have no redemption value".
+- **A01-L4: PR-1 disclosure placement. Partly addressed.** The fixed-valuation disclosure is in the README, the judge
+  quickstart and the live app's Liquidity provider panel ("A pETH deposit is valued at the fixed 3,000 pUSD reference,
+  not the market price"). The overview card still shows only the no-redemption-value note.
 - **A01-L5: a curator can block recycles.** Revoking hook acceptance (`setAcceptance`) makes `recycle` revert, so that
   shard's open quotes can then settle only in kind after the 600-second lifetime. Pausing does not have this effect.
   This contradicts the LIVE-01 handoff's statement that a curator cannot block settlement.
@@ -38,7 +44,8 @@ which is an engineering review, not a formal audit.
   - **Duplicate guard and Permit2 expiry (I2):** the app's duplicate-submission guard is per browser tab, and Permit2
     expiry has no default or cap.
   - **Gas figures (I3):** historical GAS-01 gas and current Sepolia gas are different measurements.
-  - **Worktrees (I4):** two sibling worktrees from before the single-repository policy remain registered.
+  - **Worktrees (I4):** two sibling worktrees from before the single-repository policy remain registered
+    (`Piggybank-gas01`, `Piggybank-gas01-base`). They were not touched.
   - **`--sizes` exit code (I5):** `forge build --sizes` exits 1 because of test harnesses only.
   - **Recycle economics (I6):** recycling is not arbitrage-driven (see below).
 
@@ -57,7 +64,19 @@ which is an engineering review, not a formal audit.
 - **Gas schedule.** Sepolia runs a newer gas schedule than the pinned Foundry release simulates. Every public
   transaction used the network's own estimate. Large configurations (many LPs × many legs) have not run under it.
 - **Not yet demonstrated publicly.** LP withdrawals are pending lot maturity (2026-12-04 05:12–06:41 UTC). There is no
-  lending sleeve on the public shard.
+  lending sleeve on the public shard. Judge token distribution is prepared and rehearsed on a fork, but no transfer has
+  been sent.
+- **LP slots.** The shard admits at most 32 LP accounts and 3 are used, so 29 judges can hold LP positions at once. The
+  next deposit reverts `ShardFull` until a slot is vacated.
+- **Judge tokens.** Each judge receives 3,000 pUSD and 1 pETH by owner-approved ERC-20 transfers (the deployer holds
+  9,820,000 pUSD). There is no faucet. Judges obtain Sepolia ETH themselves; faucet availability is not verified.
+- **Client scope.** The dashboard does not offer queued exits (`request` / `complete`), because `request` emits no event
+  to list them afterwards. Native MetaMask signing over HTTPS has not been tested; it waits for an approved Vercel
+  preview. Neither frontend is hosted.
+- **npm advisories (accepted, not upgraded).** `vite` 7.3.6 has five development-server advisories (fixed in 7.3.8).
+  Production output is static, and the local servers bind to 127.0.0.1. `ws` < 8.23, reached through `viem`'s
+  WebSocket transport, has a client memory-exhaustion advisory. The SDK and the app use HTTP transport only, and
+  browsers use the native WebSocket. [Triage](release/RELEASE02_REPORT.md#npm-advisories)
 - **Deployed source comments.** The NatSpec in seven deployed source files still says "not deployed". Bytecode is
   unaffected. The comments are left unchanged so that the source stays byte-identical to the deployed revision.
 

@@ -69,4 +69,22 @@ Public evidence integrity:
 (cd data/live02/public/execution && shasum -a 256 -c SHA256SUMS)
 python3 -I script/live02/ledger.py validate --manifest data/live02/public/execution/manifest.json \
   --schema docs/live02/manifest.schema.v3.json
+(cd data/router01/acceptance && shasum -a 256 -c SHA256SUMS)
 ```
+
+## Fork tests of the clients and the judge journey (ROUTER-02, APP-05, DEMO-01)
+
+These need anvil, cast and Google Chrome. They fork Ethereum Sepolia at a finalized block on 127.0.0.1 and read the
+fork source over a credential-free public RPC. No key is used and nothing is sent to a public network.
+
+```sh
+npm --prefix sdk run test:fork                               # SDK against both releases (impersonation)
+npm --prefix frontend/rc1-dashboard/live run test:e2e:fork   # APP-05 LP lifecycle and recovery in the browser
+npm --prefix frontend/rc1-dashboard/live run test:e2e:judge  # DEMO-01 judge journey, writes data/demo01/e2e/
+bash script/demo01/test-fund-judge.sh                        # judge funding workflow rehearsal and refusals
+```
+
+`APP05_OUT=<dir>` sends the APP-05 run's evidence elsewhere, so a regression run does not overwrite
+`data/router01/app05/`. The judge-token workflow itself (`script/demo01/fund_judge.py`) signs only with the owner's
+Foundry keystore and only after the owner approves each transfer's preview hash; see
+[DEMO-01 token allocation](demo01/TOKEN_ALLOCATION.md).

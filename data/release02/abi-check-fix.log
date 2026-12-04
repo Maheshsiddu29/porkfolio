@@ -1,0 +1,18 @@
+$ npm --prefix sdk run abi:check   (forced rebuild in out/)
+exit 0
+$ same, with the frozen ROUTER-01B artifact (cache/router01/release-regression-out, whole-file SHA-256 24f513e5…) copied into out/
+exit 0
+$ same, with one runtime byte of the rebuilt artifact changed
+Error: Replacement router bytecode differs from the release fingerprint
+$ same, with one ABI entry removed
+Error: Replacement router ABI differs from the release fingerprint
+$ restored the rebuilt artifact
+exit 0
+out/ artifact identical to the rebuild
+$ same, with the fresh-directory build (FOUNDRY_OUT=cache/release02/repro-out forge build --offline) router and hook artifacts copied into out/
+exit 0
+$ restored the forced-rebuild artifacts
+exit 0
+
+Whole-file SHA-256 against the frozen fingerprint: forced rebuild (out/) mismatch, fresh-directory build mismatch, frozen copy in cache/router01/release-regression-out match.
+Fresh-directory vs forced rebuild: only the top-level "id" field differs. Rebuilt vs frozen: bytecode.sourceMap, deployedBytecode.sourceMap and deployedBytecode.immutableReferences keys (AST ids) differ; bytecode objects, ABI, immutable byte ranges and source hashes are identical. Cause: test/router01/LegacyScanQualificationGas.t.sol and LegacyScanSepoliaCutover.t.sol were added after the freeze and shift global source and AST numbering.
