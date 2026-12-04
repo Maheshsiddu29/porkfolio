@@ -173,3 +173,17 @@ footer .mascot { width: clamp(4rem, 8vw, 6rem); }
   .route { grid-template-columns: max-content minmax(1rem,1fr) max-content; }
   .pool-nodes span { padding-inline: .55rem; }
 }
+.quick-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.quick-steps li { padding: 1.3rem 1.4rem; border-radius: 1.3rem; display: grid; gap: .45rem; align-content: start; }
+.quick-steps strong { font-size: 1.15rem; font-weight: 560; }
+.quick-steps p, .path li, .fallback, .token-note { color: var(--secondary); }
+.step-no { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--pink); color: #160810; font-weight: 700; }
+.token-note { margin-top: 1.5rem; padding: 1rem 1.2rem; border: 1px solid #ff007a66; border-radius: 1rem; }
+.token-note strong { color: var(--ink); }
+.paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.path { padding: 1.4rem; display: grid; align-content: start; gap: .5rem; }
+.path h3 { margin: 0 0 .4rem; font-size: clamp(1.35rem, 2vw, 1.8rem); }
+.path ol { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .35rem; }
+.path .button { justify-self: start; }
+.fallback { margin-top: 1.5rem; max-width: 52em; }
+@media (max-width: 900px) { .quick-steps, .paths { grid-template-columns: minmax(0, 1fr); } }

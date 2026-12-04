@@ -3,21 +3,37 @@ import { commitmentStatus, DEFAULT_TRADE_BPS, live02MaximumPayment, MAX_TRADE_BP
 import { getLive02Commitment } from '../../../sdk/src/live02-reads.ts';
 import { esc } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
-import { deployment, explorer } from './deployments.js';
+import { defaultRelease, deployment, explorer, releaseLabel, router02 } from './deployments.js';
 
 const { funded, counter } = deployment.tokens;
 const amount = (value, token) => `${units(value, token.decimals)} ${token.symbol}`;
 const link = (path, text) => `<a href="${explorer}/${path}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
 const row = (label, value) => `<div class="kv-row"><dt>${label}</dt><dd>${value}</dd></div>`;
+/** Release, registry ID and router of the hook a quote or commitment uses. */
+export function releaseRow(release, hook) {
+  if (!release) return '';
+  const entry = router02[release];
+  return row('Release', `${releaseLabel[release]} · registry ID ${entry.hookIds[hook]} · router ${link(`address/${entry.router.address}`,
+    entry.router.address)}`);
+}
+/** Strategy value -> release and LIVE-02 selection kind. Only the default release accepts new trades. */
+export function parseStrategy(value) {
+  const legacy = value.startsWith('legacy-');
+  const kind = legacy ? value.slice(7) : value;
+  if (legacy && !kind.startsWith('recycle')) throw Error('Legacy hooks only settle existing commitments.');
+  return { release: legacy ? 'legacy' : defaultRelease, kind, recycle: kind.startsWith('recycle') };
+}
 
 export function renderTradeQuote(quote) {
   const { intent, leg, block, oracle, reserve, edge, hook, address, pool } = quote;
   const { order, quotedInput, quotedOutput, bps } = intent;
+  const release = quote.release ?? intent.release;
   const sellA = order.kind === 'sellA';
   const recycle = order.kind === 'recycle';
   const [from, to] = recycle ? [funded, counter] : [counter, funded];
   return `<dl class="kv trade-values">
     ${row(`Hook ${hook}`, link(`address/${address}`, address))}
+    ${releaseRow(release, hook)}
     ${row('Pool ID', `<code>${pool}</code>`)}
     ${row(sellA ? 'Exact pETH input' : 'Quoted input', amount(quotedInput, from))}
     ${row(sellA ? 'Quoted output' : 'Exact output', amount(quotedOutput, to))}
@@ -41,6 +57,7 @@ export function renderTradeResult(result, blockNumber) {
   return `<dl class="kv trade-values">
     ${row('Confirmed block', link(`block/${blockNumber}`, int(blockNumber)))}
     ${row(`Hook ${hook}`, link(`address/${address}`, address))}
+    ${releaseRow(result.release, hook)}
     ${row('Pool ID', `<code>${pool}</code>`)}
     ${row('Actual input', amount(result.input, from))}
     ${row('Actual output', amount(result.output, to))}
@@ -55,13 +72,30 @@ export function renderTradeResult(result, blockNumber) {
     '<p class="note">Per-LP amounts could not be verified for this block.</p>'}`;
 }
 
+/**
+ * In-kind settlement of an expired commitment, judged by the checked block's timestamp: `recover` for a filled pool,
+ * `lapse` for an unfilled reservation. Anyone may send it; funders receive their parts in kind.
+ */
+export function recoveryAction({ leg, block, hook, release }, { session, state }) {
+  const expired = block.timestamp > leg.deadline;
+  if (!expired || (leg.state !== 1 && leg.state !== 2)) return '';
+  const action = leg.state === 2 ? 'recover' : 'lapse';
+  const ready = session?.account && session.chainId === BigInt(deployment.chainId) && state === 'idle';
+  return `<p class="note">${action === 'recover' ? 'Recovery is eligible: the pool settles in kind to its original funders. Recycling can still execute while the commitment stays open.'
+    : 'This unfilled reservation has expired and can lapse back to its funders.'}</p>
+    <button class="btn btn-secondary" data-trade-settle="${action}" data-release="${release}" data-hook="${hook}" data-quote="${leg.quoteId}"
+      ${ready ? '' : 'disabled'}>${action === 'recover' ? 'Review in-kind recovery' : 'Review lapse'}</button>`;
+}
+
 export function mountTrades(root, { context, market, wallet, parseAmount, prepare }) {
   root.innerHTML = `<h2 id="trade-title">Trade on Sepolia</h2>
     <p class="note" id="trade-market" role="status"></p>
     <form id="trade-form" class="wallet-form">
       <label>Strategy<select name="kind"><option value="sellA">Hook A · exact pETH input</option>
         <option value="sellB">Hook B · exact pUSD output</option>
-        <option value="recycleA">Hook A · recycle commitment</option><option value="recycleB">Hook B · recycle commitment</option></select></label>
+        <option value="recycleA">Hook A · recycle commitment</option><option value="recycleB">Hook B · recycle commitment</option>
+        <option value="legacy-recycleA">Legacy Hook A · recycle a legacy commitment</option>
+        <option value="legacy-recycleB">Legacy Hook B · recycle a legacy commitment</option></select></label>
       <label id="trade-amount"><span id="trade-amount-label">Input (pETH)</span><input name="amount" inputmode="decimal" maxlength="40" required></label>
       <label id="trade-id" hidden>Quote ID<input name="quoteId" inputmode="numeric" maxlength="78"></label>
       <label id="trade-proof" hidden>Settlement transaction hash (optional)<input name="proof" maxlength="66"></label>
@@ -86,8 +120,7 @@ export function mountTrades(root, { context, market, wallet, parseAmount, prepar
   let renderedLeg = '';
 
   function fields() {
-    const mode = form.elements.kind.value;
-    const recycle = mode.startsWith('recycle');
+    const { kind: mode, recycle } = parseStrategy(form.elements.kind.value);
     root.querySelector('#trade-amount').hidden = recycle;
     root.querySelector('#trade-id').hidden = !recycle;
     root.querySelector('#trade-proof').hidden = !recycle;
@@ -103,19 +136,20 @@ export function mountTrades(root, { context, market, wallet, parseAmount, prepar
     const current = snapshot && now - snapshot.reserve.timestamp <= 120n;
     const oracle = current && snapshot.oracle?.validAtBlock && snapshot.oracle.withinHookLimit &&
       now <= snapshot.oracle.validUntil;
-    info.textContent = `Fundable: ${current ? amount(snapshot.reserve.active, funded) : 'Unavailable'} · Oracle: ${oracle ? 'Available' : 'Unavailable'}`;
+    info.textContent = `Fundable: ${current ? amount(snapshot.reserve.active, funded) : 'Unavailable'} · Oracle: ${oracle ? 'Available' : 'Unavailable'}` +
+      (oracle ? '' : '. Trades and recycles wait until the price reference is fresh; deposits, withdrawals and recovery do not use it. Confirmed receipts show completed trades.');
     message.textContent = busy ? 'Reading the quote…' : error;
     let legHtml = '';
     if (commitment) {
-      const { leg, block, hook } = commitment;
-      const remaining = leg.state && leg.deadline > now ? leg.deadline - now : 0n;
+      const { leg, block, hook, release } = commitment;
+      const remaining = leg.state && leg.deadline > block.timestamp ? leg.deadline - block.timestamp : 0n;
       legHtml = `<dl class="kv trade-values">
         ${row('Commitment key', `Hook ${hook} · ${link(`address/${leg.hook}`, leg.hook)} · #${leg.quoteId}`)}
+        ${releaseRow(release, hook)}
         ${row('Status at checked block', proved ? `${esc(proved.label)} · ${link(`tx/${proved.hash}`, 'Receipt')}` :
           commitmentStatus(leg.state, leg.deadline, block.timestamp))}
-        ${leg.state ? row('Time until recovery eligibility (approx.)', `${remaining} s`) : ''}
-      </dl>${leg.state === 2 && block.timestamp > leg.deadline
-        ? '<p class="note">Recovery is eligible. Recycling can still execute if the commitment remains open.</p>' : ''}`;
+        ${leg.state ? row('Time until recovery eligibility', `${remaining} s at block ${int(block.number)}`) : ''}
+      </dl>${recoveryAction(commitment, wallet())}`;
     }
     if (renderedLeg !== legHtml) legInfo.innerHTML = renderedLeg = legHtml;
     let html = '';
@@ -157,18 +191,19 @@ export function mountTrades(root, { context, market, wallet, parseAmount, prepar
     render();
     try {
       const { kind, amount, bps, proof, quoteId } = form.elements;
-      const pf = await context();
+      const strategy = parseStrategy(kind.value);
+      const pf = await context(strategy.release);
       let selection;
       let block;
       if (fields()) {
         if (!/^\d+$/.test(quoteId.value)) throw Error('Enter the positive integer quote ID.');
         const id = BigInt(quoteId.value);
         if (id <= 0n || id >= 1n << 256n) throw Error('Quote ID is out of range.');
-        const hook = kind.value.endsWith('A') ? 'A' : 'B';
+        const hook = strategy.kind.endsWith('A') ? 'A' : 'B';
         block = await pf.client.getBlock({ blockTag: 'latest' });
         const leg = await getLive02Commitment(pf, hook, id, undefined, block.number);
         if (version !== revision) return;
-        commitment = { leg, block, hook };
+        commitment = { leg, block, hook, release: strategy.release };
         if (leg.state !== 2) {
           if (proof.value) {
             const hash = proof.value;
@@ -180,10 +215,10 @@ export function mountTrades(root, { context, market, wallet, parseAmount, prepar
         }
         selection = { kind: 'recycle', hook, quoteId: id };
       } else {
-        selection = { kind: kind.value, amount: parseAmount(amount.value, kind.value === 'sellA' ? counter.decimals : funded.decimals) };
+        selection = { kind: strategy.kind, amount: parseAmount(amount.value, strategy.kind === 'sellA' ? counter.decimals : funded.decimals) };
       }
       const next = await quoteLive02Trade(pf, selection, BigInt(bps.value), block);
-      if (version === revision) quote = next;
+      if (version === revision) quote = { ...next, release: strategy.release };
     } catch (err) {
       if (version === revision) error = err.shortMessage ?? err.message;
     } finally {
@@ -195,7 +230,12 @@ export function mountTrades(root, { context, market, wallet, parseAmount, prepar
   });
   fields();
   root.addEventListener('click', event => {
-    if (event.target.closest('[data-trade-review]') && quote) prepare(quote.intent);
+    if (event.target.closest('[data-trade-review]') && quote) prepare({ ...quote.intent, release: quote.release });
+    const settle = event.target.closest('[data-trade-settle]');
+    if (settle && !settle.disabled) {
+      prepare({ kind: 'lp', action: settle.dataset.tradeSettle, owner: wallet().session.account, release: settle.dataset.release,
+        hook: settle.dataset.hook, quoteId: BigInt(settle.dataset.quote) });
+    }
   });
   render();
   return { render };

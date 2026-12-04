@@ -14,6 +14,10 @@ npm run preview
 
 Open http://127.0.0.1:4175/. For development with live reload, use `npm run dev` instead.
 
+## Hosted build
+
+Vercel uses `vercel.json` and Node 22. Set `DASHBOARD_URL` to the public dashboard origin before a hosted build. A Vercel build without that variable fails instead of linking to `127.0.0.1`. The dashboard project serves the RC1 replay at `/` and Live Sepolia at `/live/`. Steps and the preview checklist are in [Vercel readiness](../../docs/web01/VERCEL.md).
+
 ## Dashboard destination
 
 Copy `.env.example` to `.env.local` and set `DASHBOARD_URL` to the dashboard application's base URL. Restart the development server or rebuild after changing it. The local default is http://127.0.0.1:8764/. To run that dashboard separately, from this directory:

@@ -1,10 +1,11 @@
 import { defineConfig, loadEnv } from 'vite';
+import { resolveDashboardUrl } from './build/links.js';
 import { readRecording } from './build/recording.js';
 import { renderPage } from './src/components.js';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'DASHBOARD_');
-  const dashboard = env.DASHBOARD_URL || 'http://127.0.0.1:8764/';
+  const dashboard = resolveDashboardUrl(env.DASHBOARD_URL, process.env.VERCEL === '1');
   return {
     plugins: [{
       name: 'porkfolio-static-page',

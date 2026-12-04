@@ -9,6 +9,7 @@
   `npm --prefix frontend/website ci`, then `npm --prefix frontend/website run build`.
 
 Only the live app shows on-chain data; the dashboard replay and the website present recorded RC1 test-token data.
+Vercel settings for the website and for the combined replay/live dashboard are in [Vercel readiness](../docs/web01/VERCEL.md). New trades use the accepted ROUTER-02 replacement router and hooks; the legacy hooks remain for settlement and recovery.
 Status and evidence are in [Status](../docs/STATUS.md).
 
 To preview the dashboard locally, run `python3 -m http.server 8764 --bind 127.0.0.1 --directory frontend/rc1-dashboard`.

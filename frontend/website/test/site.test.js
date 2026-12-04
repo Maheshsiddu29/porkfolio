@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readRecording } from '../build/recording.js';
-import { dashboardLink } from '../build/links.js';
+import { dashboardLink, liveLink, resolveDashboardUrl } from '../build/links.js';
 import { renderPage } from '../src/components.js';
 
 test('the local demo contains the recorded deposits and funded hooks', () => {
@@ -30,8 +30,31 @@ test('links preserve the configured dashboard location and select the local reco
   assert.ok(!html.includes('—'));
 });
 
+test('a hosted build requires a public dashboard origin and local builds keep the loopback default', () => {
+  assert.equal(resolveDashboardUrl(undefined, false), 'http://127.0.0.1:8764/');
+  assert.equal(resolveDashboardUrl('', false), 'http://127.0.0.1:8764/');
+  assert.throws(() => resolveDashboardUrl('', true), /DASHBOARD_URL is required/);
+  assert.equal(resolveDashboardUrl('https://dash.example/'), 'https://dash.example/');
+});
+
 test('invalid dashboard configurations fail at build time', () => {
   for (const url of ['javascript:alert(1)', 'https://user:pass@example.com/', 'bad-url']) {
     assert.throws(() => dashboardLink(url));
   }
+});
+
+test('the judge quickstart links into the live dashboard and labels the test tokens', () => {
+  const dashboard = 'https://dash.example/app/?mode=read#/old';
+  assert.equal(liveLink(dashboard, 'lp'), 'https://dash.example/app/live/#lp');
+  assert.equal(liveLink('http://127.0.0.1:8764/'), 'http://127.0.0.1:8764/live/#start');
+  assert.throws(() => liveLink('javascript:alert(1)'));
+  const html = renderPage(readRecording(), dashboard);
+  for (const section of ['start', 'lp', 'trade', 'receipts']) assert.ok(html.includes(liveLink(dashboard, section)), section);
+  const steps = [...html.matchAll(/<span class="step-no" aria-hidden="true">(\d)<\/span>/g)].map(m => Number(m[1]));
+  assert.deepEqual(steps, [1, 2, 3, 4, 5, 6]);
+  assert.match(html, /pUSD and pETH are Porkfolio test tokens\.<\/strong> They have a fixed supply and no value/);
+  assert.match(html, /cannot be\s+redeemed for USDC, ETH or anything else/);
+  assert.match(html, /There is no faucet/);
+  assert.match(html, /disabled on Sepolia/);
+  assert.doesNotMatch(html, /The site and dashboard are read-only/);
 });

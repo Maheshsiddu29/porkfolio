@@ -44,3 +44,44 @@ test('review and result render distinct trade units, a scoped commitment and una
   assert.match(result, /Per-LP amounts could not be verified/);
   assert.ok(!result.includes(' credited'));
 });
+
+test('new trades use the replacement release and legacy hooks only settle existing commitments', async () => {
+  const { parseStrategy, releaseRow } = await import('../trade.js');
+  assert.deepEqual(parseStrategy('sellA'), { release: 'replacement', kind: 'sellA', recycle: false });
+  assert.deepEqual(parseStrategy('legacy-recycleB'), { release: 'legacy', kind: 'recycleB', recycle: true });
+  assert.throws(() => parseStrategy('legacy-sellA'), /only settle existing commitments/);
+  assert.match(releaseRow('replacement', 'A'), /Replacement · registry ID 3/);
+  assert.match(releaseRow('legacy', 'B'), /Legacy · registry ID 2/);
+  assert.equal(releaseRow(undefined, 'A'), '');
+});
+
+test('journal encoding keeps each trade on its own release pool', async () => {
+  const { encodeIntent, intentRelease } = await import('../wallet.js');
+  const { releases } = await import('../deployments.js');
+  const order = { kind: 'recycle', hook: 'A', quoteId: 3n, counterOut: 1n, maxFundedIn: 2n, deadline: 1_796_400_000n };
+  // A journal saved before releases existed has no release field and was a legacy trade.
+  assert.equal(intentRelease({ kind: 'trade', order }), 'legacy');
+  assert.throws(() => intentRelease({ kind: 'trade', order, release: 'other' }), /Unknown release/);
+  const legacyKey = live02PoolKey(releases.legacy, 'A');
+  const nextKey = live02PoolKey(releases.replacement, 'A');
+  const legacyData = encodeIntent({ kind: 'trade', order }).data.toLowerCase();
+  const nextData = encodeIntent({ kind: 'trade', order, release: 'replacement' }).data.toLowerCase();
+  assert.ok(legacyData.includes(legacyKey.hooks.slice(2).toLowerCase()));
+  assert.ok(!legacyData.includes(nextKey.hooks.slice(2).toLowerCase()));
+  assert.ok(nextData.includes(nextKey.hooks.slice(2).toLowerCase()));
+});
+
+test('recovery and lapse appear only after the checked block passes the deadline', async () => {
+  const { recoveryAction } = await import('../trade.js');
+  const session = { account: '0x0000000000000000000000000000000000000011', chainId: 11155111n };
+  const base = { hook: 'B', release: 'replacement', block: { timestamp: 1_000n } };
+  assert.equal(recoveryAction({ ...base, leg: { state: 2, deadline: 1_000n, quoteId: 1n } }, { session, state: 'idle' }), '');
+  const recover = recoveryAction({ ...base, leg: { state: 2, deadline: 999n, quoteId: 1n } }, { session, state: 'idle' });
+  assert.match(recover, /data-trade-settle="recover"/);
+  assert.match(recover, /data-release="replacement" data-hook="B" data-quote="1"/);
+  assert.doesNotMatch(recover, /disabled/);
+  const lapse = recoveryAction({ ...base, leg: { state: 1, deadline: 999n, quoteId: 2n } }, { session: {}, state: 'idle' });
+  assert.match(lapse, /data-trade-settle="lapse"/);
+  assert.match(lapse, /disabled/);
+  assert.equal(recoveryAction({ ...base, leg: { state: 0, deadline: 1n, quoteId: 3n } }, { session, state: 'idle' }), '');
+});

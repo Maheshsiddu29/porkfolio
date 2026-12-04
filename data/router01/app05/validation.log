@@ -1,0 +1,540 @@
+APP-05 validation 2026-12-04T03:44:43Z node v22.21.0 HEAD 89a0ec0 (uncommitted changes)
+=== sdk $ npm test
+
+> @porkfolio/sdk@0.3.0-rc2 test
+> node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/offline.test.ts test/live02.test.ts test/router02.test.ts test/lp.test.ts
+
+TAP version 13
+# Subtest: pinned manifest rejects substitutions and wrong chain or receipt anchor before runtime reads
+ok 1 - pinned manifest rejects substitutions and wrong chain or receipt anchor before runtime reads
+  ---
+  duration_ms: 1.543708
+  type: 'test'
+  ...
+# Subtest: runtime verification rejects missing, different and wrong-length code even on the correct chain
+ok 2 - runtime verification rejects missing, different and wrong-length code even on the correct chain
+  ---
+  duration_ms: 1.626166
+  type: 'test'
+  ...
+# Subtest: pool ordering and direction follow currency addresses while LP balances stay in semantic order
+ok 3 - pool ordering and direction follow currency addresses while LP balances stay in semantic order
+  ---
+  duration_ms: 4.434333
+  type: 'test'
+  ...
+# Subtest: bigint-backed LP reads use the requested block, preserve maturity and propagate unavailable state
+ok 4 - bigint-backed LP reads use the requested block, preserve maturity and propagate unavailable state
+  ---
+  duration_ms: 0.884917
+  type: 'test'
+  ...
+# Subtest: Permit2 distinguishes stored allowances from usable allowance at expiration
+ok 5 - Permit2 distinguishes stored allowances from usable allowance at expiration
+  ---
+  duration_ms: 0.2795
+  type: 'test'
+  ...
+# Subtest: hook-local quote IDs preserve attribution and each sell amount has its own denomination
+ok 6 - hook-local quote IDs preserve attribution and each sell amount has its own denomination
+  ---
+  duration_ms: 0.317958
+  type: 'test'
+  ...
+# Subtest: shared SDK-02 methods remain ABI compatible with their LIVE-02 artifacts
+ok 7 - shared SDK-02 methods remain ABI compatible with their LIVE-02 artifacts
+  ---
+  duration_ms: 0.434416
+  type: 'test'
+  ...
+# Subtest: four confirmed LIVE-02 trades reproduce UniversalRouter calldata byte for byte
+ok 8 - four confirmed LIVE-02 trades reproduce UniversalRouter calldata byte for byte
+  ---
+  duration_ms: 1.042292
+  type: 'test'
+  ...
+# Subtest: each LP action targets its contract with an exact amount and the owner as recipient
+ok 9 - each LP action targets its contract with an exact amount and the owner as recipient
+  ---
+  duration_ms: 2.577042
+  type: 'test'
+  ...
+# Subtest: recovery targets the commitment’s own release hook
+ok 10 - recovery targets the commitment’s own release hook
+  ---
+  duration_ms: 0.849584
+  type: 'test'
+  ...
+# Subtest: invalid amounts, fractions and empty deposits are refused before any wallet request
+ok 11 - invalid amounts, fractions and empty deposits are refused before any wallet request
+  ---
+  duration_ms: 0.22525
+  type: 'test'
+  ...
+# Subtest: deposit steps run approve, mint, approve-claims, deposit with exact remaining amounts
+ok 12 - deposit steps run approve, mint, approve-claims, deposit with exact remaining amounts
+  ---
+  duration_ms: 0.215709
+  type: 'test'
+  ...
+# Subtest: the deposit minimum uses the shard reference prices: 1,000 pUSD or 1/3 pETH
+ok 13 - the deposit minimum uses the shard reference prices: 1,000 pUSD or 1/3 pETH
+  ---
+  duration_ms: 0.073041
+  type: 'test'
+  ...
+# Subtest: claims convert to tokens only after an exact gateway claim allowance, because the gateway burns them
+ok 14 - claims convert to tokens only after an exact gateway claim allowance, because the gateway burns them
+  ---
+  duration_ms: 0.273833
+  type: 'test'
+  ...
+# Subtest: manifest validates its version, addresses and fork anchor before RPC access
+ok 15 - manifest validates its version, addresses and fork anchor before RPC access
+  ---
+  duration_ms: 1.261209
+  type: 'test'
+  ...
+# Subtest: wrong chain fails before deployment reads
+ok 16 - wrong chain fails before deployment reads
+  ---
+  duration_ms: 1.073708
+  type: 'test'
+  ...
+# Subtest: decodes ERC-7751 wrapper and preserves the inner bigint arguments
+ok 17 - decodes ERC-7751 wrapper and preserves the inner bigint arguments
+  ---
+  duration_ms: 5.50975
+  type: 'test'
+  ...
+# Subtest: decodes indexed hook and quote id plus raw reserves from a shard event
+ok 18 - decodes indexed hook and quote id plus raw reserves from a shard event
+  ---
+  duration_ms: 0.493541
+  type: 'test'
+  ...
+# Subtest: the pinned ROUTER-02 projection rejects any edit and defaults new trades to the replacement
+ok 19 - the pinned ROUTER-02 projection rejects any edit and defaults new trades to the replacement
+  ---
+  duration_ms: 0.949458
+  type: 'test'
+  ...
+# Subtest: release views share the reserve and swap only router, hooks and pool IDs
+ok 20 - release views share the reserve and swap only router, hooks and pool IDs
+  ---
+  duration_ms: 4.255
+  type: 'test'
+  ...
+# Subtest: hook IDs and commitment ownership distinguish the releases
+ok 21 - hook IDs and commitment ownership distinguish the releases
+  ---
+  duration_ms: 0.400209
+  type: 'test'
+  ...
+# Subtest: new trades encode the replacement pool; legacy recycles keep the legacy pool
+ok 22 - new trades encode the replacement pool; legacy recycles keep the legacy pool
+  ---
+  duration_ms: 3.106917
+  type: 'test'
+  ...
+# Subtest: the connector fails closed when the ROUTER-02 anchor block differs
+ok 23 - the connector fails closed when the ROUTER-02 anchor block differs
+  ---
+  duration_ms: 0.268875
+  type: 'test'
+  ...
+# Subtest: lot countdowns use the block timestamp and mature exactly at deposit + 86,400 s
+ok 24 - lot countdowns use the block timestamp and mature exactly at deposit + 86,400 s
+  ---
+  duration_ms: 0.115
+  type: 'test'
+  ...
+# Subtest: withdrawal eligibility explains floors, commitments and queue locks without inventing amounts
+ok 25 - withdrawal eligibility explains floors, commitments and queue locks without inventing amounts
+  ---
+  duration_ms: 0.179292
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 339.752417
+exit=0
+=== sdk $ npm run typecheck
+
+> @porkfolio/sdk@0.3.0-rc2 typecheck
+> tsc --noEmit
+
+exit=0
+=== sdk $ npm run abi:check
+
+> @porkfolio/sdk@0.3.0-rc2 abi:check
+> node scripts/gen-live02.mjs --check && node scripts/gen-router02.mjs --check
+
+exit=0
+=== sdk $ npm run build
+
+> @porkfolio/sdk@0.3.0-rc2 build
+> tsc -p tsconfig.build.json
+
+exit=0
+=== sdk $ npm run test:fork
+
+> @porkfolio/sdk@0.3.0-rc2 test:fork
+> bash scripts/test-router02-fork.sh
+
+TAP version 13
+# Subtest: the connector verifies both releases on the fork and defaults new trades to the replacement
+ok 1 - the connector verifies both releases on the fork and defaults new trades to the replacement
+  ---
+  duration_ms: 21149.207875
+  type: 'test'
+  ...
+# Subtest: replacement Hook A sale funds a commitment through the replacement router and recycling credits original funders
+ok 2 - replacement Hook A sale funds a commitment through the replacement router and recycling credits original funders
+  ---
+  duration_ms: 12881.75025
+  type: 'test'
+  ...
+# Subtest: replacement Hook B exact-output sale and recycle reconcile on the shared shard
+ok 3 - replacement Hook B exact-output sale and recycle reconcile on the shared shard
+  ---
+  duration_ms: 8374.069417
+  type: 'test'
+  ...
+# Subtest: legacy hooks still settle their own commitments: recycle and in-kind recovery
+ok 4 - legacy hooks still settle their own commitments: recycle and in-kind recovery
+  ---
+  duration_ms: 13050.500125
+  type: 'test'
+  ...
+# Subtest: deposit creates a lot maturing 86,400 s after its block; withdrawal follows the simulated redeem
+ok 5 - deposit creates a lot maturing 86,400 s after its block; withdrawal follows the simulated redeem
+  ---
+  duration_ms: 14788.352458
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 74447.78475
+exit=0
+=== frontend/rc1-dashboard/live $ npm test
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: live values retain the exact 6 and 18 decimal amounts and render the shared reserve once
+ok 1 - live values retain the exact 6 and 18 decimal amounts and render the shared reserve once
+  ---
+  duration_ms: 1.796625
+  type: 'test'
+  ...
+# Subtest: oracle mid uses raw sorted v4 currency units, with flooring in either direction
+ok 2 - oracle mid uses raw sorted v4 currency units, with flooring in either direction
+  ---
+  duration_ms: 0.0835
+  type: 'test'
+  ...
+# Subtest: capital enumerates occupied slots including vacancies and sums only exposure and queue locks
+ok 3 - capital enumerates occupied slots including vacancies and sums only exposure and queue locks
+  ---
+  duration_ms: 0.597792
+  type: 'test'
+  ...
+# Subtest: oracle failure or expiry leaves backing, capital and lending visible
+ok 4 - oracle failure or expiry leaves backing, capital and lending visible
+  ---
+  duration_ms: 0.191
+  type: 'test'
+  ...
+# Subtest: loading, verification unavailable and stale snapshots remain distinct without recorded fallbacks
+ok 5 - loading, verification unavailable and stale snapshots remain distinct without recorded fallbacks
+  ---
+  duration_ms: 0.581125
+  type: 'test'
+  ...
+# Subtest: hosted reads stay on public Sepolia; new trades use the accepted replacement and legacy stays pinned
+ok 6 - hosted reads stay on public Sepolia; new trades use the accepted replacement and legacy stays pinned
+  ---
+  duration_ms: 0.84925
+  type: 'test'
+  ...
+# Subtest: the overview shows replacement hooks for new trades and a separate legacy settlement panel
+ok 7 - the overview shows replacement hooks for new trades and a separate legacy settlement panel
+  ---
+  duration_ms: 0.162125
+  type: 'test'
+  ...
+# Subtest: public RPC rate limiting applies a bounded backoff
+ok 8 - public RPC rate limiting applies a bounded backoff
+  ---
+  duration_ms: 0.072791
+  type: 'test'
+  ...
+# Subtest: countdown follows the latest block timestamp, not the device clock
+ok 9 - countdown follows the latest block timestamp, not the device clock
+  ---
+  duration_ms: 1.631583
+  type: 'test'
+  ...
+# Subtest: no position, loading and read errors stay distinct
+ok 10 - no position, loading and read errors stay distinct
+  ---
+  duration_ms: 0.1285
+  type: 'test'
+  ...
+# Subtest: withdrawal percentages convert exactly to ppm and refuse out-of-range input
+ok 11 - withdrawal percentages convert exactly to ppm and refuse out-of-range input
+  ---
+  duration_ms: 0.320625
+  type: 'test'
+  ...
+# Subtest: the deposit plan marks finished, next and pending steps
+ok 12 - the deposit plan marks finished, next and pending steps
+  ---
+  duration_ms: 0.479291
+  type: 'test'
+  ...
+# Subtest: LP reviews show the exact action, simulated payout and confirmed lot maturity
+ok 13 - LP reviews show the exact action, simulated payout and confirmed lot maturity
+  ---
+  duration_ms: 157.279
+  type: 'test'
+  ...
+# Subtest: 50 bps rounds bounds inward at raw token precision
+ok 14 - 50 bps rounds bounds inward at raw token precision
+  ---
+  duration_ms: 0.768125
+  type: 'test'
+  ...
+# Subtest: hook-specific sale and recycle limits keep the correct input asset
+ok 15 - hook-specific sale and recycle limits keep the correct input asset
+  ---
+  duration_ms: 0.074042
+  type: 'test'
+  ...
+# Subtest: expiry and a cleared commitment do not assert settlement
+ok 16 - expiry and a cleared commitment do not assert settlement
+  ---
+  duration_ms: 0.054208
+  type: 'test'
+  ...
+# Subtest: review and result render distinct trade units, a scoped commitment and unavailable LP parts
+ok 17 - review and result render distinct trade units, a scoped commitment and unavailable LP parts
+  ---
+  duration_ms: 1.40875
+  type: 'test'
+  ...
+# Subtest: new trades use the replacement release and legacy hooks only settle existing commitments
+ok 18 - new trades use the replacement release and legacy hooks only settle existing commitments
+  ---
+  duration_ms: 0.177042
+  type: 'test'
+  ...
+# Subtest: journal encoding keeps each trade on its own release pool
+ok 19 - journal encoding keeps each trade on its own release pool
+  ---
+  duration_ms: 155.777375
+  type: 'test'
+  ...
+# Subtest: recovery and lapse appear only after the checked block passes the deadline
+ok 20 - recovery and lapse appear only after the checked block passes the deadline
+  ---
+  duration_ms: 0.228
+  type: 'test'
+  ...
+# Subtest: connect, explicit switch, account changes, disconnect and silent reconnect request no transaction or signature
+ok 21 - connect, explicit switch, account changes, disconnect and silent reconnect request no transaction or signature
+  ---
+  duration_ms: 2.363209
+  type: 'test'
+  ...
+# Subtest: bounded raw amount and pinned spender and token encoded separately for both approvals
+ok 22 - bounded raw amount and pinned spender and token encoded separately for both approvals
+  ---
+  duration_ms: 1.422708
+  type: 'test'
+  ...
+# Subtest: Permit2 allowance is bounded by its upstream allowance and expires after the recorded second
+ok 23 - Permit2 allowance is bounded by its upstream allowance and expires after the recorded second
+  ---
+  duration_ms: 0.303459
+  type: 'test'
+  ...
+# Subtest: preflight fails closed on wrong account, chain, stale data, insufficient ETH, and delegated accounts
+ok 24 - preflight fails closed on wrong account, chain, stale data, insufficient ETH, and delegated accounts
+  ---
+  duration_ms: 1.041541
+  type: 'test'
+  ...
+# Subtest: user rejection is explicit and concurrent submissions make one wallet request
+ok 25 - user rejection is explicit and concurrent submissions make one wallet request
+  ---
+  duration_ms: 0.577
+  type: 'test'
+  ...
+# Subtest: receipt needs confirmations and reconciled effect, tracks revert and invalidates a reorganization
+ok 26 - receipt needs confirmations and reconciled effect, tracks revert and invalidates a reorganization
+  ---
+  duration_ms: 0.725458
+  type: 'test'
+  ...
+# Subtest: changed calldata, EIP-7702 type, wrapper destination and sender code are held for review
+ok 27 - changed calldata, EIP-7702 type, wrapper destination and sender code are held for review
+  ---
+  duration_ms: 0.645709
+  type: 'test'
+  ...
+# Subtest: replacement or cancellation uses observed sender and nonce, and skips any success claim
+ok 28 - replacement or cancellation uses observed sender and nonce, and skips any success claim
+  ---
+  duration_ms: 0.221041
+  type: 'test'
+  ...
+# Subtest: missing and ambiguous wallet submissions stay unresolved across retries and reloads
+ok 29 - missing and ambiguous wallet submissions stay unresolved across retries and reloads
+  ---
+  duration_ms: 0.529625
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 523.935583
+exit=0
+=== frontend/rc1-dashboard/live $ npm run abi:check
+
+> abi:check
+> npm --prefix ../../../sdk run abi:check
+
+
+> @porkfolio/sdk@0.3.0-rc2 abi:check
+> node scripts/gen-live02.mjs --check && node scripts/gen-router02.mjs --check
+
+exit=0
+=== frontend/rc1-dashboard/live $ npm run build
+
+> build
+> vite build --config vite.config.js
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 876 modules transformed.
+rendering chunks...
+computing gzip size...
+live/dist/index.html                                      1.19 kB │ gzip:   0.61 kB
+live/dist/live/index.html                                 1.40 kB │ gzip:   0.62 kB
+live/dist/assets/google-sans-flex-latin-CRMKv9uI.woff2   50.83 kB
+live/dist/assets/live-zvepXPhf.css                        4.51 kB │ gzip:   1.49 kB
+live/dist/assets/render-DhO0y1aw.css                     28.68 kB │ gzip:   7.65 kB
+live/dist/assets/ccip-B-z7Lqji.js                         2.92 kB │ gzip:   1.35 kB
+live/dist/assets/replay-rq2z9Meg.js                       4.46 kB │ gzip:   2.02 kB
+live/dist/assets/render-eOawVMup.js                      70.06 kB │ gzip:  24.02 kB
+live/dist/assets/live-AyvczNeI.js                       536.77 kB │ gzip: 139.57 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.23s
+exit=0
+=== frontend/rc1-dashboard/live $ npm run test:e2e:fork
+
+> test:e2e:fork
+> node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/e2e-fork.mjs
+
+✓ overview verified both releases {"status":"live"}
+✓ wallet connected {"lp":"Reading LP maturity…"}
+✓ wrong network blocks LP actions with an explanation 
+✓ replacement Hook A sale opened a commitment {"quoteId":"2"}
+✓ legacy Hook A commitment opened on the fork (fixture) {"quoteId":"4"}
+✓ no recovery action before the commitment deadline 
+✓ expired replacement commitment recovered in kind {"quoteId":"2"}
+✓ expired legacy commitment recovered in kind through the legacy option {"quoteId":"4"}
+✓ below-minimum deposit refused before any transaction 
+✓ wallet rejection reported; no transaction recorded 
+✓ four-step deposit confirmed and verified {"steps":["Approve the claim gateway","Mint ERC-6909 claims","Approve the shard for claims","Deposit to the shared shard"]}
+✓ withdrawal refused while the new lot is unexpired 
+✓ mature withdrawal previewed and executed 
+✓ claims converted back to pUSD after an exact gateway claim approval 
+✓ mobile layout without horizontal overflow; input error shown 
+APP-05 fork browser test passed: 15 steps, 16 screenshots.
+exit=0
+=== frontend/website $ npm test
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: the local demo contains the recorded deposits and funded hooks
+ok 1 - the local demo contains the recorded deposits and funded hooks
+  ---
+  duration_ms: 5.969875
+  type: 'test'
+  ...
+# Subtest: the lending snapshot uses disjoint USDC amounts from the selected block
+ok 2 - the lending snapshot uses disjoint USDC amounts from the selected block
+  ---
+  duration_ms: 2.474125
+  type: 'test'
+  ...
+# Subtest: links preserve the configured dashboard location and select the local recording stage
+ok 3 - links preserve the configured dashboard location and select the local recording stage
+  ---
+  duration_ms: 2.689709
+  type: 'test'
+  ...
+# Subtest: a hosted build requires a public dashboard origin and local builds keep the loopback default
+ok 4 - a hosted build requires a public dashboard origin and local builds keep the loopback default
+  ---
+  duration_ms: 0.165625
+  type: 'test'
+  ...
+# Subtest: invalid dashboard configurations fail at build time
+ok 5 - invalid dashboard configurations fail at build time
+  ---
+  duration_ms: 0.074458
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.76575
+exit=0
+=== frontend/website $ npm run build
+
+> build
+> vite build
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 4 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  9.81 kB │ gzip: 2.50 kB
+dist/assets/index-Jn0ls0ir.css  11.04 kB │ gzip: 3.58 kB
+dist/assets/index-BIWX7CMb.js    1.04 kB │ gzip: 0.54 kB
+✓ built in 182ms
+exit=0

@@ -1,12 +1,12 @@
 import { esc, pig, renderHeader } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
 import { valueLive02Reserve } from '../../../sdk/src/live02-reads.ts';
-import { deployment, explorer } from './deployments.js';
+import { defaultRelease, deployment, explorer, releaseLabel, releases, router02 } from './deployments.js';
 import { freshness } from './read.js';
 
 export const NAV = [
   ['overview', 'Overview'], ['liquidity', 'Liquidity'], ['hooks', 'Hooks & Curators'],
-  ['lending', 'Lending & Earnings'], ['network', 'Network'], ['trade', 'Trade'], ['wallet', 'Wallet'],
+  ['lending', 'Lending & Earnings'], ['network', 'Network'], ['trade', 'Trade'], ['lp', 'Liquidity provider'], ['wallet', 'Wallet'],
 ];
 
 const unavailable = '<span class="na">Unavailable</span>';
@@ -53,15 +53,35 @@ function hookCard(hook, status) {
   const first = hook === 'A';
   const contract = deployment.contracts[first ? 'hookA' : 'hookB'].address;
   const pool = deployment.pools[first ? 'poolIdA' : 'poolIdB'];
+  const entry = router02[defaultRelease];
   return `<article class="panel live-hook">
     <div class="live-section-heading"><h3>Hook ${hook}</h3><span class="tag ${status[0]}">${status[1]}</span></div>
     <p class="lede-s">${first ? 'Exact-input sell' : 'Exact-output sell · size-dependent edge'}</p>
     <dl class="kv live-identities">
       ${row('Hook address', address(contract))}
+      ${row('Release', `${releaseLabel[defaultRelease]} · registry ID ${entry.hookIds[hook]}`)}
+      ${row('Router', address(deployment.contracts.router.address))}
       ${row('Pool ID', `<code class="mono" data-pool="${hook}">${esc(pool)}</code>`)}
       ${row('Shared shard', address(deployment.contracts.shard.address))}
     </dl>
   </article>`;
+}
+
+/** Legacy contracts stay available to settle and recover their own commitments and for historical reads. */
+function legacyPanel() {
+  const legacy = releases.legacy;
+  return `<section id="legacy" class="panel" aria-labelledby="legacy-title">
+    <h2 id="legacy-title">Legacy settlement</h2>
+    <p class="note">New trades use the replacement hooks. The legacy hooks share the same shard and remain available to
+      recycle or recover their own commitments.</p>
+    <dl class="kv">
+      ${row('Legacy router', address(legacy.contracts.router.address))}
+      ${row(`Legacy Hook A · registry ID ${router02.legacy.hookIds.A}`, address(legacy.contracts.hookA.address))}
+      ${row('Legacy pool A', `<code class="mono" data-legacy-pool="A">${esc(legacy.pools.poolIdA)}</code>`)}
+      ${row(`Legacy Hook B · registry ID ${router02.legacy.hookIds.B}`, address(legacy.contracts.hookB.address))}
+      ${row('Legacy pool B', `<code class="mono" data-legacy-pool="B">${esc(legacy.pools.poolIdB)}</code>`)}
+    </dl>
+  </section>`;
 }
 
 export function renderLive(state, now) {
@@ -91,8 +111,9 @@ export function renderLive(state, now) {
   </dl>` : '';
   return `<section id="overview" class="live-overview" aria-labelledby="live-title">
     <div class="live-heading">
-      <div><p class="eyebrow">Ethereum Sepolia · LIVE-02</p><h1 id="live-title" class="page-title">Live overview</h1></div>
-      <button id="refresh-live" class="btn btn-secondary" type="button"${(state.busy || retryScheduled) ? ' aria-disabled="true"' : ''}>${refreshLabel}</button>
+      <div><p class="eyebrow">Ethereum Sepolia · LIVE-02 · ${releaseLabel[defaultRelease]} release</p><h1 id="live-title" class="page-title">Live overview</h1></div>
+      <div class="wallet-actions"><a class="btn btn-primary" href="#start">Start here</a>
+      <button id="refresh-live" class="btn btn-secondary" type="button"${(state.busy || retryScheduled) ? ' aria-disabled="true"' : ''}>${refreshLabel}</button></div>
     </div>
     <div class="live-status" data-status="${status}" role="status"><span class="tag ${tag}">${label}</span>
       ${note ? `<span>${esc(note)}</span>` : ''}${metadata}
@@ -131,6 +152,7 @@ export function renderLive(state, now) {
     <div class="grid2">${hookCard('A', availability)}${hookCard('B', availability)}</div>
     <p class="note">Both hooks use the same reserve. Funding depends on the quote size, route limits and trader approvals.</p>
   </section>
+  ${legacyPanel()}
   <div class="grid2 live-bottom">
     <section id="lending" class="panel" aria-labelledby="lending-title">
       <h2 id="lending-title">Lending &amp; Earnings</h2>
@@ -146,6 +168,8 @@ export function renderLive(state, now) {
         ${row('Chain', `Ethereum Sepolia · ${deployment.chainId}`)}
         ${row('Oracle reference', oracle ? `<span class="tag tag-ok">Valid · ${int(oracle.uncertaintyPips)} pips</span>` : unavailable)}
         ${row('PoolManager', address(deployment.poolManager.address))}
+        ${row('Router for new trades', address(deployment.contracts.router.address))}
+        ${row('Deployment manifest', `ROUTER-02 v${router02.manifestVersion} · verified at block ${block(router02.verifiedAt.blockNumber)}`)}
       </dl>
     </section>
   </div>`;

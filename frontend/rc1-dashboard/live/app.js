@@ -1,8 +1,11 @@
 import { freshness, isRateLimited, makeClient, makeReader, refreshDelay } from './read.js';
 import { currentOracle, liveHeader, renderLive } from './view.js';
+import { renderReceipts, renderWhy } from './guide.js';
 import { mountWallet } from './wallet.js';
 
 document.getElementById('live-header').innerHTML = liveHeader();
+document.getElementById('why').innerHTML = renderWhy();
+document.getElementById('receipts').innerHTML = renderReceipts();
 const content = document.getElementById('live-content');
 const nav = document.getElementById('site-nav');
 const menu = document.querySelector('[data-action="menu"]');
@@ -92,6 +95,7 @@ setInterval(() => {
 selectSection();
 render();
 wallet = mountWallet(document.getElementById('wallet'), client, {
-  tradeRoot: document.getElementById('trade'), market: () => state.error ? null : state.snapshot, onTradeChange: refresh,
+  tradeRoot: document.getElementById('trade'), lpRoot: document.getElementById('lp'), startRoot: document.getElementById('start'),
+  market: () => state.error ? null : state.snapshot, onTradeChange: refresh,
 });
 refresh();

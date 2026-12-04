@@ -7,6 +7,8 @@
     "dev": "vite --config vite.config.js --host 127.0.0.1",
     "build": "vite build --config vite.config.js",
     "test": "node --test",
+    "test:e2e:fork": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/e2e-fork.mjs",
+    "test:e2e:judge": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/e2e-judge.mjs",
     "abi": "npm --prefix ../../../sdk run abi",
     "abi:check": "npm --prefix ../../../sdk run abi:check"
   },

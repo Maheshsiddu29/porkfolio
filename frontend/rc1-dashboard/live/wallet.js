@@ -1,12 +1,17 @@
 import { formatEther, parseUnits } from 'viem';
 import { encodeLive02Approval, getLive02Wallet, validateLive02Approval, verifyLive02Approval }
   from '../../../sdk/src/live02-approvals.ts';
-import { connectLive02 } from '../../../sdk/src/live02.ts';
+import { getLive02LpEligibility } from '../../../sdk/src/live02-maturity.ts';
+import { LP_ACTION_LABEL, encodeLive02LpAction, getLive02LpWallet, nextClaimsStep, nextDepositStep, validateLive02LpAction,
+  verifyLive02LpAction } from '../../../sdk/src/live02-lp.ts';
+import { connectRouter02, releaseContext } from '../../../sdk/src/router02.ts';
 import { encodeLive02Trade } from '../../../sdk/src/live02-transactions.ts';
 import { validateLive02Trade, verifyLive02Trade } from '../../../sdk/src/live02-trades.ts';
 import { esc } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
-import { deployment, explorer } from './deployments.js';
+import { defaultRelease, deployment, explorer, releases } from './deployments.js';
+import { mountStart } from './guide.js';
+import { mountLp } from './lp.js';
 import { accountType, makeTransactionManager } from './transaction.js';
 import { discoverWallets, makeWalletSession } from './wallet-session.js';
 import { mountTrades, renderTradeQuote, renderTradeResult } from './trade.js';
@@ -61,8 +66,41 @@ function renderBalances(snapshot) {
     }).join('')}</div>`;
 }
 
-function encodeIntent(intent) {
-  return intent.kind === 'trade' ? encodeLive02Trade(deployment, intent.order) : encodeLive02Approval(deployment, intent);
+/** Trade intents carry their release; a journal saved before releases existed is a legacy trade. */
+export function intentRelease(intent) {
+  const release = intent.release ?? 'legacy';
+  if (!releases[release]) throw Error('Unknown release');
+  return release;
+}
+
+export function encodeIntent(intent) {
+  if (intent.kind === 'lp') return encodeLive02LpAction(releases[intentRelease(intent)], intent);
+  return intent.kind === 'trade' ? encodeLive02Trade(releases[intentRelease(intent)], intent.order)
+    : encodeLive02Approval(deployment, intent);
+}
+
+/** Review and result rows for an LP lifecycle transaction. */
+export function renderLpRows(intent, details, result) {
+  const token = intent.token ? deployment.tokens[intent.token] : null;
+  const rows = [row('Action', esc(LP_ACTION_LABEL[intent.action]))];
+  if (token) rows.push(row('Exact amount', tokenUnits(intent.amount, token)));
+  if (intent.action === 'deposit') {
+    rows.push(row('Deposit', `${tokenUnits(intent.fundedAmount, deployment.tokens.funded)} · ${tokenUnits(intent.counterAmount, deployment.tokens.counter)}`));
+    if (details?.maturesAt && !result) rows.push(row('Lot maturity if mined now', `${utc(details.maturesAt)} (block time + 86,400 s)`));
+  }
+  if (intent.action === 'redeem') {
+    rows.push(row('Share of unlocked balance', `${units(intent.fraction, 4)}%`));
+    if (details?.preview) rows.push(row('Simulated payout at the review block',
+      `${tokenUnits(details.preview.funded, deployment.tokens.funded)} · ${tokenUnits(details.preview.counter, deployment.tokens.counter)} as claims`));
+  }
+  if (intent.action === 'recover' || intent.action === 'lapse') {
+    rows.push(row('Commitment', `${intent.release === 'legacy' ? 'Legacy' : 'Replacement'} Hook ${intent.hook} · #${intent.quoteId}`));
+    if (details?.leg) rows.push(row('Deadline passed', `${utc(details.leg.deadline)} · funders receive the pool in kind`));
+  }
+  if (result?.maturesAt) rows.push(row('New lot matures', `${utc(result.maturesAt)} (deposit block ${utc(result.depositedAt)} + 86,400 s)`));
+  if (result?.action === 'redeem') rows.push(row('Paid as claims', `${tokenUnits(result.funded, deployment.tokens.funded)} · ${tokenUnits(result.counter, deployment.tokens.counter)}`));
+  if (result?.action === 'recover' || result?.action === 'lapse') rows.push(row('Settled in kind', `${int(result.funders)} original funder(s)`));
+  return rows.join('');
 }
 
 function renderTransaction(state) {
@@ -71,6 +109,7 @@ function renderTransaction(state) {
   const intent = preview?.intent ?? state.journal?.intent;
   const tx = intent ? encodeIntent(intent) : null;
   const trade = intent?.kind === 'trade';
+  const lp = intent?.kind === 'lp';
   const details = trade && preview?.details;
   const account = preview?.request.account ?? state.journal?.account;
   const receipt = state.receipt;
@@ -80,19 +119,22 @@ function renderTransaction(state) {
     ${tx ? `<dl class="kv">
       ${row('Network', 'Ethereum Sepolia · 11155111')}
       ${row('Account', addressLink(account))}
-      ${trade ? '' : row('Token', `${deployment.tokens[intent.token].symbol} · ${addressLink(deployment.tokens[intent.token].address)}`) +
+      ${trade || lp ? '' : row('Token', `${deployment.tokens[intent.token].symbol} · ${addressLink(deployment.tokens[intent.token].address)}`) +
         row('Spender', `${intent.kind === 'erc20' ? 'Permit2' : 'Universal Router'} · ${addressLink(tx.spender)}`)}
+      ${lp && tx.spender ? row('Spender', addressLink(tx.spender)) : ''}
       ${row('Transaction destination', addressLink(tx.to))}
-      ${trade ? '' : row('Exact allowance', tokenUnits(intent.amount, deployment.tokens[intent.token])) +
+      ${lp ? renderLpRows(intent, preview?.details, state.status === 'success' ? state.result : null) : ''}
+      ${trade || lp ? '' : row('Exact allowance', tokenUnits(intent.amount, deployment.tokens[intent.token])) +
         row('Expiration', intent.kind === 'permit2' ? expiryTime(intent.expiration) : 'No on-chain ERC-20 expiry')}
       ${preview ? row('Estimated gas', int(preview.estimate)) +
         row('Maximum estimated fee', eth(preview.gas * preview.maxFee)) : ''}
       ${receipt ? row('Actual gas used', int(receipt.gasUsed)) +
         row('Actual gas fee', eth(receipt.gasUsed * receipt.effectiveGasPrice)) : ''}
     </dl>` : ''}
-    ${details && state.status !== 'success' ? renderTradeQuote({ ...details, intent: { ...details.intent, order: intent.order } }) : ''}
+    ${details && state.status !== 'success' ? renderTradeQuote({ ...details, release: intentRelease(intent),
+      intent: { ...details.intent, order: intent.order } }) : ''}
     ${trade && state.status === 'ready' ? '<p class="note">The preflight passed at the displayed block. Execution can still fail if chain state changes before inclusion.</p>' : ''}
-    ${trade && state.status === 'success' ? renderTradeResult(state.result, receipt.blockNumber) : ''}
+    ${trade && state.status === 'success' ? renderTradeResult({ ...state.result, release: intentRelease(intent) }, receipt.blockNumber) : ''}
     ${hash ? `<p><a href="${explorer}/tx/${esc(hash)}" target="_blank" rel="noopener noreferrer">View ${state.journal.replacement ? 'replacement' : 'transaction'} on Sepolia</a></p>` : ''}
     <div class="wallet-actions">
       ${state.status === 'ready' ? '<button class="btn btn-primary" data-wallet-action="sign">Request wallet confirmation</button>' : ''}
@@ -100,7 +142,7 @@ function renderTransaction(state) {
     </div>`;
 }
 
-export function mountWallet(root, client, { tradeRoot, market, onTradeChange } = {}) {
+export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market, onTradeChange } = {}) {
   root.innerHTML = `<h2 id="wallet-title">Wallet</h2>
     <div id="wallet-connection" class="wallet-connection"></div>
     <p id="wallet-status" class="note" role="status"></p>
@@ -134,13 +176,44 @@ export function mountWallet(root, client, { tradeRoot, market, onTradeChange } =
   let renderedTx = '';
   let trades;
   let verified;
-  async function context() {
+  let lp;
+  let lpWallet;
+  let lpAccount;
+  let lpReadAt = 0;
+  let lpPanel;
+  let start;
+  async function verifiedReleases() {
     if (market()?.verifiedContext) return market().verifiedContext;
-    verified ??= connectLive02(client, deployment).catch(error => {
+    verified ??= connectRouter02(client).catch(error => {
       verified = undefined;
       throw error;
     });
     return verified;
+  }
+  async function context(release = defaultRelease) {
+    return releaseContext(await verifiedReleases(), release);
+  }
+
+  // The eligibility read replays deposit logs and simulates redeem; refresh it at most every five minutes.
+  async function refreshLp(selected, force = false) {
+    try {
+      lpWallet = await getLive02LpWallet(await context(), selected.account);
+    } catch {
+      if (active === selected) lpWallet = undefined;
+    }
+    if (!force && lpAccount === selected.account && Date.now() - lpReadAt < 300_000) return;
+    try {
+      const fresh = await getLive02LpEligibility(await context(), selected.account);
+      if (active !== selected) return;
+      lp = fresh;
+    } catch {
+      if (active === selected && lpAccount !== selected.account) lp = { error: true };
+    } finally {
+      if (active === selected) {
+        lpAccount = selected.account;
+        lpReadAt = Date.now();
+      }
+    }
   }
 
   function renderConnection() {
@@ -181,6 +254,8 @@ export function mountWallet(root, client, { tradeRoot, market, onTradeChange } =
       transaction.hidden = !html;
     }
     trades?.render();
+    lpPanel?.render();
+    start?.render();
   }
 
   async function refreshWallet() {
@@ -192,6 +267,7 @@ export function mountWallet(root, client, { tradeRoot, market, onTradeChange } =
       snapshot = fresh;
       readError = false;
       balances.innerHTML = renderBalances(snapshot);
+      await refreshLp(selected);
     } catch {
       if (active === selected) readError = true;
     } finally {
@@ -211,6 +287,8 @@ export function mountWallet(root, client, { tradeRoot, market, onTradeChange } =
       snapshot = undefined;
       readError = false;
       formError = '';
+      lp = lpWallet = lpAccount = undefined;
+      lpReadAt = 0;
       balances.replaceChildren();
       renderConnection();
       render();
@@ -222,7 +300,8 @@ export function mountWallet(root, client, { tradeRoot, market, onTradeChange } =
   try {
     restored = JSON.parse(stored(sessionStorage, savedTransaction), (key, value) =>
       ['amount', 'expiration', 'fromBlock', 'blockNumber', 'deadline', 'counterIn', 'minFundedOut', 'fundedOut',
-        'maxCounterIn', 'quoteId', 'counterOut', 'maxFundedIn', 'bps', 'quotedInput', 'quotedOutput'].includes(key) ? BigInt(value) : value);
+        'maxCounterIn', 'quoteId', 'counterOut', 'maxFundedIn', 'bps', 'quotedInput', 'quotedOutput', 'fundedAmount', 'counterAmount',
+        'fraction'].includes(key) ? BigInt(value) : value);
     if (restored) encodeIntent(restored.intent);
   } catch {
     restored = undefined;
@@ -230,11 +309,15 @@ export function mountWallet(root, client, { tradeRoot, market, onTradeChange } =
   const manager = makeTransactionManager({
     client, chainId: deployment.chainId, getSession: () => active,
     encode: encodeIntent,
-    validate: async (owner, intent, block) => intent.kind === 'trade'
-      ? validateLive02Trade(await context(), owner, intent, block)
+    validate: async (owner, intent, block) => intent.kind === 'lp'
+      ? validateLive02LpAction(await context(intentRelease(intent)), owner, intent, block)
+      : intent.kind === 'trade'
+      ? validateLive02Trade(await context(intentRelease(intent)), owner, intent, block)
       : validateLive02Approval(client, deployment, owner, intent, block),
-    verifyEffect: async (owner, intent, receipt) => intent.kind === 'trade'
-      ? verifyLive02Trade(await context(), owner, intent, receipt)
+    verifyEffect: async (owner, intent, receipt) => intent.kind === 'lp'
+      ? verifyLive02LpAction(await context(intentRelease(intent)), owner, intent, receipt)
+      : intent.kind === 'trade'
+      ? verifyLive02Trade(await context(intentRelease(intent)), owner, intent, receipt)
       : verifyLive02Approval(client, deployment, owner, intent, receipt),
     save: job => stored(sessionStorage, savedTransaction, job ?
       JSON.stringify(job, (_, value) => typeof value === 'bigint' ? value.toString() : value) : null),
@@ -243,25 +326,42 @@ export function mountWallet(root, client, { tradeRoot, market, onTradeChange } =
       const before = state?.status;
       state = next;
       render();
-      const trade = (next.preview?.intent ?? next.journal?.intent)?.kind === 'trade';
-      if (before !== next.status && trade) {
+      const kind = (next.preview?.intent ?? next.journal?.intent)?.kind;
+      if (before !== next.status && (kind === 'trade' || kind === 'lp')) {
         if (next.status === 'ready' || next.status === 'error') transaction.scrollIntoView({ block: 'nearest' });
         if (['success', 'reorg'].includes(next.status)) onTradeChange?.();
+      }
+      const lpIntent = next.preview?.intent ?? next.journal?.intent;
+      if (before !== next.status && kind === 'lp' && next.status === 'success' && lpIntent.action === 'deposit') lpPanel?.reset();
+      if (before !== next.status && kind === 'lp' && ['success', 'revert', 'reorg'].includes(next.status) && active.account) {
+        refreshLp(active, true).then(render);
       }
       if (before !== next.status && ['success', 'revert', 'reorg', 'replaced', 'cancelled'].includes(next.status)) refreshWallet();
     },
   });
   state ??= { status: 'idle' };
+  // LP and recovery intents carry the release whose contracts they touch; deposits and withdrawals use the shared shard.
+  const prepareLp = intent => manager.prepare({ ...intent, release: intent.release ?? defaultRelease });
+  if (lpRoot) {
+    lpPanel = mountLp(lpRoot, { parseAmount: approvalAmount, prepare: prepareLp, nextStep: nextDepositStep, nextClaims: nextClaimsStep,
+      lpData: () => ({ wallet: lpWallet, eligibility: lp }),
+      wallet: () => ({ session: active, state: state.status, snapshot: readError ? null : snapshot }) });
+  }
+  if (startRoot) {
+    start = mountStart(startRoot, { wallet: () => ({ wallets: wallets.length, session: active,
+      snapshot: active.chainId === BigInt(deployment.chainId) ? snapshot : undefined, readError }) });
+  }
   if (tradeRoot) {
     trades = mountTrades(tradeRoot, { context, market, parseAmount: approvalAmount,
       wallet: () => ({ session: active, state: state.status, balances: readError ? null : snapshot }),
-      prepare: manager.prepare });
+      prepare: intent => intent.kind === 'lp' ? prepareLp(intent) : manager.prepare(intent) });
   }
 
   let reconnect = stored(localStorage, savedProvider);
   discoverWallets(window, available => {
     wallets = available;
     renderConnection();
+    start?.render();
     const remembered = wallets.filter(wallet => wallet.key === reconnect);
     if (remembered.length === 1) {
       reconnect = null;

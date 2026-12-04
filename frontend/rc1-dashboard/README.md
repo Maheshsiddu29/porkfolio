@@ -38,6 +38,8 @@ npm --prefix frontend/rc1-dashboard/live run build       # writes frontend/rc1-d
 
 The live app signs only from a direct account (no smart account or EIP-7702 delegation) and verifies trades against the single manifest shard. Its limitations are listed in [known limitations](../../docs/KNOWN_LIMITATIONS.md).
 
+The production build of this Vite app is the hosted dashboard: the RC1 replay at `/` and Live Sepolia at `/live/`. `vercel.json` installs the SDK from its lockfile, then this package. `live/deployments.js` holds the public RPC and the pinned LIVE-02 and ROUTER-02 manifests. New trades use the accepted replacement router and hooks. Legacy hooks are offered only to recycle their own commitments, and the Liquidity provider section covers the LP lifecycle: deposits (four exact steps), withdrawal previews and execution, claims back to tokens, and maturity countdowns from block timestamps. Expired commitments from either release can be recovered in kind from the Trade panel. `npm run test:e2e:fork` drives these flows in headless Chrome against an isolated Sepolia fork. For judges, **Start here** (button in the overview heading) is a six-step checklist driven by the connected wallet, **What this demo shows** lists the differentiators, and **Confirmed receipts** lists public Sepolia transactions that stay readable without a wallet, oracle or RPC. `npm run test:e2e:judge` walks a fresh judge account through the whole journey on a fork, including funding through `script/demo01/fund_judge.py` (see [DEMO-01](../../docs/demo01/README.md)). Hosting steps are in [Vercel readiness](../../docs/web01/VERCEL.md).
+
 ## Check
 
 ```sh
