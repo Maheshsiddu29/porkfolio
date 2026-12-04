@@ -36,6 +36,9 @@ import { RELEASES, type Release, type Router02 } from './router02.ts'
 type Token = 'funded' | 'counter'
 type Client = Live02['client']
 type LogArgs = Record<string, unknown>
+/** Logs collected elsewhere (viem-decoded shape), and the block ranges they do not cover, up to `toBlock`. */
+export type Live02PortfolioHistory = Readonly<{ toBlock: bigint; shardLogs: readonly unknown[]; payoutLogs: readonly unknown[]
+  gaps: readonly DiscoveryGap[]; requests: number }>
 type ScannedLog = Readonly<{ address: Address; blockNumber: bigint | null; blockHash: Hex | null; transactionHash: Hex | null
   logIndex: number | null; eventName?: string; args?: LogArgs }>
 
@@ -203,15 +206,23 @@ async function canonicalHeaders(client: Client, numbers: readonly bigint[]) {
  * - `valuation`: pUSD-equivalent values at the oracle reference mid of this block, or null when the reference is not
  *   valid at this block, exceeds the hook uncertainty limit or is refused by the adapter (`reference-invalid`), or could
  *   not be read (`reference-unavailable`). The fixed admission reference price is never used here.
+ *
+ * `history` replaces the two full log scans with logs already collected (for example by the log index): shard events and
+ * claim transfers from the shard, with the block ranges that could not be read as `gaps`. The snapshot is then read at
+ * `history.toBlock`, so logs and state describe the same block. Every log is still checked against the canonical header,
+ * and any gap withholds the settlement result exactly as a failed scan does.
  */
 export async function getLive02LpPortfolio(r: Router02, lp: Address, { blockNumber, chunk, minChunk,
-  commitmentLimit = PORTFOLIO_COMMITMENT_LIMIT }: { blockNumber?: bigint; chunk?: bigint; minChunk?: bigint; commitmentLimit?: number } = {}) {
+  commitmentLimit = PORTFOLIO_COMMITMENT_LIMIT, history }: { blockNumber?: bigint; chunk?: bigint; minChunk?: bigint
+    commitmentLimit?: number; history?: Live02PortfolioHistory } = {}) {
   const pf = r[r.default]
   const client = pf.client
   const m = pf.manifest
   const shard = m.contracts.shard.address
-  blockNumber ??= await client.getBlockNumber({ cacheTime: 0 })
+  if (history && blockNumber !== undefined && blockNumber !== history.toBlock) throw Error('History and snapshot blocks differ')
+  blockNumber ??= history?.toBlock ?? await client.getBlockNumber({ cacheTime: 0 })
   const start = BigInt(m.eventStartBlock)
+  const scanned = (logs: readonly unknown[], gaps: readonly DiscoveryGap[], requests: number) => ({ logs, gaps, requests })
   const [header, position, wallet, sleeve, eth, oracle, shardScan, payoutScan] = await Promise.all([
     client.getBlock({ blockNumber }),
     getLpPosition(pf, shard, lp, blockNumber),
@@ -222,9 +233,11 @@ export async function getLive02LpPortfolio(r: Router02, lp: Address, { blockNumb
     // is a refused price, not an unreadable one; only a transport error means the reference could not be read.
     getLive02Oracle(pf, blockNumber).then(value => ({ value, refused: false }), (error: Error & { walk?: (f: (e: unknown) => boolean) => unknown }) =>
       ({ value: null, refused: !!error.walk?.(e => (e as Error).name === 'ContractFunctionRevertedError') || /revert/i.test(error.message ?? '') })),
-    scanLive02Logs(client, { address: shard, events: SHARD_EVENTS }, start, blockNumber, { chunk, minChunk }),
-    scanLive02Logs(client, { address: m.poolManager.address, event: CLAIM_TRANSFER, args: { from: shard, to: lp } },
-      start, blockNumber, { chunk, minChunk }),
+    history ? scanned(history.shardLogs, history.gaps, history.requests)
+      : scanLive02Logs(client, { address: shard, events: SHARD_EVENTS }, start, blockNumber, { chunk, minChunk }),
+    history ? scanned(history.payoutLogs.filter(l => isAddressEqual((l as ScannedLog).args!.to as Address, lp)), [], 0)
+      : scanLive02Logs(client, { address: m.poolManager.address, event: CLAIM_TRANSFER, args: { from: shard, to: lp } },
+        start, blockNumber, { chunk, minChunk }),
   ])
   if (header.hash === null) throw Error('Snapshot block is unavailable')
   const lending = !isAddressEqual(sleeve, zeroAddress)

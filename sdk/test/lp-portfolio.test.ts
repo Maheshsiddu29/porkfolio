@@ -350,3 +350,30 @@ test('a share of the eligible amount maps to the redeem fraction that pays close
   assert.throws(() => eligibleWithdrawalFraction(0n, { funded: 1n, counter: 0n }, { funded: 1n, counter: 0n }), /0\.0001% to 100%/)
   assert.throws(() => eligibleWithdrawalFraction(1n, { funded: 10n ** 12n, counter: 0n }, { funded: 1n, counter: 0n }), /rounds to zero/)
 })
+
+// ------------------------------------------------------------------ history from the log index
+
+test('settlement from indexed logs equals the scanned result, with no log scan, and any index gap withholds it', async () => {
+  const other: Address = '0x00000000000000000000000000000000000000b2'
+  const logs = [deposited(TIP - 8_000n, 1_500n * USD), deposited(TIP - 7_000n, 500n * USD),
+    shardLog('Exited', TIP - 100n, hex(9, 'e'), { lp, p0: 200n * USD, p1: 0n }), payout(TIP - 100n, 'funded', 200n * USD, hex(9, 'e')),
+    payout(TIP - 90n, 'counter', ETH / 100n)]
+  const state: State = { index: 1n, free0: 1_290n * USD, free1: ETH / 20n, E: 0n, instant: [1_290n * USD, ETH / 20n], logs }
+  const scanned = await getLive02LpPortfolio(fakeRouter(state), lp)
+  // The index holds every shard payout, including one to another LP; the portfolio must count only this LP's.
+  const toOther = { ...payout(TIP - 80n, 'funded', 999n * USD), args: { caller: c.shard.address, from: c.shard.address, to: other,
+    id: BigInt(m.tokens.funded.claimId), amount: 999n * USD } }
+  const history = { toBlock: TIP, requests: 0, gaps: [],
+    shardLogs: logs.filter(l => l.eventName !== 'Transfer'), payoutLogs: [...logs.filter(l => l.eventName === 'Transfer'), toOther] }
+  const noScan = fakeRouter({ ...state, getLogs: () => assert.fail('no log scan when history is supplied') })
+  const indexed = await getLive02LpPortfolio(noScan, lp, { history })
+  assert.deepEqual(indexed.settlement, scanned.settlement)
+  assert.deepEqual(indexed.history.paid, scanned.history.paid)
+  assert.deepEqual(indexed.lots, scanned.lots)
+  assert.equal(indexed.block.number, TIP)
+  assert.equal(indexed.history.requests, 0)
+
+  const gap = await getLive02LpPortfolio(noScan, lp, { history: { ...history, gaps: [{ fromBlock: START, toBlock: START + 10n, reason: 'not indexed' }] } })
+  assert.equal(gap.settlement.status, 'incomplete')
+  await assert.rejects(getLive02LpPortfolio(noScan, lp, { history, blockNumber: TIP - 1n }), /blocks differ/)
+})

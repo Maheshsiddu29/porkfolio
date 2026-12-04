@@ -1,4 +1,4 @@
-import { isAddressEqual, type AbiEvent, type Address, type Hex } from 'viem'
+import { decodeEventLog, isAddressEqual, type Abi, type AbiEvent, type Address, type Hex } from 'viem'
 import { live02Abis as abi } from './generated/live02.ts'
 import type { Hook } from './live02.ts'
 import { RELEASES, type Release, type Router02 } from './router02.ts'
@@ -86,6 +86,25 @@ export function dedupeLive02Logs<L extends RawLog>(logs: readonly L[]) {
   })
 }
 
+/** A log as the index stores it: raw topics and data. */
+export type IndexedHookLog = Readonly<{ address: Address; blockNumber: number; blockHash: Hex; transactionHash: Hex; logIndex: number
+  topics: readonly Hex[]; data: Hex }>
+
+function decodeHookLogs(logs: readonly IndexedHookLog[], hooks: readonly { hook: Hook; address: Address }[]): RawLog[] {
+  return logs.flatMap(log => {
+    const hook = hooks.find(h => isAddressEqual(h.address, log.address))
+    if (!hook) return []
+    try {
+      const d = decodeEventLog({ abi: (hook.hook === 'A' ? abi.hookA : abi.hookB) as Abi, data: log.data,
+        topics: log.topics as [Hex, ...Hex[]], strict: true }) as unknown as { eventName: string; args: Record<string, unknown> }
+      return [{ address: log.address, blockNumber: BigInt(log.blockNumber), blockHash: log.blockHash, transactionHash: log.transactionHash,
+        logIndex: log.logIndex, eventName: d.eventName, args: d.args }]
+    } catch {
+      return []
+    }
+  })
+}
+
 /** Unique commitment identity: chain, hook address and quote ID. A quote ID alone repeats across hooks. */
 export const commitmentKey = (chainId: number, hookAddress: Address, quoteId: bigint) =>
   `${chainId}:${hookAddress.toLowerCase()}:${quoteId}`
@@ -120,20 +139,28 @@ export type DiscoveredCommitment = Readonly<{
  *   recovery and lapse emit no event, so they cannot be told apart from logs.
  * - `complete` is true only when every range was read, no log was replaced and every sender was read. Even then the
  *   result covers only transactions sent directly from `account`.
+ * - `history` supplies hook logs already collected (raw `topics`/`data`, for example from the log index), the ranges
+ *   they do not cover (`gaps`) and senders already read. No log scan is made; the snapshot is read at `history.toBlock`.
  */
 export async function discoverLive02Commitments(r: Router02, account: Address,
-  { fromBlock, toBlock, confirmations = 2n, chunk, minChunk }: {
-    fromBlock?: bigint; toBlock?: bigint; confirmations?: bigint; chunk?: bigint; minChunk?: bigint } = {}) {
+  { fromBlock, toBlock, confirmations = 2n, chunk, minChunk, history }: {
+    fromBlock?: bigint; toBlock?: bigint; confirmations?: bigint; chunk?: bigint; minChunk?: bigint
+    history?: Readonly<{ toBlock: bigint; gaps: readonly DiscoveryGap[]; logs: readonly IndexedHookLog[]
+      senders?: ReadonlyMap<Hex, Address> }> } = {}) {
   const client = r.replacement.client
   const chainId = r.manifest.chainId
-  const tip = toBlock ?? await client.getBlockNumber({ cacheTime: 0 })
+  if (history && toBlock !== undefined && toBlock !== history.toBlock) throw Error('History and snapshot blocks differ')
+  const tip = history?.toBlock ?? toBlock ?? await client.getBlockNumber({ cacheTime: 0 })
   const snapshot = await client.getBlock({ blockNumber: tip })
   if (snapshot.hash === null) throw Error('Snapshot block is unavailable')
   const start = fromBlock ?? BigInt(r.replacement.manifest.eventStartBlock)
   const hooks = RELEASES.flatMap(release => (['A', 'B'] as const).map(hook => ({ release, hook,
     address: r[release].manifest.contracts[hook === 'A' ? 'hookA' : 'hookB'].address })))
   const hookOf = (address: Address) => hooks.find(h => isAddressEqual(h.address, address))
-  const scan = await scanLive02HookLogs(client, hooks.map(h => h.address), start, tip, { chunk, minChunk })
+  const scan = history
+    ? { logs: decodeHookLogs(history.logs, hooks).filter(log => log.blockNumber !== null && log.blockNumber <= tip),
+      gaps: history.gaps, requests: 0 }
+    : await scanLive02HookLogs(client, hooks.map(h => h.address), start, tip, { chunk, minChunk })
   const unique = dedupeLive02Logs(scan.logs).filter(log => hookOf(log.address) && log.blockNumber !== null)
 
   // Canonical-chain check: one header per distinct block that produced a log.
@@ -155,6 +182,8 @@ export async function discoverLive02Commitments(r: Router02, account: Address,
   const recycles = canonical.filter(log => log.eventName === 'Recycled')
   const senders = new Map<Hex, Address | null>()
   await Promise.all([...new Set(opens.map(log => log.transactionHash!))].map(async hash => {
+    const known = history?.senders?.get(hash)
+    if (known) { senders.set(hash, known); return }
     try {
       const tx = await client.getTransaction({ hash })
       senders.set(hash, tx.hash === hash ? tx.from : null)

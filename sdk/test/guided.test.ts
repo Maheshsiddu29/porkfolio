@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import type { Address, Hex } from 'viem'
+import { encodeAbiParameters, encodeEventTopics, type Abi, type AbiEvent, type Address, type Hex } from 'viem'
 import {
   GUIDED_PERMIT2_WINDOW, classifyLive02Commitment, commitmentKey, dedupeLive02Logs, discoverLive02Commitments,
-  parseRouter02Manifest, planLive02Approvals, releaseManifest, type Router02,
+  live02Abis, parseRouter02Manifest, planLive02Approvals, releaseManifest, type Router02,
 } from '../src/index.ts'
 
 // ------------------------------------------------------------------ guided approvals
@@ -228,4 +228,40 @@ test('a custom spending cap is explicit, bounded by the balance, and expires onl
     'insufficient-balance', 'a balance shortfall is reported before the cap is judged')
   // The default stays exact.
   assert.deepEqual(planLive02Approvals('counter', state, need, at, deadline).steps.map(s => s.amount), [need, need])
+})
+
+// ------------------------------------------------------------------ discovery from the log index
+
+/** The FakeLog encoded the way the log index stores it: raw topics and ABI data. */
+function indexed(l: FakeLog) {
+  const isB = [replacement.contracts.hookB.address, legacy.contracts.hookB.address].some(h => h.toLowerCase() === l.address.toLowerCase())
+  const source = (isB ? live02Abis.hookB : live02Abis.hookA) as Abi
+  const item = source.find(e => e.type === 'event' && e.name === l.eventName) as AbiEvent
+  const args: Record<string, bigint> = { legs: 1n, visits: 1n, edgePips: 0n, ...l.args }
+  const plain = item.inputs.filter(i => !i.indexed)
+  return { address: l.address, blockNumber: Number(l.blockNumber), blockHash: l.blockHash, transactionHash: l.transactionHash,
+    logIndex: l.logIndex, topics: encodeEventTopics({ abi: [item], eventName: l.eventName, args } as never) as Hex[],
+    data: encodeAbiParameters(plain, plain.map(i => args[i.name!])) }
+}
+
+test('discovery from indexed logs equals the scanned result without a log scan, and reuses known senders', async () => {
+  const A = replacement.contracts.hookA.address
+  const B = legacy.contracts.hookB.address
+  const tip = START + 60n
+  const now = 1_800_000_000n + tip
+  const logs = [open(A, 2n, START + 3n, hex(1, 'a')), open(B, 2n, START + 4n, hex(2, 'a')), open(A, 3n, START + 5n, hex(3, 'a')),
+    recycled(A, 3n, START + 9n, hex(4, 'a')), open(A, 4n, START + 6n, hex(5, 'a'))]
+  const senders: Record<Hex, Address> = { [hex(1, 'a')]: trader, [hex(2, 'a')]: trader, [hex(3, 'a')]: trader, [hex(5, 'a')]: other }
+  const commitments: Record<string, Commit> = { [at2(A, 2n)]: [2, 5n, 0n, 7n, 3n, now + 10n], [at2(B, 2n)]: [2, 6n, 0n, 8n, 1n, now - 5n] }
+  const scanned = await discoverLive02Commitments(fakeChain({ tip, logs, senders, commitments }).r, trader)
+  const { r } = fakeChain({ tip, logs, senders, commitments, getLogs: () => assert.fail('no log scan when history is supplied'),
+    failTx: new Set([hex(1, 'a')]) })
+  const history = { toBlock: tip, gaps: [], logs: logs.map(indexed), senders: new Map<Hex, Address>([[hex(1, 'a'), trader]]) }
+  const fromIndex = await discoverLive02Commitments(r, trader, { history })
+  assert.deepEqual(fromIndex.items, scanned.items)
+  assert.equal(fromIndex.complete, true, 'the sender of tx 1 came from the index; its unreadable RPC copy was never needed')
+  assert.deepEqual(fromIndex.items.map(i => [i.hook, i.quoteId, i.status]),
+    [['A', 3n, 'settled'], ['B', 2n, 'expired'], ['A', 2n, 'open']])
+  const gappy = await discoverLive02Commitments(r, trader, { history: { ...history, gaps: [{ fromBlock: START, toBlock: START + 1n, reason: 'not indexed' }] } })
+  assert.equal(gappy.complete, false)
 })
