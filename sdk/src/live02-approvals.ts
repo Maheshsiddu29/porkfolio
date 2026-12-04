@@ -113,12 +113,17 @@ type TokenAllowance = Readonly<{ balance: bigint; erc20ToPermit2: bigint;
 /**
  * The approvals still missing before a trade can pay `need` raw units of `token` by `deadline`, judged from one wallet
  * snapshot taken at block time `at`. Returns only missing steps, in the order Permit2 requires: the token allowance to
- * Permit2 first, then the expiring Permit2 allowance to the UniversalRouter. Both are exact amounts (`need`), never
+ * Permit2 first, then the expiring Permit2 allowance to the UniversalRouter. Both are for `cap` raw units, never
  * unlimited, and the router authorization expires `window` seconds after `at`. An insufficient balance returns no
  * steps, because no approval can fix it. `validateLive02Trade` repeats the allowance checks before signing.
+ *
+ * `cap` defaults to `need` (exact approvals). A larger cap is an explicit choice that lets later trades within the
+ * window skip the approval steps; it must cover `need` and may not exceed the wallet balance, so it is always bounded.
+ * Only the Permit2 authorization expires: the ERC-20 allowance to Permit2 stays until it is spent or changed. An
+ * existing allowance that already covers `need` is never raised to the cap.
  */
 export function planLive02Approvals(token: 'funded' | 'counter', state: TokenAllowance, need: bigint, at: bigint,
-  deadline: bigint, window = GUIDED_PERMIT2_WINDOW) {
+  deadline: bigint, window = GUIDED_PERMIT2_WINDOW, cap = need) {
   if (token !== 'funded' && token !== 'counter') throw Error('Unsupported approval token')
   if (need <= 0n) throw Error('Nothing to approve')
   if (window <= 0n || at + window <= deadline) throw Error('The authorization window must outlast the trade deadline')
@@ -127,16 +132,18 @@ export function planLive02Approvals(token: 'funded' | 'counter', state: TokenAll
   if (state.balance < need) {
     return { status: 'insufficient-balance' as const, need, reasons: ['insufficient-balance'], steps }
   }
+  if (cap < need) throw Error('A custom spending cap must cover this trade’s maximum payment.')
+  if (cap > state.balance) throw Error('A custom spending cap cannot exceed your wallet balance.')
   if (state.erc20ToPermit2 < need) {
     reasons.push('token-allowance-low')
-    steps.push({ kind: 'erc20', token, amount: need })
+    steps.push({ kind: 'erc20', token, amount: cap })
   }
   const permit = state.permit2ToRouter
   const expired = permit.expiration < deadline
   if (expired || permit.amount < need) {
     reasons.push(expired && permit.expiration !== 0n ? 'router-allowance-expired'
       : permit.expiration === 0n ? 'router-allowance-unset' : 'router-allowance-low')
-    steps.push({ kind: 'permit2', token, amount: need, expiration: at + window })
+    steps.push({ kind: 'permit2', token, amount: cap, expiration: at + window })
   }
   return { status: steps.length ? 'approvals-needed' as const : 'ready' as const, need, reasons, steps }
 }

@@ -35,7 +35,16 @@ type Client = Router02['replacement']['client']
  * is incomplete instead of seeing a silently shorter history.
  */
 export async function scanLive02HookLogs(client: Client, addresses: readonly Address[], fromBlock: bigint, toBlock: bigint,
-  { chunk = 2_000n, minChunk = 125n } = {}) {
+  options: { chunk?: bigint; minChunk?: bigint } = {}) {
+  return scanLive02Logs(client, { address: [...addresses], events: EVENTS }, fromBlock, toBlock, options)
+}
+
+/**
+ * The same paginated, gap-reporting scan for any `eth_getLogs` filter (`address` with `event` and optional indexed
+ * `args`, or `events`). Logs are returned as the provider sent them; deduplicate with `dedupeLive02Logs`.
+ */
+export async function scanLive02Logs(client: Client, filter: Readonly<Record<string, unknown>>, fromBlock: bigint,
+  toBlock: bigint, { chunk = 2_000n, minChunk = 125n }: { chunk?: bigint; minChunk?: bigint } = {}) {
   if (chunk < 1n || minChunk < 1n || minChunk > chunk) throw Error('Invalid scan range sizes')
   const logs: RawLog[] = []
   const gaps: DiscoveryGap[] = []
@@ -49,7 +58,7 @@ export async function scanLive02HookLogs(client: Client, addresses: readonly Add
     for (let attempt = 0; attempt < 2 && !done; attempt++) {
       try {
         requests++
-        logs.push(...await client.getLogs({ address: [...addresses], events: EVENTS, fromBlock: from, toBlock: to, strict: true }) as RawLog[])
+        logs.push(...await client.getLogs({ ...filter, fromBlock: from, toBlock: to, strict: true } as never) as RawLog[])
         done = true
       } catch (error) {
         lastError = error

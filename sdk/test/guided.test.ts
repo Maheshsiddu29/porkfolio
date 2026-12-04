@@ -204,3 +204,28 @@ test('recent commitments report their confirmation depth', async () => {
   assert.equal(found.items[0].release, 'legacy')
   assert.equal(found.items[0].hook, 'B')
 })
+
+// ------------------------------------------------------------------ optional bounded spending cap
+test('a custom spending cap is explicit, bounded by the balance, and expires only the Permit2 authorization', () => {
+  const state = allowance(5_000n, 0n, 0n, 0n)
+  const capped = planLive02Approvals('counter', state, need, at, deadline, GUIDED_PERMIT2_WINDOW, 3_000n)
+  assert.deepEqual(capped.steps, [
+    { kind: 'erc20', token: 'counter', amount: 3_000n },
+    { kind: 'permit2', token: 'counter', amount: 3_000n, expiration: at + GUIDED_PERMIT2_WINDOW },
+  ])
+  // Within the window, a later trade under the remaining cap needs no confirmation at all.
+  const later = planLive02Approvals('counter', allowance(5_000n, 2_000n, 2_000n, at + GUIDED_PERMIT2_WINDOW), need, at + 60n,
+    deadline + 60n, GUIDED_PERMIT2_WINDOW, 3_000n)
+  assert.equal(later.status, 'ready')
+  // After the authorization expires, only the Permit2 step returns; the ERC-20 allowance did not expire.
+  const expired = planLive02Approvals('counter', allowance(5_000n, 2_000n, 2_000n, at + GUIDED_PERMIT2_WINDOW),
+    need, at + 3_600n, at + 3_720n, GUIDED_PERMIT2_WINDOW, 3_000n)
+  assert.deepEqual(expired.steps.map(s => s.kind), ['permit2'])
+  assert.deepEqual(expired.reasons, ['router-allowance-expired'])
+  assert.throws(() => planLive02Approvals('counter', state, need, at, deadline, GUIDED_PERMIT2_WINDOW, need - 1n), /cover/)
+  assert.throws(() => planLive02Approvals('counter', state, need, at, deadline, GUIDED_PERMIT2_WINDOW, 5_001n), /balance/)
+  assert.equal(planLive02Approvals('counter', allowance(need - 1n, 0n, 0n, 0n), need, at, deadline, GUIDED_PERMIT2_WINDOW, 10n ** 30n).status,
+    'insufficient-balance', 'a balance shortfall is reported before the cap is judged')
+  // The default stays exact.
+  assert.deepEqual(planLive02Approvals('counter', state, need, at, deadline).steps.map(s => s.amount), [need, need])
+})
