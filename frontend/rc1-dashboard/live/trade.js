@@ -178,6 +178,8 @@ function mountQuote(root, { context, market, wallet: walletOf, parseAmount, prep
   let quote;
   let selected;
   let currentPlan = null;
+  // Spending cap for guided approvals in this panel: exact by default; a custom cap only when chosen explicitly.
+  let capChoice = { mode: 'exact', input: '', error: null };
   let commitment;
   let proved;
   let error = '';
@@ -225,14 +227,24 @@ function mountQuote(root, { context, market, wallet: walletOf, parseAmount, prep
       const w = wallet();
       const connected = !!w.session.account && w.session.chainId === BigInt(deployment.chainId);
       let plan = null;
+      const token = quote.intent.order.kind === 'recycle' ? funded : counter;
+      capChoice.error = null;
+      let cap = null;
+      if (capChoice.mode === 'custom') {
+        try {
+          cap = parseAmount(capChoice.input.trim(), token.decimals);
+        } catch (err) {
+          capChoice.error = capChoice.input.trim() ? err.message : `Enter a cap in ${token.symbol}.`;
+        }
+      }
       try {
-        plan = connected && w.balances ? guidePlan(quote, w.balances) : null;
+        plan = connected && w.balances ? guidePlan(quote, w.balances, cap) : null;
       } catch {
         plan = null;
       }
-      currentPlan = plan;
+      currentPlan = plan && !(capChoice.mode === 'custom' && (capChoice.error || plan.capError)) ? plan : null;
       html = `${renderTradeQuote(quote)}${renderGuide({ quote, plan, connected, readError: w.readError, tx: w.tx,
-        guided: w.guided, done: w.done, txView: w.txView, now })}`;
+        guided: w.guided, done: w.done, txView: w.txView, now, cap: capChoice })}`;
     }
     if (rendered !== html) result.innerHTML = rendered = html;
   }
@@ -321,6 +333,12 @@ function mountQuote(root, { context, market, wallet: walletOf, parseAmount, prep
       }
     }
   }
+  root.addEventListener('change', event => {
+    if (event.target.name === 'cap-mode') capChoice = { mode: event.target.value, input: capChoice.input, error: null };
+    else if (event.target.name === 'cap') capChoice = { ...capChoice, input: event.target.value };
+    else return;
+    render();
+  });
   root.addEventListener('click', event => {
     if (event.target.closest('[data-trade-review]') && quote) reviewFresh();
     const step = event.target.closest('[data-guide-step]');

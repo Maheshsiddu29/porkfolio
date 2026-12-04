@@ -181,3 +181,32 @@ test('an incomplete on-chain search is never presented as complete', () => {
   assert.match(outage, /2 saved transactions could not be re-verified\s+\(the network could not be reached/);
   assert.doesNotMatch(outage, /No transactions from this browser/, 'unchecked records are not described as no history');
 });
+
+// ------------------------------------------------------------------ optional bounded spending cap
+test('exact approvals stay the default; a custom cap is explicit, bounded and says which allowance expires', () => {
+  const w = wallet(10_000n, 0n, 0n, 0n);
+  const exact = guide(quote(), w);
+  assert.match(exact, /value="exact" checked/);
+  assert.match(exact, /This exact amount covers this trade's maximum payment/);
+  assert.match(exact, /Expires<\/dt><dd>Never: an ERC-20 allowance has no expiry/);
+  const plan = guidePlan(quote(), w, 3_000n);
+  assert.deepEqual(plan.steps.map(s => s.amount), [3_000n, 3_000n]);
+  const custom = renderGuide({ quote: quote(), plan, connected: true, readError: false, tx: { status: 'idle' }, guided: false,
+    done: new Set(), txView: '', now, cap: { mode: 'custom', input: '0.000000000000003' } });
+  assert.match(custom, /Spending cap \(raw\)<\/dt><dd>3000/);
+  assert.match(custom, /This token allowance does not expire/);
+  assert.match(custom, new RegExp(`Spender</dt><dd>Permit2 · <span class="mono">${deployment.permit2.address}`));
+  assert.doesNotMatch(custom, /unlimited/i);
+  const authorize = renderGuide({ quote: quote(), plan: guidePlan(quote(), wallet(10_000n, 3_000n, 0n, 0n), 3_000n), connected: true,
+    readError: false, tx: { status: 'idle' }, guided: false, done: new Set(), txView: '', now, cap: { mode: 'custom', input: 'x' } });
+  assert.match(authorize, /Only this authorization expires; the token allowance to Permit2 stays as it is/);
+  assert.match(authorize, /Expires<\/dt><dd>2027-01-15 08:30:00 UTC|Expires<\/dt><dd>\d{4}-\d\d-\d\d/);
+  // Over the balance or under the payment: no approval is offered until the cap is fixed.
+  const tooBig = guidePlan(quote(), w, 10_001n);
+  assert.match(tooBig.capError, /cannot exceed your wallet balance/);
+  assert.deepEqual(tooBig.steps.map(s => s.amount), [500n, 500n], 'falls back to the exact plan');
+  const blocked = renderGuide({ quote: quote(), plan: tooBig, connected: true, readError: false, tx: { status: 'idle' }, guided: false,
+    done: new Set(), txView: '', now, cap: { mode: 'custom', input: '1' } });
+  assert.match(blocked, /data-guide-step="erc20" disabled/);
+  assert.match(guidePlan(quote(), w, 499n).capError, /must cover/);
+});

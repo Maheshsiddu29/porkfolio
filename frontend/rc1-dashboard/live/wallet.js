@@ -1,22 +1,23 @@
 import { formatEther, parseUnits } from 'viem';
 import { encodeLive02Approval, getLive02Wallet, validateLive02Approval, verifyLive02Approval }
   from '../../../sdk/src/live02-approvals.ts';
-import { getLive02LpEligibility } from '../../../sdk/src/live02-maturity.ts';
-import { LP_ACTION_LABEL, encodeLive02LpAction, getLive02LpWallet, nextClaimsStep, nextDepositStep, validateLive02LpAction,
-  verifyLive02LpAction } from '../../../sdk/src/live02-lp.ts';
+import { getLive02LpPortfolio, previewLive02Withdrawal } from '../../../sdk/src/live02-lp-portfolio.ts';
+import { LP_ACTION_LABEL, encodeLive02LpAction, getLive02LpWallet, validateLive02LpAction, verifyLive02LpAction }
+  from '../../../sdk/src/live02-lp.ts';
 import { connectRouter02, releaseContext } from '../../../sdk/src/router02.ts';
 import { encodeLive02Trade } from '../../../sdk/src/live02-transactions.ts';
 import { validateLive02Trade, verifyLive02Trade } from '../../../sdk/src/live02-trades.ts';
 import { esc } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
 import { defaultRelease, deployment, explorer, releases } from './deployments.js';
-import { knownCommitments, loadActivity, observeReceipt, reconcileActivity, renderActivity, saveActivity, verifiedTrading } from './activity.js';
+import { knownCommitments, loadActivity, observeReceipt, reconcileActivity, renderActivity, saveActivity } from './activity.js';
 import { discoverLive02Commitments } from '../../../sdk/src/live02-discovery.ts';
 import { mountStart } from './guide.js';
 import { mountLp } from './lp.js';
 import { accountType, makeTransactionManager } from './transaction.js';
 import { discoverWallets, makeWalletSession } from './wallet-session.js';
 import { mountTrades, renderTradeQuote, renderTradeResult } from './trade.js';
+import { renderMessage } from './messages.js';
 
 const statuses = {
   preparing: 'Preparing', simulating: 'Simulating', ready: 'Review approval',
@@ -32,6 +33,11 @@ const tokenUnits = (value, token) => `${units(value, token.decimals)} ${token.sy
 const expiryTime = seconds => seconds > 8_640_000_000_000n ? `Unix time ${seconds}` : utc(seconds);
 const savedProvider = 'porkfolio-wallet-provider';
 const savedTransaction = 'porkfolio-sepolia-approval';
+// Liquidity panels that run their wallet requests inline, like the trade guide.
+const LP_OWNERS = ['deposit', 'withdraw', 'claims'];
+/** The Liquidity panel that owns each guided LP action; recovery and lapse are not guided. */
+export const LP_FLOW = { 'approve-gateway': 'deposit', 'mint-claims': 'deposit', 'approve-claims': 'deposit', deposit: 'deposit',
+  redeem: 'withdraw', 'approve-claims-gateway': 'claims', 'redeem-claims': 'claims' };
 
 function stored(storage, key, value) {
   try {
@@ -191,7 +197,9 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   let trades;
   let verified;
   let lp;
+  let lpError = null;
   let lpWallet;
+  let lpWalletError = false;
   let lpAccount;
   let lpReadAt = 0;
   let lpPanel;
@@ -208,22 +216,32 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
     return releaseContext(await verifiedReleases(), release);
   }
 
-  // The eligibility read replays deposit logs and simulates redeem; refresh it at most every five minutes.
+  // The LP portfolio replays the account's deposit and payout logs and simulates redeem at one block; it is read at most
+  // every five minutes, after every LP receipt, when a lot reaches maturity in block time and on request. A failed read
+  // keeps the last verified snapshot on screen, labelled with its block, rather than showing unverified numbers.
   async function refreshLp(selected, force = false) {
     try {
       const fresh = await getLive02LpWallet(await context(), selected.account);
       if (active !== selected) return;
       lpWallet = fresh;
+      lpWalletError = false;
     } catch {
-      if (active === selected) lpWallet = undefined;
+      if (active === selected) {
+        lpWallet = undefined;
+        lpWalletError = true;
+      }
     }
     if (!force && lpAccount === selected.account && Date.now() - lpReadAt < 300_000) return;
     try {
-      const fresh = await getLive02LpEligibility(await context(), selected.account);
+      const fresh = await getLive02LpPortfolio(await verifiedReleases(), selected.account);
       if (active !== selected) return;
       lp = fresh;
-    } catch {
-      if (active === selected && lpAccount !== selected.account) lp = { error: true };
+      lpError = null;
+    } catch (error) {
+      if (active !== selected) return;
+      const text = error.shortMessage ?? error.message?.split('\n')[0] ?? 'network error';
+      if (lpAccount !== selected.account || !lp || lp.error) lp = { error: text };
+      else lpError = text;
     } finally {
       if (active === selected) {
         lpAccount = selected.account;
@@ -345,6 +363,8 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       readError = false;
       formError = '';
       lp = lpWallet = lpAccount = undefined;
+      lpError = null;
+      lpWalletError = false;
       lpReadAt = 0;
       discovery = undefined;
       unverified = [];
@@ -393,7 +413,7 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       if (observed) saveActivity(localStorage, deployment.chainId, observed.account, entries);
       const intent = next.preview?.intent ?? next.journal?.intent;
       if (before !== next.status && ['success', 'reorg'].includes(next.status)) {
-        if (guide.active) guide.clearOnIdle = intent?.kind === 'trade' || intent?.kind === 'lp';
+        if (guide.active) guide.clearOnIdle = intent?.kind === 'trade' || (intent?.kind === 'lp' && !LP_OWNERS.includes(guide.owner));
         else trades?.clearQuotes();
       }
       if (next.status === 'idle') {
@@ -410,6 +430,13 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       }
       if (before !== next.status && ['success', 'revert'].includes(next.status) && ['trade', 'lp'].includes(intent?.kind)) {
         refreshDiscovery();
+      }
+      // A guided LP step advances only after the manager verified its receipt and the LP balances were read again.
+      const guidedLp = guide.active && LP_OWNERS.includes(guide.owner) && intent?.kind === 'lp';
+      if (guidedLp && before !== next.status && next.status === 'success') {
+        const { result, receipt } = next;
+        (active.account ? refreshLp(active, true) : Promise.resolve())
+          .then(() => lpPanel?.confirmed(intent, result, receipt)).finally(() => manager.dismiss());
       }
       render();
       if (!guide.active && before !== next.status && ['preparing', 'submitted', 'error', 'ready'].includes(next.status)) {
@@ -428,21 +455,48 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
         if (next.status === 'ready' || next.status === 'error') transaction.scrollIntoView({ block: 'nearest' });
         if (['success', 'reorg'].includes(next.status)) onTradeChange?.();
       }
-      const lpIntent = next.preview?.intent ?? next.journal?.intent;
-      if (before !== next.status && kind === 'lp' && next.status === 'success' && lpIntent.action === 'deposit') lpPanel?.reset();
-      if (before !== next.status && kind === 'lp' && ['success', 'revert', 'reorg'].includes(next.status) && active.account) {
+      if (before !== next.status && kind === 'lp' && !(guidedLp && next.status === 'success') &&
+          ['success', 'revert', 'reorg'].includes(next.status) && active.account) {
         refreshLp(active, true).then(render);
       }
       if (before !== next.status && ['success', 'revert', 'reorg', 'replaced', 'cancelled'].includes(next.status)) refreshWallet();
     },
   });
   state ??= { status: 'idle' };
+  // A guided LP transaction restored after a reload rejoins its panel, so its verified receipt advances the flow there
+  // (re-read balances, record the step, dismiss) instead of waiting on the Wallet page.
+  if (restored?.intent?.kind === 'lp' && LP_FLOW[restored.intent.action]) {
+    guide.owner = LP_FLOW[restored.intent.action];
+    guide.active = true;
+  }
   // LP and recovery intents carry the release whose contracts they touch; deposits and withdrawals use the shared shard.
   const prepareLp = intent => manager.prepare({ ...intent, release: intent.release ?? defaultRelease });
   if (lpRoot) {
-    lpPanel = mountLp(lpRoot, { parseAmount: approvalAmount, prepare: prepareLp, nextStep: nextDepositStep, nextClaims: nextClaimsStep,
-      lpData: () => ({ wallet: lpWallet, eligibility: lp, trading: verifiedTrading(entries, active.account) }),
-      wallet: () => ({ session: active, state: state.status, snapshot: readError ? null : snapshot }) });
+    lpPanel = mountLp(lpRoot, { parseAmount: approvalAmount, settle: prepareLp,
+      guide: { run(owner, intent) {
+        if (state.status !== 'idle') return;
+        guide.owner = owner;
+        guide.active = true;
+        guide.done = new Set();
+        prepareLp(intent);
+      } },
+      preview: async fraction => previewLive02Withdrawal(await context(), active.account, fraction),
+      refresh: () => active.account && refreshLp(active, true).then(render),
+      data: () => ({ wallet: lpWallet, portfolio: lp, portfolioError: lpError, walletError: lpWalletError }),
+      wallet: () => {
+        const owner = guide.active && LP_OWNERS.includes(guide.owner) ? guide.owner : null;
+        return { session: active, state: state.status, snapshot: readError ? null : snapshot, guidedOwner: owner, guidedHere: !!owner,
+          txView: owner ? `${state.status === 'rejected' ? '<p class="note">Nothing was sent. Steps already confirmed stay done, and your tokens and claims stay in your wallet. Continue when you are ready.</p>' : ''}${
+            state.message ? `<p class="note">${renderMessage(state.message)}</p>` : ''}${renderTransaction(state)}` : '' };
+      } });
+    lpRoot.addEventListener('click', async event => {
+      const action = event.target.closest('[data-wallet-action]')?.dataset.walletAction;
+      if (action === 'sign') {
+        await manager.submit();
+        await manager.poll();
+      }
+      if (action === 'dismiss') manager.dismiss();
+    });
   }
   if (startRoot) {
     start = mountStart(startRoot, { wallet: () => ({ wallets: wallets.length, session: active,
@@ -542,6 +596,9 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
     await manager.poll();
     if (Date.now() - lastRefresh >= 60_000) await refreshWallet();
     if (active.account && (!discovery || Date.now() - (discovery.at ?? 0) >= 120_000)) refreshDiscovery();
+    // A lot reaching maturity in block time changes what is withdrawable: read the portfolio again at that point.
+    const due = lp?.lots?.nextMaturityAt;
+    if (due && snapshot && snapshot.timestamp >= due && lp.block.timestamp < due && active.account) await refreshLp(active, true);
     // Saved records the RPC could not check are tried again; they stay hidden until verified.
     if (active.account && unverified.some(r => r.verification === 'unavailable') && Date.now() - restoredAt >= 120_000) restoreActivity(active);
     render();

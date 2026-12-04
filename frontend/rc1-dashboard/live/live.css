@@ -263,3 +263,64 @@
 .coverage[data-complete="false"] { color: #f0c98a; }
 .source-tag { color: var(--accent); }
 @media (max-width: 540px) { .guide-steps { gap: .2rem; } .guide-steps li { font-size: .72rem; } }
+
+/* ------------------------------------------------------------------ Liquidity (UX-03) */
+.lp-toolbar { display: flex; justify-content: flex-end; margin: -.4rem 0 .4rem; }
+.lp-snapshot { margin: .2rem 0 .8rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: .4rem 0 .8rem; }
+.stat-tile { display: flex; flex-direction: column; gap: .3rem; min-width: 0; padding: .9rem 1rem; border: 1px solid var(--divider);
+  border-radius: var(--radius-c); background: var(--surface); }
+.stat-label { color: var(--text-2); font-size: .82rem; }
+.stat-value { color: var(--text); font-size: 1.12rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.stat-sub { color: var(--text-2); font-size: .8rem; }
+.cap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.cap-token { margin: 0; min-width: 0; padding: .9rem 1rem; border: 1px solid var(--divider); border-radius: var(--radius-c); background: var(--surface); }
+.cap-token figcaption { color: var(--text-2); font-size: .85rem; margin-bottom: .55rem; }
+.cap-token figcaption b { color: var(--text); font-weight: 600; margin-left: .3rem; }
+/* Thin segmented bar: 8px, rounded ends, a 2px surface gap between parts. */
+.cap-bar { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; background: #2c2726; }
+.cap-seg { display: block; height: 100%; min-width: 2px; }
+.cap-seg:first-child { border-radius: 4px 0 0 4px; } .cap-seg:last-child { border-radius: 0 4px 4px 0; }
+.cap-seg:only-child { border-radius: 4px; }
+.cap-overlay { margin-top: .7rem; background: transparent; }
+.cap-now { background: #3987e5; opacity: .55; }
+/* Texture for the maturity hold: it overlaps "Unlocked", so it is never a solid fill that could read as another part. */
+.cap-held { background: repeating-linear-gradient(45deg, #3987e5 0 2px, transparent 2px 5px); }
+.cap-legend { list-style: none; margin: .55rem 0 0; padding: 0; display: grid; gap: .3rem; font-size: .84rem; color: var(--text-2); }
+.cap-legend li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; }
+.cap-legend b { color: var(--text); font-weight: 550; }
+.cap-legend small { color: var(--text-2); }
+.swatch { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; flex: none; align-self: center; }
+.swatch.cap-held { outline: 1px solid #3987e5; }
+.earnings dd small, .withdraw-summary dd small { display: block; color: var(--text-2); font-size: .8rem; max-width: 34rem; text-align: right; }
+.exposure-list button { white-space: nowrap; }
+.lp-assets { display: flex; gap: 1.2rem; border: 0; padding: 0; margin: 0; grid-column: 1 / -1; }
+.lp-assets legend { color: var(--text-2); font-size: .85rem; margin-bottom: .3rem; }
+.guide-list { list-style: none; padding: 0; }
+.guide-list li { display: flex; align-items: flex-start; gap: .6rem; }
+.guide-list .guide-no { flex: none; width: 1.5rem; height: 1.5rem; font-size: .8rem; }
+.guide-list [data-status="next"] .guide-no { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.guide-list [data-status="done"] .guide-no, .guide-list [data-status="ready"] .guide-no { background: #1f3326; color: #9fe0b1; border-color: #2c4a35; }
+.guide-list [data-status="pending"] { color: var(--text-2); }
+.lp-result, .lp-resume { display: block !important; padding: .6rem .8rem; border-radius: .6rem; background: #1b2a20; color: var(--text); }
+.lp-resume { background: #2a2419; }
+.lp-action .guide-transaction:empty { display: none; }
+.lp-action .guide-transaction { grid-column: 1 / -1; padding: .8rem 1rem; border: 1px solid var(--divider); border-radius: .8rem; background: #141114; }
+.share-presets { display: flex; flex-wrap: wrap; gap: .5rem; grid-column: 1 / -1; }
+.claim-steps { margin: .4rem 0; text-align: left; }
+.cap-choice { border: 1px solid var(--divider); border-radius: .7rem; padding: .6rem .8rem; margin: 0 0 .8rem; display: grid; gap: .35rem; font-size: .88rem; }
+.cap-choice legend { color: var(--text-2); padding: 0 .3rem; }
+.cap-amount { display: grid; gap: .25rem; max-width: 18rem; }
+@media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .cap-grid { grid-template-columns: minmax(0, 1fr); }
+  .earnings dd small, .withdraw-summary dd small { text-align: left; }
+  .lp-assets { flex-wrap: wrap; }
+}
+@media (max-width: 380px) { .stat-grid { grid-template-columns: minmax(0, 1fr); } }
+#lp-position > h2 { margin-top: 1.8rem; }
+#lp-position > h3 { margin-top: 1.4rem; }
+.stat-sub .tag { white-space: normal; }
+#lp-withdraw > :is(#lp-withdraw-summary, #lp-withdraw-why, #lp-withdraw-preview, #lp-withdraw-tx, .share-presets),
+#lp-deposit > :is(#lp-claims-hint, .lp-hint, .wallet-actions, details) { grid-column: 1 / -1; }
+#lp-withdraw-why:empty, #lp-withdraw-preview:empty { display: none; }
