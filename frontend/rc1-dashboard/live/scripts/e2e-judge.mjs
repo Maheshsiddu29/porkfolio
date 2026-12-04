@@ -453,34 +453,48 @@ try {
   log('four exact approvals confirmed (pETH and pUSD to Permit2, Permit2 to the Universal Router, 7-day expiry)');
 
   // ---------------------------------------------------------------- liquidity provider
+  // UX-03: LP actions run inline in Liquidity; the APP-05 assertions are read from the panels instead of the Wallet page.
+  async function signLp(panel, label, { reject = false } = {}) {
+    await waitFor(`!!document.querySelector('${panel} [data-wallet-action="sign"]')`, `${label} review`, 120_000);
+    const review = await text(panel);
+    if (reject) await evaluate('window.__walletReject = true');
+    await click(`${panel} [data-wallet-action="sign"]`);
+    if (reject) await waitFor(`/User rejected/.test(document.querySelector('${panel}').innerText)`, `${label} rejection`);
+    return review;
+  }
   await type('#lp-deposit [name="funded"]', '500');
-  await waitFor(`/at least 1,000 pUSD/.test(document.querySelector('#lp-steps').innerText)`, 'minimum deposit error');
+  await waitFor(`/1,000 pUSD minimum/.test(document.querySelector('#lp-steps').innerText) &&
+    /at least 1,000 pUSD/.test(document.querySelector('#lp-steps').textContent)`, 'minimum deposit error');
   await shot('desktop-deposit-below-minimum', '#lp');
   await type('#lp-deposit [name="funded"]', '1000');
   await waitFor(`document.querySelector('[data-step="approve-gateway"]')?.dataset.status === 'next'`, 'deposit plan');
   await click('#lp-deposit-next');
-  await confirm('gateway approval (rejected)', { reject: true });
-  await shot('desktop-wallet-rejected', '#wallet');
-  await dismiss();
+  await signLp('#lp-deposit-tx', 'gateway approval (rejected)', { reject: true });
+  await shot('desktop-wallet-rejected', '#deposit-panel');
+  await click('#lp-deposit-tx [data-wallet-action="dismiss"]');
+  await waitFor(`document.querySelector('[data-step="approve-gateway"]')?.dataset.status === 'next'`, 'step offered again');
   log('below-minimum deposit refused before any transaction; a wallet rejection is reported and nothing recorded');
   const labels = [];
   for (let i = 0; i < 4; i++) {
     await click('#lp-deposit-next');
-    labels.push((await confirm(`deposit step ${i + 1}`)).match(/Action\s+([^\n]+)/)?.[1]);
-    if (i === 3) { assert.match(await txText(), /New lot matures/); await shot('desktop-deposit-success', '#wallet'); }
-    await dismiss();
-    await sleep(2500);
+    labels.push((await signLp('#lp-deposit-tx', `deposit step ${i + 1}`)).match(/Action\s+([^\n]+)/)?.[1]);
+    await waitFor(i < 3 ? `document.querySelectorAll('#lp-steps [data-status="done"]').length >= ${i + 1} && !document.querySelector('#lp-deposit-tx [data-wallet-action]')`
+      : `document.querySelector('#lp-steps [data-step="verify"]')?.dataset.status === 'done'`, `deposit step ${i + 1} verified`, 180_000);
+    if (i === 3) {
+      assert.match(await text('#lp-steps'), /is in the reserve\. It is held until[\s\S]*\+ 86,400 s/);
+      await shot('desktop-deposit-success', '#deposit-panel');
+      await click('#lp-deposit-next');
+    }
   }
   assert.deepEqual(labels, ['Approve the claim gateway', 'Mint ERC-6909 claims', 'Approve the shard for claims', 'Deposit to the shared shard']);
   await waitFor(`/LP maturity and withdrawal/.test(document.querySelector('#lp-position').innerText)`, 'LP maturity', 180_000);
   assert.match(await text('#lp-position'), /Not withdrawable now|Partially withdrawable now|No unlocked/);
   await evaluate(`document.querySelector('.lp-why').open = true`);
   await shot('desktop-lp-countdown', '#lp');
-  await type('#lp-withdraw [name="percent"]', '100');
-  await click('#lp-withdraw button[type="submit"]');
-  await waitFor(`/Nothing is withdrawable until the unexpired lots mature/.test(document.querySelector('#wallet-transaction').innerText)`, 'early withdrawal refused');
-  await shot('desktop-withdraw-refused', '#wallet');
-  await dismiss();
+  await reveal(evaluate, '#lp-withdraw-why');
+  await waitFor(`/Nothing can be withdrawn yet\. Deposits younger than 24 hours hold a value floor/.test(document.querySelector('#lp-withdraw-why').innerText)`, 'early withdrawal refused');
+  assert.equal(await evaluate(`document.querySelector('#lp-withdraw-review').disabled`), true);
+  await shot('desktop-withdraw-refused', '#withdraw-panel');
   log('1,000 pUSD deposited in four verified steps; 24 h countdown shown; early withdrawal refused with its reason', { steps: labels });
 
   // ---------------------------------------------------------------- trader: Hook A sale and recycle
@@ -575,19 +589,18 @@ try {
   log('stale oracle after 24 h of fork time: trading pauses with an explanation; receipts stay available');
   await type('#lp-withdraw [name="percent"]', '100');
   await click('#lp-withdraw button[type="submit"]');
-  assert.match(await confirm('withdrawal'), /Simulated payout at the review block/);
-  assert.match(await txText(), /Paid as claims/);
-  await shot('desktop-withdraw-success', '#wallet');
-  await dismiss();
+  assert.match(await signLp('#lp-withdraw-tx', 'withdrawal'), /Simulated payout at the review block/);
+  await waitFor(`/Withdrew .* as claims/.test(document.querySelector('#lp-withdraw-preview').innerText)`, 'withdrawal paid as claims', 180_000);
+  await shot('desktop-withdraw-success', '#withdraw-panel');
+  await reveal(evaluate, '#lp-claims');
   await waitFor(`document.querySelector('[data-lp-claims="funded"][data-claims-step="approve"]') !== null`, 'claims approval', 120_000);
   await click('[data-lp-claims="funded"]');
-  assert.match(await confirm('gateway claim approval'), /Approve the claim gateway to convert claims/);
-  await dismiss();
+  assert.match(await signLp('#lp-claims-tx', 'gateway claim approval'), /Approve the claim gateway to convert claims/);
   await waitFor(`document.querySelector('[data-lp-claims="funded"][data-claims-step="convert"]') !== null`, 'claims convert', 120_000);
   await click('[data-lp-claims="funded"]');
-  assert.match(await confirm('claims to pUSD'), /Convert claims to tokens/);
-  await shot('desktop-claims-converted', '#wallet');
-  await dismiss();
+  assert.match(await signLp('#lp-claims-tx', 'claims to pUSD'), /Convert claims to tokens/);
+  await waitFor(`/Converted .* pUSD back to tokens/.test(document.querySelector('#lp-claims').innerText)`, 'claims converted', 180_000);
+  await shot('desktop-claims-converted', '#claims-panel');
   log('matured withdrawal previewed and executed without the oracle; claims converted back to pUSD');
 
   // ---------------------------------------------------------------- public RPC failure

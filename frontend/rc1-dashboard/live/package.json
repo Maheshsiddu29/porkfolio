@@ -10,6 +10,7 @@
     "test:e2e:fork": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/e2e-fork.mjs",
     "test:e2e:judge": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/e2e-judge.mjs",
     "test:e2e:guided": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/e2e-guided.mjs",
+    "test:e2e:lp": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/e2e-lp.mjs",
     "abi": "npm --prefix ../../../sdk run abi",
     "abi:check": "npm --prefix ../../../sdk run abi:check"
   },

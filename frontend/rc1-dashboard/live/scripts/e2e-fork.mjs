@@ -376,9 +376,20 @@ try {
   await dismiss();
   log('expired legacy commitment recovered in kind through the legacy option', { quoteId: legacyId });
 
-  // Deposit: a too-small amount is refused before any transaction.
+  // UX-03: LP actions run inline in Liquidity. Each review is signed in its panel and the guide advances only after the
+  // verified receipt; the assertions below are the APP-05 ones, read from the panel instead of the Wallet page.
+  async function signLp(panel, label, { reject = false } = {}) {
+    await waitFor(`!!document.querySelector('${panel} [data-wallet-action="sign"]')`, `${label} review`, 120_000);
+    const review = await evaluate(`document.querySelector('${panel}').innerText`);
+    if (reject) await evaluate('window.__walletReject = true');
+    await click(`${panel} [data-wallet-action="sign"]`);
+    if (reject) await waitFor(`/User rejected/.test(document.querySelector('${panel}').innerText)`, `${label} rejection`);
+    return review;
+  }
+  // Deposit: a too-small amount is refused before any transaction (plain message; the original stays under Details).
   await type('#lp-deposit [name="funded"]', '500');
-  await waitFor(`/at least 1,000 pUSD/.test(document.querySelector('#lp-steps').innerText)`, 'minimum deposit error');
+  await waitFor(`/1,000 pUSD minimum/.test(document.querySelector('#lp-steps').innerText) &&
+    /at least 1,000 pUSD/.test(document.querySelector('#lp-steps').textContent)`, 'minimum deposit error');
   await shot('desktop-deposit-minimum-error', '#lp');
   log('below-minimum deposit refused before any transaction');
 
@@ -387,21 +398,24 @@ try {
   await shot('desktop-deposit-plan', '#lp');
   // A wallet rejection is reported and nothing is recorded.
   await click('#lp-deposit-next');
-  await confirm('gateway approval (rejected)', { reject: true });
-  await shot('desktop-wallet-rejected', '#wallet');
-  await dismiss();
+  await signLp('#lp-deposit-tx', 'gateway approval (rejected)', { reject: true });
+  await shot('desktop-wallet-rejected', '#deposit-panel');
+  await click('#lp-deposit-tx [data-wallet-action="dismiss"]');
+  await waitFor(`document.querySelector('[data-step="approve-gateway"]')?.dataset.status === 'next'`, 'step offered again');
   log('wallet rejection reported; no transaction recorded');
   const labels = [];
   for (let i = 0; i < 4; i++) {
     await click('#lp-deposit-next');
-    const review = await confirm(`deposit step ${i + 1}`);
+    const review = await signLp('#lp-deposit-tx', `deposit step ${i + 1}`);
     labels.push(review.match(/Action\s+([^\n]+)/)?.[1]);
+    await waitFor(i < 3 ? `document.querySelectorAll('#lp-steps [data-status="done"]').length >= ${i + 1} && !document.querySelector('#lp-deposit-tx [data-wallet-action]')`
+      : `document.querySelector('#lp-steps [data-step="verify"]')?.dataset.status === 'done'`, `deposit step ${i + 1} verified`, 180_000);
     if (i === 3) {
-      assert.match(await txText(), /New lot matures/);
-      await shot('desktop-deposit-success', '#wallet');
+      // The new lot's maturity, now verified from the chain rather than read from the receipt view.
+      assert.match(await evaluate(`document.querySelector('#lp-steps').innerText`), /is in the reserve\. It is held until[\s\S]*\+ 86,400 s/);
+      await shot('desktop-deposit-success', '#deposit-panel');
+      await click('#lp-deposit-next');
     }
-    await dismiss();
-    await sleep(2500);
   }
   assert.deepEqual(labels, ['Approve the claim gateway', 'Mint ERC-6909 claims', 'Approve the shard for claims', 'Deposit to the shared shard']);
   log('four-step deposit confirmed and verified', { steps: labels });
@@ -409,12 +423,12 @@ try {
   // Fresh lot: the countdown is shown from block time and a withdrawal is refused with the reason.
   await waitFor(`/LP maturity and withdrawal/.test(document.querySelector('#lp-position').innerText)`, 'LP maturity panel', 180_000);
   await shot('desktop-lp-countdown', '#lp');
-  await type('#lp-withdraw [name="percent"]', '100');
-  await click('#lp-withdraw button[type="submit"]');
-  await waitFor(`/Nothing is withdrawable until the unexpired lots mature/.test(document.querySelector('#wallet-transaction').innerText)`,
-    'withdrawal refused while lot is open');
-  await shot('desktop-withdraw-refused', '#wallet');
-  await dismiss();
+  // The refusal is now shown before any review: the simulated eligible amount is zero and the panel says why.
+  await reveal(evaluate, '#lp-withdraw-why');
+  await waitFor(`/Nothing can be withdrawn yet\. Deposits younger than 24 hours hold a value floor/.test(document.querySelector('#lp-withdraw-why').innerText)`,
+    'withdrawal refused while lot is open', 120_000);
+  assert.equal(await evaluate(`document.querySelector('#lp-withdraw-review').disabled`), true);
+  await shot('desktop-withdraw-refused', '#withdraw-panel');
   log('withdrawal refused while the new lot is unexpired');
 
   // After the lot matures (fork block time), the preview shows the exact simulated payout and executes.
@@ -426,23 +440,26 @@ try {
   await waitFor(`/Wallet snapshot/.test(document.querySelector('#wallet').innerText)`, 'wallet after reload', 120_000);
   await waitFor(`/Fully withdrawable now|Partially withdrawable now/.test(document.querySelector('#lp-position').innerText)`, 'withdrawable', 180_000);
   await shot('desktop-lp-mature', '#lp');
+  // An out-of-range percentage is refused before any review (checked here, while a withdrawal is possible).
+  await type('#lp-withdraw [name="percent"]', '0');
+  await click('#lp-withdraw button[type="submit"]');
+  await waitFor(`/0\\.0001% to 100%/.test(document.querySelector('#lp-message').innerText)`, 'percentage error');
   await type('#lp-withdraw [name="percent"]', '100');
   await click('#lp-withdraw button[type="submit"]');
-  const withdrawReview = await confirm('withdrawal');
+  const withdrawReview = await signLp('#lp-withdraw-tx', 'withdrawal');
   assert.match(withdrawReview, /Simulated payout at the review block/);
-  assert.match(await txText(), /Paid as claims/);
-  await shot('desktop-withdraw-success', '#wallet');
-  await dismiss();
+  await waitFor(`/Withdrew .* as claims/.test(document.querySelector('#lp-withdraw-preview').innerText)`, 'withdrawal paid as claims', 180_000);
+  await shot('desktop-withdraw-success', '#withdraw-panel');
   log('mature withdrawal previewed and executed');
+  await reveal(evaluate, '#lp-claims');
   await waitFor(`document.querySelector('[data-lp-claims="funded"][data-claims-step="approve"]') !== null`, 'claims approval button', 120_000);
   await click('[data-lp-claims="funded"]');
-  assert.match(await confirm('gateway claim approval'), /Approve the claim gateway to convert claims/);
-  await dismiss();
+  assert.match(await signLp('#lp-claims-tx', 'gateway claim approval'), /Approve the claim gateway to convert claims/);
   await waitFor(`document.querySelector('[data-lp-claims="funded"][data-claims-step="convert"]') !== null`, 'claims convert button', 120_000);
   await click('[data-lp-claims="funded"]');
-  assert.match(await confirm('claims to pUSD'), /Convert claims to tokens/);
-  await shot('desktop-claims-converted', '#wallet');
-  await dismiss();
+  assert.match(await signLp('#lp-claims-tx', 'claims to pUSD'), /Convert claims to tokens/);
+  await waitFor(`/Converted .* pUSD back to tokens/.test(document.querySelector('#lp-claims').innerText)`, 'claims converted', 180_000);
+  await shot('desktop-claims-converted', '#claims-panel');
   log('claims converted back to pUSD after an exact gateway claim approval');
 
   // Mobile layout.
@@ -453,12 +470,10 @@ try {
   await overflow('mobile-lp');
   await shot('mobile-lp', '#lp');
   await shot('mobile-trade', '#trade');
-  await type('#lp-withdraw [name="percent"]', '0');
-  await click('#lp-withdraw button[type="submit"]');
-  await waitFor(`/0\\.0001% to 100%/.test(document.querySelector('#lp-message').innerText)`, 'mobile percentage error');
-  await shot('mobile-withdraw-input-error', '#lp');
-  await overflow('mobile-error');
-  log('mobile layout without horizontal overflow; input error shown');
+  await reveal(evaluate, '#lp-withdraw-summary');
+  await shot('mobile-withdraw-panel', '#withdraw-panel');
+  await overflow('mobile-withdraw');
+  log('mobile layout without horizontal overflow (the percentage error is checked on desktop before the withdrawal)');
 
   await viewport(1280, 900);
   await overflow('desktop-final');
