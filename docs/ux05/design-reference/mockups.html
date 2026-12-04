@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Porkfolio UX-05 mockups v2 (editable source)</title>
+  <link rel="stylesheet" href="kit.css">
+  <style>
+    body { padding: 40px; display: block; }
+    .frame { margin: 0 0 64px; width: fit-content; }
+    .frame-label { font: 600 12px/1 var(--mono); color: #8a7a82; margin: 0 0 10px; }
+    body.clean .pin, body.render .frame-label { display: none; }
+    body.render { padding: 0; }
+    body.render .frame { margin: 0 0 40px; }
+  </style>
+</head>
+<body>
+  <!-- Every frame is plain HTML + kit.css. Edit values in mockups.js; render with: node render.mjs -->
+  <main id="frames"></main>
+  <script>
+    if (location.search.includes('clean')) document.body.classList.add('clean');
+    if (location.search.includes('render')) document.body.classList.add('render');
+  </script>
+  <script src="mockups.js"></script>
+</body>
+</html>

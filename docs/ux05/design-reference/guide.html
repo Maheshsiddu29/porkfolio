@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Porkfolio — UX-05 Visual Design Reference and Implementation Guide (v2)</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  @page land { size: 1920px 1080px; margin: 0; }
+  @page port { size: 1240px 1754px; margin: 0; }
+  html, body { background: #050304; }
+  .page { position: relative; overflow: hidden; isolation: isolate; break-after: page; color: var(--text);
+    background:
+      radial-gradient(1100px 620px at 8% -10%, rgba(214, 94, 147, .20), transparent 70%),
+      radial-gradient(900px 640px at 100% 30%, rgba(132, 115, 224, .12), transparent 70%),
+      var(--canvas); }
+  .page.land { page: land; width: 1920px; height: 1080px; padding: 56px 72px; }
+  .page.port { page: port; width: 1240px; height: 1754px; padding: 64px 72px; }
+  .page::before { display: none; content: ""; position: absolute; inset: 0; z-index: -1; opacity: .05; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .top { display: flex; justify-content: space-between; align-items: center; font: 600 13px/1 var(--font); letter-spacing: .12em;
+    text-transform: uppercase; color: var(--text-3); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .top b { color: var(--action); font-weight: 700; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 36px; display: flex; justify-content: space-between;
+    font: 600 12px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
+  .title { font-size: 54px; line-height: 60px; font-weight: 560; letter-spacing: -.035em; margin: 30px 0 8px; }
+  .goal { font-size: 21px; line-height: 30px; color: var(--text-2); margin: 0 0 30px; max-width: 1200px; }
+  .body { display: grid; grid-template-columns: 1fr 540px; gap: 44px; height: 760px; }
+  .shot { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--line-2);
+    background-color: #0B0709; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center top; }
+  .shot.cover img { object-fit: cover; }
+  .shot .tag { position: absolute; left: 16px; bottom: 14px; font: 600 12px/1 var(--mono); color: var(--text-2);
+    background: rgba(8,4,7,.7); padding: 8px 10px; border-radius: 9px; }
+  .notes { display: flex; flex-direction: column; gap: 22px; overflow: hidden; }
+  .notes h4 { font: 700 13px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--action); margin: 0 0 10px; }
+  .notes ol, .notes ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .notes li { font-size: 16.5px; line-height: 24px; color: var(--text-2); display: grid; grid-template-columns: 30px 1fr; gap: 10px; }
+  .notes li b { color: var(--text); font-weight: 600; }
+  .notes ol { counter-reset: pin var(--start, 0); }
+  .notes ol li { counter-increment: pin; }
+  .notes ol li::before { content: counter(pin); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+    font: 700 13px/1 var(--font); color: var(--action-ink); background: var(--action); margin-top: -1px; }
+  .notes ul li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); margin: 9px 0 0 10px; }
+  .notes p { margin: 0; font-size: 16.5px; line-height: 24px; color: var(--text-2); }
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .card { border-radius: 22px; border: 1px solid var(--line); background: var(--glass); padding: 24px 26px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
+  .card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 580; letter-spacing: -.01em; }
+  .card p, .card li { font-size: 16px; line-height: 24px; color: var(--text-2); margin: 0; }
+  .card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+  table.spec { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  table.spec th { text-align: left; color: var(--text-3); font: 700 12px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; padding: 0 0 10px; }
+  table.spec td { padding: 9px 0; border-top: 1px solid var(--line); color: var(--text-2); vertical-align: top; }
+  table.spec td:first-child { color: var(--text); font-weight: 560; width: 34%; }
+  .mono { font-family: var(--mono); font-size: .9em; color: var(--text); }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; justify-items: center; margin-top: 10px; }
+  .phone { width: 430px; padding: 12px; border-radius: 58px; background: linear-gradient(150deg, #2a1e24, #120b0f);
+    box-shadow: inset 0 0 0 1.5px rgba(255,214,230,.18); }
+  .phone img { display: block; width: 100%; border-radius: 46px; }
+  .phone-cap { text-align: center; margin-top: 18px; font: 700 13px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+  .mnotes { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 34px; }
+  .strip { height: 610px; }
+  .strip + .row3 { margin-top: 20px !important; }
+  .strip + .row3 .card { padding: 18px 22px; }
+</style>
+</head>
+<body>
+<main id="doc"></main>
+<script>
+(function () {
+  const IMG = n => `out/jpg-annotated/${n}.jpg`;
+  const CLEAN = n => `out/jpg/${n}.jpg`;
+  let pageNo = 0;
+  const TOTAL = '{{TOTAL}}';
+  const top = (section) => `<div class="top"><span><b>Porkfolio</b> · UX-05 v2</span><span>${section}</span></div>`;
+  const foot = () => `<div class="foot"><span>Visual design reference and implementation guide</span><span>${String(++pageNo).padStart(2, '0')} / ${TOTAL}</span></div>`;
+  const list = (title, items, ordered = false, start = 0) => items?.length ? `<div><h4>${title}</h4><${ordered ? 'ol' : 'ul'} style="--start:${start}">${items.map(i => `<li><span>${i}</span></li>`).join('')}</${ordered ? 'ol' : 'ul'}></div>` : '';
+  const pages = [];
+
+  // ------------------------------------------------------------ cover
+  pages.push(`<section class="page land" style="padding:72px 88px">
+    <div class="top"><span><b>Porkfolio</b> · Product design</span><span>Ethereum Sepolia · Edition 02</span></div>
+    <div style="display:grid;grid-template-columns:1fr 640px;gap:60px;align-items:center;margin-top:70px">
+      <div><div style="font-size:120px;line-height:120px;font-weight:540;letter-spacing:-.05em;color:var(--action)">UX–05</div>
+        <div style="font-size:72px;line-height:80px;font-weight:540;letter-spacing:-.04em;margin-top:24px">Visual Design Reference<br>and Implementation Guide</div>
+        <p style="font-size:24px;line-height:34px;color:var(--text-2);margin:28px 0 0;max-width:820px">Version 2: one glass material family taken from the dashboard’s pink “Liquidity balance” card, larger type, one design per page.</p></div>
+      <section class="rose" style="padding:40px 42px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between">
+        <div class="coin" style="width:230px;height:230px;right:-46px;top:-46px"><div class="face"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 15C6 10 11 7.5 17 8l5-3 .1 5.3c2 .9 3.2 2.5 3.9 4.7h2v5l-3.8 1.3-2.4 4.2h-3l-.5-2.2c-2 .5-4.3.5-6.5 0l-1 2.2H8L7 21c-1.3-1.3-1.8-3.3-1.5-6Z"/><path d="M5.5 16c-2 1-3.7-.3-3.3-2M11.5 11.5c1.6-.6 3.2-.8 5-.6"/><circle cx="22" cy="14.4" r="1" fill="currentColor" stroke="none"/></svg></div></div>
+        <div style="position:relative;z-index:1"><div class="h3" style="font-size:20px">One shared reserve</div><div class="display" style="font-size:60px;line-height:66px;margin-top:14px">Hook A<br>+ Hook B</div>
+          <p class="muted" style="font-size:18px;margin:10px 0 0;max-width:380px">Both Uniswap v4 hooks fund trades from the same reserve. Neither owns a pool of its own.</p></div>
+        <div class="rule" style="position:relative;z-index:1;padding-top:18px;display:flex;justify-content:space-between;font-size:15px"><span class="muted">Desktop 1440 px · Mobile 390 px</span><b>04 Dec 2026</b></div></section>
+    </div>
+    <div class="row3" style="margin-top:70px">
+      <div class="card"><h3>What changed from v1</h3><p>Dark glass app pages instead of light paper; the pink glass card becomes the hero material; one mockup per page at reading size; notes cut to the decisions a developer needs.</p></div>
+      <div class="card"><h3>How to read a page</h3><p>Numbered pins on the mockup match the numbered notes on the right. Then behaviour, build notes and responsive rules. Clean PNGs without pins are in <span class="mono">out/png/</span>.</p></div>
+      <div class="card"><h3>All values are illustrative</h3><p>Every number is a fixture (page ${'{{FIXTURE}}'}). The app must read each value from its real source. pUSD and pETH are Sepolia test assets.</p></div>
+    </div>
+    <div class="foot" style="left:88px;right:88px"><span>Visual design reference and implementation guide</span><span>${String(++pageNo).padStart(2, '0')} / ${TOTAL}</span></div></section>`);
+
+  // ------------------------------------------------------------ design system 1: materials and colour
+  pages.push(`<section class="page land">${top('Design system · 01')}
+    <div class="title">Materials and colour</div><p class="goal">Two glass materials carry the whole product: dark glass for working surfaces, pink glass for the one number a page leads with.</p>
+    <div class="body"><div class="shot"><img src="${CLEAN('ds-materials')}"></div>
+      <div class="notes">
+        ${list('Rules', ['<b>Pink glass (.rose)</b> is the dashboard’s Liquidity balance card: same gradient, border, inset highlights and glass coin. Use it once per page, for the lead value or a success result.',
+          '<b>Dark glass (.glass)</b> for every panel and card: 5.5% rose-white fill, 13% border, 24 px backdrop blur. Never stack two blurred layers without a solid scrim between.',
+          '<b>Canvas</b> #0B0709 with a rose glow top-left and an iris glow right, plus 5% grain, so the glass has something to blur.',
+          '<b>State colours</b> (green, amber, rose-red) always come with a word or an icon; never colour alone.',
+          '<b>Chart series</b> rose → iris → jade → amber, in that order. Hook A is always rose and Hook B always iris.'])}
+        ${list('Avoid', ['Neon glows, more than one pink hero per page, gradients on text, glass on glass, decorative cards with no data.'])}
+      </div></div>${foot()}</section>`);
+
+  // ------------------------------------------------------------ design system 2: type, spacing, layout
+  pages.push(`<section class="page land">${top('Design system · 02')}
+    <div class="title">Type, spacing and layout</div><p class="goal">Concrete values for <span class="mono">kit.css</span>. One family, Google Sans Flex (OFL), with tabular figures for every column of numbers.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px">
+      <div class="card"><h3>Type scale (size / line · weight)</h3><table class="spec">
+        <tr><td>Hero value</td><td>52 / 56 · 520, −4.5%<br>mobile 36 / 42</td></tr><tr><td>Page title</td><td>36 / 42 · 560<br>mobile 28 / 34</td></tr>
+        <tr><td>Amount input</td><td>34 / 40 · 520</td></tr><tr><td>Value</td><td>24 / 30 · 540</td></tr><tr><td>Dialog title</td><td>20 / 28 · 580</td></tr>
+        <tr><td>Section title</td><td>18 / 26 · 580</td></tr><tr><td>Body, controls</td><td>14 / 21 · 400–600<br>dense rows 13 / 20</td></tr>
+        <tr><td>Label</td><td>12 / 18 · 400</td></tr><tr><td>Caps label</td><td>11 / 16 · 600, +8%</td></tr></table></div>
+      <div class="card"><h3>Spacing, radius, size</h3><table class="spec">
+        <tr><td>Spacing scale</td><td>4 · 8 · 12 · 16 · 20 · 24 · 28 · 32 · 40 · 48</td></tr><tr><td>Panel gap</td><td>20 desktop · 12 mobile</td></tr>
+        <tr><td>Panel padding</td><td>24–28 desktop · 16–20 mobile</td></tr><tr><td>Radius</td><td>panel 28 · card 20 · field 18 · control 14 · pill 999</td></tr>
+        <tr><td>Buttons</td><td>44 high · small 34 · full width 52</td></tr><tr><td>Touch targets</td><td>≥ 44 × 44 on mobile</td></tr>
+        <tr><td>Icons</td><td>24 grid, 1.7 stroke, round caps; render 17–20 px; token badges 26 px (20 small)</td></tr></table></div>
+      <div class="card"><h3>Layout and breakpoints</h3><table class="spec">
+        <tr><td>Content width</td><td>max 1240, centred; nav inset 16 from the viewport</td></tr><tr><td>Grid</td><td>12 columns, 85 px, 20 px gutter</td></tr>
+        <tr><td>≥ 1280</td><td>Desktop as drawn: two-column rows 1.25fr / 1fr</td></tr><tr><td>1100–1279</td><td>Same rows, content width 100% − 64</td></tr>
+        <tr><td>761–1099</td><td>Rows stack; metric strip 2 × 2; dialogs stay centred</td></tr><tr><td>≤ 760</td><td>Mobile: top bar + bottom tab bar, dialogs become bottom sheets</td></tr>
+        <tr><td>Dialog</td><td>460–480 wide, 26 padding, max-height 100vh − 48, scrim 62% + 6 px blur</td></tr><tr><td>Sheet</td><td>full width, 28 top radius, 40 × 5 grabber, 30 bottom + safe area</td></tr></table></div>
+    </div>${foot()}</section>`);
+
+  // ------------------------------------------------------------ design system 3: components and accessibility
+  pages.push(`<section class="page land">${top('Design system · 03')}
+    <div class="title">Components and accessibility</div><p class="goal">One visual grammar for swaps, liquidity and commitments. Measured contrast, not estimated.</p>
+    <div class="body"><div class="shot"><img src="${CLEAN('ds-components')}"></div>
+      <div class="notes">
+        ${list('Contrast (measured on canvas / dark glass)', ['Text 18.4 / 17.0 · secondary 10.4 / 9.6 · captions 5.9 / 5.4 : 1.',
+          'Plum on pink glass 10.5 : 1; secondary plum <span class="mono">#4E2C38</span> stays ≥ 4.8 : 1 even on the darkest corner. v1’s #66424E fell to 3.4 : 1 there.',
+          'Control edges <span class="mono">#8C7A84</span> 5.0 : 1. Focus: 2 px action-pink ring, 3 px offset.',
+          'Chart palette passes the dataviz validator (lightness, chroma, colour-blind separation, contrast) on #1A1116.'])}
+        ${list('Behaviour', ['Dialogs: role=dialog, aria-modal, labelled title, focus trap, Escape closes, focus returns to the opener.',
+          'Pending and confirmed states announce once through a polite live region. Reduced motion: static skeletons, no count-up numbers.',
+          'Disabled buttons always say why (“Amount too large”, “Refresh required”).'])}
+      </div></div>${foot()}</section>`);
+
+  // ------------------------------------------------------------ design pages
+  const design = (n, section, title, goal, img, pins, behaviour, build, responsive, opts = {}) => pages.push(`<section class="page land">${top(section)}
+    <div class="title">${title}</div><p class="goal">${goal}</p>
+    <div class="body"><div class="shot" style="background:url('${IMG(img)}') ${opts.crop === 'top' ? 'center 0%/100% auto' : opts.crop === 'bottom' ? 'center 100%/100% auto' : opts.crop === 'dialog' ? 'center 50%/auto 106%' : 'center top/contain'} no-repeat"></div>
+      <div class="notes">${list('On screen', pins, true, opts.start ?? 0)}${list('Behaviour', behaviour)}${list('Build', [...(build ?? []), `Frame <span class="mono">${img}.png</span>${opts.companion ? ` · companion <span class="mono">${opts.companion}.png</span>` : ''} (clean and annotated).`])}${list('Responsive', responsive)}</div></div>${foot()}</section>`);
+
+  design(1, 'Desktop · Design 01', 'Overview · the shared reserve', 'Show the size of one shared reserve and that both hooks draw from it, in a single scan.', '01-overview', [
+    '<b>Reserve hero</b> on pink glass: pUSD-equivalent total only while the oracle mid is valid at the snapshot block; otherwise “—” and the two token amounts. Block and time underneath; Trade and Add liquidity inside.',
+    '<b>One reserve, two hooks</b>: both hook cards wire into the same coin. The bar is the pUSD each hook drew from it, never two balances.',
+    '<b>Metric strip</b>: fundable is part of free capital (never added); committed is the original pUSD funding of open trades.'],
+    ['The diagram is static; hover a hook card or bar segment for its 24-hour totals.'],
+    ['Hero <span class="mono">.rose</span> + <span class="mono">.coin</span>; panels <span class="mono">.glass</span>; first row 1.25fr / 1fr, 20 gap.'],
+    ['Below 1100 px the hero comes first, then the diagram; mobile on page 21.'], { crop: 'top' });
+  design(1, 'Desktop · Design 01', 'Overview · capital and history', 'Turn allocation, balances and trading into charts with clear units, legends and limits.', '01-overview', [
+    '<b>Allocation</b>: committed vs free, fundable as a hatched row on the same scale; per-token parts add up to what the reserve holds.',
+    '<b>Reserve balance</b>: one step line per token, shown only when rebuilt history equals the on-chain balance.',
+    '<b>Trading activity</b>: trades per hour stacked by hook.', '<b>Network snapshot</b>: block, oracle state, lending inactive, history coverage.'],
+    ['Hover or focus any mark for its value; each chart has a table view. Period buttons appear only for periods the history fully covers.'],
+    ['Rows 1fr / 1fr then 1.3fr / 1fr. Rose = Hook A or free, iris = Hook B or committed.'],
+    ['Charts keep their aspect ratio and stack below 1100 px.'], { crop: 'bottom', start: 3 });
+
+  design(2, 'Desktop · Design 02', 'Trade', 'Keep the amount, strategy and consequences of a swap in one compact ticket.', '02-trade', [
+    '<b>Strategy</b>: Hook A edits the pETH you pay (exact input); Hook B edits the pUSD you receive (exact output).',
+    '<b>Amounts</b> with token badge and wallet balance attached; the second amount is an estimate.',
+    '<b>Quote facts</b> right before the action: rate, protective bound, fundable reserve, countdown.',
+    '<b>Recent commitments</b> opened by this wallet’s own transactions, with recycle or recover where eligible.'],
+    ['Any change to amount, hook or slippage clears the quote and asks for a fresh one. Review is disabled while the amount is invalid, funding is short, or the quote is absent or expired.'],
+    ['Ticket 480 wide, <span class="mono">.field</span> wells for amounts, primary pink button 52 high.'],
+    ['The ticket is the whole Trade page on mobile; commitments follow below.']);
+
+  design(3, 'Desktop · Design 03', 'Guided approval', 'Explain exactly what the wallet will be asked to authorize, one step at a time.', '03b-bounded', [
+    '<b>Four steps</b>: Approve, Authorize, Review, Confirm. Done steps green with a check, the current one pink, the rest grey.',
+    '<b>Spending choice</b>: exact amount by default; a spending cap is optional, at least the swap’s payment and at most the wallet balance.',
+    '<b>Request summary</b>: token, cap, absolute expiry and spender, directly above the wallet button.'],
+    ['Only the Permit2 authorization expires (30 min); the ERC-20 allowance to Permit2 has no expiry, and the copy says so. Steps already in place are skipped and shown as done. No unlimited approvals.'],
+    ['Dialog 470 wide over the blurred page.'],
+    ['Mobile: bottom sheet, action pinned to the sheet edge.'], { crop: 'dialog', companion: '03-approval' });
+
+  design(4, 'Desktop · Design 04', 'Transaction review', 'Give one last stable comparison before the wallet opens.', '04-review', [
+    '<b>Pay and receive</b>: token identity left, amounts right; the received amount says “estimate”.',
+    '<b>Protection and cost</b>: minimum received (or maximum paid for Hook B), slippage, network fee in Sepolia ETH, countdown.',
+    '<b>Technical details</b> collapsed: chain ID, quote block, verified router and hook, call summary.'],
+    ['Confirm swap re-checks contracts, price and simulation at a fresh block, then opens the wallet. If the countdown ends, the button becomes Refresh quote.'],
+    ['Collapsed disclosure uses <span class="mono">.well</span>; Confirm sits below it.'], ['Mobile: same content as a sheet.'], { crop: 'dialog' });
+
+  design(5, 'Desktop · Design 05', 'Transaction success', 'Show what actually settled and what can happen next, without a wall of hashes.', '05-success', [
+    '<b>Receipt hero</b> on pink glass, only after a successful receipt: the actual amount received, from the receipt.',
+    '<b>Strategy and commitment</b>: hook, commitment number and its deadline, explorer link.',
+    '<b>Next actions</b>: Recycle commitment (only when the current state and a fresh quote allow it) and Done.'],
+    ['The note under the buttons says anyone may recycle an open commitment and that it settles to the LPs who funded it; the trader does not own it. Full receipt expands in place.'],
+    ['Success hero <span class="mono">.rose</span> inside the dialog; check icon on a 45% white disc.'], ['Mobile: sheet with Done first.'], { crop: 'dialog' });
+
+  design(6, 'Desktop · Design 06', 'Commitments', 'Make each funding record actionable according to its current on-chain state.', '06-commitments', [
+    '<b>Filters</b> by state: all, open, expired, cleared.', '<b>Open</b>: deadline countdown, Recycle; Details expanded shows funders and the pool held now.',
+    '<b>Expired</b>: Recycle or Recover in kind.', '<b>Cleared</b>: recycled, or “recovered or released (no event records which)”; read only.'],
+    ['Status comes from the shard at a recent block, not from logs. The banner states the discovery limit: only commitments opened by this wallet’s own transactions; relayed trades are not found.'],
+    ['Three-column card grid, 18 gap; hook colour dot + number on every card.'], ['Two columns at tablet, one on mobile.']);
+
+  design(7, 'Desktop · Design 07', 'Liquidity portfolio', 'Explain the LP’s position and what can leave the reserve right now.', '07-liquidity', [
+    '<b>Position hero</b>: pUSD-equivalent only at a valid oracle mid; free and committed in tokens; withdrawable now; Deposit, Withdraw.',
+    '<b>Allocation</b> per token (unlocked, committed). The <b>maturity hold</b> sits in its own well, hatched, labelled “part of Unlocked, not added”.',
+    '<b>Deposit maturity</b> per deposit by block time.', '<b>Open trades you fund</b>; the parts add up to committed capital.',
+    '<b>Results</b>: net settlement per token (not dollar profit, not APY), market-value change not computed, lending inactive, research not realized.'],
+    ['Everything on the page comes from one snapshot block, named in the header chip.'],
+    ['Rows 1.2fr / 1fr, then three equal columns.'], ['Mobile on page 22: hero, allocation, maturity, then trades.']);
+
+  design(8, 'Desktop · Design 08', 'Deposit', 'Show how much of a deposit reuses claims and how much needs tokens, before any wallet request.', '08-deposit', [
+    '<b>Asset and amount</b> with wallet balance (claims excluded).', '<b>Where it comes from</b>: claims already held, then wallet tokens.',
+    '<b>Maturity disclosure</b> before Continue: 24 hours of block time; committed capital returns only when trades settle.'],
+    ['Continue builds the steps from wallet state: only missing approvals are asked for, each for an exact amount.'],
+    ['Step bar: Amount, Approvals, Review, Confirmed.'], ['Mobile: sheet, Continue pinned.'], { crop: 'dialog' });
+
+  pages.push(`<section class="page land">${top('Desktop · Design 08')}<div class="title">Deposit approvals, review and receipt</div>
+    <p class="goal">Each required operation is one wallet confirmation; the next appears only after the previous receipt is verified.</p>
+    <div class="shot strip"><img src="${CLEAN('08b-deposit-flow')}" style="object-fit:contain;object-position:center"></div>
+    <div class="row3" style="margin-top:26px"><div class="card"><h3>01 · Approvals</h3><p>Done steps show “Confirmed · exact amount”. Leaving keeps them; returning rebuilds the rest from chain state.</p></div>
+      <div class="card"><h3>02 · Review</h3><p>Total 1,000 pUSD with its 200-claim / 800-token split. Confirm deposit opens the wallet for the last write.</p></div>
+      <div class="card"><h3>03 · Confirmed</h3><p>Amount and time from the receipt; maturity = confirmation time + 24 h of block time.</p></div></div>${foot()}</section>`);
+
+  design(9, 'Desktop · Design 09', 'Withdrawal', 'Make the eligible payout clear before the LP picks a share.', '09-withdraw', [
+    '<b>Withdrawable now</b> per token, from the exact withdrawal simulation.', '<b>Share</b>: 25 / 50 / 75 / 100% or custom, all of the withdrawable amount.',
+    '<b>Preview and limits</b>: payout at a named block, committed capital that stays, maturity hold and its time left.'],
+    ['The payout is simulated again at review. When nothing is withdrawable, review is disabled and the reason is shown.'],
+    ['Preset buttons share one value with the custom input; validate 0 < share ≤ 100.'], ['Mobile: sheet; presets in a 4-column row.'], { crop: 'dialog' });
+
+  pages.push(`<section class="page land">${top('Desktop · Design 09')}<div class="title">Withdrawal review, claim conversion and receipt</div>
+    <p class="goal">A withdrawal pays ERC-6909 claims. Guide the LP from the payout preview to tokens in the wallet.</p>
+    <div class="shot strip"><img src="${CLEAN('09b-withdraw-flow')}" style="object-fit:contain;object-position:center"></div>
+    <div class="row3" style="margin-top:26px"><div class="card"><h3>01 · Review</h3><p>Both token amounts, the share, and what stays committed or held. Re-simulated before signing.</p></div>
+      <div class="card"><h3>02 · Convert claims</h3><p>Exact approval for the claim gateway only if missing, then one conversion per token.</p></div>
+      <div class="card"><h3>03 · Complete</h3><p>Tokens received, from the receipts, and what remains in the reserve.</p></div></div>${foot()}</section>`);
+
+  design(10, 'Desktop · Design 10', 'Activity', 'A financial transaction feed: recognise each transaction by time, movement and purpose.', '10-activity', [
+    '<b>Source</b>: your wallet, or the separate, read-only deployment evidence. Never mixed.', '<b>Filters</b>: type, hook, date.',
+    '<b>Feed</b>: icon, plain title, hook, time, signed token amounts, status, explorer link; grouped by day.',
+    '<b>Expanded row</b>: rate, commitment, block, and where the row came from (on-chain, this browser, or both).'],
+    ['One row per transaction: a receipt seen in this browser and the same transaction found on-chain merge. Recoveries and reverted transactions appear only if this browser saw them. Load more keeps filters and scroll.'],
+    ['Row grid 44 / 1fr / 210 / 150 / 90; amounts right-aligned with tabular figures.'], ['Mobile on page 22: stacked rows, horizontal filter chips.']);
+
+  const states = (section, title, goal, img, cards) => pages.push(`<section class="page land">${top(section)}<div class="title">${title}</div><p class="goal">${goal}</p>
+    <div class="shot strip"><img src="${CLEAN(img)}" style="object-fit:contain;object-position:center"></div>
+    <div class="row3" style="margin-top:26px">${cards.map(([h, t]) => `<div class="card"><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>${foot()}</section>`);
+  states('Reliability · Design 11', 'Network and pricing', 'Keep verified numbers readable and make their freshness explicit.', '11a-network-states', [
+    ['01 · RPC unavailable', 'No verified snapshot yet: values are “—”, retry is offered, nothing can be sent.'],
+    ['02 · Last verified snapshot', 'Values stay with their block and read time, marked stale. Trading never uses them; reviews read the chain again.'],
+    ['03 · Stale oracle price', 'Chain data is live; only combined values and new quotes wait. Deposits, withdrawals and recovery still work.']]);
+  states('Reliability · Design 11', 'Trade interruptions', 'Give a precise way forward and keep what the trader entered.', '11b-trade-states', [
+    ['04 · Insufficient liquidity', 'The request (74,700 pUSD) exceeds what the reserve can fund now (72,000); the button says why.'],
+    ['05 · Wallet rejected', 'Nothing was sent; amounts and approvals are unchanged; try again or go back.'],
+    ['06 · Expired quote', 'Values dim, the countdown reads Expired, and the action becomes Refresh quote.']]);
+  states('Reliability · Design 11', 'History, empty and loading', 'Missing history, a verified empty position and a pending read each look different.', '11c-history-states', [
+    ['07 · Incomplete history', 'Name the missing blocks, hide totals and charts for them, keep everything verified, offer a retry.'],
+    ['08 · No position', 'Only after a successful read for this account and chain. Deposit starts the guided flow.'],
+    ['09 · Loading', 'Skeletons hold the final geometry, no numbers; aria-busy on the region.']]);
+
+  // ------------------------------------------------------------ mobile (portrait)
+  const mobile = (section, title, goal, a, b, na, nb) => pages.push(`<section class="page port">${top(section)}
+    <div class="title" style="font-size:48px;line-height:54px">${title}</div><p class="goal" style="font-size:20px">${goal}</p>
+    <div class="phones"><div><div class="phone"><img src="${CLEAN(a[0])}"></div><div class="phone-cap">${a[1]} · 390 × 844</div></div>
+      <div><div class="phone"><img src="${CLEAN(b[0])}"></div><div class="phone-cap">${b[1]} · 390 × 844</div></div></div>
+    <div class="mnotes"><div class="card"><h3>${a[1]}</h3><p>${na}</p></div><div class="card"><h3>${b[1]}</h3><p>${nb}</p></div></div>${foot()}</section>`);
+  mobile('Mobile · Design 12', 'Overview and trade', 'Reorganised for one thumb, not shrunk: actions first, then the shared reserve, then detail.',
+    ['12a-m-overview', 'Overview'], ['12b-m-trade', 'Trade'],
+    'Pink hero with Trade and Add liquidity inside it; the hook bar replaces the desktop diagram; metrics 2 × 2; charts follow on scroll. Bottom tab bar 64 high plus the safe area; wallet stays in the top bar.',
+    'The ticket fills the column. Balances stay attached to amounts. Changing hook swaps which amount is editable and clears the quote.');
+  mobile('Mobile · Design 12', 'Liquidity and activity', 'Keep eligibility visible and make a dense feed readable on a phone.',
+    ['12c-m-liquidity', 'Liquidity'], ['12d-m-activity', 'Activity'],
+    'Position and withdrawable amount lead, with Deposit and Withdraw in the hero. The maturity hold stays a separate line under allocation.',
+    'Wallet and evidence are separate tabs. Filter chips scroll sideways. Each row stacks type, time, amount and status; tap to expand.');
+  mobile('Mobile · Design 12', 'Approval and success', 'Every wallet request is a bottom sheet with its action at the thumb’s edge.',
+    ['12e-m-approval', 'Approval sheet'], ['12f-m-success', 'Success sheet'],
+    'Steps, then the spending choice, then token, cap and expiry, then the wallet button. Exact amount is the default.',
+    'Receipt hero on pink glass, explorer link, Done first and Recycle second (only when eligible).');
+  mobile('Mobile · Design 12', 'Deposit and withdrawal', 'Each liquidity action is its own sheet with a review before any signature.',
+    ['12g-m-deposit', 'Deposit sheet'], ['12h-m-withdraw', 'Withdraw sheet'],
+    'Amount, claims reused vs wallet tokens, the 24-hour disclosure, then Continue. Decimal keyboard; reserve space for it.',
+    'Withdrawable amount, presets, two-token payout, then what stays committed or held. Review withdrawal opens the review sheet.');
+
+  // ------------------------------------------------------------ accuracy and fixture
+  pages.push(`<section class="page land">${top('Acceptance')}<div class="title">Financial accuracy and the fixture</div>
+    <p class="goal">These rules hold on every screen. The numbers are a consistent illustrative fixture for testing the layouts.</p>
+    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:26px">
+      <div class="card"><h3>Rules the interface must keep</h3><ul>
+        <li>Ethereum Sepolia only; pUSD and pETH are test assets with no value.</li><li>Hook A and Hook B share one reserve; never show per-hook reserves.</li>
+        <li>Deposits are held 24 hours of block time; committed capital returns only when its trades settle; only eligible free capital is withdrawable.</li>
+        <li>pUSD and pETH are never added together except as a pUSD-equivalent at a valid oracle mid, labelled as such. Overlapping amounts (fundable, maturity hold) are never added.</li>
+        <li>Settlement results are per token, not dollar profit; no APY, no guaranteed returns, no invented history. Lending is inactive.</li>
+        <li>Commitments are not owned by traders; discovery finds only commitments opened by the wallet’s own transactions.</li>
+        <li>Recovery and lapse emit no event; they appear only from receipts seen in this browser.</li>
+        <li>Every transaction needs an explicit wallet confirmation and is re-checked at a fresh block before the wallet opens. Stale or saved snapshots never authorize anything.</li></ul></div>
+      <div class="card"><h3>Fixture · 04 Dec 2026 · block 12,271,486</h3><table class="spec">
+        <tr><td>Oracle mid</td><td>1 pETH = 2,500 pUSD (valid)</td></tr>
+        <tr><td>Reserve holds</td><td>100,000 pUSD + 10 pETH = 125,000 pUSD equiv.</td></tr>
+        <tr><td>pUSD funding</td><td>committed 25,000 (original funding of 8 open trades) + free 100,000 → 20% committed</td></tr>
+        <tr><td>Fundable now</td><td>72,000 pUSD, part of free</td></tr>
+        <tr><td>Hooks, 24 h</td><td>A 31 trades, 43,200 pUSD drawn · B 17 trades, 28,800 pUSD</td></tr>
+        <tr><td>LP deposits</td><td>10,000 pUSD + 2 pETH in two deposits</td></tr>
+        <tr><td>LP position</td><td>free 7,000 pUSD + 2 pETH, committed 3,000 pUSD (1,800 + 1,200) → 15,000 equiv.</td></tr>
+        <tr><td>Withdrawable</td><td>5,600 pUSD + 1.6 pETH; hold 1,400 pUSD + 0.4 pETH (part of free)</td></tr>
+        <tr><td>Swap</td><td>0.5 pETH → ≈ 1,245 pUSD; min 1,238.775 at 0.50%</td></tr>
+        <tr><td>Deposit</td><td>1,000 pUSD = 200 claims + 800 wallet</td></tr>
+        <tr><td>Withdraw 50%</td><td>2,800 pUSD + 0.8 pETH</td></tr></table></div>
+    </div>${foot()}</section>`);
+
+  // ------------------------------------------------------------ handoff
+  pages.push(`<section class="page land">${top('Handoff')}<div class="title">Implementation handoff</div>
+    <p class="goal">What Claude Code builds from, and how to check the result against this guide.</p>
+    <div class="row3">
+      <div class="card"><h3>Source files</h3><ul><li><span class="mono">kit.css</span>: every token and component class in this guide.</li>
+        <li><span class="mono">mockups.html</span> + <span class="mono">mockups.js</span>: editable HTML of all 26 frames; open in a browser, add <span class="mono">?clean</span> to hide pins.</li>
+        <li><span class="mono">render.mjs</span>: re-renders PNGs (2×) and this PDF with headless Chrome.</li>
+        <li><span class="mono">out/png/</span> clean frames, <span class="mono">out/png-annotated/</span> with pins.</li></ul></div>
+      <div class="card"><h3>Build order</h3><ul><li>Port tokens into the app stylesheet; keep the existing class names where the app already has them.</li>
+        <li>Overview and Liquidity heroes first (pink glass), then dark-glass panels, then dialogs and sheets.</li>
+        <li>Keep all existing data rules and safeguards; this guide changes presentation only.</li>
+        <li>No new contract features: claimOwed and queued exits stay out until approved.</li></ul></div>
+      <div class="card"><h3>Acceptance</h3><ul><li>Side-by-side screenshots at 1440 and 390 px match the frames in layout, type scale and material.</li>
+        <li>Contrast and palette checks re-run on the built CSS.</li><li>Every state on pages 18–20 is reachable in the fork journeys.</li>
+        <li>No horizontal overflow at 390, 820 and 1440 px; backdrop-filter has a solid fallback (<span class="mono">@supports not</span>: 92% opaque panels).</li></ul></div>
+    </div>${foot()}</section>`);
+
+  const total = String(pages.length).padStart(2, '0');
+  const fixturePage = String(pages.length - 1).padStart(2, '0');
+  document.getElementById('doc').innerHTML = pages.join('').replaceAll('{{TOTAL}}', total).replaceAll('{{FIXTURE}}', fixturePage);
+})();
+</script>
+</body>
+</html>
