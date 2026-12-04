@@ -1,0 +1,8 @@
+LegacyScanRouter.json: ABI, method identifiers, initcode, runtime and immutable byte ranges identical
+LegacyScanRouter.vault.json: ABI, method identifiers, initcode, runtime and immutable byte ranges identical
+Storage layout is identical, excluding compiler-internal AST ids.
+Source maps and immutable reference AST ids were renumbered. The bytecode and reference locations match.
+LegacyScanRouter.json bytecode 8851 405e66d8e3c5a0d71d2dec75047ca1552eb910b9db1cd4be62fdba41bf0060c3
+LegacyScanRouter.json deployedBytecode 8447 159cb6f4ce7e2db3c5b80d25c4c4dcb02458ce5272362571bbff68baeb890f35
+LegacyScanRouter.vault.json bytecode 6371 496857f8f3ab38c55793b7382a990852de2d4b58cdd1007373180eb63855e6ab
+LegacyScanRouter.vault.json deployedBytecode 5967 23e3ede1bad152c0b09f734b786fa15f39a8e957d6c0a8e805017b920c6b4b60

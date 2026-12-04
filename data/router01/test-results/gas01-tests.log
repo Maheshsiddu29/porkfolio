@@ -1,0 +1,110 @@
+$ forge test --offline --match-path 'test/gas01/*.t.sol' -vv
+No files changed, compilation skipped
+
+Ran 13 tests for test/gas01/Gas01Lifecycle.t.sol:Gas01LifecycleTest
+[SKIP] test_buyBack8Legs() (gas: 0)
+[SKIP] test_directLedger() (gas: 0)
+[SKIP] test_lpFlows() (gas: 0)
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+[SKIP] test_release() (gas: 0)
+[SKIP] test_repeatedQuotes() (gas: 0)
+[SKIP] test_sell16Legs() (gas: 0)
+[SKIP] test_sellMultiLeg() (gas: 0)
+[SKIP] test_sellW1Sweep() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 13 skipped; finished in 1.07ms (137.17µs CPU time)
+
+Ran 6 tests for test/gas01/Gas01Profile.t.sol:Gas01ProfileTest
+[SKIP] test_profileSell() (gas: 0)
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 6 skipped; finished in 1.35ms (46.88µs CPU time)
+
+Ran 6 tests for test/gas01/Gas01Profile.t.sol:Gas01ProfileBuyBackTest
+[SKIP] test_profileBuyBack() (gas: 0)
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 6 skipped; finished in 1.96ms (105.08µs CPU time)
+
+Ran 5 tests for test/gas01/Gas01Ledger.t.sol:Gas01LedgerTest
+[PASS] testFuzz_fastPathMatchesModel(uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256) (runs: 1000, μ: 9291256, ~: 9313737)
+Logs:
+  Bound result 6518
+  Bound result 6
+  Bound result 500000000
+  Bound result 19
+  Bound result 4379
+  Bound result 3
+  Bound result 7
+
+[PASS] testFuzz_nearBoundary(uint256,int256) (runs: 1000, μ: 7668858, ~: 7930393)
+Logs:
+  Bound result 10138
+  Bound result 562
+
+[PASS] testFuzz_pbEncIsTightUpperBound(uint256) (runs: 1000, μ: 19279, ~: 19322)
+Logs:
+  Bound result 1792297345119725
+
+[PASS] test_boundary_pendingBindsByOneUnit() (gas: 7947387)
+[PASS] test_settleOverflowParityWithLockedUsdc() (gas: 4794665)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 231.58ms (688.08ms CPU time)
+
+Ran 10 tests for test/gas01/Gas01Boundary.t.sol:Gas01BoundaryTest
+[PASS] test_boundAfterPruneAndSlowPath() (gas: 13570788)
+[PASS] test_boundAfterShrink() (gas: 13095887)
+[PASS] test_deadlineAndAccountBounds() (gas: 43200539)
+[PASS] test_freedSlotsAllReused() (gas: 8306738)
+[PASS] test_fullReleaseClearsSlot() (gas: 7921035)
+[PASS] test_lendCreditEndsLeaverStatus() (gas: 7838253)
+[PASS] test_nonFunderCursorPersisted() (gas: 8728048)
+[PASS] test_packingThresholds() (gas: 49217057)
+[PASS] test_ringCursorRollover() (gas: 97528437)
+[PASS] test_slotReuseManyCycles() (gas: 536859151)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 569.91ms (744.53ms CPU time)
+
+Ran 3 tests for test/gas01/Gas01Differential.t.sol:Gas01DifferentialSidExhaustedTest
+[PASS] test_randomizedDifferential() (gas: 3191)
+Logs:
+  operations, succeeded, lot-cap refusals, vacates 15000 15816 2239
+  vacated accounts 1
+  pending-cap refusals, fund-up-to calls 2024 1708
+
+[SKIP] test_replayDetectsOneUnitChange() (gas: 0)
+[SKIP] test_replayResearchFixture() (gas: 0)
+Suite result: ok. 1 passed; 0 failed; 2 skipped; finished in 6.91s (6.91s CPU time)
+
+Ran 3 tests for test/gas01/Gas01Differential.t.sol:Gas01DifferentialScale40Test
+[PASS] test_randomizedDifferential() (gas: 3191)
+Logs:
+  operations, succeeded, lot-cap refusals, vacates 15000 15986 2235
+  vacated accounts 0
+  pending-cap refusals, fund-up-to calls 2053 1697
+
+[SKIP] test_replayDetectsOneUnitChange() (gas: 0)
+[SKIP] test_replayResearchFixture() (gas: 0)
+Suite result: ok. 1 passed; 0 failed; 2 skipped; finished in 7.01s (7.01s CPU time)
+
+Ran 3 tests for test/gas01/Gas01Differential.t.sol:Gas01DifferentialScale50Test
+[PASS] test_randomizedDifferential() (gas: 3191)
+Logs:
+  operations, succeeded, lot-cap refusals, vacates 15000 16110 2236
+  vacated accounts 0
+  pending-cap refusals, fund-up-to calls 2055 1701
+
+[SKIP] test_replayDetectsOneUnitChange() (gas: 0)
+[SKIP] test_replayResearchFixture() (gas: 0)
+Suite result: ok. 1 passed; 0 failed; 2 skipped; finished in 7.02s (7.02s CPU time)
+
+Ran 8 test suites in 7.02s (21.75s CPU time): 18 tests passed, 0 failed, 31 skipped (49 total tests)
+
+exit 0

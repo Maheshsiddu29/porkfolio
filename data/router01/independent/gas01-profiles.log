@@ -1,0 +1,20 @@
+$ GAS01_PROFILE=true FOUNDRY_GAS_LIMIT=9223372036854775807 forge test --offline --match-path test/gas01/Gas01Profile.t.sol --match-test '^test_profile' --isolate -vv -j 2
+No files changed, compilation skipped
+
+Ran 1 test for test/gas01/Gas01Profile.t.sol:Gas01ProfileBuyBackTest
+[PASS] test_profileBuyBack() (gas: 462411)
+Logs:
+  RC2GAS|GAS01|buy-back|16|1|454505
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 13.97ms (744.42µs CPU time)
+
+Ran 1 test for test/gas01/Gas01Profile.t.sol:Gas01ProfileTest
+[PASS] test_profileSell() (gas: 689654)
+Logs:
+  RC2GAS|GAS01|RC2-FP G04 adapter|16|1|685079
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 252.72ms (1.79ms CPU time)
+
+Ran 2 test suites in 264.97ms (266.69ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+
+exit 0

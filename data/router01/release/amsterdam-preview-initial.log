@@ -1,0 +1,12 @@
+$ python3 /private/tmp/router01-sepolia-preview.py <checksum-verified Anvil v1.10.1>
+Traceback (most recent call last):
+  File "/private/tmp/router01-sepolia-preview.py", line 195, in <module>
+    main(sys.argv[1])
+  File "/private/tmp/router01-sepolia-preview.py", line 81, in main
+    run(lambda method, *params: rpc(port, method, *params), node, manifest, contracts, admin,
+  File "/private/tmp/router01-sepolia-preview.py", line 171, in run
+    assert receipt["status"] == "0x1"
+           ~~~~~~~^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+exit 1

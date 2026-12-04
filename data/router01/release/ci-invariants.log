@@ -1,0 +1,697 @@
+$ FOUNDRY_PROFILE=ci FOUNDRY_INVARIANT_FAILURE_PERSIST_DIR=cache/router01/release-ci-invariant forge test --offline --match-contract '^(RcInvariantTest|Rc2InvariantTest|LegacyScanInvariantTest)$' -vv -j 3
+No files changed, compilation skipped
+
+Ran 1 test for test/router01/LegacyScanInvariant.t.sol:LegacyScanInvariantTest
+[PASS] invariant_backingOrderAndPassSpread() (runs: 128, calls: 16384, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 2947  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 1479  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 1491  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 1483  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 1459  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 1553  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 1474  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 2953  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 1545  | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+Logs:
+  Bound result 159347
+  Bound result 215
+  Bound result 129666
+  Bound result 96679
+  Bound result 444135
+  Bound result 1167
+  Bound result 283758
+  Bound result 1000000002
+  Bound result 8039673264134988249
+  Bound result 14900154887177322925
+  Bound result 3492
+  Bound result 14900000000000004705
+  Bound result 4654
+  Bound result 463960
+  Bound result 2229
+  Bound result 14923154831532377415
+  Bound result 5616
+  Bound result 184
+  Bound result 14900000000000000185
+  Bound result 14900000000000008860
+  Bound result 14900000000000214542
+  Bound result 9
+  Bound result 6039118498148114931
+  Bound result 1038315760
+  Bound result 19820557968
+  Bound result 3880255717232784884
+  Bound result 14900000000000000502
+  Bound result 5378
+  Bound result 3839053198887401435
+  Bound result 14900000000000001069
+  Bound result 1164
+  Bound result 5148944448320629897
+  Bound result 29268435457
+  Bound result 26712235429
+  Bound result 14900000000791113948
+  Bound result 1848
+  Bound result 601
+  Bound result 3589
+  Bound result 100000000000000002
+  Bound result 11659246675011263669
+  Bound result 6099212724144678792
+  Bound result 12603401031
+  Bound result 834941
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 31.36s (31.34s CPU time)
+
+Ran 3 tests for test/rc/RcInvariant.t.sol:RcInvariantTest
+[PASS] invariant_lentNotBacking() (runs: 128, calls: 16384, reverts: 0)
+
+╭-----------+--------------------+-------+---------+----------╮
+| Contract  | Selector           | Calls | Reverts | Discards |
++=============================================================+
+| RcHandler | buyBack            | 1149  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | deposit            | 1154  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | exitOwn            | 1171  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | lend               | 1186  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recall             | 1184  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recoverExpired     | 1207  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | redeem             | 1187  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | requestAndComplete | 1128  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | routedSell         | 2327  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultIncome        | 1133  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLiquidity     | 1142  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLoss          | 1209  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | warp               | 1207  | 0       | 0        |
+╰-----------+--------------------+-------+---------+----------╯
+
+Logs:
+  Bound result 12
+  Bound result 44187747763
+  Bound result 64000
+  Bound result 19
+  Bound result 46008
+  Bound result 1978
+  Bound result 5491
+  Bound result 59000005736
+  Bound result 317576
+  Bound result 688509
+  Bound result 3423
+  Bound result 7670137243
+  Bound result 3233154591
+  Bound result 58159
+  Bound result 59268435457
+  Bound result 274517
+  Bound result 25712235430
+  Bound result 8370
+  Bound result 3188
+  Bound result 54545
+  Bound result 2432
+  Bound result 1989143160
+  Bound result 723678
+  Bound result 5558
+  Bound result 48095609617
+  Bound result 60
+  Bound result 805
+  Bound result 18955543647
+  Bound result 36969
+  Bound result 710
+  Bound result 189323
+  Bound result 3
+  Bound result 14544
+  Bound result 1506621157
+  Bound result 25063
+  Bound result 22390
+  Bound result 44924973506
+  Bound result 1333898036
+  Bound result 49999011718
+  Bound result 1
+  Bound result 7862
+  Bound result 64365
+  Bound result 14551
+  Bound result 665075
+  Bound result 103147
+  Bound result 24
+  Bound result 6949572671
+  Bound result 56291070
+  Bound result 48879
+  Bound result 1
+  Bound result 5566
+  Bound result 3241562722
+  Bound result 10359469781
+  Bound result 62746
+  Bound result 18900162588
+  Bound result 44210381643
+  Bound result 1701098028
+  Bound result 23311133651
+  Bound result 49999007332
+  Bound result 12041
+  Bound result 14783
+  Bound result 30605371748
+  Bound result 999998
+  Bound result 16215343016
+  Bound result 4474
+  Bound result 17
+  Bound result 7062
+  Bound result 453525
+  Bound result 392477494
+  Bound result 18432
+  Bound result 12158
+  Bound result 18842
+  Bound result 12518
+  Bound result 20
+  Bound result 96671
+  Bound result 60000
+  RCINV|deposit|8
+  RCINV|deposit-refused|0
+  RCINV|redeem|10
+  RCINV|request|3
+  RCINV|sell|12
+  RCINV|sell-refused|4
+  RCINV|buyBack|5
+  RCINV|recover|6
+  RCINV|lend|0
+  RCINV|lend-refused|9
+  RCINV|recall|0
+  RCINV|recall-refused|0
+  RCINV|exit|0
+  RCINV|exit-refused|0
+  RCINV|income|5
+  RCINV|loss|6
+
+[PASS] invariant_shardBackingAndAccountIdentity() (runs: 128, calls: 16384, reverts: 0)
+
+╭-----------+--------------------+-------+---------+----------╮
+| Contract  | Selector           | Calls | Reverts | Discards |
++=============================================================+
+| RcHandler | buyBack            | 1149  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | deposit            | 1154  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | exitOwn            | 1171  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | lend               | 1186  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recall             | 1184  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recoverExpired     | 1207  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | redeem             | 1187  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | requestAndComplete | 1128  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | routedSell         | 2327  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultIncome        | 1133  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLiquidity     | 1142  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLoss          | 1209  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | warp               | 1207  | 0       | 0        |
+╰-----------+--------------------+-------+---------+----------╯
+
+Logs:
+  Bound result 12
+  Bound result 44187747763
+  Bound result 64000
+  Bound result 19
+  Bound result 46008
+  Bound result 2151
+  Bound result 5491
+  Bound result 59000005670
+  Bound result 317578
+  Bound result 688509
+  Bound result 138929
+  Bound result 7670137243
+  Bound result 3233154591
+  Bound result 58159
+  Bound result 59268435457
+  Bound result 274517
+  Bound result 25712235430
+  Bound result 10499
+  Bound result 3188
+  Bound result 54545
+  Bound result 2432
+  Bound result 1169407932
+  Bound result 723678
+  Bound result 5547
+  Bound result 48095609617
+  Bound result 60
+  Bound result 29267920
+  Bound result 65896664324
+  Bound result 36969
+  Bound result 261731003
+  Bound result 189323
+  Bound result 3
+  Bound result 15062
+  Bound result 1506621157
+  Bound result 25063
+  Bound result 22390
+  Bound result 1333898036
+  Bound result 45417592062
+  Bound result 1
+  Bound result 8370
+  Bound result 64365
+  Bound result 14551
+  Bound result 391
+  Bound result 103147
+  Bound result 406166
+  Bound result 6949572671
+  Bound result 17065
+  Bound result 48879
+  Bound result 1
+  Bound result 8010
+  Bound result 3241562722
+  Bound result 10359469781
+  Bound result 62746
+  Bound result 10451377780
+  Bound result 44210381643
+  Bound result 10948599624
+  Bound result 22287608400
+  Bound result 12041
+  Bound result 14783
+  Bound result 34146236452
+  Bound result 999998
+  Bound result 23556244430
+  Bound result 4474
+  Bound result 17
+  Bound result 220
+  Bound result 453525
+  Bound result 461930832
+  Bound result 18432
+  Bound result 58738
+  Bound result 3646
+  Bound result 13565
+  Bound result 20
+  Bound result 96671
+  Bound result 60000
+  RCINV|deposit|8
+  RCINV|deposit-refused|0
+  RCINV|redeem|10
+  RCINV|request|3
+  RCINV|sell|11
+  RCINV|sell-refused|5
+  RCINV|buyBack|5
+  RCINV|recover|6
+  RCINV|lend|0
+  RCINV|lend-refused|9
+  RCINV|recall|0
+  RCINV|recall-refused|0
+  RCINV|exit|0
+  RCINV|exit-refused|0
+  RCINV|income|5
+  RCINV|loss|6
+
+[PASS] invariant_sleeveLedger() (runs: 128, calls: 16384, reverts: 0)
+
+╭-----------+--------------------+-------+---------+----------╮
+| Contract  | Selector           | Calls | Reverts | Discards |
++=============================================================+
+| RcHandler | buyBack            | 1149  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | deposit            | 1154  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | exitOwn            | 1171  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | lend               | 1186  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recall             | 1184  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | recoverExpired     | 1207  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | redeem             | 1187  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | requestAndComplete | 1128  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | routedSell         | 2327  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultIncome        | 1133  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLiquidity     | 1142  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | vaultLoss          | 1209  | 0       | 0        |
+|-----------+--------------------+-------+---------+----------|
+| RcHandler | warp               | 1207  | 0       | 0        |
+╰-----------+--------------------+-------+---------+----------╯
+
+Logs:
+  Bound result 12
+  Bound result 44187747763
+  Bound result 64000
+  Bound result 19
+  Bound result 46008
+  Bound result 1978
+  Bound result 5491
+  Bound result 59000005736
+  Bound result 317576
+  Bound result 688509
+  Bound result 3423
+  Bound result 7670137243
+  Bound result 3233154591
+  Bound result 58159
+  Bound result 59268435457
+  Bound result 274517
+  Bound result 25712235430
+  Bound result 8370
+  Bound result 3188
+  Bound result 54545
+  Bound result 2432
+  Bound result 1989143160
+  Bound result 723678
+  Bound result 5558
+  Bound result 48095609617
+  Bound result 60
+  Bound result 829
+  Bound result 18955543647
+  Bound result 36969
+  Bound result 710
+  Bound result 189323
+  Bound result 3
+  Bound result 14544
+  Bound result 1506621157
+  Bound result 25063
+  Bound result 22390
+  Bound result 44924973506
+  Bound result 1333898036
+  Bound result 49999011718
+  Bound result 1
+  Bound result 7862
+  Bound result 64365
+  Bound result 14551
+  Bound result 665075
+  Bound result 103147
+  Bound result 24
+  Bound result 6949572671
+  Bound result 56291070
+  Bound result 48879
+  Bound result 1
+  Bound result 5566
+  Bound result 3241562722
+  Bound result 10359469781
+  Bound result 62746
+  Bound result 18900162588
+  Bound result 40538686477
+  Bound result 44210381643
+  Bound result 1701098028
+  Bound result 23311133651
+  Bound result 49999007332
+  Bound result 12041
+  Bound result 14783
+  Bound result 30605371748
+  Bound result 999998
+  Bound result 16215343016
+  Bound result 4474
+  Bound result 17
+  Bound result 7061
+  Bound result 453525
+  Bound result 392477498
+  Bound result 18432
+  Bound result 12159
+  Bound result 18840
+  Bound result 12578
+  Bound result 20
+  Bound result 96671
+  Bound result 60000
+  RCINV|deposit|8
+  RCINV|deposit-refused|0
+  RCINV|redeem|10
+  RCINV|request|3
+  RCINV|sell|12
+  RCINV|sell-refused|4
+  RCINV|buyBack|5
+  RCINV|recover|6
+  RCINV|lend|0
+  RCINV|lend-refused|9
+  RCINV|recall|0
+  RCINV|recall-refused|0
+  RCINV|exit|0
+  RCINV|exit-refused|0
+  RCINV|income|5
+  RCINV|loss|6
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 48.14s (56.90s CPU time)
+
+Ran 3 tests for test/rc2/Rc2Invariant.t.sol:Rc2InvariantTest
+[PASS] invariant_backing() (runs: 128, calls: 16384, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 2947  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 1479  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 1491  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 1483  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 1459  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 1553  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 1474  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 2953  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 1545  | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+Logs:
+  Bound result 521630
+  Bound result 159347
+  Bound result 2688
+  Bound result 129666
+  Bound result 96679
+  Bound result 444135
+  Bound result 870
+  Bound result 382
+  Bound result 1000000002
+  Bound result 8039673264134988249
+  Bound result 14900154887177322925
+  Bound result 3492
+  Bound result 14900000000000002074
+  Bound result 2238
+  Bound result 10106945473801053181
+  Bound result 4849
+  Bound result 14900000000000000185
+  Bound result 14900000000000011291
+  Bound result 14900000000000214542
+  Bound result 6039118498148114931
+  Bound result 1038315760
+  Bound result 19820557968
+  Bound result 7382961428369097862
+  Bound result 14900000000000000206
+  Bound result 3839053198887401435
+  Bound result 14900000000000008613
+  Bound result 76
+  Bound result 1164
+  Bound result 5148944448320629897
+  Bound result 29268435457
+  Bound result 26712235429
+  Bound result 14900000000000003982
+  Bound result 2663
+  Bound result 3166
+  Bound result 100000000000000002
+  Bound result 11659246675011263669
+  Bound result 6099212724144678792
+  Bound result 12603401031
+  Bound result 834941
+  RC2INV|deposit|6
+  RC2INV|deposit-refused|0
+  RC2INV|redeem|3
+  RC2INV|request|6
+  RC2INV|sell|14
+  RC2INV|sell-refused|3
+  RC2INV|buyBack|9
+  RC2INV|recover|4
+  RC2INV|pause|15
+  RC2INV|join|1
+  RC2INV|evict|1
+  RC2INV|poke|2
+  RC2INV|failed-sell-atomicity-checks|3
+
+[PASS] invariant_passSpreadBound() (runs: 128, calls: 16384, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 2947  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 1479  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 1491  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 1483  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 1459  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 1553  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 1474  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 2953  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 1545  | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+Logs:
+  Bound result 521630
+  Bound result 159347
+  Bound result 2673
+  Bound result 129666
+  Bound result 96679
+  Bound result 444135
+  Bound result 2637
+  Bound result 727
+  Bound result 1000000002
+  Bound result 8039673264134988249
+  Bound result 8572
+  Bound result 14900154887177322925
+  Bound result 3492
+  Bound result 14900000000000001889
+  Bound result 6799
+  Bound result 2251
+  Bound result 7895683578400880281
+  Bound result 184
+  Bound result 14900000000000000185
+  Bound result 14900000000000011132
+  Bound result 14900000000000214542
+  Bound result 9
+  Bound result 6039118498148114931
+  Bound result 1038315760
+  Bound result 19820557968
+  Bound result 14900000000000002002
+  Bound result 14900000000000002274
+  Bound result 3839053198887401435
+  Bound result 14900000000000001012
+  Bound result 1164
+  Bound result 5148944448320629897
+  Bound result 29268435457
+  Bound result 26712235429
+  Bound result 14900000000000003762
+  Bound result 867
+  Bound result 601
+  Bound result 1956
+  Bound result 100000000000000002
+  Bound result 11659246675011263669
+  Bound result 6099212724144678792
+  Bound result 12603401031
+  Bound result 834941
+  RC2INV|deposit|6
+  RC2INV|deposit-refused|0
+  RC2INV|redeem|4
+  RC2INV|request|8
+  RC2INV|sell|14
+  RC2INV|sell-refused|3
+  RC2INV|buyBack|9
+  RC2INV|recover|4
+  RC2INV|pause|15
+  RC2INV|join|1
+  RC2INV|evict|2
+  RC2INV|poke|2
+  RC2INV|failed-sell-atomicity-checks|3
+
+[PASS] invariant_treeConsistent() (runs: 128, calls: 16384, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 2947  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 1479  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 1491  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 1483  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 1459  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 1553  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 1474  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 2953  | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 1545  | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+Logs:
+  Bound result 521630
+  Bound result 159347
+  Bound result 2688
+  Bound result 129666
+  Bound result 96679
+  Bound result 444135
+  Bound result 2638
+  Bound result 728
+  Bound result 1000000002
+  Bound result 8039673264134988249
+  Bound result 14900154887177322925
+  Bound result 3492
+  Bound result 14900000000000002072
+  Bound result 2238
+  Bound result 10106945473801053181
+  Bound result 4849
+  Bound result 14900000000000000185
+  Bound result 14900000000000011291
+  Bound result 14900000000000214542
+  Bound result 6039118498148114931
+  Bound result 1038315760
+  Bound result 19820557968
+  Bound result 7382961428369097862
+  Bound result 14900000000000000206
+  Bound result 3839053198887401435
+  Bound result 14900000000000008614
+  Bound result 1164
+  Bound result 5148944448320629897
+  Bound result 29268435457
+  Bound result 26712235429
+  Bound result 14900000000000008940
+  Bound result 2662
+  Bound result 513
+  Bound result 100000000000000002
+  Bound result 11659246675011263669
+  Bound result 6099212724144678792
+  Bound result 12603401031
+  Bound result 834941
+  RC2INV|deposit|6
+  RC2INV|deposit-refused|0
+  RC2INV|redeem|3
+  RC2INV|request|5
+  RC2INV|sell|14
+  RC2INV|sell-refused|3
+  RC2INV|buyBack|9
+  RC2INV|recover|4
+  RC2INV|pause|15
+  RC2INV|join|1
+  RC2INV|evict|1
+  RC2INV|poke|2
+  RC2INV|failed-sell-atomicity-checks|3
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 56.47s (56.46s CPU time)
+
+Ran 3 test suites in 56.47s (135.97s CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)
+
+exit 0

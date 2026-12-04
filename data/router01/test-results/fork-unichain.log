@@ -1,0 +1,169 @@
+$ UNICHAIN_RPC_URL=https://mainnet.unichain.org UNICHAIN_FORK_BLOCK=64201758 forge test --offline --match-contract "^(LegacyScanForkTest|Rc2UnichainForkTest|RcUnichainForkTest|RcUnichainVaultForkTest|UnichainIntegratedSwapForkTest|UnichainOraclesForkTest)$" --isolate -vv -j 2
+No files changed, compilation skipped
+
+Ran 2 tests for test/rc/fork/RcUnichainVaultFork.t.sol:RcUnichainVaultForkTest
+[PASS] test_realVault_lendAccrueRecall() (gas: 2847701)
+Logs:
+  eUSDC-1 value of the sleeve's shares after a warped 30 days (raw USDC): 39504663789
+  vault maxRedeem for the sleeve (shares): 35645772567
+  recalled shares: 24952040797
+  recalled USDC (raw): 27653264653
+
+[PASS] test_realVault_recallBoundedByMaxRedeem() (gas: 1111631)
+Logs:
+  maxRedeem (shares): 35645772567
+  sleeve shares: 35645772567
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 667.61ms (14.26ms CPU time)
+
+Ran 3 tests for test/fork/UnichainIntegratedSwap.t.sol:UnichainIntegratedSwapForkTest
+[PASS] test_fork_quotesBeyondBand() (gas: 414543)
+Logs:
+  mid WETH out for 1,000 USDC: 555418832905239903
+  Hook B quote: 548727596296189344
+  Hook A quote: 548878632590998020
+
+[PASS] test_fork_sharedCoreSwapGas() (gas: 3180007)
+Logs:
+  adapter uncertainty, pips: 8082
+  FORK swap hookB shared core, 1,000 USDC -> WETH: 413751
+  FORK swap hookB shared core, 0.5 WETH -> USDC: 408757
+  FORK swap hookA shared core, 1,000 USDC -> WETH: 440712
+  FORK swap hookA shared core, 0.5 WETH -> USDC: 435804
+
+[PASS] test_fork_staticModeSwapGas() (gas: 903531)
+Logs:
+  FORK swap hookA static mode, 1,000 USDC -> WETH: 302312
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 425.51ms (28.71ms CPU time)
+
+Ran 5 tests for test/fork/UnichainOracles.t.sol:UnichainOraclesForkTest
+[PASS] test_fork_adapterReadingAndGas() (gas: 1566555)
+Logs:
+  adapter.currentReference gas (feeds cold): 95895
+  mid, raw WETH per raw USDC (integer part): 555418832
+  uncertainty (pips): 8082
+  valid for (s): 4487
+  live sources: 2
+  adapter.currentReference gas (warm): 98455
+
+[PASS] test_fork_feedsAnswerAndGas() (gas: 154843)
+Logs:
+  Chainlink ETH/USD latestRoundData cold gas: 16553
+  Chainlink ETH/USD answer: 1800496824024007500000
+  Chainlink ETH/USD age (s): 877
+  Chainlink USDC/USD latestRoundData cold gas: 18865
+  Chainlink USDC/USD answer: 999806758648046100
+  Chainlink USDC/USD age (s): 81565
+  RedStone ETH latestRoundData cold gas: 24011
+  RedStone ETH answer: 179626893415
+  RedStone ETH age (s): 331
+  RedStone USDC latestRoundData cold gas: 24011
+  RedStone USDC answer: 99982958
+  RedStone USDC age (s): 8113
+  sequencer latestRoundData cold gas: 16755
+  sequencer answer: 0
+  sequencer age (s): 16936
+
+[PASS] test_fork_pythStoredPriceAge() (gas: 17289)
+Logs:
+  Pyth getPriceUnsafe cold gas: 11206
+  Pyth stored ETH/USD age (s): 11970315
+
+[PASS] test_fork_roundHistory() (gas: 98235)
+Logs:
+  Chainlink ETH/USD 4 x getRoundData gas: 66878
+
+[PASS] test_fork_v3Twap() (gas: 71736)
+Logs:
+  v3 observe([1800, 0]) cold gas: 61515
+  v3 30-min TWAP tick (raw WETH per raw USDC = 1.0001^tick): 201370
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 375.28ms (2.59ms CPU time)
+
+Ran 12 tests for test/router01/LegacyScanFork.t.sol:LegacyScanForkTest
+[PASS] test_fork_W1_fixedPrice() (gas: 174143739)
+Logs:
+  RC2GAS|W1|RC2-FP fixed price (fork)|16|1|643317
+
+[PASS] test_fork_W1_liveAdapter() (gas: 180140534)
+Logs:
+  RC2GAS|W1|RC2-FP live G04 adapter (fork)|16|1|727766
+
+[PASS] test_fork_W1_rc1() (gas: 173332049)
+Logs:
+  RC2GAS|W1|RC1-RH (fork)|16|1|670113
+
+[PASS] test_fork_candidateW1() (gas: 181558655)
+Logs:
+  RC2GAS|W1|LegacyScan 200 runs (fork)|16|1|724536
+
+[PASS] test_fork_candidateW1Production() (gas: 182068115)
+Logs:
+  RC2GAS|W1|LegacyScan production (fork)|16|1|723116
+
+[PASS] test_fork_liveReferenceAndQuotes() (gas: 712237)
+Logs:
+  FORK|block 64201758
+  FORK|uncertaintyPips 8082
+  FORK|validUntil - now (s) 4487
+  FORK|USD per ETH at mid 1800
+  FORK|sell USDC raw per 1 WETH 1786008568
+  FORK|recycle USDC raw per 1 WETH 1814994273
+  0x4c47a57fb935fb4729ea110f8cf0fb2e990986afba2d65f8980fe067b10addd2
+
+[PASS] test_fork_routedSellAndRecycle() (gas: 10546072)
+Logs:
+  FORK|routed sell 2 legs, call gas 802630
+  FORK|recycle 2 legs, call gas 463460
+
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+Suite result: ok. 7 passed; 0 failed; 5 skipped; finished in 2.72s (2.07s CPU time)
+
+Ran 10 tests for test/rc2/fork/Rc2UnichainFork.t.sol:Rc2UnichainForkTest
+[PASS] test_fork_W1_fixedPrice() (gas: 174142991)
+Logs:
+  RC2GAS|W1|RC2-FP fixed price (fork)|16|1|643317
+
+[PASS] test_fork_W1_liveAdapter() (gas: 180139786)
+Logs:
+  RC2GAS|W1|RC2-FP live G04 adapter (fork)|16|1|727766
+
+[PASS] test_fork_W1_rc1() (gas: 173331323)
+Logs:
+  RC2GAS|W1|RC1-RH (fork)|16|1|670113
+
+[PASS] test_fork_liveReferenceAndQuotes() (gas: 712237)
+Logs:
+  FORK|block 64201758
+  FORK|uncertaintyPips 8082
+  FORK|validUntil - now (s) 4487
+  FORK|USD per ETH at mid 1800
+  FORK|sell USDC raw per 1 WETH 1786008568
+  FORK|recycle USDC raw per 1 WETH 1814994273
+  0x4c47a57fb935fb4729ea110f8cf0fb2e990986afba2d65f8980fe067b10addd2
+
+[PASS] test_fork_routedSellAndRecycle() (gas: 10546050)
+Logs:
+  FORK|routed sell 2 legs, call gas 802630
+  FORK|recycle 2 legs, call gas 463460
+
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+Suite result: ok. 5 passed; 0 failed; 5 skipped; finished in 1.43s (1.00s CPU time)
+
+Ran 2 tests for test/rc/fork/RcUnichainFork.t.sol:RcUnichainForkTest
+[PASS] test_fork_fullLifecycle() (gas: 6754223)
+[PASS] test_fork_multiShard() (gas: 909044)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 406.92ms (13.15ms CPU time)
+
+Ran 6 test suites in 3.14s (6.03s CPU time): 24 tests passed, 0 failed, 10 skipped (34 total tests)
+
+exit 0

@@ -1,0 +1,157 @@
+$ FOUNDRY_PROFILE=deep FOUNDRY_INVARIANT_FAILURE_PERSIST_DIR=cache/router01/invariant forge test --offline --match-contract '^LegacyScanInvariantTest$' -vv
+No files changed, compilation skipped
+
+Ran 1 test for test/router01/LegacyScanInvariant.t.sol:LegacyScanInvariantTest
+[PASS] invariant_backingOrderAndPassSpread() (runs: 1000, calls: 256000, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 46441 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 23289 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 23264 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 23275 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 23282 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 23260 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 23103 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 46581 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 23505 | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+Logs:
+  Bound result 7200
+  Bound result 97
+  Bound result 1374
+  Bound result 13588207072
+  Bound result 2610
+  Bound result 708421
+  Bound result 912871
+  Bound result 14900000000000088201
+  Bound result 2605469016310757211
+  Bound result 3620
+  Bound result 14900000000000006049
+  Bound result 14900000000057849721
+  Bound result 13911603187384281701
+  Bound result 14999999999999999999
+  Bound result 14900000000000018954
+  Bound result 29000013624
+  Bound result 10028642018
+  Bound result 14900000000000003101
+  Bound result 14900000000000000013
+  Bound result 15595
+  Bound result 6272344265580967787
+  Bound result 337822
+  Bound result 9888622227598099057
+  Bound result 29000000037
+  Bound result 569489
+  Bound result 464038
+  Bound result 16
+  Bound result 9001763344101906964
+  Bound result 100000
+  Bound result 817510
+  Bound result 951405260586709311
+  Bound result 830
+  Bound result 86400
+  Bound result 14900000000000000028
+  Bound result 29352105499
+  Bound result 148
+  Bound result 2410
+  Bound result 1794780500147639056
+  Bound result 25404279127
+  Bound result 14999999999999999997
+  Bound result 29000012606
+  Bound result 27401876205
+  Bound result 12729
+  Bound result 14900000000000013341
+  Bound result 1862861540728542553
+  Bound result 14900000000000007160
+  Bound result 12541549838723070680
+  Bound result 2
+  Bound result 184
+  Bound result 747943
+  Bound result 359512
+  Bound result 430746
+  Bound result 14900000001204541804
+  Bound result 7012361289694513723
+  Bound result 8055086188210093421
+  Bound result 8898
+  Bound result 10273004602
+  Bound result 14900000000000000815
+  Bound result 3253
+  Bound result 1000000000
+  Bound result 29999999997
+  Bound result 1845192125993457995
+  Bound result 633505
+  Bound result 783174
+  Bound result 14900000000000000021
+  Bound result 1
+  Bound result 578
+  Bound result 21
+  Bound result 14900000000000008648
+  Bound result 2344188895287452392
+  Bound result 999286
+  Bound result 646971
+  Bound result 14900000000000018082
+  Bound result 14900000399838880899
+  Bound result 627001
+  Bound result 824238
+  Bound result 10302300148926566585
+  Bound result 3598
+  Bound result 45769
+  Bound result 2907
+  Bound result 14900000000316226170
+  Bound result 308332
+  Bound result 2021
+  Bound result 3118
+  Bound result 14900000000000000025
+  Bound result 29000000185
+  Bound result 6862989607994943419
+  Bound result 4006378874279182943
+  Bound result 171
+  Bound result 6
+  Bound result 4110312683563811234
+  Bound result 3
+  Bound result 2800
+  Bound result 160
+  Bound result 11974583316538366832
+  Bound result 123606
+  Bound result 7118
+  Bound result 15719
+  Bound result 1927
+  Bound result 14900000237078303077
+  Bound result 29000000221
+  Bound result 20035176979
+  Bound result 14900000000000015546
+  Bound result 14900000000000473413
+  Bound result 296153
+  Bound result 64
+  Bound result 6865593035373092799
+  Bound result 20319626647
+  Bound result 608543
+  Bound result 13023448963
+  Bound result 3165653086743719004
+  Bound result 13258273659373159692
+  Bound result 14238980038713264396
+  Bound result 1000000
+  Bound result 10846720437107960662
+  Bound result 14900000000441715020
+  Bound result 2
+  Bound result 14880474380053054928
+  Bound result 25387095166
+  Bound result 14900000000000000241
+  Bound result 14900000000000000017
+  Bound result 132026375279905229
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 179.66s (179.65s CPU time)
+
+Ran 1 test suite in 179.66s (179.66s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+
+exit 0

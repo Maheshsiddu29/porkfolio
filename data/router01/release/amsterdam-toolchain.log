@@ -1,0 +1,29 @@
+anvil Version: 1.7.1
+Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8
+Build Timestamp: 2026-05-08T07:54:31.470926000Z (1778226871)
+Build Profile: dist
+exit -6 [31mThe application panicked (crashed).[0m
+Message:  [36minternal error: entered unreachable code: unimplemented Amsterdam[0m
+Location: [35mcrates/evm/hardforks/src/lib.rs[0m:[35m221[0m
+
+This is a bug. Consider reporting it at https://github.com/foundry-rs/foundry
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BACKTRACE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  [96m                              ⋮ 3 frames hidden ⋮                               [0m
+   4: [91mstd[bb513d90a5cee88a]::panicking::panic_with_hook[0m[90m<unknown>[0m
+      at [35m<unknown source file>[0m:[35m<unknown line>[0m
+   5: [91mstd[bb513d90a5cee88a]::panicking::panic_handler::{closure#0}[0m[90m<unknown>[0m
+      at [35m<unknown source file>[0m:[35m<unknown line>[0m
+   6: [91mstd[bb513d90a5cee88a]::sys::backtrace::__rust_end_short_backtrace::<std[bb513d90a5cee88a]::panicking::panic_handler::{closure#0}, !>[0m[90m<unknown>[0m
+      at [35m<unknown source file>[0m:[35m<unknown line>[0m
+   7: [91m__rustc[b7974e8690430dd9]::rust_begin_unwind[0m[90m<unknown>[0m
+      at [35m<unknown source file>[0m:[35m<unknown line>[0m
+   8: [91mcore[f63e075e1375d836]::panicking::panic_fmt[0m[90m<unknown>[0m
+      at [35m<unknown source file>[0m:[35m<unknown line>[0m
+   9: [91mfoundry_evm_hardforks::<impl core::convert::From<foundry_evm_hardforks::FoundryHardfork> for revm_primitives::hardfork::S
+anvil Version: 1.10.1
+Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+Build Timestamp: 2026-11-26T19:03:37.081103000Z (1795719817)
+Build Profile: build
+exit 1 Error: Operation not permitted (os error 1)
+

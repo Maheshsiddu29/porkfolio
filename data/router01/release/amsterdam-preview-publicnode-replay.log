@@ -1,0 +1,24 @@
+$ python3 test/router01/rehearse_sepolia_preview.py <checksum-verified Anvil v1.10.1>
+Traceback (most recent call last):
+  File "<repo>/test/router01/rehearse_sepolia_preview.py", line 213, in <module>
+    main(sys.argv[1])
+  File "<repo>/test/router01/rehearse_sepolia_preview.py", line 93, in main
+    run(lambda method, *params: rpc(port, method, *params), node, manifest, contracts, admin,
+  File "<repo>/test/router01/rehearse_sepolia_preview.py", line 121, in run
+    verify_code(call, item)
+  File "<repo>/test/router01/rehearse_sepolia_preview.py", line 67, in verify_code
+    data = call("eth_getCode", item["address"], "latest")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/test/router01/rehearse_sepolia_preview.py", line 93, in <lambda>
+    run(lambda method, *params: rpc(port, method, *params), node, manifest, contracts, admin,
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/test/router01/rehearse_sepolia_preview.py", line 61, in rpc
+    raise RuntimeError(f"{method}: {res['error']['message']}")
+RuntimeError: eth_getCode: failed to get account for 0x2BCCf8a0D2e2f22a939AfE2C8Ef8aeB88cc59629: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":12}
+
+
+HTTP diagnostics:
+cf-ray: a646639d38828b7a-SEA
+server: cloudflare
+
+exit 1

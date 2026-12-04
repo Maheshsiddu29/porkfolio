@@ -1,0 +1,12 @@
+$ ROUTER01B1_GAS=true FOUNDRY_GAS_LIMIT=9223372036854775807 forge test --offline --match-path test/router01/LegacyScanGas.t.sol --match-test test_gas32 --isolate -vvvv
+Selected trace lines. Full trace was captured in /private/tmp/router01b-original-gas32-trace.log.
+[FAIL: PendingCap()] test_gas32() (gas: 487628358)
+  ROUTER01B1|32|W1-dense|705286|674229
+    ├─ [0] console::log("ROUTER01B1|32|W1-dense|705286|674229") [staticcall]
+    ├─ [0] VM::warp(14)
+    ├─ [0] VM::warp(15)
+    │   │   └─ ← [Revert] PendingCap()
+    │   └─ ← [Revert] PendingCap()
+    └─ ← [Revert] PendingCap()
+[FAIL: PendingCap()] test_gas32() (gas: 487628358)
+exit 1

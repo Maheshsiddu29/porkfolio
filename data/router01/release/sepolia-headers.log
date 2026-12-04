@@ -1,0 +1,6 @@
+$ cast block {12261539,12261819,finalized} --rpc-url https://ethereum-sepolia-rpc.publicnode.com --json (selected header fields)
+{"number":"0xbb18a3","hash":"0x118c65bf2a5a496e79f54173886415870617d0948e41441633dcf22101155279","parentHash":"0x9cf7f482d51900f349f214e632d2eec03bd3dea91bab35894f8bdb48ad4d94cb","timestamp":"0x6b110f08","baseFeePerGas":"0x115","gasLimit":"0xbebc200","requestsHash":"0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+{"number":"0xbb19bb","hash":"0xbed714cf2d5c5f129923fd1cf06b89ed066c7a8bcbc01e90d53dcaa0a242807d","parentHash":"0x19046ec3398757ab1cee402bf4929447b3503d0260c97ef0532474825764da41","timestamp":"0x6b111de4","baseFeePerGas":"0x12","gasLimit":"0xbebc083","requestsHash":"0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+{"number":"0xbb2964","hash":"0x305a97f85fc545abf4af6c60927f8a1c67007d4597b14bb65ec7b98dc01f113e","parentHash":"0x5febd9e1b3048a1f9546f8e7427fa0bfeed8295cdddd97cdfaa3acfae39b7ec8","timestamp":"0x6b11f3d4","baseFeePerGas":"0x12","gasLimit":"0xbdfd9fe","requestsHash":"0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+
+exit 0

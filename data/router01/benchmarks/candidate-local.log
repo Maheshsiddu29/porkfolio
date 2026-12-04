@@ -1,0 +1,68 @@
+$ ROUTER01_CAPACITY_GAS=true FOUNDRY_GAS_LIMIT=9223372036854775807 forge test --offline --match-path test/router01/LegacyScanComparison.t.sol --isolate -vv
+Compiling 1 files with Solc 0.8.26
+Solc 0.8.26 finished in 57.93s
+Compiler run successful!
+
+Ran 13 tests for test/router01/LegacyScanComparison.t.sol:LegacyScanComparisonTest
+[PASS] test_capacity128() (gas: 541091734)
+Logs:
+  RC2GAS|capacity-filtered|Hook A|128|8|11965556
+  RC2GAS|capacity-filtered|Hook B|128|8|11953563
+
+[FAIL: Hook A scaling gate: 16511703 >= 15000000] test_capacity256() (gas: 748931278)
+Logs:
+  RC2GAS|capacity-filtered|Hook A|256|8|16511703
+  RC2GAS|capacity-filtered|Hook B|256|8|16499790
+
+[PASS] test_capacity256DenseW1() (gas: 358326541)
+Logs:
+  RC2GAS|W1-dense|Hook A|256|1|681293
+
+[PASS] test_capacity32() (gas: 403037467)
+Logs:
+  RC2GAS|capacity-filtered|Hook A|32|8|8461923
+  RC2GAS|capacity-filtered|Hook B|32|8|8449935
+
+[PASS] test_capacity64() (gas: 448361098)
+Logs:
+  RC2GAS|capacity-filtered|Hook A|64|8|9464002
+  RC2GAS|capacity-filtered|Hook B|64|8|9451999
+
+[PASS] test_lpMaintenanceGas() (gas: 37252059)
+Logs:
+  RC2GAS|lp|activated top-up|1|0|127913
+  RC2GAS|lp|redeem 10%|1|0|96258
+  RC2GAS|lp|request 50%|1|0|96393
+  RC2GAS|lp|complete|1|0|61239
+
+[PASS] test_matchingGas01LocalCells() (gas: 3155035872)
+Logs:
+  RC2GAS|sell|LegacyScan local G04|16|1|680443
+  RC2GAS|buy-back|LegacyScan local G04|16|1|499176
+  RC2GAS|sell|LegacyScan local G04|32|8|5492031
+  RC2GAS|buy-back|LegacyScan local G04|32|8|4435650
+  RC2GAS|sell|LegacyScan local G04|16|8|3685057
+  RC2GAS|buy-back|LegacyScan local G04|16|8|2652562
+
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+[PASS] test_singleMemberW1() (gas: 155020790)
+Logs:
+  RC2GAS|W1-single-member|Hook A|1|1|659108
+
+Suite result: FAILED. 7 passed; 1 failed; 5 skipped; finished in 24.66s (33.32s CPU time)
+
+Ran 1 test suite in 24.67s (24.66s CPU time): 7 tests passed, 1 failed, 5 skipped (13 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/router01/LegacyScanComparison.t.sol:LegacyScanComparisonTest
+[FAIL: Hook A scaling gate: 16511703 >= 15000000] test_capacity256() (gas: 748931278)
+
+Encountered a total of 1 failing tests, 7 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+
+exit 1

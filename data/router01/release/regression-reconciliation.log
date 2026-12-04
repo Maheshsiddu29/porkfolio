@@ -1,0 +1,7 @@
+Independent review {'SKIP': 172, 'PASS': 1134}
+Final regression {'SKIP': 177, 'PASS': 1134}
+SKIP test/router01/LegacyScanQualificationGas.t.sol:LegacyScanQualificationGasTest test_hookBMaximumWithExhaustedSlots()
+SKIP test/router01/LegacyScanQualificationGas.t.sol:LegacyScanQualificationGasTest test_middlePackingWithExhaustedSlots()
+SKIP test/router01/LegacyScanQualificationGas.t.sol:LegacyScanQualificationGasTest test_widestPackingWithExhaustedSlots()
+SKIP test/router01/LegacyScanSepoliaCutover.t.sol:LegacyScanSepoliaCutoverTest test_cutoverPreservesOpenCommitments()
+SKIP test/router01/LegacyScanSepoliaCutover.t.sol:LegacyScanSepoliaCutoverTest test_cutoverPreservesPendingTranche()

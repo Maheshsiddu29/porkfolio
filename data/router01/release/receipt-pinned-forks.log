@@ -1,0 +1,41 @@
+$ env -i PATH="$PATH" HOME="$HOME" TMPDIR="$TMPDIR" ROUTER01_SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co FOUNDRY_CACHE_PATH=cache/router01/release-targeted-cache FOUNDRY_OUT=cache/router01/release-targeted-out forge test --offline --match-contract '^LegacyScanSepoliaCutoverTest$' --isolate -vv -j 2
+No files changed, compilation skipped
+
+Ran 2 tests for test/router01/LegacyScanSepoliaCutover.t.sol:LegacyScanSepoliaCutoverTest
+[PASS] test_cutoverPreservesOpenCommitments() (gas: 30009774)
+Logs:
+  Router: 0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab
+  Router initcode hash: 0x7cbef75fb270b30ced76465181e40d9d19b5e1c103f862cfdf783959973d67d2
+  Router runtime hash: 0x8d4936ae2802135ada4ca4aec9c38d4c54d9e626409807f9b061244d94bf3cfd
+  Hook A: 0x2bA6917A877C01081023003f1fFB64443D364888
+  Hook A salt: 0x000000000000000000000000000000000000000000000000000000000000122d
+  Hook A initcode hash: 0x2f9c606c8e21b535f2b769c269dfe11515b67c35e43efb2af6293cf9c4017fce
+  Hook A runtime hash: 0x0ebb6169d0253a1bff259877dd7c5bbf33b0605bf52105f93ec010a00ece3191
+  Hook B: 0x1a898E6626E6123BA48d97c0567a1984A773C888
+  Hook B salt: 0x000000000000000000000000000000000000000000000000000000000000053b
+  Hook B initcode hash: 0x34aa88a6c3a38e4714e16c91ffb9dd314e45f7770462135f33e5dfad309ef858
+  Hook B runtime hash: 0x02cc44ae9e383aee01339c71f915920a3c550836bf02b074f053e5d94513d46b
+  Replacement pool id: 0x52b063f0f914c9175f67ee52005892784f67d827704d3af911b386e091472186
+  Replacement pool id: 0x86817bbf2848d1ded30192f5f9075b929345ee8472024f8d0173953b13921cf7
+
+[PASS] test_cutoverPreservesPendingTranche() (gas: 79396992)
+Logs:
+  Router: 0x8B4f8CDDcD8DE6Fd3114B95D41707a026B6E9b8D
+  Router initcode hash: 0x7cbef75fb270b30ced76465181e40d9d19b5e1c103f862cfdf783959973d67d2
+  Router runtime hash: 0x8d4936ae2802135ada4ca4aec9c38d4c54d9e626409807f9b061244d94bf3cfd
+  Hook A: 0xC0f3Bf173085c62a69C544D2F268B32faba64888
+  Hook A salt: 0x0000000000000000000000000000000000000000000000000000000000002531
+  Hook A initcode hash: 0x4894d0619e2f73228bd6a0fdd6240b9400d9eb8b51fb1b6d65a40d975bd97a7d
+  Hook A runtime hash: 0xb0b0915864cb17f2da9700a69d8c0a2c7b9416e6c87c7c385ee3a7b5324fa7b2
+  Hook B: 0x9A3A58E0B2bcc2D8d320DC3cD01F8a8392C68888
+  Hook B salt: 0x0000000000000000000000000000000000000000000000000000000000007a74
+  Hook B initcode hash: 0x80f4fd65250b26d07707f39f984c6f65b12d9515ccb0dfeeac43d0dba263ca5f
+  Hook B runtime hash: 0x941cfad4ed0f446b851a17525eadbac7cc17a07f1b937d6cfbcf00489fa18b42
+  Replacement pool id: 0xdaa2dbee3f152d086c38fad3e567089b12aeee0f303d7f62bac97f21342963f9
+  Replacement pool id: 0x8f6bbbc2388499b8b516760736ca19ae559e042c93e67f7f5b20b6e059abffb2
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 9.68s (18.10s CPU time)
+
+Ran 1 test suite in 9.69s (9.68s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+
+exit 0

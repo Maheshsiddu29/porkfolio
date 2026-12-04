@@ -1,0 +1,7 @@
+$ env -i PATH="$PATH" HOME="$HOME" TMPDIR="$TMPDIR" FOUNDRY_CACHE_PATH=cache/router01/release-targeted-cache FOUNDRY_OUT=cache/router01/release-targeted-out FOUNDRY_INVARIANT_FAILURE_PERSIST_DIR=cache/router01/release-invariant forge test --offline -vvv
+Compiling 158 files with Solc 0.8.26
+Compiling 147 files with Solc 0.8.26
+
+exit 143
+
+Stopped a redundant compiler after the canonical build completed. The canonical regression is in full-regression.log.

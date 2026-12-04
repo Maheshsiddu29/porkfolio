@@ -1,0 +1,212 @@
+{
+  "rehearsalOnly": true,
+  "chainId": 11155111,
+  "forkBlock": 12265828,
+  "forkHash": "0x305a97f85fc545abf4af6c60927f8a1c67007d4597b14bb65ec7b98dc01f113e",
+  "client": "anvil/v1.10.1",
+  "hardfork": "amsterdam",
+  "sender": "0xa5b709025224ba08b8efff1b0d1d28e970a34cf3",
+  "senderOriginalBalanceWei": "2548566588921777149",
+  "baseFeeAtForkWei": "18",
+  "feeExample": {
+    "maxFeePerGasWei": 2000000000,
+    "priorityFeePerGasWei": 10000000,
+    "estimateMarginPct": 125
+  },
+  "control": {
+    "legacyRouterReferenceReceipt": "0xb51bbe5f03c942527210c42d63dea1246773f6461496a5572883ed161377e6d5",
+    "referenceReceiptGasUsed": 12865801,
+    "forkEstimateGas": 12865801
+  },
+  "hookSalts": [
+    "0x000000000000000000000000000000000000000000000000000000000000122d",
+    "0x000000000000000000000000000000000000000000000000000000000000053b"
+  ],
+  "poolIds": [
+    "0x52b063f0f914c9175f67ee52005892784f67d827704d3af911b386e091472186",
+    "0x86817bbf2848d1ded30192f5f9075b929345ee8472024f8d0173953b13921cf7"
+  ],
+  "transactions": [
+    {
+      "step": "router",
+      "nonce": 28,
+      "to": null,
+      "creates": "0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab",
+      "valueWei": 0,
+      "inputBytes": 8947,
+      "inputHash": "0x7cbef75fb270b30ced76465181e40d9d19b5e1c103f862cfdf783959973d67d2",
+      "runtimeHash": "0x8d4936ae2802135ada4ca4aec9c38d4c54d9e626409807f9b061244d94bf3cfd",
+      "calldata": null,
+      "gasEstimate": 13262958,
+      "exampleGasLimit": 16578698,
+      "exampleMaxWei": "33157396000000000",
+      "localReceipt": {
+        "transactionHash": "0x51a434c01864867364f1081c88f3caefc99992b429b442919e437ef17c09c0ec",
+        "blockNumber": 12265829,
+        "blockHash": "0x8efda675f799d1ecd914ae7a46c473e76e295ab155f0e4fec1afe01d4fb3657e",
+        "status": 1,
+        "gasUsed": 13262958,
+        "effectiveGasPriceWei": 10000018
+      }
+    },
+    {
+      "step": "hookA",
+      "nonce": 29,
+      "to": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+      "creates": "0x2ba6917a877c01081023003f1ffb64443d364888",
+      "valueWei": 0,
+      "inputBytes": 11708,
+      "inputHash": "0x18c56c3cdb4b8385a61e041107a059ae89a45d8959e65643694b516c6742c04b",
+      "runtimeHash": "0x0ebb6169d0253a1bff259877dd7c5bbf33b0605bf52105f93ec010a00ece3191",
+      "calldata": null,
+      "gasEstimate": 16187812,
+      "exampleGasLimit": 20234765,
+      "exampleMaxWei": "40469530000000000",
+      "localReceipt": {
+        "transactionHash": "0x75cb13ec5faca2e80b1b2508fac83b17f947896ac4e9333dafa1e24be7ad70bd",
+        "blockNumber": 12265830,
+        "blockHash": "0x6dd5afa221d4d14134e9cf6393782ca010c2f61a2fe9b347df250fdbe7674764",
+        "status": 1,
+        "gasUsed": 15940769,
+        "effectiveGasPriceWei": 10000017
+      }
+    },
+    {
+      "step": "hookB",
+      "nonce": 30,
+      "to": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+      "creates": "0x1a898e6626e6123ba48d97c0567a1984a773c888",
+      "valueWei": 0,
+      "inputBytes": 12728,
+      "inputHash": "0x28c9b24abe9732cde01045070675abf8899cafa6db4b511c2fe21b8fbd6d9c87",
+      "runtimeHash": "0x02cc44ae9e383aee01339c71f915920a3c550836bf02b074f053e5d94513d46b",
+      "calldata": null,
+      "gasEstimate": 17216859,
+      "exampleGasLimit": 21521074,
+      "exampleMaxWei": "43042148000000000",
+      "localReceipt": {
+        "transactionHash": "0x5669a8a8d9f2e222f10651a3f3b02eea6bbb66e6281bb22f22556c8fa00a9ffd",
+        "blockNumber": 12265831,
+        "blockHash": "0x7780d93315e04142b6101c09793c6879ae49c430d2091317bf91a16406fa97b4",
+        "status": 1,
+        "gasUsed": 16957948,
+        "effectiveGasPriceWei": 10000016
+      }
+    },
+    {
+      "step": "registerA",
+      "nonce": 31,
+      "to": "0xf581662414Da28C6f6857412264bA61A42103CA8",
+      "creates": null,
+      "valueWei": 0,
+      "inputBytes": 36,
+      "inputHash": "0xf47c31b2bcd3d8077629a3888204a6ce6bc3491f99ca4460cdfc589289173c95",
+      "runtimeHash": null,
+      "calldata": "0x6354b6610000000000000000000000002ba6917a877c01081023003f1ffb64443d364888",
+      "gasEstimate": 252633,
+      "exampleGasLimit": 315792,
+      "exampleMaxWei": "631584000000000",
+      "localReceipt": {
+        "transactionHash": "0x0c529e83e4c1906aa098f450e226a5e0cee45279f973662d1be7d1d5a4c4ed36",
+        "blockNumber": 12265832,
+        "blockHash": "0x10ed182f611eea2f9d0c7f465ce5d77b5293190a6b2326ce882f9c0c174f3f77",
+        "status": 1,
+        "gasUsed": 252633,
+        "effectiveGasPriceWei": 10000015
+      }
+    },
+    {
+      "step": "registerB",
+      "nonce": 32,
+      "to": "0xf581662414Da28C6f6857412264bA61A42103CA8",
+      "creates": null,
+      "valueWei": 0,
+      "inputBytes": 36,
+      "inputHash": "0x2764544e1e8b2a6c74ee1db1d60b6bd27e0336159f697af37b65d1766c7940a1",
+      "runtimeHash": null,
+      "calldata": "0x6354b6610000000000000000000000001a898e6626e6123ba48d97c0567a1984a773c888",
+      "gasEstimate": 252645,
+      "exampleGasLimit": 315807,
+      "exampleMaxWei": "631614000000000",
+      "localReceipt": {
+        "transactionHash": "0x641abd906b69db0c23fa358f8562d545a72b8c7855276b082f20ad523215adc0",
+        "blockNumber": 12265833,
+        "blockHash": "0xcd6a959011b9865b33e29c16282b118a0e91b8301759fda0582cc930417b890f",
+        "status": 1,
+        "gasUsed": 252645,
+        "effectiveGasPriceWei": 10000014
+      }
+    },
+    {
+      "step": "poolA",
+      "nonce": 33,
+      "to": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+      "creates": null,
+      "valueWei": 0,
+      "inputBytes": 196,
+      "inputHash": "0xf2b9e0c7130279ddf2addfbe7e681f8c1d0aa5c3af322415dfb17fa100a7b353",
+      "runtimeHash": null,
+      "calldata": "0x6276cbbe00000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca82f6acc100000000000000000000000049d5e60035e13b3736e5d26ef7eceaba52f9cc390000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003c0000000000000000000000002ba6917a877c01081023003f1ffb64443d3648880000000000000000000000000000000000000001000000000000000000000000",
+      "gasEstimate": 133735,
+      "exampleGasLimit": 167169,
+      "exampleMaxWei": "334338000000000",
+      "localReceipt": {
+        "transactionHash": "0xffa50b6038cd103c4ed3048f23867d6e705d289c0f9ca94cb4d4170a9fc1acd5",
+        "blockNumber": 12265834,
+        "blockHash": "0xa85bb938c370599ca3104598f4e77ca31d027211b8613ba06056f60884b95868",
+        "status": 1,
+        "gasUsed": 133735,
+        "effectiveGasPriceWei": 10000013
+      }
+    },
+    {
+      "step": "poolB",
+      "nonce": 34,
+      "to": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+      "creates": null,
+      "valueWei": 0,
+      "inputBytes": 196,
+      "inputHash": "0x6b65e29eb9b38bd04c246802537e95641ea4ac7e1d927e78cacf90bc33f8a350",
+      "runtimeHash": null,
+      "calldata": "0x6276cbbe00000000000000000000000038293a5d8a879af5e2eb2d3eb80121ca82f6acc100000000000000000000000049d5e60035e13b3736e5d26ef7eceaba52f9cc390000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003c0000000000000000000000001a898e6626e6123ba48d97c0567a1984a773c8880000000000000000000000000000000000000001000000000000000000000000",
+      "gasEstimate": 133747,
+      "exampleGasLimit": 167184,
+      "exampleMaxWei": "334368000000000",
+      "localReceipt": {
+        "transactionHash": "0xf665dc47897adc260bcaff9f7088ac5581aed3c1727e78f31dea9ef52cc5af90",
+        "blockNumber": 12265835,
+        "blockHash": "0x799969fd219a40247dee67adf3327062cda6785d35317af886bd49039da2679b",
+        "status": 1,
+        "gasUsed": 133747,
+        "effectiveGasPriceWei": 10000012
+      }
+    },
+    {
+      "step": "join",
+      "nonce": 35,
+      "to": "0x2E6B4F69Ee5b02d0E49F0b6baC9d8f4f7d7891Ab",
+      "creates": null,
+      "valueWei": 0,
+      "inputBytes": 36,
+      "inputHash": "0x95810cff29f1ae5e9b50dffa3aef585da29d36876d4d317ce4d167b0ca48eb3e",
+      "runtimeHash": null,
+      "calldata": "0x28ffe6c8000000000000000000000000efe420a72f39a365f1583fff8539674f8f08be06",
+      "gasEstimate": 927257,
+      "exampleGasLimit": 1159072,
+      "exampleMaxWei": "2318144000000000",
+      "localReceipt": {
+        "transactionHash": "0x3aa3c4ea1ab40c8e9db13321f8e20f558cc5f7201ef32e37acc0aa87f7e811f9",
+        "blockNumber": 12265836,
+        "blockHash": "0xc001cc75a2bc7be3eb2a4d9258afae5f60dbe7333e0d81b16044a9b70d1bc6e4",
+        "status": 1,
+        "gasUsed": 927257,
+        "effectiveGasPriceWei": 10000011
+      }
+    }
+  ],
+  "hookIds": [
+    3,
+    4
+  ],
+  "exampleTotalMaxWei": "120919122000000000"
+}

@@ -1,0 +1,2 @@
+$ git diff --exit-code HEAD -- src lib script test sdk foundry.toml foundry.lock remappings.txt docs/live02 data/live02 data/audit01
+exit 0

@@ -1,0 +1,4 @@
+$ python3 test/router01/rehearse_sepolia_preview.py <checksum-verified Anvil v1.10.1>
+Matched all eight unsigned envelopes, artifact fingerprints, gas estimates and local receipt gas costs.
+
+exit 0

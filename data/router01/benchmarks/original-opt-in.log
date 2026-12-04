@@ -1,0 +1,36 @@
+$ ROUTER01B1_GAS=true FOUNDRY_GAS_LIMIT=9223372036854775807 forge test --offline --match-path test/router01/LegacyScanGas.t.sol --isolate -vv
+No files changed, compilation skipped
+
+Ran 4 tests for test/router01/LegacyScanGas.t.sol:LegacyScanGasTest
+[FAIL: PendingCap()] test_gas128() (gas: 558212952)
+Logs:
+  ROUTER01B1|128|W1-dense|714731|683674
+
+[FAIL: PendingCap()] test_gas256() (gas: 652291508)
+Logs:
+  ROUTER01B1|256|W1-dense|715297|684240
+
+[FAIL: PendingCap()] test_gas32() (gas: 487628358)
+Logs:
+  ROUTER01B1|32|W1-dense|705286|674229
+
+[FAIL: PendingCap()] test_gas64() (gas: 511136242)
+Logs:
+  ROUTER01B1|64|W1-dense|705850|674793
+
+Suite result: FAILED. 0 passed; 4 failed; 0 skipped; finished in 7.20s (16.70s CPU time)
+
+Ran 1 test suite in 7.21s (7.20s CPU time): 0 tests passed, 4 failed, 0 skipped (4 total tests)
+
+Failing tests:
+Encountered 4 failing tests in test/router01/LegacyScanGas.t.sol:LegacyScanGasTest
+[FAIL: PendingCap()] test_gas128() (gas: 558212952)
+[FAIL: PendingCap()] test_gas256() (gas: 652291508)
+[FAIL: PendingCap()] test_gas32() (gas: 487628358)
+[FAIL: PendingCap()] test_gas64() (gas: 511136242)
+
+Encountered a total of 4 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 4 failed tests
+
+exit 1

@@ -1,0 +1,118 @@
+$ RC2_BENCH=true RC2_PROFILE=true RC1_BENCH=true FOUNDRY_GAS_LIMIT=9223372036854775807 forge test --offline --match-contract '^(RcGasBenchTest|Rc2ProfileW1Test|Rc2FairnessTest)$' --isolate -vv -j 3
+No files changed, compilation skipped
+
+Ran 4 tests for test/rc/RcGasBench.t.sol:RcGasBenchTest
+[PASS] test_W1_routedSell() (gas: 1009225106)
+Logs:
+  RC1GAS|W1|routed sell, 1 leg, P=16, plain shard|16|658011
+  RC1GAS|W1|routed sell, 1 leg, P=16, lending shard|16|658034
+  RC1GAS|W1|routed sell, 1 leg, P=32, plain shard|32|887364
+  RC1GAS|W1|routed sell, 1 leg, P=32, lending shard|32|887378
+
+[PASS] test_accessibleCapital() (gas: 176249872)
+Logs:
+  RC1CAP|4 shards x 16 LPs x 10,000 USDC|lent ppm 0|576000000000
+  RC1GAS|reach|routed sell over 4 legs of 16 LPs, lent ppm 0|576000000000|2001626
+  RC1CAP|4 shards x 16 LPs x 10,000 USDC|lent ppm 200000|460800000000
+  RC1GAS|reach|routed sell over 4 legs of 16 LPs, lent ppm 200000|460800000000|1807194
+  RC1CAP|4 shards x 16 LPs x 10,000 USDC|lent ppm 400000|345600000000
+  RC1GAS|reach|routed sell over 4 legs of 16 LPs, lent ppm 400000|345600000000|1807194
+
+[PASS] test_independence() (gas: 119743212)
+Logs:
+  RC1GAS|independence|routed sell, 8 LPs, before|0|582580
+  RC1GAS|independence|same, after +160 LPs in 10 lending shards (sleeves holding shares) and +1 hook|0|582580
+
+[PASS] test_lendingOps() (gas: 460269859)
+Logs:
+  RC1GAS|lend|lend 25% of idle USDC, first lend|3|641577
+  RC1GAS|recall|pro-rata recall of half the shares|3|323607
+  RC1GAS|exit|one LP exits its own shares (pending credit)|3|220093
+  RC1GAS|recall|pro-rata recall of all remaining shares|3|222477
+  RC1GAS|lend|lend 25% of idle USDC, first lend|16|2049415
+  RC1GAS|recall|pro-rata recall of half the shares|16|1035874
+  RC1GAS|exit|one LP exits its own shares (pending credit)|16|220103
+  RC1GAS|recall|pro-rata recall of all remaining shares|16|678138
+  RC1GAS|lend|lend 25% of idle USDC, first lend|32|3782250
+  RC1GAS|recall|pro-rata recall of half the shares|32|1978918
+  RC1GAS|exit|one LP exits its own shares (pending credit)|32|220117
+  RC1GAS|recall|pro-rata recall of all remaining shares|32|1239600
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 3.48s (3.48s CPU time)
+
+Ran 5 tests for test/rc2/Rc2ProfileW1.t.sol:Rc2ProfileW1Test
+[PASS] test_W1_routedSell() (gas: 1010395195)
+Logs:
+  RC1GAS|W1|routed sell, 1 leg, P=16, plain shard|16|658008
+  RC1GAS|W1|routed sell, 1 leg, P=16, lending shard|16|658031
+  RC1GAS|W1|routed sell, 1 leg, P=32, plain shard|32|887361
+  RC1GAS|W1|routed sell, 1 leg, P=32, lending shard|32|887375
+
+[PASS] test_accessibleCapital() (gas: 176351617)
+Logs:
+  RC1CAP|4 shards x 16 LPs x 10,000 USDC|lent ppm 0|576000000000
+  RC1GAS|reach|routed sell over 4 legs of 16 LPs, lent ppm 0|576000000000|2001623
+  RC1CAP|4 shards x 16 LPs x 10,000 USDC|lent ppm 200000|460800000000
+  RC1GAS|reach|routed sell over 4 legs of 16 LPs, lent ppm 200000|460800000000|1807191
+  RC1CAP|4 shards x 16 LPs x 10,000 USDC|lent ppm 400000|345600000000
+  RC1GAS|reach|routed sell over 4 legs of 16 LPs, lent ppm 400000|345600000000|1807191
+
+[PASS] test_independence() (gas: 119816679)
+Logs:
+  RC1GAS|independence|routed sell, 8 LPs, before|0|582577
+  RC1GAS|independence|same, after +160 LPs in 10 lending shards (sleeves holding shares) and +1 hook|0|582577
+
+[PASS] test_lendingOps() (gas: 460840739)
+Logs:
+  RC1GAS|lend|lend 25% of idle USDC, first lend|3|641577
+  RC1GAS|recall|pro-rata recall of half the shares|3|323607
+  RC1GAS|exit|one LP exits its own shares (pending credit)|3|220093
+  RC1GAS|recall|pro-rata recall of all remaining shares|3|222477
+  RC1GAS|lend|lend 25% of idle USDC, first lend|16|2049415
+  RC1GAS|recall|pro-rata recall of half the shares|16|1035874
+  RC1GAS|exit|one LP exits its own shares (pending credit)|16|220103
+  RC1GAS|recall|pro-rata recall of all remaining shares|16|678138
+  RC1GAS|lend|lend 25% of idle USDC, first lend|32|3782250
+  RC1GAS|recall|pro-rata recall of half the shares|32|1978918
+  RC1GAS|exit|one LP exits its own shares (pending credit)|32|220117
+  RC1GAS|recall|pro-rata recall of all remaining shares|32|1239600
+
+[PASS] test_profileW1() (gas: 194372779)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 3.54s (3.54s CPU time)
+
+Ran 2 tests for test/rc2/Rc2Fairness.t.sol:Rc2FairnessTest
+[PASS] test_fairness_large() (gas: 3717455634)
+Logs:
+  RC2FAIR|RC1-RO|large|probeCapTime=1992604,2103618,2372028,2512743,1974786,2185634,2352114,2495496
+  RC2FAIR|RC1-RO|large|served=236|refused=64|refusedIdle=10|meanLegsMilli=1618
+  RC2FAIR|RC1-RO|large|newcomerProbeCapTime=1171834|newcomerVolume=262232|newcomerMeanWeightPpm=72690|volumeAfterJoin=3593058
+  RC2FAIR|RC1-RH|large|probeCapTime=2377016,2263113,2470956,2426133,2126529,2228195,2430654,2436302
+  RC2FAIR|RC1-RH|large|served=239|refused=61|refusedIdle=3|meanLegsMilli=1736
+  RC2FAIR|RC1-RH|large|newcomerProbeCapTime=1134876|newcomerVolume=224812|newcomerMeanWeightPpm=105136|volumeAfterJoin=3574175
+  RC2FAIR|RC2-FP4|large|probeCapTime=2532112,2556805,2334751,2341975,2478810,2366547,2440971,2294214
+  RC2FAIR|RC2-FP4|large|served=238|refused=62|refusedIdle=8|meanLegsMilli=1827
+  RC2FAIR|RC2-FP4|large|newcomerProbeCapTime=1189722|newcomerVolume=224507|newcomerMeanWeightPpm=56730|volumeAfterJoin=3554308
+  RC2FAIR|RC2-FP8|large|probeCapTime=2601086,2479669,2410416,2383874,2555467,2487580,2473773,2307485
+  RC2FAIR|RC2-FP8|large|served=237|refused=63|refusedIdle=2|meanLegsMilli=1962
+  RC2FAIR|RC2-FP8|large|newcomerProbeCapTime=1234676|newcomerVolume=237620|newcomerMeanWeightPpm=71083|volumeAfterJoin=3549820
+
+[PASS] test_fairness_small() (gas: 3703609692)
+Logs:
+  RC2FAIR|RC1-RO|small|probeCapTime=0,0,0,939573,0,0,0,940303
+  RC2FAIR|RC1-RO|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
+  RC2FAIR|RC1-RO|small|newcomerProbeCapTime=0|newcomerVolume=0|newcomerMeanWeightPpm=75637|volumeAfterJoin=677657
+  RC2FAIR|RC1-RH|small|probeCapTime=443002,423545,367661,557131,602049,484343,467595,476993
+  RC2FAIR|RC1-RH|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
+  RC2FAIR|RC1-RH|small|newcomerProbeCapTime=281181|newcomerVolume=53649|newcomerMeanWeightPpm=60645|volumeAfterJoin=677657
+  RC2FAIR|RC2-FP4|small|probeCapTime=573790,442866,425060,488980,548956,437247,523928,488491
+  RC2FAIR|RC2-FP4|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
+  RC2FAIR|RC2-FP4|small|newcomerProbeCapTime=269151|newcomerVolume=46757|newcomerMeanWeightPpm=61223|volumeAfterJoin=677657
+  RC2FAIR|RC2-FP8|small|probeCapTime=573790,442866,425060,488980,548956,437247,523928,488491
+  RC2FAIR|RC2-FP8|small|served=300|refused=0|refusedIdle=0|meanLegsMilli=1000
+  RC2FAIR|RC2-FP8|small|newcomerProbeCapTime=269151|newcomerVolume=46757|newcomerMeanWeightPpm=61223|volumeAfterJoin=677657
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 6.32s (6.32s CPU time)
+
+Ran 3 test suites in 6.33s (13.35s CPU time): 11 tests passed, 0 failed, 0 skipped (11 total tests)
+
+exit 0

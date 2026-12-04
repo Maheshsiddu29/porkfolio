@@ -1,0 +1,25 @@
+$ forge test --offline --match-contract '^(LegacyScanRouterTest|LegacyScanSettlementTest)$' -vvv
+No files changed, compilation skipped
+
+Ran 2 tests for test/router01/LegacyScanInvariant.t.sol:LegacyScanSettlementTest
+[PASS] test_exactOutputRecycleWakesOriginalFunder() (gas: 1237864)
+Logs:
+  Hook B recycle gas: 229439
+
+[PASS] test_lentCapacityIsSkippedAndRecallRestoresEligibility() (gas: 2142048)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 4.80ms (1.96ms CPU time)
+
+Ran 8 tests for test/router01/LegacyScanRouter.t.sol:LegacyScanRouterTest
+[PASS] testFuzz_ineligiblePositionsDoNotConsumeVisits(uint8,bool) (runs: 1000, μ: 4904106, ~: 4898700)
+[PASS] test_constructorAndRouteTrustBoundaries() (gas: 99796)
+[PASS] test_insufficientLiquidityRollsBackBothHooks() (gas: 2113625)
+[PASS] test_pauseAcceptanceWithdrawalDepositAndQueue() (gas: 4011161)
+[PASS] test_pendingOnlyVisitPreservesChargeWithoutCreatingCommitment() (gas: 1905103)
+[PASS] test_priorityPassAndOriginalFunderConservation() (gas: 2897330)
+[PASS] test_sameFactoryAndShardCanServeBothRoutersWithoutMovingLpState() (gas: 35226777)
+[PASS] test_saturationPermissionlessEvictionAndReuse() (gas: 18002398)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 448.60ms (464.74ms CPU time)
+
+Ran 2 test suites in 468.64ms (453.41ms CPU time): 10 tests passed, 0 failed, 0 skipped (10 total tests)
+
+exit 0

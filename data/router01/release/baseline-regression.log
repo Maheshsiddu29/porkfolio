@@ -1,0 +1,5 @@
+$ FOUNDRY_CACHE_PATH=cache/router01/release-regression-cache FOUNDRY_OUT=cache/router01/release-regression-out forge test --offline --no-match-path 'test/router01/*' -vvv
+Compiling 224 files with Solc 0.8.26
+Compiling 284 files with Solc 0.8.26
+
+Stopped a redundant compiler after the canonical build completed. The canonical regression is in full-regression.log.

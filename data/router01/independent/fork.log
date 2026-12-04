@@ -1,0 +1,91 @@
+$ env -i PATH="$PATH" HOME="$HOME" TMPDIR="$TMPDIR" UNICHAIN_RPC_URL=https://mainnet.unichain.org UNICHAIN_FORK_BLOCK=64201758 forge test --offline --match-contract '^(LegacyScanIndependentForkTest|LegacyScanForkTest)$' --isolate -vv -j 2
+No files changed, compilation skipped
+
+Ran 11 tests for test/router01/LegacyScanIndependentFork.t.sol:LegacyScanIndependentForkTest
+[PASS] test_fork_W1_fixedPrice() (gas: 174143402)
+Logs:
+  RC2GAS|W1|RC2-FP fixed price (fork)|16|1|643317
+
+[PASS] test_fork_W1_liveAdapter() (gas: 180140197)
+Logs:
+  RC2GAS|W1|RC2-FP live G04 adapter (fork)|16|1|727766
+
+[PASS] test_fork_W1_rc1() (gas: 173331761)
+Logs:
+  RC2GAS|W1|RC1-RH (fork)|16|1|670113
+
+[PASS] test_fork_candidateHooksShareCapacityAndSettle() (gas: 12421205)
+Logs:
+  RC2GAS|fork shared shard|A exact-input sell|2|1|556128
+  RC2GAS|fork shared shard|B exact-output sell|2|1|445665
+  RC2GAS|fork shared shard|A recycle|2|1|337050
+  RC2GAS|fork shared shard|B recycle|2|1|469898
+
+[PASS] test_fork_liveReferenceAndQuotes() (gas: 712263)
+Logs:
+  FORK|block 64201758
+  FORK|uncertaintyPips 8082
+  FORK|validUntil - now (s) 4487
+  FORK|USD per ETH at mid 1800
+  FORK|sell USDC raw per 1 WETH 1786008568
+  FORK|recycle USDC raw per 1 WETH 1814994273
+  0x4c47a57fb935fb4729ea110f8cf0fb2e990986afba2d65f8980fe067b10addd2
+
+[PASS] test_fork_routedSellAndRecycle() (gas: 10546127)
+Logs:
+  FORK|routed sell 2 legs, call gas 802630
+  FORK|recycle 2 legs, call gas 463460
+
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+Suite result: ok. 6 passed; 0 failed; 5 skipped; finished in 2.48s (1.39s CPU time)
+
+Ran 12 tests for test/router01/LegacyScanFork.t.sol:LegacyScanForkTest
+[PASS] test_fork_W1_fixedPrice() (gas: 174143739)
+Logs:
+  RC2GAS|W1|RC2-FP fixed price (fork)|16|1|643317
+
+[PASS] test_fork_W1_liveAdapter() (gas: 180140534)
+Logs:
+  RC2GAS|W1|RC2-FP live G04 adapter (fork)|16|1|727766
+
+[PASS] test_fork_W1_rc1() (gas: 173332049)
+Logs:
+  RC2GAS|W1|RC1-RH (fork)|16|1|670113
+
+[PASS] test_fork_candidateW1() (gas: 181558655)
+Logs:
+  RC2GAS|W1|LegacyScan 200 runs (fork)|16|1|724536
+
+[PASS] test_fork_candidateW1Production() (gas: 182068115)
+Logs:
+  RC2GAS|W1|LegacyScan production (fork)|16|1|723116
+
+[PASS] test_fork_liveReferenceAndQuotes() (gas: 712237)
+Logs:
+  FORK|block 64201758
+  FORK|uncertaintyPips 8082
+  FORK|validUntil - now (s) 4487
+  FORK|USD per ETH at mid 1800
+  FORK|sell USDC raw per 1 WETH 1786008568
+  FORK|recycle USDC raw per 1 WETH 1814994273
+  0x4c47a57fb935fb4729ea110f8cf0fb2e990986afba2d65f8980fe067b10addd2
+
+[PASS] test_fork_routedSellAndRecycle() (gas: 10546072)
+Logs:
+  FORK|routed sell 2 legs, call gas 802630
+  FORK|recycle 2 legs, call gas 463460
+
+[SKIP] test_rc1Cells() (gas: 0)
+[SKIP] test_rc2Cells() (gas: 0)
+[SKIP] test_rc2Independence() (gas: 0)
+[SKIP] test_rc2Occupancy() (gas: 0)
+[SKIP] test_rc2Recycle8() (gas: 0)
+Suite result: ok. 7 passed; 0 failed; 5 skipped; finished in 2.83s (1.76s CPU time)
+
+Ran 2 test suites in 2.88s (5.31s CPU time): 13 tests passed, 0 failed, 10 skipped (23 total tests)
+
+exit 0

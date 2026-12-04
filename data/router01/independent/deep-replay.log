@@ -1,0 +1,33 @@
+$ FOUNDRY_PROFILE=deep FOUNDRY_INVARIANT_FAILURE_PERSIST_DIR=cache/router01/review-invariant forge test --offline --match-contract '^LegacyScanInvariantTest$' -v -j 2
+No files changed, compilation skipped
+
+Ran 1 test for test/router01/LegacyScanInvariant.t.sol:LegacyScanInvariantTest
+[PASS] invariant_backingOrderAndPassSpread() (runs: 1000, calls: 256000, reverts: 0)
+
+╭------------+----------------+-------+---------+----------╮
+| Contract   | Selector       | Calls | Reverts | Discards |
++==========================================================+
+| Rc2Handler | buyBack        | 46441 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | deposit        | 23289 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | joinOrEvict    | 23264 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | pause          | 23275 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | recoverExpired | 23282 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | redeem         | 23260 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | request        | 23103 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | routedSell     | 46581 | 0       | 0        |
+|------------+----------------+-------+---------+----------|
+| Rc2Handler | warp           | 23505 | 0       | 0        |
+╰------------+----------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 178.56s (178.56s CPU time)
+
+Ran 1 test suite in 178.57s (178.56s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+
+exit 0

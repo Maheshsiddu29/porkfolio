@@ -1,0 +1,20 @@
+$ python3 -I test/live02/ledger_guard_test.py
+PASS complete exit refused (1, '')
+PASS override still flags the redeem (0, 'true')
+PASS partial exit after redeem: resume, flagged (0, 'true')
+PASS reverted redeem not counted (0, 'false')
+PASS redeem to another target not counted (0, 'false')
+PASS other label independent (0, 'false')
+PASS fresh stage (0, 'false')
+PASS complete swapA refused (1, '')
+PASS complete swapB refused (1, '')
+PASS complete fund refused (1, '')
+PASS partial fund resumes (0, 'false')
+PASS idempotent stageTokens() allowed (0, 'false')
+PASS idempotent joinIfNeeded() allowed (0, 'false')
+PASS idempotent recoverDue(uint256,uint256) allowed (0, 'false')
+PASS idempotent traderApprove(uint160,uint160,uint48) allowed (0, 'false')
+PASS idempotent lpDepositR(uint256) allowed (0, 'false')
+0 failed
+
+exit 0

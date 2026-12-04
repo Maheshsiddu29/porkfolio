@@ -1,0 +1,108 @@
+$ env -i PATH="$PATH" HOME="$HOME" TMPDIR="$TMPDIR" ROUTER01_SEPOLIA_RPC_URL=https://ethereum-sepolia-rpc.publicnode.com ROUTER01_RELEASE_GAS=true ROUTER01B1_GAS=true FOUNDRY_GAS_LIMIT=9223372036854775807 FOUNDRY_CACHE_PATH=cache/router01/release-targeted-cache FOUNDRY_OUT=cache/router01/release-targeted-out forge test --offline --match-contract '^(LegacyScanQualificationGasTest|LegacyScanSepoliaCutoverTest|LegacyScanGasTest)$' --isolate -vv -j 3
+Compiling 77 files with Solc 0.8.26
+Compiling 150 files with Solc 0.8.26
+Solc 0.8.26 finished in 9.80s
+Solc 0.8.26 finished in 77.28s
+Compiler run successful!
+[2m2026-12-03T23:31:11.355029Z[0m [31mERROR[0m [2msharedbackend[0m[2m:[0m Failed to send/recv `storage` [3merr[0m[2m=[0mfailed to get storage for 0xEfE420a72F39A365f1583Fff8539674F8f08be06 at 17: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":15}
+
+
+HTTP diagnostics:
+cf-ray: a6465d0b8931101c-SEA
+server: cloudflare [3maddress[0m[2m=[0m0xEfE420a72F39A365f1583Fff8539674F8f08be06 [3mindex[0m[2m=[0m17
+[2m2026-12-03T23:31:11.921191Z[0m [31mERROR[0m [2msharedbackend[0m[2m:[0m Failed to send/recv `basic` [3merr[0m[2m=[0mfailed to get account for 0xf581662414Da28C6f6857412264bA61A42103CA8: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":2}
+
+
+HTTP diagnostics:
+cf-ray: a6465d0f0e5e3399-SEA
+server: cloudflare [3maddress[0m[2m=[0m0xf581662414Da28C6f6857412264bA61A42103CA8
+[2m2026-12-03T23:31:12.110704Z[0m [31mERROR[0m [2msharedbackend[0m[2m:[0m Failed to send/recv `basic` [3merr[0m[2m=[0mfailed to get account for 0xE276Bc378A527A8792B353cdCA5b5E53263DfB9e: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":6}
+
+
+HTTP diagnostics:
+cf-ray: a6465d0fba2b3399-SEA
+server: cloudflare [3maddress[0m[2m=[0m0xE276Bc378A527A8792B353cdCA5b5E53263DfB9e
+
+Ran 2 tests for test/router01/LegacyScanSepoliaCutover.t.sol:LegacyScanSepoliaCutoverTest
+[FAIL: EVM error; database error: failed to get storage for 0xEfE420a72F39A365f1583Fff8539674F8f08be06 at 17: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":15}
+
+
+HTTP diagnostics:
+cf-ray: a6465d0b8931101c-SEA
+server: cloudflare] test_cutoverPreservesOpenCommitments() (gas: 0)
+[FAIL: EVM error; database error: failed to get account for 0xE276Bc378A527A8792B353cdCA5b5E53263DfB9e: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":6}
+
+
+HTTP diagnostics:
+cf-ray: a6465d0fba2b3399-SEA
+server: cloudflare] test_cutoverPreservesPendingTranche() (gas: 0)
+Suite result: FAILED. 0 passed; 2 failed; 0 skipped; finished in 2.90s (2.89s CPU time)
+
+Ran 4 tests for test/router01/LegacyScanGas.t.sol:LegacyScanGasTest
+[PASS] test_gas128() (gas: 1501832248)
+Logs:
+  ROUTER01B1|128|W1-dense|714731|683675
+  ROUTER01B1|128|E2-dense|8224941|8195884
+  ROUTER01B1|128|W1-filtered|4828638|4797591
+  ROUTER01B1|128|E2-filtered|11989264|11959202
+
+[PASS] test_gas256() (gas: 1920696290)
+Logs:
+  ROUTER01B1|256|W1-dense|715297|684241
+  ROUTER01B1|256|E2-dense|8230639|8201542
+  ROUTER01B1|256|W1-filtered|9016335|8985298
+  ROUTER01B1|256|E2-filtered|16167104|16138086
+
+[PASS] test_gas32() (gas: 1187613930)
+Logs:
+  ROUTER01B1|32|W1-dense|705286|674229
+  ROUTER01B1|32|E2-dense|8176127|8146056
+  ROUTER01B1|32|W1-filtered|1593798|1562744
+  ROUTER01B1|32|E2-filtered|8754459|8724409
+
+[PASS] test_gas64() (gas: 1291546116)
+Logs:
+  ROUTER01B1|64|W1-dense|705850|674794
+  ROUTER01B1|64|E2-dense|8181962|8151891
+  ROUTER01B1|64|W1-filtered|2506297|2475245
+  ROUTER01B1|64|E2-filtered|9656958|9627845
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 63.19s (79.53s CPU time)
+
+Ran 3 tests for test/router01/LegacyScanQualificationGas.t.sol:LegacyScanQualificationGasTest
+[PASS] test_hookBMaximumWithExhaustedSlots() (gas: 3969052190)
+Logs:
+  128 positions with exhausted part slots, swap call gas: 12095830
+
+[PASS] test_middlePackingWithExhaustedSlots() (gas: 3976067491)
+Logs:
+  128 positions with exhausted part slots, swap call gas: 12682380
+
+[PASS] test_widestPackingWithExhaustedSlots() (gas: 3978472059)
+Logs:
+  128 positions with exhausted part slots, swap call gas: 13588358
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 134.55s (225.42s CPU time)
+
+Ran 3 test suites in 134.60s (200.64s CPU time): 7 tests passed, 2 failed, 0 skipped (9 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/router01/LegacyScanSepoliaCutover.t.sol:LegacyScanSepoliaCutoverTest
+[FAIL: EVM error; database error: failed to get storage for 0xEfE420a72F39A365f1583Fff8539674F8f08be06 at 17: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":15}
+
+
+HTTP diagnostics:
+cf-ray: a6465d0b8931101c-SEA
+server: cloudflare] test_cutoverPreservesOpenCommitments() (gas: 0)
+[FAIL: EVM error; database error: failed to get account for 0xE276Bc378A527A8792B353cdCA5b5E53263DfB9e: HTTP error 403 with body: {"jsonrpc":"2.0","error":{"code":-32602,"message":"Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"},"id":6}
+
+
+HTTP diagnostics:
+cf-ray: a6465d0fba2b3399-SEA
+server: cloudflare] test_cutoverPreservesPendingTranche() (gas: 0)
+
+Encountered a total of 2 failing tests, 7 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+
+exit 1

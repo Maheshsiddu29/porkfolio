@@ -1,0 +1,19 @@
+$ shasum -a 256 -c data/router01/independent/intake-sha256.log
+src/rc2/LegacyScanRouter.sol: OK
+test/router01/LegacyScanComparison.t.sol: OK
+test/router01/LegacyScanFork.t.sol: OK
+test/router01/LegacyScanGas.t.sol: OK
+test/router01/LegacyScanInvariant.t.sol: OK
+test/router01/LegacyScanRouter.t.sol: OK
+docs/router01/DEPLOYMENT_IMPLICATIONS.md: OK
+docs/router01/ELIGIBILITY_STATE_MODEL.md: OK
+docs/router01/IMPLEMENTATION_REPORT.md: OK
+docs/router01/MIGRATION_ASSESSMENT.md: OK
+docs/router01/PERFORMANCE_COMPARISON.md: OK
+docs/router01/REMEDIATION_OPTIONS.md: OK
+docs/router01/ROOT_CAUSE.md: OK
+docs/router01/VALIDATION_PLAN.md: OK
+docs/router01/VALIDATION_REPORT.md: OK
+exit 0
+$ git diff --exit-code HEAD -- src lib script test sdk frontend data/live02 docs/live02 data/audit01
+exit 0

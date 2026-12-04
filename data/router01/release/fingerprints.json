@@ -1,0 +1,563 @@
+{
+  "sourceBaselineCommit": "89a0ec0166fefb85813a16e2f8c392a9a395a0dc",
+  "candidateSource": {
+    "path": "src/rc2/LegacyScanRouter.sol",
+    "sha256": "49887d61ea0ae01c72accc0286a6ad7a0da41dda6237c5352d92db362c09e390"
+  },
+  "buildSettingsSha256": {
+    "foundry.toml": "cb9bafdf104c4b6f305b41d3dd3cd116f5824874e600560dd4caa06360aa0ea2",
+    "foundry.lock": "5ff63540099987157d0c9158a9eb7e0d6846f2264368b263e8187002ea625895",
+    "remappings.txt": "193911f0e59d4b88e1c299d0ad0f12bda22fab104b5c1152d46f65eb836ee862"
+  },
+  "dependencies": {
+    "forge-std": "77041d2ce690e692d6e03cc812b57d1ddaa4d505",
+    "v4-periphery": "c6e4754dab11bd38c6f08ac51c3c868569e93d64",
+    "v4-core": "59d3ecf53afa9264a16bba0e38f4c5d2231f80bc"
+  },
+  "foundry": {
+    "version": "1.7.1",
+    "commit": "4072e48705af9d93e3c0f6e29e93b5e9a40caed8"
+  },
+  "forkPreviewClient": {
+    "version": "1.10.1",
+    "commit": "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378",
+    "darwinArm64BinarySha256": "b4174d45a2726ed04e90043277581f02849758c502f447bffe60190e8b70a056",
+    "archiveSha256": "c9b7a341c64bc707d61b020f22370060640a904c6e84324881b3f9fb434b9f88",
+    "previewPyCryptodome": "3.23.0"
+  },
+  "productionArtifacts": [
+    {
+      "path": "out/LegacyScanRouter.sol/LegacyScanRouter.json",
+      "artifactSha256": "24f513e56dc43b27b1214b3f71707a42ecee9481e2ad6d2d469a075087504137",
+      "abiSha256": "01891e51d42c4060cd0b68547420e9bb8e1f313cb24f5ba108ead0b3f7df54cd",
+      "compiler": "0.8.26+commit.8a97fa7a",
+      "settings": {
+        "optimizer": {
+          "enabled": true,
+          "runs": 44444444
+        },
+        "evmVersion": "cancun",
+        "viaIR": true,
+        "metadata": {
+          "bytecodeHash": "none"
+        }
+      },
+      "initcodeTemplate": {
+        "sizeBytes": 8851,
+        "keccak256": "0x5371ff7350077ff0b2075542359021f122b8c6008ea89856f6636fc04c5b8e9d"
+      },
+      "runtimeTemplate": {
+        "sizeBytes": 8447,
+        "keccak256": "0x81bddf71b98f3b177163f666379c901bbf271189b7a44720185595566f408f6a"
+      },
+      "immutableByteRanges": [
+        [
+          {
+            "length": 32,
+            "start": 1028
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 1529
+          },
+          {
+            "length": 32,
+            "start": 6253
+          },
+          {
+            "length": 32,
+            "start": 6434
+          },
+          {
+            "length": 32,
+            "start": 6726
+          },
+          {
+            "length": 32,
+            "start": 7961
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 1566
+          },
+          {
+            "length": 32,
+            "start": 3081
+          },
+          {
+            "length": 32,
+            "start": 4054
+          },
+          {
+            "length": 32,
+            "start": 4708
+          },
+          {
+            "length": 32,
+            "start": 5203
+          },
+          {
+            "length": 32,
+            "start": 6105
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 401
+          },
+          {
+            "length": 32,
+            "start": 2362
+          },
+          {
+            "length": 32,
+            "start": 2940
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 940
+          },
+          {
+            "length": 32,
+            "start": 3529
+          },
+          {
+            "length": 32,
+            "start": 4833
+          },
+          {
+            "length": 32,
+            "start": 5158
+          }
+        ]
+      ],
+      "sourceKeccak256": {
+        "src/rc2/FairRouter.sol": "0x8f47adbc856442938fd0ec9a07a9edcd8c036833a38e55ec8bdaf4c9ca0f22d4",
+        "src/rc2/LegacyScanRouter.sol": "0x92cf84bf83cd68eb1bfd9208fc48260785cd02d42d25a13ccf5bcf204b189e98"
+      }
+    },
+    {
+      "path": "out/FairShardHook.sol/FairShardHook.json",
+      "artifactSha256": "c16b280be377b56b7672d8cadf95e54c9613bfc64b345219cef863c9b2253ec6",
+      "abiSha256": "94bb676251ed90b43bd142341e7a5df6955a554e1640f130398bf6b7724d4559",
+      "compiler": "0.8.26+commit.8a97fa7a",
+      "settings": {
+        "optimizer": {
+          "enabled": true,
+          "runs": 44444444
+        },
+        "evmVersion": "cancun",
+        "viaIR": true,
+        "metadata": {
+          "bytecodeHash": "none"
+        }
+      },
+      "initcodeTemplate": {
+        "sizeBytes": 11356,
+        "keccak256": "0xf63caafe6e4295084a2e03653daff911168f3ec1ca58931a128cba54b1f278cb"
+      },
+      "runtimeTemplate": {
+        "sizeBytes": 10165,
+        "keccak256": "0x7f18331e16df932d6c7a938f53902444903e77c6d731d95bf49adda737509052"
+      },
+      "immutableByteRanges": [
+        [
+          {
+            "length": 32,
+            "start": 1321
+          },
+          {
+            "length": 32,
+            "start": 8636
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 1414
+          },
+          {
+            "length": 32,
+            "start": 4719
+          },
+          {
+            "length": 32,
+            "start": 6461
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 1523
+          },
+          {
+            "length": 32,
+            "start": 6427
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 2039
+          },
+          {
+            "length": 32,
+            "start": 3617
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 2149
+          },
+          {
+            "length": 32,
+            "start": 3740
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 2356
+          },
+          {
+            "length": 32,
+            "start": 6017
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 2502
+          },
+          {
+            "length": 32,
+            "start": 4622
+          },
+          {
+            "length": 32,
+            "start": 6556
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 2609
+          },
+          {
+            "length": 32,
+            "start": 8578
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 460
+          },
+          {
+            "length": 32,
+            "start": 4132
+          },
+          {
+            "length": 32,
+            "start": 6628
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 722
+          },
+          {
+            "length": 32,
+            "start": 7955
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 8062
+          },
+          {
+            "length": 32,
+            "start": 8136
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 871
+          },
+          {
+            "length": 32,
+            "start": 8701
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 959
+          },
+          {
+            "length": 32,
+            "start": 3992
+          }
+        ]
+      ],
+      "sourceKeccak256": {
+        "lib/v4-periphery/lib/v4-core/src/interfaces/IExtsload.sol": "0x80b53ca4907d6f0088c3b931f2b72cad1dc4615a95094d96bd0fb8dff8d5ba43",
+        "lib/v4-periphery/lib/v4-core/src/interfaces/IExttload.sol": "0xc6b68283ebd8d1c789df536756726eed51c589134bb20821b236a0d22a135937",
+        "lib/v4-periphery/lib/v4-core/src/interfaces/IHooks.sol": "0xc131ffa2d04c10a012fe715fe2c115811526b7ea34285cf0a04ce7ce8320da8d",
+        "lib/v4-periphery/lib/v4-core/src/interfaces/IPoolManager.sol": "0xbdab3544da3d32dfdf7457baa94e17d5a3012952428559e013ffac45d067038e",
+        "lib/v4-periphery/lib/v4-core/src/interfaces/IProtocolFees.sol": "0x32a666e588a2f66334430357bb1e2424fe7eebeb98a3364b1dd16eb6ccca9848",
+        "lib/v4-periphery/lib/v4-core/src/interfaces/external/IERC20Minimal.sol": "0xeccadf1bf69ba2eb51f2fe4fa511bc7bb05bbd6b9f9a3cb8e5d83d9582613e0f",
+        "lib/v4-periphery/lib/v4-core/src/interfaces/external/IERC6909Claims.sol": "0xa586f345739e52b0488a0fe40b6e375cce67fdd25758408b0efcb5133ad96a48",
+        "lib/v4-periphery/lib/v4-core/src/libraries/CustomRevert.sol": "0x111ed3031b6990c80a93ae35dde6b6ac0b7e6af471388fdd7461e91edda9b7de",
+        "lib/v4-periphery/lib/v4-core/src/libraries/FullMath.sol": "0x4fc73a00817193fd3cac1cc03d8167d21af97d75f1815a070ee31a90c702b4c2",
+        "lib/v4-periphery/lib/v4-core/src/libraries/SafeCast.sol": "0x42c4a24f996a14d358be397b71f7ec9d7daf666aaec78002c63315a6ee67aa86",
+        "lib/v4-periphery/lib/v4-core/src/test/BaseTestHooks.sol": "0x8bb1b533b9df117bc4c85ef9d4c2afa7758771581a752e0a2a69dcae1041e546",
+        "lib/v4-periphery/lib/v4-core/src/types/BalanceDelta.sol": "0xa719c8fe51e0a9524280178f19f6851bcc3b3b60e73618f3d60905d35ae5569f",
+        "lib/v4-periphery/lib/v4-core/src/types/BeforeSwapDelta.sol": "0x2a774312d91285313d569da1a718c909655da5432310417692097a1d4dc83a78",
+        "lib/v4-periphery/lib/v4-core/src/types/Currency.sol": "0x4a0b84b282577ff6f8acf13ec9f4d32dbb9348748b49611d00e68bee96609c93",
+        "lib/v4-periphery/lib/v4-core/src/types/PoolId.sol": "0x308311916ea0f5c2fd878b6a2751eb223d170a69e33f601fae56dfe3c5d392af",
+        "lib/v4-periphery/lib/v4-core/src/types/PoolKey.sol": "0xf89856e0580d7a4856d3187a76858377ccee9d59702d230c338d84388221b786",
+        "lib/v4-periphery/lib/v4-core/src/types/PoolOperation.sol": "0x7a1a107fc1f2208abb2c9364c8c54e56e98dca27673e9441bed2b949b6382162",
+        "src/interfaces/IMarketRiskAdapter.sol": "0x962a65a23d431fca97148dbe4c73003c9d578fdaab2340ec3882140df3771840",
+        "src/rc/interfaces/IRcShard.sol": "0x8bccd90a9a045a45a846fea314ed3e5b958b9a12d0acaebfcac36462997361a7",
+        "src/rc2/FairRouter.sol": "0x8f47adbc856442938fd0ec9a07a9edcd8c036833a38e55ec8bdaf4c9ca0f22d4",
+        "src/rc2/FairShardHook.sol": "0x9681e8d2e8f4018fdc320759af5c133eb46678ac12b662f64a99b5b3d6168792"
+      }
+    },
+    {
+      "path": "out/ImpactShardHook.sol/ImpactShardHook.json",
+      "artifactSha256": "8ad362a817626ab4a49ddaa312f111efcecc66cd53ca96a47906659adb2bb774",
+      "abiSha256": "eb53b8ec218072ef8790dc854cb711d2a9802c78fa3358af46ea659299c3cd67",
+      "compiler": "0.8.26+commit.8a97fa7a",
+      "settings": {
+        "optimizer": {
+          "enabled": true,
+          "runs": 44444444
+        },
+        "evmVersion": "cancun",
+        "viaIR": true,
+        "metadata": {
+          "bytecodeHash": "none"
+        }
+      },
+      "initcodeTemplate": {
+        "sizeBytes": 12280,
+        "keccak256": "0xdc42ea3fd1fbd8116496c9aef77aa16e2007ccc5ffc4d59c743267a24d90d1d4"
+      },
+      "runtimeTemplate": {
+        "sizeBytes": 10820,
+        "keccak256": "0x615fbed67dd95136d41a70284e5577cd92e51353779d99676bd6615265bbb7dd"
+      },
+      "immutableByteRanges": [
+        [
+          {
+            "length": 32,
+            "start": 1353
+          },
+          {
+            "length": 32,
+            "start": 9319
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 1446
+          },
+          {
+            "length": 32,
+            "start": 5319
+          },
+          {
+            "length": 32,
+            "start": 7164
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 1555
+          },
+          {
+            "length": 32,
+            "start": 7096
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 2208
+          },
+          {
+            "length": 32,
+            "start": 9055
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 2317
+          },
+          {
+            "length": 32,
+            "start": 4182
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 2406
+          },
+          {
+            "length": 32,
+            "start": 8954
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 2515
+          },
+          {
+            "length": 32,
+            "start": 4282
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 2722
+          },
+          {
+            "length": 32,
+            "start": 8920
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 2810
+          },
+          {
+            "length": 32,
+            "start": 6624
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 2956
+          },
+          {
+            "length": 32,
+            "start": 5222
+          },
+          {
+            "length": 32,
+            "start": 7271
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 3044
+          },
+          {
+            "length": 32,
+            "start": 9016
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 3151
+          },
+          {
+            "length": 32,
+            "start": 9261
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 454
+          },
+          {
+            "length": 32,
+            "start": 4719
+          },
+          {
+            "length": 32,
+            "start": 7343
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 777
+          },
+          {
+            "length": 32,
+            "start": 8814
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 9123
+          },
+          {
+            "length": 32,
+            "start": 9688
+          }
+        ],
+        [
+          {
+            "length": 32,
+            "start": 991
+          },
+          {
+            "length": 32,
+            "start": 4578
+          }
+        ]
+      ],
+      "sourceKeccak256": {
+        "lib/v4-periphery/lib/v4-core/src/interfaces/IExtsload.sol": "0x80b53ca4907d6f0088c3b931f2b72cad1dc4615a95094d96bd0fb8dff8d5ba43",
+        "lib/v4-periphery/lib/v4-core/src/interfaces/IExttload.sol": "0xc6b68283ebd8d1c789df536756726eed51c589134bb20821b236a0d22a135937",
+        "lib/v4-periphery/lib/v4-core/src/interfaces/IHooks.sol": "0xc131ffa2d04c10a012fe715fe2c115811526b7ea34285cf0a04ce7ce8320da8d",
+        "lib/v4-periphery/lib/v4-core/src/interfaces/IPoolManager.sol": "0xbdab3544da3d32dfdf7457baa94e17d5a3012952428559e013ffac45d067038e",
+        "lib/v4-periphery/lib/v4-core/src/interfaces/IProtocolFees.sol": "0x32a666e588a2f66334430357bb1e2424fe7eebeb98a3364b1dd16eb6ccca9848",
+        "lib/v4-periphery/lib/v4-core/src/interfaces/external/IERC20Minimal.sol": "0xeccadf1bf69ba2eb51f2fe4fa511bc7bb05bbd6b9f9a3cb8e5d83d9582613e0f",
+        "lib/v4-periphery/lib/v4-core/src/interfaces/external/IERC6909Claims.sol": "0xa586f345739e52b0488a0fe40b6e375cce67fdd25758408b0efcb5133ad96a48",
+        "lib/v4-periphery/lib/v4-core/src/libraries/CustomRevert.sol": "0x111ed3031b6990c80a93ae35dde6b6ac0b7e6af471388fdd7461e91edda9b7de",
+        "lib/v4-periphery/lib/v4-core/src/libraries/FullMath.sol": "0x4fc73a00817193fd3cac1cc03d8167d21af97d75f1815a070ee31a90c702b4c2",
+        "lib/v4-periphery/lib/v4-core/src/libraries/SafeCast.sol": "0x42c4a24f996a14d358be397b71f7ec9d7daf666aaec78002c63315a6ee67aa86",
+        "lib/v4-periphery/lib/v4-core/src/test/BaseTestHooks.sol": "0x8bb1b533b9df117bc4c85ef9d4c2afa7758771581a752e0a2a69dcae1041e546",
+        "lib/v4-periphery/lib/v4-core/src/types/BalanceDelta.sol": "0xa719c8fe51e0a9524280178f19f6851bcc3b3b60e73618f3d60905d35ae5569f",
+        "lib/v4-periphery/lib/v4-core/src/types/BeforeSwapDelta.sol": "0x2a774312d91285313d569da1a718c909655da5432310417692097a1d4dc83a78",
+        "lib/v4-periphery/lib/v4-core/src/types/Currency.sol": "0x4a0b84b282577ff6f8acf13ec9f4d32dbb9348748b49611d00e68bee96609c93",
+        "lib/v4-periphery/lib/v4-core/src/types/PoolId.sol": "0x308311916ea0f5c2fd878b6a2751eb223d170a69e33f601fae56dfe3c5d392af",
+        "lib/v4-periphery/lib/v4-core/src/types/PoolKey.sol": "0xf89856e0580d7a4856d3187a76858377ccee9d59702d230c338d84388221b786",
+        "lib/v4-periphery/lib/v4-core/src/types/PoolOperation.sol": "0x7a1a107fc1f2208abb2c9364c8c54e56e98dca27673e9441bed2b949b6382162",
+        "src/interfaces/IMarketRiskAdapter.sol": "0x962a65a23d431fca97148dbe4c73003c9d578fdaab2340ec3882140df3771840",
+        "src/rc/interfaces/IRcShard.sol": "0x8bccd90a9a045a45a846fea314ed3e5b958b9a12d0acaebfcac36462997361a7",
+        "src/rc2/FairRouter.sol": "0x8f47adbc856442938fd0ec9a07a9edcd8c036833a38e55ec8bdaf4c9ca0f22d4",
+        "src/rc2/ImpactShardHook.sol": "0x3611d41bc4665c35cc4e50791114bba0f97a230e10bca676ddc90ef0a3a7f8ff"
+      }
+    }
+  ],
+  "boundPreviewSha256": "2d062ef8937581b3e500c14446e7d346b3345a11f6b8697a6b1e87b86ff6bb0e",
+  "legacyManifestSha256": "293f0b26c292ee201e7c68f116b355e492bc5d6c1a5f9cea3382840f1f460a0e"
+}

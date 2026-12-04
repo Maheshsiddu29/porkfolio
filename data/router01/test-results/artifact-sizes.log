@@ -1,0 +1,11 @@
+Compiled artifact byte counts. Constructor inputs excluded.
+contract | optimizer runs | runtime bytes | initcode bytes
+LegacyScanRouter | 44444444 | 8447 | 8851
+LegacyScanRouter | 200 | 5967 | 6371
+FairRouter | 44444444 | 8192 | 8523
+FairShardHook | 44444444 | 10165 | 11356
+ImpactShardHook | 44444444 | 10820 | 12280
+ShardFactory | 44444444 | 5470 | 6591
+RuleXShard | 200 | 21366 | 21811
+LendingSleeve | 44444444 | 15553 | 15922
+PriceRiskAdapter | 44444444 | 5581 | 7735

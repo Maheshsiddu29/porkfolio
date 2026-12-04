@@ -1,0 +1,186 @@
+$ FOUNDRY_CACHE_PATH=cache/router01/release-layout-cache FOUNDRY_OUT=cache/router01/release-layout-out forge build --offline --sizes <production files>
+Compiling 21 files with Solc 0.8.26
+Solc 0.8.26 finished in 2.58s
+Compiler run successful!
+
+╭------------------------+------------------+-------------------+--------------------+---------------------╮
+| Contract               | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
++==========================================================================================================+
+| BalanceDeltaLibrary    | 100              | 128               | 24,476             | 49,024              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| BaseTestHooks          | 1,575            | 1,601             | 23,001             | 47,551              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| BeforeSwapDeltaLibrary | 100              | 128               | 24,476             | 49,024              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| CurrencyLibrary        | 100              | 128               | 24,476             | 49,024              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| CustomRevert           | 16               | 44                | 24,560             | 49,108              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| FairRouter             | 8,192            | 8,523             | 16,384             | 40,629              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| FairShardHook          | 10,165           | 11,356            | 14,411             | 37,796              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| FullMath               | 16               | 44                | 24,560             | 49,108              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| ImpactShardHook        | 10,820           | 12,280            | 13,756             | 36,872              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| LegacyScanRouter       | 8,447            | 8,851             | 16,129             | 40,301              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| PoolIdLibrary          | 16               | 44                | 24,560             | 49,108              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| SafeCast               | 16               | 44                | 24,560             | 49,108              |
+╰------------------------+------------------+-------------------+--------------------+---------------------╯
+
+2026-12-03T23:37:01.691294Z  WARN evm::traces: failed to flush signature cache err=failed to create file "~/.foundry/cache/signatures": Operation not permitted (os error 1)
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+   ╭▸ src/rc2/LegacyScanRouter.sol:19:43
+   │
+19 │     uint256 internal constant POS_MASK = (1 << POS_BITS) - 1;
+   │                                           ━━━━━━━━━━━━━
+   │
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/rc2/ImpactShardHook.sol:275:13
+    │
+275 │         if (block.timestamp > deadline) revert Expired(deadline);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+    ╭▸ src/rc2/LegacyScanRouter.sol:102:16
+    │
+102 │         size = 1 << depth_;
+    │                ━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:171:67
+    │
+171 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(int128(int256(aIn)), -int128(int256(q))), 0);
+    │                                                                   ━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:171:74
+    │
+171 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(int128(int256(aIn)), -int128(int256(q))), 0);
+    │                                                                          ━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:171:89
+    │
+171 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(int128(int256(aIn)), -int128(int256(q))), 0);
+    │                                                                                         ━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:171:96
+    │
+171 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(int128(int256(aIn)), -int128(int256(q))), 0);
+    │                                                                                                ━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:177:68
+    │
+177 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(aOut)), int128(int256(bIn))), 0);
+    │                                                                    ━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:177:75
+    │
+177 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(aOut)), int128(int256(bIn))), 0);
+    │                                                                           ━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:177:90
+    │
+177 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(aOut)), int128(int256(bIn))), 0);
+    │                                                                                          ━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:177:97
+    │
+177 │             return (IHooks.beforeSwap.selector, toBeforeSwapDelta(-int128(int256(aOut)), int128(int256(bIn))), 0);
+    │                                                                                                 ━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/rc2/FairShardHook.sol:256:47
+    │
+256 │             bytes4 sel = reason.length >= 4 ? bytes4(reason) : bytes4(0);
+    │                                               ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'bytes4' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+
+exit 0

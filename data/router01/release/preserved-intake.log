@@ -1,0 +1,17 @@
+test/router01/LegacyScanComparison.t.sol preserved
+test/router01/LegacyScanFork.t.sol preserved
+test/router01/LegacyScanIndependent.t.sol preserved
+test/router01/LegacyScanIndependentFork.t.sol preserved
+test/router01/LegacyScanInvariant.t.sol preserved
+test/router01/LegacyScanRouter.t.sol preserved
+docs/router01/DEPLOYMENT_IMPLICATIONS.md preserved
+docs/router01/ELIGIBILITY_STATE_MODEL.md preserved
+docs/router01/IMPLEMENTATION_REPORT.md preserved
+docs/router01/INDEPENDENT_REVIEW.md preserved
+docs/router01/MIGRATION_ASSESSMENT.md preserved
+docs/router01/PERFORMANCE_COMPARISON.md preserved
+docs/router01/REMEDIATION_OPTIONS.md preserved
+docs/router01/ROOT_CAUSE.md preserved
+docs/router01/VALIDATION_PLAN.md preserved
+docs/router01/VALIDATION_REPORT.md preserved
+Exactly the authorized router comment and original gas fixture source files changed.

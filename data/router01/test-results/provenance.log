@@ -1,0 +1,6 @@
+$ git diff --exit-code HEAD -- src lib script test sdk frontend data/live02 docs/live02 data/audit01
+exit 0
+$ shasum -a 256 src/rc2/LegacyScanRouter.sol test/router01/LegacyScanGas.t.sol test/router01/LegacyScanRouter.t.sol
+3918a651165ddd14479cc4cbc04d0c148f819164c9c909be500354009492868e  src/rc2/LegacyScanRouter.sol
+d46582cb4d06a34076d925a5d705c654b29621924698cff26ad01865345550e2  test/router01/LegacyScanGas.t.sol
+140ee121fce6dd4bb8133ba4f11e9e70435b81b80a6f4797ef553763bdf15f5e  test/router01/LegacyScanRouter.t.sol
