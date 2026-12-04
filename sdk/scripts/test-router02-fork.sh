@@ -7,7 +7,10 @@ cd "$(dirname "$0")/../.."
 port=${ROUTER02_FORK_PORT:-18640}
 source_url=${ROUTER02_FORK_URL:-https://sepolia.gateway.tenderly.co}
 mkdir -p cache/router02-fork
-block=$(cast block finalized --field number --rpc-url "$source_url")
+# ROUTER02_FORK_BLOCK pins the fork to one block so a run can be reproduced against the same public state; by
+# default the suite runs at the latest finalized block.
+block=${ROUTER02_FORK_BLOCK:-$(cast block finalized --field number --rpc-url "$source_url")}
+echo "ROUTER-02 fork block: $block"
 pid=
 trap 'if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; fi' EXIT
 anvil --host 127.0.0.1 --port "$port" --accounts 0 --fork-url "$source_url" --fork-block-number "$block" \
