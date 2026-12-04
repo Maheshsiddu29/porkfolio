@@ -4,6 +4,7 @@
 // Phases, each counted separately (HTTP posts, JSON-RPC calls per method and endpoint, identical repeated calls):
 //   overview-cold   fresh browser profile: open Overview, wait for a live verified snapshot
 //   overview-idle   stay on Overview for MEASURE_IDLE_S seconds (default 130: two 60 s polls)
+//   overview-steady the same again (added after the baseline run; the baseline's idle phase had no one-time work)
 //   account-cold    connect the read-only account, open Liquidity until the settlement row resolves, then Activity until
 //                   the on-chain search reports its coverage
 //   reload-warm     reload the same profile (browser caches kept) and repeat Overview, Liquidity and Activity
@@ -54,6 +55,11 @@ try {
   setPhase('overview-idle');
   await h.sleep(idle * 1000);
   log('overview idle', { seconds: idle });
+
+  // Steady state: the same length again, after any one-time work (such as a first history build) has finished.
+  setPhase('overview-steady');
+  await h.sleep(idle * 1000);
+  log('overview steady', { seconds: idle });
 
   setPhase('account-cold');
   await cdp('Page.navigate', { url: `${h.origin}/live/#wallet` });

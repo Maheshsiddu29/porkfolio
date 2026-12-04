@@ -36,6 +36,9 @@ let rpcDown = false;
 const forkSource = process.env.UX03_FORK_URL ?? 'https://ethereum-sepolia-rpc.publicnode.com';
 const chromePath = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const publicRpc = 'https://ethereum-sepolia-rpc.publicnode.com';
+// UX-04: the app also has a secondary public RPC it fails over to after verifying it. Both are answered by the same fork,
+// and an RPC outage below takes both down.
+const rpcUrls = [publicRpc, 'https://sepolia.gateway.tenderly.co'];
 const anvilUrl = `http://127.0.0.1:${anvilPort}`;
 const trader = '0x3a0428c3eb806dbc2bb1816526c4374055013648';
 // A fresh address with no code and no Sepolia history: the new LP of this journey.
@@ -144,7 +147,7 @@ handlers.push(async msg => {
     const { requestId, request } = msg.params;
     try {
       if (request.url.startsWith(origin)) return await cdp('Fetch.continueRequest', { requestId });
-      if (request.url.startsWith(publicRpc)) {
+      if (rpcUrls.some(u => request.url.startsWith(u))) {
         if (rpcDown && request.method !== 'OPTIONS') return await cdp('Fetch.failRequest', { requestId, errorReason: 'ConnectionRefused' });
         if (request.method === 'OPTIONS') return await cdp('Fetch.fulfillRequest', { requestId, responseCode: 204, responseHeaders: cors });
         const started = Date.now();
@@ -177,7 +180,7 @@ handlers.push(async msg => {
     results.ignored = [...new Set([...(results.ignored ?? []), 'favicon.ico 404 (no icon declared)'])];
     return;
   }
-  if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error' && !msg.params.entry.url?.startsWith(publicRpc)) {
+  if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error' && !rpcUrls.some(u => msg.params.entry.url?.startsWith(u))) {
     results.consoleErrors.push(`${msg.params.entry.text} ${msg.params.entry.url ?? ''}`.trim());
   }
 });

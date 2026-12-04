@@ -32,6 +32,9 @@ let rpcDown = false;
 const forkSource = process.env.UX02_FORK_URL ?? 'https://sepolia.gateway.tenderly.co';
 const chromePath = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const publicRpc = 'https://ethereum-sepolia-rpc.publicnode.com';
+// UX-04: the app also has a secondary public RPC it fails over to after verifying it. Both are answered by the same fork,
+// and an RPC outage below takes both down.
+const rpcUrls = [publicRpc, 'https://sepolia.gateway.tenderly.co'];
 const anvilUrl = `http://127.0.0.1:${anvilPort}`;
 const trader = '0x3a0428c3eb806dbc2bb1816526c4374055013648';
 const manifest = releaseManifest('replacement');
@@ -137,7 +140,7 @@ handlers.push(async msg => {
     const { requestId, request } = msg.params;
     try {
       if (request.url.startsWith(origin)) return await cdp('Fetch.continueRequest', { requestId });
-      if (request.url.startsWith(publicRpc)) {
+      if (rpcUrls.some(u => request.url.startsWith(u))) {
         if (rpcDown && request.method !== 'OPTIONS') return await cdp('Fetch.failRequest', { requestId, errorReason: 'ConnectionRefused' });
         if (request.method === 'OPTIONS') return await cdp('Fetch.fulfillRequest', { requestId, responseCode: 204, responseHeaders: cors });
         const started = Date.now();
@@ -170,7 +173,7 @@ handlers.push(async msg => {
     results.ignored = [...new Set([...(results.ignored ?? []), 'favicon.ico 404 (no icon declared)'])];
     return;
   }
-  if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error' && !msg.params.entry.url?.startsWith(publicRpc)) {
+  if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error' && !rpcUrls.some(u => msg.params.entry.url?.startsWith(u))) {
     results.consoleErrors.push(`${msg.params.entry.text} ${msg.params.entry.url ?? ''}`.trim());
   }
 });
@@ -445,14 +448,15 @@ try {
   const activity = await text('#session-activity');
   for (const label of ['Approve pETH for Permit2', 'Authorize pETH trading', 'Approve pUSD for Permit2', 'Authorize pUSD trading', 'Trade', 'Recycle commitment', 'Recover an expired commitment in kind']) assert.match(activity, new RegExp(label));
   assert.doesNotMatch(activity, /This session/, 'after a reload nothing is presented as this session');
-  await waitFor(`/Trade opened commitment #${idA}/.test(document.querySelector('#session-activity').innerText)`, 'discovered activity', 180_000);
+  // UX-04: the opening trade is one feed row; the commitment's status is listed separately, keyed by hook and quote ID.
+  await waitFor(`!!document.querySelector('[data-commitment-status="11155111:${replA}:${idA}"]')`, 'discovered commitment status', 180_000);
   await shot('desktop-activity-reloaded', '#activity');
   log('after a reload, saved transactions are re-verified and on-chain activity is discovered separately');
 
   const otherAccount = '0xac0a549a286bb3b1037e66a026847c35fc1d6e36';
   await evaluate(`window.__switchAccount(${q(otherAccount)})`);
-  await waitFor(`/No transactions from this browser for this wallet yet/.test(document.querySelector('#session-activity').innerText)`, 'other wallet has its own history');
-  assert.doesNotMatch(await text('#session-activity'), /Recycle commitment/);
+  await waitFor(`document.querySelector('#session-activity .feed')?.dataset.account === ${q(otherAccount)}`, 'other wallet has its own history', 180_000);
+  assert.doesNotMatch(await text('#session-activity'), /Saved in this browser · re-verified/, 'none of the trader\'s saved receipts');
   await evaluate(`window.__switchAccount(${q(trader)})`);
   await waitFor(`/Saved in this browser · re-verified/.test(document.querySelector('#session-activity').innerText)`, 'history back after switching back', 180_000);
   log('switching wallets shows only that wallet\'s saved history');

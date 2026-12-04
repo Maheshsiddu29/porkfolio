@@ -40,7 +40,7 @@ function blockOf(call) {
 }
 
 export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webPort = 18691, forkSource, forkBlock,
-  account, rpcUrls, build = true, profile } = {}) {
+  account, warmAccounts = [], rpcUrls, build = true, profile } = {}) {
   assert.ok(rpcUrls?.length, 'RPC URLs to intercept');
   mkdirSync(out, { recursive: true });
   const dist = join(live, 'dist');
@@ -49,9 +49,10 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
   const children = [];
   process.on('exit', () => children.forEach(child => child.kill()));
   for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(130));
+  const plain = value => JSON.parse(JSON.stringify(value, (_, v) => typeof v === 'bigint' ? v.toString() : v));
   const log = (step, detail = {}) => {
-    results.steps.push({ step, ...detail });
-    console.log('✓', step, Object.keys(detail).length ? JSON.stringify(detail) : '');
+    results.steps.push({ step, ...plain(detail) });
+    console.log('✓', step, Object.keys(detail).length ? JSON.stringify(plain(detail)) : '');
   };
 
   async function rpc(method, params = []) {
@@ -69,7 +70,11 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
       '--fork-block-number', String(forkBlock), '--auto-impersonate', '--block-time', '2', '--no-storage-caching', '--retries', '8',
       '--timeout', '45000'], { stdio: ['ignore', 'pipe', 'pipe'] });
     let anvilOut = '';
-    anvil.stdout.on('data', d => { anvilOut += d; });
+    const { createWriteStream } = await import('node:fs');
+    const anvilLog = createWriteStream(join(out, 'anvil.log'));
+    anvil.stdout.on('data', d => { anvilOut += d; anvilLog.write(d); });
+    anvil.stderr.on('data', d => anvilLog.write(d));
+    anvil.on('exit', (code, signal) => { results.anvilExit = { code, signal, at: stats.phase }; anvilLog.write(`\nexit ${code} ${signal}\n`); });
     children.push(anvil);
     for (let i = 0; i < 120 && !anvilOut.includes(`Listening on 127.0.0.1:${anvilPort}`); i++) await sleep(500);
     assert.ok(anvilOut.includes('Listening'), 'anvil did not start');
@@ -92,7 +97,10 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
       const reserve = await reads.getLive02Shard(pf);
       await Promise.all([reads.getLive02Capital(pf, reserve), reads.getLive02Oracle(pf).catch(() => null), reads.getLive02Lending(pf)]);
     }
-    if (account) await reads.getLive02Lp(releases.replacement, account).catch(() => null);
+    for (const who of [account, ...warmAccounts].filter(Boolean)) await reads.getLive02Lp(releases.replacement, who).catch(() => null);
+    // The LP portfolio also reads every commitment's part for the account: load those storage slots too.
+    const { getLive02LpPortfolio } = await import('../../../../sdk/src/live02-lp-portfolio.ts');
+    for (const who of warmAccounts) await getLive02LpPortfolio(releases, who).catch(() => null);
     results.warmup = { verifiedAt: Number(releases.verifiedAt.blockNumber) };
   }
 
@@ -131,7 +139,11 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
       b.duplicates++;
       b.duplicateByMethod[call.method] = (b.duplicateByMethod[call.method] ?? 0) + 1;
     }
-    seen.set(key, true);
+    seen.set(key, (seen.get(key) ?? 0) + 1);
+    // The most repeated calls of the phase, for diagnosis (parameters shortened).
+    const short = `${call.method} ${JSON.stringify(call.params ?? []).slice(0, 140)}`;
+    b.repeated ??= {};
+    if (seen.get(key) > 1) b.repeated[short] = seen.get(key);
     if (reply?.error) {
       b.errors++;
       if (b.errorSamples.length < 12) b.errorSamples.push(`${endpoint} ${call.method}: ${String(reply.error.message).slice(0, 100)}`);
@@ -222,7 +234,13 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
             bucket().failedHttp++;
             return await cdp('Fetch.failRequest', { requestId, errorReason: 'ConnectionRefused' });
           }
-          const { status, body } = await answer(url, request.postData);
+          // Chrome may leave `postData` out and send the body as `postDataEntries` (base64) instead.
+          const posted = request.postData ?? (request.postDataEntries ?? []).map(e => Buffer.from(e.bytes ?? '', 'base64').toString('utf8')).join('');
+          if (!posted) {
+            bucket().emptyBodies = (bucket().emptyBodies ?? 0) + 1;
+            return await cdp('Fetch.continueRequest', { requestId, url: mode === 'fork' ? anvilUrl : request.url });
+          }
+          const { status, body } = await answer(url, posted);
           return await cdp('Fetch.fulfillRequest', { requestId, responseCode: status,
             responseHeaders: [...cors, { name: 'Content-Type', value: 'application/json' }], body: Buffer.from(body).toString('base64') });
         }
@@ -347,6 +365,10 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
   async function close() {
     results.consoleErrors = [...new Set(results.consoleErrors)];
     results.blockedExternal = [...new Set(results.blockedExternal)];
+    for (const b of Object.values(stats.phases)) {
+      b.topRepeated = Object.entries(b.repeated ?? {}).sort((x, y) => y[1] - x[1]).slice(0, 15);
+      delete b.repeated;
+    }
     results.rpc = stats.phases;
     writeFileSync(join(out, 'results.json'), JSON.stringify(results, (_, v) => typeof v === 'bigint' ? v.toString() : v, 2) + '\n');
     server.close();

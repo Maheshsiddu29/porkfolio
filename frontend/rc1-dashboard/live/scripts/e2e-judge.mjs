@@ -30,6 +30,9 @@ const sitePort = webPort + 1;
 const forkSource = process.env.DEMO01_FORK_URL ?? 'https://sepolia.gateway.tenderly.co';
 const chromePath = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const publicRpc = 'https://ethereum-sepolia-rpc.publicnode.com';
+// UX-04: the app also has a secondary public RPC it fails over to after verifying it. Both are answered by the same fork,
+// and an RPC outage below takes both down.
+const rpcUrls = [publicRpc, 'https://sepolia.gateway.tenderly.co'];
 const anvilUrl = `http://127.0.0.1:${anvilPort}`;
 const deployer = '0xa5b709025224ba08b8efff1b0d1d28e970a34cf3';
 // A fresh judge address derived from a label: no key exists for it; the fork impersonates it.
@@ -144,11 +147,11 @@ handlers.push(async msg => {
     const { requestId, request } = msg.params;
     try {
       if (request.url.startsWith(origin) || request.url.startsWith(siteOrigin)) return await cdp('Fetch.continueRequest', { requestId });
-      if (request.url.startsWith(publicRpc) && rpcDown) {
+      if (rpcUrls.some(u => request.url.startsWith(u)) && rpcDown) {
         results.rpcDownRequests = (results.rpcDownRequests ?? 0) + 1;
         return await cdp('Fetch.failRequest', { requestId, errorReason: 'ConnectionFailed' });
       }
-      if (request.url.startsWith(publicRpc)) {
+      if (rpcUrls.some(u => request.url.startsWith(u))) {
         if (request.method === 'OPTIONS') return await cdp('Fetch.fulfillRequest', { requestId, responseCode: 204, responseHeaders: cors });
         const started = Date.now();
         const body = await (await fetch(anvilUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: request.postData })).text();
@@ -180,7 +183,7 @@ handlers.push(async msg => {
     results.ignored = [...new Set([...(results.ignored ?? []), 'favicon.ico 404 (no icon declared)'])];
     return;
   }
-  if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error' && !msg.params.entry.url?.startsWith(publicRpc)) {
+  if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error' && !rpcUrls.some(u => msg.params.entry.url?.startsWith(u))) {
     results.consoleErrors.push(`${msg.params.entry.text} ${msg.params.entry.url ?? ''}`.trim());
   }
 });
@@ -569,7 +572,7 @@ try {
   await click('.primary-nav a[href="#activity"]');
   const activity = await text('#session-activity');
   assert.match(activity, /Recycle commitment/);
-  assert.match(activity, new RegExp('Hook B · #' + idB));
+  assert.match(activity, new RegExp('Hook B · Replacement · #' + idB));
   assert.equal(await evaluate(`document.querySelectorAll('#session-activity [data-receipt]').length`), 0);
   await shot('desktop-session-activity', '#activity');
   await warp(86_401);
@@ -606,10 +609,15 @@ try {
   // ---------------------------------------------------------------- public RPC failure
   rpcDown = true;
   await cdp('Page.reload');
-  await waitFor(`document.querySelector('.live-status')?.dataset.status === 'unavailable'`, 'RPC failure state', 120_000);
-  assert.match(await text('.live-status'), /Unavailable/);
+  // UX-04: a reload during an outage shows the snapshot saved in this browser, marked stale and not usable for
+  // transactions, instead of an empty Unavailable page.
+  await waitFor(`document.querySelector('.live-status')?.dataset.status === 'stale' &&
+    document.querySelector('.live-status')?.dataset.restored === 'true' && /could not/.test(document.querySelector('.status-note')?.innerText ?? '')`,
+  'RPC failure state', 120_000);
+  assert.match(await text('.live-status'), /Stale/);
   const down = await text('.status-note');
   assert.match(down, /could not|rate limiting|Retrying/);
+  assert.match(down, /saved in this browser: block [\d,]+, read .* cannot be used for transactions/);
   assert.equal(await evaluate(`document.querySelectorAll('[data-receipt]').length`), 6);
   await shot('desktop-rpc-failure');
   rpcDown = false;
