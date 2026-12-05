@@ -14,20 +14,40 @@ quote; neither the trader nor the hook can choose.
 > settlement can return pETH in kind. No mainnet returns have been realized, and no lending income is earned on the
 > public deployment. See [known limitations](docs/KNOWN_LIMITATIONS.md).
 
-## Try it
+## Try Porkfolio
 
-- **[Judge quickstart](docs/demo01/JUDGE_QUICKSTART.md):** connect a wallet, switch to Ethereum Sepolia, get Sepolia
-  ETH from a public faucet, and receive test tokens from the Porkfolio team. Each judge receives 3,000 pUSD and 1 pETH
-  by ordinary ERC-20 transfers that the owner approves one at a time. There is no faucet.
-- **Live dashboard** (`frontend/rc1-dashboard/live`, served at `/live/`). It has:
-  - a **Start here** checklist;
-  - two-hook trading and recycling;
-  - the LP lifecycle (deposit, 24-hour maturity, withdrawal, claims back to tokens);
-  - confirmed public receipts, readable without a wallet.
-- **Website** (`frontend/website`): the project page with the same quickstart.
+**[Launch App](https://porkfolio-phi.vercel.app/live/)** ·
+**[Website](https://porkfoliowebsite.vercel.app/)** ·
+**[Documentation](https://porkfoliowebsite.vercel.app/docs/)**
 
-Hosting: both frontends are static Vite builds configured for Vercel ([Vercel readiness](docs/web01/VERCEL.md)). No
-hosted deployment exists yet. Run them locally with the commands in [Development](docs/DEVELOPMENT.md).
+Explore the shared liquidity reserve on Ethereum Sepolia.
+No wallet is required for read-only exploration.
+
+| Feature | Description |
+| --- | --- |
+| Overview | Shared reserve, liquidity, capital utilisation and analytics |
+| Trade | Guided swaps across two independent hooks |
+| Liquidity | Deposits, portfolio, maturity countdowns and eligible withdrawals |
+| Activity | Transaction history and verified on-chain receipts |
+
+### Getting started
+
+1. Launch the app and connect MetaMask.
+2. Switch to Ethereum Sepolia.
+3. Request pUSD and pETH test tokens from the Porkfolio team.
+4. Follow the guided trading or liquidity workflow.
+
+See the [Judge Quickstart](docs/demo01/JUDGE_QUICKSTART.md)
+for detailed instructions.
+
+### For developers
+
+- [Protocol architecture](https://porkfoliowebsite.vercel.app/docs/protocol/)
+- [TypeScript SDK tutorial](https://porkfoliowebsite.vercel.app/docs/sdk/)
+- [Hook integration guide](https://porkfoliowebsite.vercel.app/docs/hooks/)
+
+Both frontends are hosted on Vercel. For local development,
+see [Development](docs/DEVELOPMENT.md).
 
 ## What is deployed
 
@@ -88,7 +108,7 @@ No lending sleeve is attached to the public shard.
   [RELEASE-02 report](docs/release/RELEASE02_REPORT.md)
 - **Client safeguards.** SDK-04 and APP-05 work in the SDK and dashboard:
   - every transaction is preflighted, exactly simulated, reviewed, wallet-confirmed and receipt-verified;
-  - approvals are exact, never unlimited;
+  - approvals are exact by default; optional spending caps are bounded, never unlimited;
   - an ERC-6909 claim allowance is required before converting claims back to tokens;
   - signing only happens from direct accounts on chain 11155111.
 
@@ -106,7 +126,7 @@ formal audit.
 | RedStone | ETH/USD and USDC/USD on Sepolia (second source; both must agree, or trades refuse) | [LIVE-02 recheck](docs/live02/RECHECK.md) |
 | Euler | eUSDC-1 vault on a Unichain mainnet fork for the optional lending sleeve; fork only, not on Sepolia | [LEND-01](docs/lend01/VALIDATION_REPORT.md) · [MAINNET-01](docs/mainnet01/VALIDATION_REPORT.md) |
 | viem | TypeScript SDK and dashboard | [SDK](sdk/README.md) |
-| Vercel | Static hosting configuration for both frontends; not yet deployed | [Vercel readiness](docs/web01/VERCEL.md) |
+| Vercel | Static hosting for the website and dashboard | [Vercel readiness](docs/web01/VERCEL.md) |
 
 Unichain mainnet was exercised on forks only. A public deployment there is blocked by the absence of a supported L2
 sequencer uptime feed.
@@ -134,7 +154,7 @@ All results are simulations or historical replays, not realized returns.
 | LIVE-02 contracts (shard, factory, legacy router, adapter, gateway, hooks, tokens) | built from `161f8b405c8dcca6371c63f9ba8c96af8db7b338` (LIVE-02 manifest `sourceCommit`) |
 | Replacement router | `src/rc2/LegacyScanRouter.sol`, SHA-256 `49887d61…e390`, pinned in the ROUTER-02 manifest with artifact fingerprints ([fingerprints](data/router01/release/fingerprints.json)) |
 | Replacement hooks | the same `FairShardHook` / `ImpactShardHook` source as LIVE-02, with new constructor arguments |
-| Submission | the commit that contains this README. Relative to `161f8b4`, `src/` only adds `LegacyScanRouter.sol`; `lib/`, `foundry.toml`, `foundry.lock`, `remappings.txt` and `.gitmodules` are identical |
+| Submission | the original Hackathon submission at `08acfb9`. Relative to `161f8b4`, `src/` only adds `LegacyScanRouter.sol`; `lib/`, `foundry.toml`, `foundry.lock`, `remappings.txt` and `.gitmodules` are identical |
 
 To check:
 
