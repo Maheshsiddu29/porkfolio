@@ -1,0 +1,99 @@
+{
+ "mode": "fork",
+ "steps": [
+  {
+   "step": "shot 11c-history-incomplete"
+  },
+  {
+   "step": "section history-incomplete",
+   "ms": 6855
+  },
+  {
+   "step": "shot 11a-saved-snapshot"
+  },
+  {
+   "step": "shot 11c-loading"
+  },
+  {
+   "step": "shot 11a-restored-snapshot"
+  },
+  {
+   "step": "shot 11a-rpc-unavailable"
+  },
+  {
+   "step": "view 12-m-rpc-unavailable"
+  },
+  {
+   "step": "section network-states",
+   "ms": 44242
+  }
+ ],
+ "screenshots": [
+  "11c-history-incomplete.jpg",
+  "11a-saved-snapshot.jpg",
+  "11c-loading.jpg",
+  "11a-restored-snapshot.jpg",
+  "11a-rpc-unavailable.jpg",
+  "12-m-rpc-unavailable.jpg"
+ ],
+ "overflow": {},
+ "failures": [],
+ "timings": {
+  "liveMs": 797,
+  "historyMs": 7366
+ },
+ "consoleErrors": [],
+ "blockedExternal": [],
+ "faults": [
+  {
+   "kind": "prune",
+   "endpoint": "ethereum-sepolia-rpc.publicnode.com",
+   "value": "12265000",
+   "at": "start"
+  },
+  {
+   "kind": "prune",
+   "endpoint": "sepolia.gateway.tenderly.co",
+   "value": "12265000",
+   "at": "start"
+  },
+  {
+   "kind": "prune",
+   "endpoint": "ethereum-sepolia-rpc.publicnode.com",
+   "value": null,
+   "at": "start"
+  },
+  {
+   "kind": "prune",
+   "endpoint": "sepolia.gateway.tenderly.co",
+   "value": null,
+   "at": "start"
+  },
+  {
+   "kind": "down",
+   "endpoint": "ethereum-sepolia-rpc.publicnode.com",
+   "value": "true",
+   "at": "start"
+  },
+  {
+   "kind": "down",
+   "endpoint": "sepolia.gateway.tenderly.co",
+   "value": "true",
+   "at": "start"
+  },
+  {
+   "kind": "down",
+   "endpoint": "ethereum-sepolia-rpc.publicnode.com",
+   "value": "false",
+   "at": "start"
+  },
+  {
+   "kind": "down",
+   "endpoint": "sepolia.gateway.tenderly.co",
+   "value": "false",
+   "at": "start"
+  }
+ ],
+ "snapshotStoredMs": 39457,
+ "anvilExit": null
+}

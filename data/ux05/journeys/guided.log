@@ -1,0 +1,16 @@
+✓ fork-only setup cleared both approval layers for pETH and pUSD {"before":{"0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1":{"erc20":"114678851792463214","permit2":"114678851792463214"},"0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39":{"erc20":"1033085986","permit2":"1033085986"}}}
+✓ wallet connected with no approvals 
+✓ the guide shows the missing token approval first 
+✓ token approval confirmed, verified on-chain and the guide advanced {"allowance":"0.1 pETH"}
+✓ router authorization confirmed and verified; Review swap is next 
+✓ a rejected wallet confirmation is explained and nothing is sent 
+✓ Hook A sale reviewed with a fresh quote, confirmed and verified inside Trade {"quoteId":"5"}
+✓ discovery lists the new open commitment and the expired public ones by hook and quote ID {"cards":14}
+✓ recycle from the card: hook and quote ID filled in, fresh quote, guided approvals, verified settlement {"quoteId":"5","asked":["erc20","permit2"]}
+✓ expired commitment recovered from its card after review; it is shown as settled 
+✓ after a reload, saved transactions are re-verified and on-chain activity is discovered separately 
+✓ switching wallets shows only that wallet's saved history 
+✓ during an RPC outage, saved history is withheld rather than shown unverified {"shown":"Type\nAll\nHook\nAll hooks\nHook A\nHook B\nNo hook\nStatus\nAny status\nConfirmed\nPendin"}
+✓ mobile guide and cards without horizontal overflow 
+✓ a stale oracle pauses quoting with a plain explanation 
+UX-02 guided journey passed: 15 steps, 11 screenshots.

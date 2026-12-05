@@ -1,0 +1,12 @@
+✓ cold load: live snapshot, then history indexed through the verified secondary {"ms":6520,"calls":213,"secondary":7}
+✓ per-hook trades and pUSD volume equal an independent count of the same hook logs {"A":"5443991931","B":"6600000000"}
+✓ activity: complete on-chain history for the wallet, one row per transaction, filters, separate commitment status {"rows":25,"hookB":10}
+✓ an approval confirmed in the browser and found in the logs is one row with both labels {"hash":"0x4f64882d196996fd139f8f8190620d44049cb856da2f498fc0368ec58c6d52bd"}
+✓ FORK-ONLY reorganization: the indexed approval disappears and the replaced blocks are scanned again {"depth":1}
+✓ reload: history from the browser cache plus new blocks only {"ms":3856,"getLogsCold":12,"getLogsWarm":4}
+✓ LP settlement from indexed logs equals a full direct scan of the fork {"shown":"−271.180841 pUSD · +0.174841763220136926 pETH","net":{"funded":"-271180841","counter":"174841763220136926"}}
+✓ network and wallet switching show only the connected wallet's history on Sepolia 
+✓ outage: the last verified snapshot stays with its block and time, trading gets no market data, a reload shows the saved snapshot 
+✓ with the secondary down and the primary pruned, missing blocks are named and historical charts withheld; restored afterwards 
+✓ tablet 820 px and mobile 390 px without horizontal overflow 
+UX-04 journey passed: 11 steps, 16 screenshots.

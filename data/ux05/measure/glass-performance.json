@@ -1,0 +1,274 @@
+{
+  "mode": "live",
+  "viewport": "390x844 @3x, mobile",
+  "cpuThrottling": 4,
+  "runs": {
+    "overview-scroll/shipped": [
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 51.9,
+        "work": {
+          "Layerize": 0.8,
+          "ProxyImpl::ScheduledActionDraw": 19.9,
+          "Display::DrawAndSwap": 26.2,
+          "RasterTask": 5.1
+        }
+      },
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 31.4,
+        "work": {
+          "ProxyImpl::ScheduledActionDraw": 13.8,
+          "Display::DrawAndSwap": 17.1,
+          "Layerize": 0.4,
+          "RasterTask": 0.1
+        }
+      },
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 28.4,
+        "work": {
+          "ProxyImpl::ScheduledActionDraw": 12.6,
+          "Display::DrawAndSwap": 15,
+          "Layerize": 0.7,
+          "RasterTask": 0.1
+        }
+      }
+    ],
+    "overview-scroll/kit": [
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 118.4,
+        "work": {
+          "Layerize": 1.7,
+          "ProxyImpl::ScheduledActionDraw": 26.9,
+          "Display::DrawAndSwap": 89,
+          "RasterTask": 0.9
+        }
+      },
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 87.9,
+        "work": {
+          "ProxyImpl::ScheduledActionDraw": 20.5,
+          "Display::DrawAndSwap": 66.6,
+          "Layerize": 0.7,
+          "RasterTask": 0.1
+        }
+      },
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 79.9,
+        "work": {
+          "ProxyImpl::ScheduledActionDraw": 18.3,
+          "Display::DrawAndSwap": 60.3,
+          "Layerize": 1.2,
+          "RasterTask": 0.1
+        }
+      }
+    ],
+    "overview-scroll/none": [
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 21.1,
+        "work": {
+          "Layerize": 0.2,
+          "ProxyImpl::ScheduledActionDraw": 10.6,
+          "Display::DrawAndSwap": 9.8,
+          "RasterTask": 0.5
+        }
+      },
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 29.4,
+        "work": {
+          "Layerize": 1.6,
+          "ProxyImpl::ScheduledActionDraw": 11,
+          "Display::DrawAndSwap": 9.1,
+          "Paint": 7.4,
+          "RasterTask": 0.4
+        }
+      },
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 49.1,
+        "work": {
+          "Layerize": 3.3,
+          "ProxyImpl::ScheduledActionDraw": 18.2,
+          "Display::DrawAndSwap": 12.6,
+          "RasterTask": 1.4,
+          "Paint": 13.5
+        }
+      }
+    ],
+    "sheet-open/shipped": [
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 0.5,
+        "work": {
+          "Layerize": 0.4,
+          "Display::DrawAndSwap": 0.1
+        }
+      },
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 0.6,
+        "work": {
+          "Layerize": 0.6
+        }
+      },
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 0.3,
+        "work": {
+          "Layerize": 0.3
+        }
+      }
+    ],
+    "sheet-open/kit": [
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 0.4,
+        "work": {
+          "Layerize": 0.4
+        }
+      },
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 0.8,
+        "work": {
+          "Layerize": 0.8
+        }
+      },
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 0.2,
+        "work": {
+          "Layerize": 0.2
+        }
+      }
+    ],
+    "sheet-open/none": [
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 0.7,
+        "work": {
+          "Layerize": 0.7
+        }
+      },
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 0.2,
+        "work": {
+          "Layerize": 0.2
+        }
+      },
+      {
+        "frames": 355,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over33ms": 0,
+        "meanFps": 60,
+        "renderMs": 0.9,
+        "work": {
+          "Layerize": 0.9
+        }
+      }
+    ]
+  },
+  "blurredElements": [
+    "site-nav",
+    "swap-dialog",
+    "settlement-dialog",
+    "deposit-panel",
+    "withdraw-panel",
+    "claims-panel",
+    "wallet-dialog"
+  ]
+}

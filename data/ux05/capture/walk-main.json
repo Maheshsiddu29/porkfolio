@@ -1,0 +1,239 @@
+{
+ "mode": "fork",
+ "steps": [
+  {
+   "step": "shot 01-overview"
+  },
+  {
+   "step": "shot tab-overview"
+  },
+  {
+   "step": "shot 12a-m-overview"
+  },
+  {
+   "step": "view 12a-m-overview-viewport"
+  },
+  {
+   "step": "section overview",
+   "ms": 1928
+  },
+  {
+   "step": "shot 02-trade-empty"
+  },
+  {
+   "step": "shot 02-trade"
+  },
+  {
+   "step": "view 12b-m-trade"
+  },
+  {
+   "step": "view 03-approval"
+  },
+  {
+   "step": "view 12e-m-approval"
+  },
+  {
+   "step": "view 03b-bounded"
+  },
+  {
+   "step": "view 03c-approval-review"
+  },
+  {
+   "step": "view 03d-authorize"
+  },
+  {
+   "step": "view 04-review"
+  },
+  {
+   "step": "view 11b-wallet-rejected"
+  },
+  {
+   "step": "view 05-success"
+  },
+  {
+   "step": "view 12f-m-success"
+  },
+  {
+   "step": "section trade",
+   "ms": 44594
+  },
+  {
+   "step": "shot 06-commitments"
+  },
+  {
+   "step": "section commitments",
+   "ms": 451
+  },
+  {
+   "step": "shot 11b-insufficient-liquidity"
+  },
+  {
+   "step": "shot 11b-expired-quote"
+  },
+  {
+   "step": "section liquidity-states",
+   "ms": 120274
+  },
+  {
+   "step": "shot 07-liquidity-trader"
+  },
+  {
+   "step": "view 08-deposit"
+  },
+  {
+   "step": "view 12g-m-deposit"
+  },
+  {
+   "step": "view 08b-deposit-approval"
+  },
+  {
+   "step": "view 08b-deposit-review"
+  },
+  {
+   "step": "view 08b-deposit-confirmed"
+  },
+  {
+   "step": "section deposit",
+   "ms": 48591
+  },
+  {
+   "step": "shot 07-liquidity"
+  },
+  {
+   "step": "shot 12c-m-liquidity"
+  },
+  {
+   "step": "view 12c-m-liquidity-viewport"
+  },
+  {
+   "step": "view 09-withdraw"
+  },
+  {
+   "step": "view 12h-m-withdraw"
+  },
+  {
+   "step": "view 09b-withdraw-review"
+  },
+  {
+   "step": "view 09b-withdraw-complete"
+  },
+  {
+   "step": "view 09b-convert-claims"
+  },
+  {
+   "step": "section withdraw",
+   "ms": 12558
+  },
+  {
+   "step": "shot 10-activity"
+  },
+  {
+   "step": "shot 12d-m-activity"
+  },
+  {
+   "step": "view 12d-m-activity-viewport"
+  },
+  {
+   "step": "shot 10b-activity-evidence"
+  },
+  {
+   "step": "section activity",
+   "ms": 2768
+  }
+ ],
+ "screenshots": [
+  "01-overview.jpg",
+  "tab-overview.jpg",
+  "12a-m-overview.jpg",
+  "12a-m-overview-viewport.jpg",
+  "02-trade-empty.jpg",
+  "02-trade.jpg",
+  "12b-m-trade.jpg",
+  "03-approval.jpg",
+  "12e-m-approval.jpg",
+  "03b-bounded.jpg",
+  "03c-approval-review.jpg",
+  "03d-authorize.jpg",
+  "04-review.jpg",
+  "11b-wallet-rejected.jpg",
+  "05-success.jpg",
+  "12f-m-success.jpg",
+  "06-commitments.jpg",
+  "11b-insufficient-liquidity.jpg",
+  "11b-expired-quote.jpg",
+  "07-liquidity-trader.jpg",
+  "08-deposit.jpg",
+  "12g-m-deposit.jpg",
+  "08b-deposit-approval.jpg",
+  "08b-deposit-review.jpg",
+  "08b-deposit-confirmed.jpg",
+  "07-liquidity.jpg",
+  "12c-m-liquidity.jpg",
+  "12c-m-liquidity-viewport.jpg",
+  "09-withdraw.jpg",
+  "12h-m-withdraw.jpg",
+  "09b-withdraw-review.jpg",
+  "09b-withdraw-complete.jpg",
+  "09b-convert-claims.jpg",
+  "10-activity.jpg",
+  "12d-m-activity.jpg",
+  "12d-m-activity-viewport.jpg",
+  "10b-activity-evidence.jpg"
+ ],
+ "overflow": {
+  "overview-tablet": {
+   "scroll": 820,
+   "width": 820,
+   "expected": 820
+  },
+  "overview-mobile": {
+   "scroll": 390,
+   "width": 390,
+   "expected": 390
+  },
+  "trade-mobile": {
+   "scroll": 390,
+   "width": 390,
+   "expected": 390
+  },
+  "liquidity-mobile": {
+   "scroll": 390,
+   "width": 390,
+   "expected": 390
+  },
+  "activity-mobile": {
+   "scroll": 390,
+   "width": 390,
+   "expected": 390
+  }
+ },
+ "failures": [
+  {
+   "name": "empty",
+   "error": "Timed out waiting for no position"
+  },
+  {
+   "name": "history-incomplete",
+   "error": "Timed out waiting for live snapshot"
+  },
+  {
+   "name": "network-states",
+   "error": "Timed out waiting for live snapshot"
+  },
+  {
+   "name": "oracle-stale",
+   "error": "fetch failed"
+  }
+ ],
+ "timings": {
+  "liveMs": 544,
+  "historyMs": 7344
+ },
+ "consoleErrors": [
+  "interceptor: fetch failed"
+ ],
+ "blockedExternal": [],
+ "faults": [],
+ "snapshotStoredMs": null,
+ "anvilExit": null
+}

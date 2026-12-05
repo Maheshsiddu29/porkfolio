@@ -1,0 +1,4 @@
+ux04 exit=1 seconds=306
+fork exit=0 seconds=152
+lp exit=1 seconds=244
+judge exit=0 seconds=257

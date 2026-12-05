@@ -1,0 +1,191 @@
+{
+  "mode": "fork",
+  "steps": [
+    {
+      "step": "shot 07-liquidity"
+    },
+    {
+      "step": "shot 12c-m-liquidity"
+    },
+    {
+      "step": "view 12c-m-liquidity-viewport"
+    },
+    {
+      "step": "view 09-withdraw"
+    },
+    {
+      "step": "view 12h-m-withdraw"
+    },
+    {
+      "step": "view 09b-withdraw-review"
+    },
+    {
+      "step": "view 09b-withdraw-complete"
+    },
+    {
+      "step": "view 09b-convert-claims"
+    },
+    {
+      "step": "section withdraw",
+      "ms": 23901
+    }
+  ],
+  "screenshots": [
+    "07-liquidity.jpg",
+    "12c-m-liquidity.jpg",
+    "12c-m-liquidity-viewport.jpg",
+    "09-withdraw.jpg",
+    "12h-m-withdraw.jpg",
+    "09b-withdraw-review.jpg",
+    "09b-withdraw-complete.jpg",
+    "09b-convert-claims.jpg"
+  ],
+  "blockedExternal": [],
+  "consoleErrors": [],
+  "overflow": {
+    "liquidity-tablet-connected": {
+      "scroll": 820,
+      "width": 820,
+      "expected": 820
+    },
+    "overview-tablet-connected": {
+      "scroll": 820,
+      "width": 820,
+      "expected": 820
+    },
+    "trade-tablet-connected": {
+      "scroll": 820,
+      "width": 820,
+      "expected": 820
+    },
+    "activity-tablet-connected": {
+      "scroll": 820,
+      "width": 820,
+      "expected": 820
+    },
+    "liquidity-mobile": {
+      "scroll": 390,
+      "width": 390,
+      "expected": 390
+    }
+  },
+  "faults": [],
+  "fork": {
+    "source": "sepolia.gateway.tenderly.co",
+    "block": 12272954,
+    "hash": "0xec67d36ac35c4677030a6b8b5a4598b8d4a3bb6ed610b58ce064392dc9d0121f"
+  },
+  "warmup": {
+    "verifiedAt": 12272955
+  },
+  "timings": {
+    "liveMs": 910,
+    "historyMs": 5952
+  },
+  "failures": [],
+  "rpc": {
+    "start": {
+      "startedAt": 1796434567000,
+      "http": 168,
+      "calls": 634,
+      "byEndpoint": {
+        "ethereum-sepolia-rpc.publicnode.com": 634
+      },
+      "byMethod": {
+        "eth_blockNumber": 10,
+        "eth_getBlockByNumber": 158,
+        "eth_chainId": 7,
+        "eth_getCode": 39,
+        "eth_call": 361,
+        "eth_getLogs": 19,
+        "eth_getTransactionByHash": 25,
+        "eth_getBalance": 7,
+        "eth_estimateGas": 2,
+        "eth_maxPriorityFeePerGas": 2,
+        "eth_sendTransaction": 1,
+        "eth_getTransactionReceipt": 2,
+        "eth_getTransactionCount": 1
+      },
+      "duplicates": 245,
+      "duplicateByMethod": {
+        "eth_call": 99,
+        "eth_getCode": 5,
+        "eth_getBlockByNumber": 117,
+        "eth_chainId": 6,
+        "eth_blockNumber": 9,
+        "eth_getBalance": 3,
+        "eth_estimateGas": 1,
+        "eth_maxPriorityFeePerGas": 1,
+        "eth_getTransactionByHash": 3,
+        "eth_getTransactionReceipt": 1
+      },
+      "errors": 0,
+      "errorSamples": [],
+      "failedHttp": 0,
+      "bytes": 120630,
+      "unansweredAtEnd": [],
+      "topRepeated": [
+        [
+          "eth_getBlockByNumber [\"0xbb454e\",false]",
+          14
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb4547\",false]",
+          11
+        ],
+        [
+          "eth_blockNumber []",
+          10
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb4559\",false]",
+          9
+        ],
+        [
+          "eth_getBlockByNumber [\"latest\",false]",
+          8
+        ],
+        [
+          "eth_chainId []",
+          7
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb4555\",false]",
+          7
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1ca9\",false]",
+          5
+        ],
+        [
+          "eth_getBlockByNumber [\"finalized\",false]",
+          4
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a08231000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e36\",\"to\":\"0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39\"},\"0x",
+          4
+        ],
+        [
+          "eth_call [{\"data\":\"0x70a08231000000000000000000000000ac0a549a286bb3b1037e66a026847c35fc1d6e36\",\"to\":\"0x38293A5D8A879Af5e2Eb2D3eb80121CA82f6acC1\"},\"0x",
+          4
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb199d\",false]",
+          4
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb19bc\",false]",
+          4
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1bad\",false]",
+          4
+        ],
+        [
+          "eth_getBlockByNumber [\"0xbb1c5c\",false]",
+          4
+        ]
+      ]
+    }
+  }
+}

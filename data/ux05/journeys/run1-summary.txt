@@ -1,0 +1,5 @@
+fork exit=1 seconds=111
+guided exit=0 seconds=115
+lp exit=1 seconds=52
+ux04 exit=1 seconds=90
+judge exit=1 seconds=144

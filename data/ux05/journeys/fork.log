@@ -1,0 +1,16 @@
+✓ overview verified both releases {"status":"live"}
+✓ wallet connected {"lp":"Reading LP maturity and balances…\n    \n    \n    Reading LP maturity and balances"}
+✓ wrong network blocks LP actions with an explanation 
+✓ replacement Hook A sale opened a commitment {"quoteId":"5"}
+✓ legacy Hook A commitment opened on the fork (fixture) {"quoteId":"4"}
+✓ no recovery action before the commitment deadline 
+✓ expired replacement commitment recovered in kind {"quoteId":"5"}
+✓ expired legacy commitment recovered in kind through the legacy option {"quoteId":"4"}
+✓ below-minimum deposit refused before any transaction 
+✓ wallet rejection reported; no transaction recorded 
+✓ four-step deposit confirmed and verified {"steps":["Approve the claim gateway","Mint ERC-6909 claims","Approve the shard for claims","Deposit to the shared shard"]}
+✓ withdrawal refused while the new lot is unexpired 
+✓ mature withdrawal previewed and executed 
+✓ claims converted back to pUSD after an exact gateway claim approval 
+✓ mobile layout without horizontal overflow (the percentage error is checked on desktop before the withdrawal) 
+APP-05 fork browser test passed: 15 steps, 16 screenshots.
