@@ -15,7 +15,7 @@ import { extname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { reveal } from './task-navigation.mjs';
+import { afterShot, reveal, revealForShot } from './task-navigation.mjs';
 
 export const root = resolve(fileURLToPath(new URL('../../../../', import.meta.url)));
 export const live = join(root, 'frontend/rc1-dashboard/live');
@@ -359,19 +359,26 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
     }
     let clip;
     if (selector) {
-      await reveal(evaluate, selector);
+      await revealForShot(evaluate, selector);
       const box = await evaluate(`(() => { const el = document.querySelector(${q(selector)}); el.scrollIntoView({ block: 'start' });
         const r = el.getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, width: r.width, height: Math.min(r.height, 2600) }; })()`);
       clip = { ...box, scale: 1 };
     }
     const { data } = await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 72, captureBeyondViewport: true, ...(clip ? { clip } : {}) });
     writeFileSync(join(out, `${name}.jpg`), Buffer.from(data, 'base64'));
+  await afterShot(evaluate);
     results.screenshots.push(`${name}.jpg`);
     if (label) await evaluate(`document.getElementById('__harness-label')?.remove()`);
   }
   async function overflow(label) {
     const value = await evaluate(`({ scroll: document.documentElement.scrollWidth, width: innerWidth })`);
     results.overflow[label] = value;
+    if (value.scroll > value.width + 1) {
+      // Name the widest offenders so the cause is in the log, not only the symptom.
+      value.offenders = await evaluate(`[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && e.offsetParent)
+        .map(e => e.tagName + (e.id ? '#' + e.id : '') + '.' + String(e.className).split(' ')[0] + ' ' + Math.round(e.getBoundingClientRect().right))
+        .sort((a, b) => +b.split(' ').pop() - +a.split(' ').pop()).slice(0, 12)`).catch(() => []);
+    }
     assert.ok(value.scroll <= value.width + 1, `horizontal overflow at ${label}: ${JSON.stringify(value)}`);
   }
   function fault(kind, endpoint, value) {
@@ -398,5 +405,5 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
     for (const child of children) if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
   }
   return { results, log, rpc, cdp, evaluate, waitFor, text, content, click, type, shot, viewport, overflow, fault, setPhase,
-    stats, close, origin, anvilUrl, q, sleep };
+    stats, close, origin, anvilUrl, q, sleep, on: handler => handlers.push(handler) };
 }

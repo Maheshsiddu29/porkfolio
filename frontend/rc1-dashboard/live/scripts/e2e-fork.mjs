@@ -5,7 +5,7 @@
 //   from its fork source.
 // - An injected EIP-6963 test wallet forwards transactions to the fork as the impersonated trader.
 // Regression evidence defaults to cache/ux01/fork; APP05_OUT overrides the directory.
-import { reveal } from './task-navigation.mjs';
+import { afterShot, reveal, revealForShot } from './task-navigation.mjs';
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync, mkdtempSync } from 'node:fs';
@@ -243,13 +243,14 @@ async function shot(name, selector) {
   await sleep(300);
   let clip;
   if (selector) {
-    await reveal(evaluate, selector);
+    await revealForShot(evaluate, selector);
     const box = await evaluate(`(() => { const el = document.querySelector(${q(selector)}); el.scrollIntoView({ block: 'start' });
       const r = el.getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, width: r.width, height: Math.min(r.height, 2600) }; })()`);
     clip = { ...box, scale: 1 };
   }
   const { data } = await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 70, captureBeyondViewport: true, ...(clip ? { clip } : {}) });
   writeFileSync(join(out, `${name}.jpg`), Buffer.from(data, 'base64'));
+  await afterShot(evaluate);
   results.screenshots.push(`${name}.jpg`);
 }
 async function overflow(label) {
