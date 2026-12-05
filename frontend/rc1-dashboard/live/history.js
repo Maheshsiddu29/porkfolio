@@ -149,11 +149,15 @@ export function makeHistory({ client, store: storeOrPromise, onChange = () => {}
       }
       return queued.p;
     },
-    /** Deletes this deployment's cached history in this browser, then rebuilds it from the chain. */
-    async reset(account) {
+    /**
+     * Deletes this deployment's cached history in this browser, then rebuilds it from the chain. `afterClear` runs once the
+     * store is empty and before the rebuild starts (the app saves its current verified snapshot again there).
+     */
+    async reset(account, { afterClear } = {}) {
       generation++;
       await flight?.catch(() => {});
       await (await ready).clear(scope);
+      await afterClear?.(store);
       settled.clear();
       settledLoaded = true;
       lastReorg = null;
@@ -188,8 +192,11 @@ export function makeHistory({ client, store: storeOrPromise, onChange = () => {}
       if (!v) return null;
       const hooks = labels.hooks.map(h => h.address);
       const gaps = (v.coverage.core?.missing ?? []).map(([a, b]) => ({ fromBlock: BigInt(a), toBlock: BigInt(b), reason: 'not indexed' }));
+      // Headers of finalized blocks were checked by this sync and cannot change; discovery reads newer ones itself.
+      const headers = new Map([...v.headers].filter(([n]) => n <= v.head.finalized.number)
+        .map(([n, h]) => [BigInt(n), { hash: h.hash, timestamp: BigInt(h.timestamp) }]));
       return { toBlock: BigInt(v.head.tip.number), gaps, logs: v.logs.filter(l => hooks.some(h => isAddressEqual(h, l.address))),
-        senders: new Map([...v.txs].map(([hash, tx]) => [hash, tx.from])) };
+        senders: new Map([...v.txs].map(([hash, tx]) => [hash, tx.from])), headers };
     },
   };
 }

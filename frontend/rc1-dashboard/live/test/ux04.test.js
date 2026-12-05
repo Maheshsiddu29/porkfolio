@@ -217,3 +217,38 @@ test('history: a fresh sync requested during another sync runs after it and sees
   await history.sync(alice, { maxAge: 30_000 });
   assert.equal(logReads, before, 'a sync under 30 s old is reused');
 });
+
+test('history reset: the store is emptied first, afterClear writes before the rebuild, and what it writes survives', async () => {
+  const { makeHistory, scope } = await import('../history.js');
+  const { sessionOnlyStore } = await import('../index-store.js');
+  const tip = 12_300_000;
+  const order = [];
+  const header = n => ({ number: `0x${n.toString(16)}`, hash: `0x${n.toString(16).padStart(64, '0')}`, timestamp: `0x${(1_800_000_000 + n).toString(16)}` });
+  const client = {
+    async request({ method, params }) {
+      if (method === 'eth_getBlockByNumber') {
+        if (params[0] === 'latest') order.push('rebuild');
+        return header(params[0] === 'latest' ? tip : params[0] === 'finalized' ? tip - 64 : Number(BigInt(params[0])));
+      }
+      if (method === 'eth_getLogs') return [];
+      throw Error(method);
+    },
+    async readContract() { return 0n; },
+  };
+  const store = sessionOnlyStore();
+  const history = makeHistory({ client, store });
+  await history.sync(alice);
+  await store.putSnapshot(scope, 'overview', { reserve: { blockNumber: 1n } });
+  await store.putSnapshot(scope, 'settled-commitments', ['a:1']);
+  order.length = 0;
+  await history.reset(alice, { afterClear: async s => {
+    order.push('afterClear');
+    assert.equal(await s.getSnapshot(scope, 'settled-commitments'), undefined, 'cleared before afterClear runs');
+    assert.equal(await s.getSnapshot(scope, 'overview'), undefined);
+    await s.putSnapshot(scope, 'overview', { reserve: { blockNumber: 2n } });
+  } });
+  assert.equal(order[0], 'afterClear', 'runs before the rebuild reads the chain');
+  assert.ok(order.includes('rebuild'));
+  assert.equal(history.state.status, 'ready');
+  assert.deepEqual(await store.getSnapshot(scope, 'overview'), { reserve: { blockNumber: 2n } }, 'the re-saved snapshot is kept');
+});

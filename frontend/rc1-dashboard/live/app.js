@@ -34,6 +34,12 @@ store.then(s => s.getSnapshot(scope, 'overview')).then(saved => {
 }).catch(() => {
   // A missing or unreadable saved snapshot only means there is nothing to show before the first read.
 });
+/** Saves the snapshot on screen for a later visit, if it is one this session verified (never a restored one). */
+function saveSnapshot(target = store) {
+  const shown = state.snapshot;
+  if (!shown?.reserve || shown.restored) return Promise.resolve();
+  return Promise.resolve(target).then(s => s.putSnapshot(scope, 'overview', savedSnapshot(shown))).catch(() => {});
+}
 let timer;
 let failures = 0;
 let lastStatus;
@@ -140,7 +146,7 @@ async function refresh() {
     state.snapshot = await read();
     state.error = null;
     failures = state.snapshot.rateLimited ? failures + 1 : 0;
-    store.then(s => s.putSnapshot(scope, 'overview', savedSnapshot(state.snapshot))).catch(() => {});
+    saveSnapshot();
     history.sync(wallet?.account());
   } catch (error) {
     failures++;
@@ -182,7 +188,9 @@ wallet = mountWallet(document.getElementById('wallet'), client, {
 });
 bindAnalytics(content, {
   period: value => { state.period = value; render(); },
-  reset: () => history.reset(wallet.account()),
+  // Clearing the cache also clears the saved overview snapshot; the verified snapshot on screen is saved again at once
+  // instead of at the next poll (up to a minute later), so an outage right after a rebuild still shows it.
+  reset: () => history.reset(wallet.account(), { afterClear: s => saveSnapshot(s) }),
   rerender: () => render(),
 });
 refresh();

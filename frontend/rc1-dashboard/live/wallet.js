@@ -311,7 +311,29 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   // The LP portfolio replays the account's deposit and payout logs and simulates redeem at one block; it is read at most
   // every five minutes, after every LP receipt, when a lot reaches maturity in block time and on request. A failed read
   // keeps the last verified snapshot on screen, labelled with its block, rather than showing unverified numbers.
-  async function refreshLp(selected, force = false) {
+  // One LP read at a time. A caller that accepts recent data joins the read in flight for the same account. One that needs
+  // data from after now (`force`, for example after a confirmed deposit) gets a read that starts when the current one ends;
+  // such callers share it. Before this, connecting a wallet read the whole portfolio twice at the same block (once from the
+  // wallet read, once when the history sync finished).
+  let lpRun = null;
+  let lpNext = null;
+  function refreshLp(selected, force = false) {
+    if (!lpRun) return startLp(selected, force);
+    if (!force && lpRun.selected === selected) return lpRun.p;
+    if (lpNext?.selected === selected) return lpNext.p;
+    const p = lpRun.p.catch(() => {}).then(() => {
+      if (lpNext?.p === p) lpNext = null;
+      return startLp(selected, true);
+    });
+    lpNext = { selected, p };
+    return p;
+  }
+  function startLp(selected, force) {
+    const p = readLp(selected, force).finally(() => { if (lpRun?.p === p) lpRun = null; });
+    lpRun = { selected, p };
+    return p;
+  }
+  async function readLp(selected, force = false) {
     try {
       const fresh = await getLive02LpWallet(await context(), selected.account);
       if (active !== selected) return;

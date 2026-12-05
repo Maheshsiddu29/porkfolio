@@ -265,3 +265,28 @@ test('discovery from indexed logs equals the scanned result without a log scan, 
   const gappy = await discoverLive02Commitments(r, trader, { history: { ...history, gaps: [{ fromBlock: START, toBlock: START + 1n, reason: 'not indexed' }] } })
   assert.equal(gappy.complete, false)
 })
+
+// The log index keeps canonical headers of finalized blocks. Discovery takes them instead of reading those blocks again,
+// and still reads every block it was not given. A supplied header is authoritative: a log whose hash differs is dropped.
+test('discovery reuses supplied finalized headers and reads only the other blocks', async () => {
+  const A = replacement.contracts.hookA.address
+  const tip = START + 60n
+  const now = 1_800_000_000n + tip
+  const logs = [open(A, 2n, START + 3n, hex(1, 'd')), open(A, 3n, START + 5n, hex(2, 'd')), open(A, 4n, START + 50n, hex(3, 'd'))]
+  const senders: Record<Hex, Address> = { [hex(1, 'd')]: trader, [hex(2, 'd')]: trader, [hex(3, 'd')]: trader }
+  const commitments: Record<string, Commit> = { [at2(A, 2n)]: [2, 5n, 0n, 7n, 3n, now + 10n], [at2(A, 4n)]: [2, 5n, 0n, 7n, 3n, now + 10n] }
+  const read: bigint[] = []
+  const { r } = fakeChain({ tip, logs, senders, commitments, getLogs: () => assert.fail('no log scan when history is supplied'),
+    headerHash: n => { read.push(n); return hex(n) } })
+  const final = (n: bigint, hash = hex(n)) => [n, { hash, timestamp: 1_800_000_000n + n }] as const
+  const base = { toBlock: tip, gaps: [], logs: logs.map(indexed) }
+  const without = await discoverLive02Commitments(r, trader, { history: base })
+  const readWithout = read.splice(0).filter(n => n !== tip)
+  assert.deepEqual(readWithout.sort(), [START + 3n, START + 5n, START + 50n].sort())
+  const withHeaders = await discoverLive02Commitments(r, trader, { history: { ...base, headers: new Map([final(START + 3n), final(START + 5n)]) } })
+  assert.deepEqual(read.splice(0).filter(n => n !== tip), [START + 50n], 'only the block without a supplied header is read')
+  assert.deepEqual(withHeaders.items, without.items)
+  const replaced = await discoverLive02Commitments(r, trader, { history: { ...base, headers: new Map([final(START + 3n, hex(3n, 'e'))]) } })
+  assert.equal(replaced.complete, false, 'a log that disagrees with a supplied header is dropped as reorganized')
+  assert.ok(!replaced.items.some(i => i.quoteId === 2n))
+})

@@ -141,12 +141,15 @@ export type DiscoveredCommitment = Readonly<{
  *   result covers only transactions sent directly from `account`.
  * - `history` supplies hook logs already collected (raw `topics`/`data`, for example from the log index), the ranges
  *   they do not cover (`gaps`) and senders already read. No log scan is made; the snapshot is read at `history.toBlock`.
+ *   `history.headers` may supply canonical headers of finalized blocks (the log index keeps those after checking them);
+ *   a log's block found there is not read again. Every other block, including any newer than finality, is read from the
+ *   chain as above. Only pass headers whose block is final: they replace the reorganization check for that block.
  */
 export async function discoverLive02Commitments(r: Router02, account: Address,
   { fromBlock, toBlock, confirmations = 2n, chunk, minChunk, history }: {
     fromBlock?: bigint; toBlock?: bigint; confirmations?: bigint; chunk?: bigint; minChunk?: bigint
     history?: Readonly<{ toBlock: bigint; gaps: readonly DiscoveryGap[]; logs: readonly IndexedHookLog[]
-      senders?: ReadonlyMap<Hex, Address> }> } = {}) {
+      senders?: ReadonlyMap<Hex, Address>; headers?: ReadonlyMap<bigint, Readonly<{ hash: Hex; timestamp: bigint }>> }> } = {}) {
   const client = r.replacement.client
   const chainId = r.manifest.chainId
   if (history && toBlock !== undefined && toBlock !== history.toBlock) throw Error('History and snapshot blocks differ')
@@ -167,6 +170,8 @@ export async function discoverLive02Commitments(r: Router02, account: Address,
   const numbers = [...new Set(unique.map(log => log.blockNumber!))]
   const headers = new Map<bigint, { hash: Hex | null; timestamp: bigint } | null>()
   await Promise.all(numbers.map(async n => {
+    const final = history?.headers?.get(n)
+    if (final) return void headers.set(n, final)
     try { headers.set(n, await client.getBlock({ blockNumber: n })) } catch { headers.set(n, null) }
   }))
   let reorged = 0
