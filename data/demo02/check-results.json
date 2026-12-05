@@ -1,0 +1,228 @@
+{
+ "mode": "fork",
+ "fork": {
+  "source": "sepolia.gateway.tenderly.co",
+  "block": 12275517,
+  "hash": "0x8244a939a1f38f8cc701461ceb6dc5d2a6110448dfea4b1a6b214f475b70461b"
+ },
+ "checks": {
+  "no wallet: request link with a placeholder address, no copy button": {
+   "ok": true,
+   "detail": {
+    "copy": false,
+    "href": "https://github.com/Maheshsiddu29/porkfolio/issues/new?title=Demo%20tokens%3A%203%2C000%20pUSD%20and%201%20pETH%20for%20my%20Sepolia%20address&body=%23%23%20Demo%20token%20request%0A%0A-%20**Network%3A**%20Ethereum%20Sepolia%20(chain%20ID%2011155111)%0A-%20**Address%3A**%20%3Cpaste%20your%20Sepolia%20wallet%20address%3E%0A-%20**Requested%3A**%203%2C000%20pUSD%20and%201%20pETH%20(Porkfolio%20test%20tokens%20with%20no%20value)%0A%0A-%20%5B%20%5D%20I%20understand%20this%20issue%20is%20public%3A%20my%20address%20and%20GitHub%20username%20are%20visible%20to%20everyone.%0A-%20%5B%20%5D%20I%20understand%20distribution%20is%20manual%20and%20needs%20the%20Porkfolio%20team%27s%20approval.%0A-%20%5B%20%5D%20I%20will%20get%20Sepolia%20ETH%20for%20gas%20separately%3B%20this%20request%20does%20not%20include%20ETH.%0A-%20%5B%20%5D%20This%20is%20a%20directly%20controlled%20account%20(not%20a%20smart%20or%20delegated%20account)%20on%20Ethereum%20Sepolia.%0A%0ADo%20not%20post%20a%20secret%20key%2C%20recovery%20phrase%20or%20password%20here.%20Porkfolio%20will%20never%20ask%20for%20one."
+   }
+  },
+  "connected: link opens a new GitHub issue on the project repository in a new tab": {
+   "ok": true,
+   "detail": {
+    "host": "github.com",
+    "path": "/Maheshsiddu29/porkfolio/issues/new",
+    "target": "_blank",
+    "rel": "noopener noreferrer",
+    "title": "Demo tokens: 3,000 pUSD and 1 pETH for 0x0000\u2026D602",
+    "body": "## Demo token request\n\n- **Network:** Ethereum Sepolia (chain ID 11155111)\n- **Address:** 0x000000000000000000000000000000000000D602\n- **Requested:** 3,000 pUSD and 1 pETH (Porkfolio test tokens with no value)\n\n- [ ] I understand this issue is public: my address and GitHub username are visible to everyone.\n- [ ] I understand distribution is manual and needs the Porkfolio team's approval.\n- [ ] I will get Sepolia ETH for gas separately; this request does not include ETH.\n- [ ] This is a directly controlled account (not a smart or delegated account) on Ethereum Sepolia.\n\nDo not post a secret key, recovery phrase or password here. Porkfolio will never ask for one.",
+    "field": "0x000000000000000000000000000000000000D602",
+    "label": "Your Sepolia wallet address",
+    "terms": 4
+   }
+  },
+  "connected: the issue carries the connected address, the allocation and the public notice": {
+   "ok": true,
+   "detail": {
+    "title": "Demo tokens: 3,000 pUSD and 1 pETH for 0x0000\u2026D602"
+   }
+  },
+  "connected: the address field shows the address and is labelled": {
+   "ok": true,
+   "detail": "0x000000000000000000000000000000000000D602"
+  },
+  "the four conditions are listed (public, manual, Sepolia ETH separate, no secrets)": {
+   "ok": true,
+   "detail": 4
+  },
+  "Copy writes the address to the clipboard and announces it": {
+   "ok": true,
+   "detail": {
+    "text": "0x000000000000000000000000000000000000D602",
+    "label": "Copied",
+    "status": "Address copied to the clipboard."
+   }
+  },
+  "dashboard 1440px: Wallet token panel fits": {
+   "ok": true,
+   "detail": {
+    "page": 1440,
+    "width": 1440,
+    "overflow": false,
+    "sticking": [],
+    "boxWidth": 860,
+    "widest": []
+   }
+  },
+  "dashboard 1440px: Start here step 5 fits and offers the request": {
+   "ok": true,
+   "detail": {
+    "page": 1440,
+    "width": 1440,
+    "overflow": false,
+    "sticking": [],
+    "boxWidth": 860,
+    "widest": []
+   }
+  },
+  "dashboard 820px: Wallet token panel fits": {
+   "ok": true,
+   "detail": {
+    "page": 820,
+    "width": 820,
+    "overflow": false,
+    "sticking": [],
+    "boxWidth": 756,
+    "widest": []
+   }
+  },
+  "dashboard 820px: Start here step 5 fits and offers the request": {
+   "ok": true,
+   "detail": {
+    "page": 820,
+    "width": 820,
+    "overflow": false,
+    "sticking": [],
+    "boxWidth": 756,
+    "widest": []
+   }
+  },
+  "dashboard 390px: Wallet token panel fits": {
+   "ok": true,
+   "detail": {
+    "page": 390,
+    "width": 390,
+    "overflow": false,
+    "sticking": [],
+    "boxWidth": 358,
+    "widest": []
+   }
+  },
+  "dashboard 390px: Start here step 5 fits and offers the request": {
+   "ok": true,
+   "detail": {
+    "page": 390,
+    "width": 390,
+    "overflow": false,
+    "sticking": [],
+    "boxWidth": 358,
+    "widest": []
+   }
+  },
+  "dashboard 320px: Wallet token panel fits": {
+   "ok": true,
+   "detail": {
+    "page": 320,
+    "width": 320,
+    "overflow": false,
+    "sticking": [],
+    "boxWidth": 288,
+    "widest": []
+   }
+  },
+  "dashboard 320px: Start here step 5 fits and offers the request": {
+   "ok": true,
+   "detail": {
+    "page": 320,
+    "width": 320,
+    "overflow": false,
+    "sticking": [],
+    "boxWidth": 288,
+    "widest": []
+   }
+  },
+  "website 1280px: quickstart request card fits": {
+   "ok": true,
+   "detail": {
+    "page": 1280,
+    "width": 1280,
+    "overflow": false,
+    "sticking": [],
+    "boxWidth": 1139,
+    "widest": []
+   }
+  },
+  "website: button opens the prefilled issue in a new tab; second link goes to the app Wallet page": {
+   "ok": true,
+   "detail": {
+    "path": "/Maheshsiddu29/porkfolio/issues/new",
+    "target": "_blank",
+    "body": "## Demo token request\n\n- **Network:** Ethereum Sepolia (chain ID 11155111)\n- **Address:** <paste your Sepolia wallet address>\n- **Requested:** 3,000 pUSD and 1 pETH (Porkfolio test tokens with no value)\n\n- [ ] I understand this issue is public: my address and GitHub username are visible to everyone.\n- [ ] I understand distribution is manual and needs the Porkfolio team's approval.\n- [ ] I will get Sepolia ETH for gas separately; this request does not include ETH.\n- [ ] This is a directly controlled account (not a smart or delegated account) on Ethereum Sepolia.\n\nDo not post a secret key, recovery phrase or password here. Porkfolio will never ask for one.",
+    "wallet": "http://127.0.0.1:18801/live/#wallet"
+   }
+  },
+  "docs 1280px: Request test tokens section with the button, no overflow": {
+   "ok": true,
+   "detail": {
+    "overflow": false,
+    "widest": [],
+    "button": true
+   }
+  },
+  "website 390px: quickstart request card fits": {
+   "ok": true,
+   "detail": {
+    "page": 390,
+    "width": 390,
+    "overflow": false,
+    "sticking": [],
+    "boxWidth": 347,
+    "widest": []
+   }
+  },
+  "docs 390px: Request test tokens section with the button, no overflow": {
+   "ok": true,
+   "detail": {
+    "overflow": false,
+    "widest": [],
+    "button": true
+   }
+  },
+  "website 320px: quickstart request card fits": {
+   "ok": true,
+   "detail": {
+    "page": 320,
+    "width": 320,
+    "overflow": false,
+    "sticking": [],
+    "boxWidth": 291,
+    "widest": []
+   }
+  },
+  "docs 320px: Request test tokens section with the button, no overflow": {
+   "ok": true,
+   "detail": {
+    "overflow": false,
+    "widest": [
+     "TABLE. 340",
+     "THEAD. 340",
+     "TR. 340",
+     "TH. 340",
+     "TBODY. 340",
+     "TR. 340",
+     "TD. 340",
+     "TR. 340"
+    ],
+    "button": true
+   }
+  },
+  "no console errors": {
+   "ok": true,
+   "detail": []
+  },
+  "no request left the machine except the fork RPC (GitHub was never contacted)": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "failures": [],
+ "passed": true,
+ "consoleErrors": [],
+ "blockedExternal": []
+}

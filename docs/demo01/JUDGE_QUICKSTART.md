@@ -15,8 +15,21 @@ here**). On the dashboard, each step turns green from your wallet's actual state
 | 2 | Connect a wallet | Under **Wallet**, choose MetaMask or another browser wallet. Use a direct account (EOA). Smart accounts and EIP-7702-delegated accounts can view balances but cannot transact here. | Your address appears with an **Ethereum Sepolia** tag. |
 | 3 | Switch to Ethereum Sepolia | Press **Switch to Sepolia** if the wallet is on another network (chain ID 11155111). | Step 3 shows **Done**. |
 | 4 | Get Sepolia ETH | Use any public Sepolia faucet. The whole journey needs an estimated 6.3 million gas. 0.05 Sepolia ETH leaves ample room. | Step 4 shows **Done** (at least 0.01 ETH). |
-| 5 | Get test tokens | Send your address to the Porkfolio team. After review, the team transfers **3,000 pUSD and 1 pETH** with two ordinary ERC-20 transfers. There is no faucet. | You hold at least 1,000 pUSD and 0.5 pETH. |
+| 5 | Request test tokens | Press **Request demo tokens** (Wallet page, Start here, or the website quickstart). It opens a prefilled GitHub issue with your Sepolia address; review it and submit. After review, the team transfers **3,000 pUSD and 1 pETH** with two ordinary ERC-20 transfers. There is no faucet. | You hold at least 1,000 pUSD and 0.5 pETH. |
 | 6 | Choose a path | **Liquidity provider**, **Trader** or **No wallet** (below). | |
+
+### Requesting test tokens
+
+- **The request is public.** It is an issue on the public repository
+  [Maheshsiddu29/porkfolio](https://github.com/Maheshsiddu29/porkfolio/issues), so your address and GitHub username are
+  visible to everyone. You need a GitHub account.
+- **Distribution is manual.** The Porkfolio team checks each request and sends the tokens by hand. It is not instant,
+  and nothing is sent automatically. The team replies on the issue with both transaction links.
+- **Sepolia ETH is separate.** Get it from a public Sepolia faucet before you start (step 4); the request does not
+  include ETH.
+- **Never post a secret key, recovery phrase or password.** Porkfolio will never ask for one.
+- On the Wallet page, **Copy** copies your connected address, and the request link already contains it. Without the
+  app, the website button opens the same issue with a placeholder for the address. Details: [DEMO-02](../demo02/README.md).
 
 Token contracts (Ethereum Sepolia): pUSD `0x49d5e60035e13b3736e5d26ef7eceaba52f9cc39` (6 decimals), pETH
 `0x38293a5d8a879af5e2eb2d3eb80121ca82f6acc1` (18 decimals).

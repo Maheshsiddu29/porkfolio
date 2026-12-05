@@ -34,7 +34,10 @@ No wallet is required for read-only exploration.
 
 1. Launch the app and connect MetaMask.
 2. Switch to Ethereum Sepolia.
-3. Request pUSD and pETH test tokens from the Porkfolio team.
+3. Get Sepolia ETH for gas from a public faucet, then request **3,000 pUSD and 1 pETH** with **Request demo tokens**
+   (on the app's Wallet page, in Start here, or in the website quickstart). It opens a prefilled **public** GitHub issue
+   with your Sepolia address; the team reviews it and sends the tokens by hand. Nothing is sent automatically, and
+   Sepolia ETH is not included.
 4. Follow the guided trading or liquidity workflow.
 
 See the [Judge Quickstart](docs/demo01/JUDGE_QUICKSTART.md)
@@ -86,7 +89,8 @@ At block 12,267,396 all 17 runtime code hashes matched on two independent RPCs
 **Not yet run publicly:**
 
 - LP withdrawals. The first lots mature from 2026-12-04 05:12 UTC.
-- Judge token distribution. It is prepared but not executed; see [DEMO-01](docs/demo01/TOKEN_ALLOCATION.md).
+- Judge token distribution. Requests arrive as public GitHub issues; each transfer is approved and sent by the owner
+  (see [DEMO-01](docs/demo01/TOKEN_ALLOCATION.md#6-judge-request-handling)). None has been sent yet.
 
 No lending sleeve is attached to the public shard.
 

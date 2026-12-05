@@ -150,10 +150,24 @@ transfer, so fork gas is not evidence for Sepolia gas.
 - Abandon of a signed, unbroadcast transfer.
 - The shortfall-only top-up (2,999.999999 after a 1-unit dust transfer).
 
-## 6. Judge request handling (proposal)
+## 6. Judge request handling
 
-1. A judge sends a wallet address through the channel the owner chooses (decision O-2).
-2. The owner checks it is the judge's own direct (EOA) account on Sepolia.
+Requests arrive as public GitHub issues (DEMO-02; this settles the request channel of decision O-2). The **Request demo
+tokens** button (dashboard Wallet page and Start here, website quickstart, docs "Using the app") opens
+`https://github.com/Maheshsiddu29/porkfolio/issues/new` prefilled with the title "Demo tokens: 3,000 pUSD and 1 pETH for
+0x1234…abcd", the network, the address (or a placeholder) and four acknowledgements: the issue is public, distribution
+is manual, Sepolia ETH is separate, and the account is a direct account. The link is built by
+`frontend/rc1-dashboard/live/token-request.js`. Nothing is sent automatically: there is no backend, bot or key in the
+app, and the issue is only a request.
+
+1. Read the issue. Treat the address in it as untrusted input: copy it from the issue, not from a reply or an edit by
+   someone else, and check it is a valid checksummed address.
+2. The owner checks it is a direct (EOA) account on Sepolia and has not been funded before (the ledger lists every
+   transfer).
 3. pUSD transfer: preview, owner approval, sign, broadcast, verify.
 4. pETH transfer: the same five steps.
-5. Reply with both transaction links and the quickstart link.
+5. Reply on the issue with both transaction links and the quickstart link, then close it. Decline or ask again on the
+   issue if the address is a contract, a delegated account, already funded, or unclear.
+
+GitHub Issues was checked on 2026-12-05: enabled on the public repository, 0 open issues. Opening an issue requires a
+GitHub sign-in.

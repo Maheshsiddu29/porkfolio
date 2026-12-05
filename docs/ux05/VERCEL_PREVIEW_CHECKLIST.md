@@ -80,6 +80,10 @@ holds value.
 - [ ] MetaMask Mobile in-app browser: connect, read balances, open a sheet. (There is no WalletConnect: a phone browser
       without an injected wallet can read but not sign.)
 - [ ] Disconnect, then reconnect.
+- [ ] **Request demo tokens** (Wallet page): **Copy** puts the connected address on the clipboard (HTTPS allows the
+      Clipboard API). The button opens `github.com/Maheshsiddu29/porkfolio/issues/new` in a new tab with the title,
+      the address and the four acknowledgements filled in. Do not submit test issues from the preview unless intended:
+      every issue is public.
 
 ## 5. RPC and oracle failure handling
 

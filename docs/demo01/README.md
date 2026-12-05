@@ -48,7 +48,7 @@ committed, pushed or published.
 | ID | Item | Needed |
 | --- | --- | --- |
 | O-1 | Per-judge allocation | **Approved (RELEASE-02): 3,000 pUSD + 1 pETH**, owner-controlled, no automated faucet, no public funding until each transfer is authorized |
-| O-2 | The channel through which judges send addresses (the site says "send your address to the Porkfolio team") | owner decision; add it to the quickstart |
+| O-2 | The channel through which judges send addresses | **Decided (DEMO-02): a public GitHub issue**, opened prefilled by **Request demo tokens** in the app, website and docs; distribution stays manual ([TOKEN_ALLOCATION §6](TOKEN_ALLOCATION.md#6-judge-request-handling)) |
 | O-3 | Whether D also sends Sepolia ETH to judges who cannot use a faucet (not built; plain ETH transfer) | owner decision |
 | B-1 | Each funding transfer: owner approval of its preview hash and keystore signing | per transfer |
 | B-2 | Authorized Vercel preview deployment, then native MetaMask signing over HTTPS | owner authorization |

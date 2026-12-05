@@ -100,6 +100,7 @@ pUSD (`0x49d5E60035e13b3736e5D26ef7ecEAbA52f9cC39`, 6 decimals) and pETH (`0x382
 
 - The website and the RC1 replay need no wallet. Their figures are the recorded Anvil run. TEST USDC and TEST WETH in that recording are not Sepolia balances and have no value.
 - The live page can be read with no wallet. A transaction needs Sepolia ETH for gas. Get that ETH from a public Sepolia faucet the judge chooses. Do not ask for or publish a project key.
+- Judges request tokens with **Request demo tokens** (dashboard Wallet page and Start here, website quickstart, docs). It opens a prefilled public GitHub issue on `Maheshsiddu29/porkfolio`; nothing is sent automatically. See [DEMO-01 §6](../demo01/TOKEN_ALLOCATION.md#6-judge-request-handling).
 - pUSD and pETH move only by an ordinary ERC-20 transfer from an existing holder. There is no unrestricted funding endpoint. The approved allocation is 3,000 pUSD and 1 pETH per judge, sent by the owner one transfer at a time with `script/demo01/fund_judge.py` (preview, approval hash, keystore signing, re-checked broadcast, two-RPC receipt verification). See [DEMO-01 token allocation](../demo01/TOKEN_ALLOCATION.md).
 - The live page signs only from a direct account on chain 11155111. It can request a switch to Sepolia. It does not add another network and it does not accept a smart-account or EIP-7702 sender for approvals.
 
