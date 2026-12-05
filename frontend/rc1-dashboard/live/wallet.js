@@ -6,7 +6,7 @@ import { LP_ACTION_LABEL, encodeLive02LpAction, getLive02LpWallet, validateLive0
   from '../../../sdk/src/live02-lp.ts';
 import { connectRouter02, releaseContext } from '../../../sdk/src/router02.ts';
 import { encodeLive02Trade } from '../../../sdk/src/live02-transactions.ts';
-import { validateLive02Trade, verifyLive02Trade } from '../../../sdk/src/live02-trades.ts';
+import { live02MaximumPayment, validateLive02Trade, verifyLive02Trade } from '../../../sdk/src/live02-trades.ts';
 import { esc } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
 import { defaultRelease, deployment, explorer, releases } from './deployments.js';
@@ -18,9 +18,11 @@ import { accountType, makeTransactionManager } from './transaction.js';
 import { discoverWallets, makeWalletSession } from './wallet-session.js';
 import { mountTrades, renderTradeQuote, renderTradeResult } from './trade.js';
 import { renderMessage } from './messages.js';
+import { approx, banner, hookTag, icon, tokenIcon } from './ui.js';
+import { bindDialog, dialogHead, SHOW_ON } from './dialogs.js';
 
 const statuses = {
-  preparing: 'Preparing', simulating: 'Simulating', ready: 'Review approval',
+  preparing: 'Preparing', simulating: 'Simulating', ready: 'Ready to confirm',
   awaiting: 'Awaiting wallet confirmation', rejected: 'User rejected', submitted: 'Submitted', pending: 'Pending',
   success: 'Confirmed success', revert: 'Confirmed revert', replaced: 'Replaced', cancelled: 'Cancelled',
   reorg: 'Confirmation invalidated', unknown: 'Requires review', error: 'Preparation failed',
@@ -111,7 +113,40 @@ export function renderLpRows(intent, details, result) {
   return rows.join('');
 }
 
-function renderTransaction(state) {
+/** Wallet dialog title from the request kind. */
+function walletTitle(state) {
+  const intent = state?.preview?.intent ?? state?.journal?.intent;
+  if (!intent) return 'Transaction';
+  if (intent.kind === 'lp') return LP_ACTION_LABEL[intent.action] ?? 'Liquidity action';
+  if (intent.kind === 'trade') return intent.order.kind === 'recycle' ? 'Recycle commitment' : 'Swap';
+  return intent.kind === 'erc20' ? 'Token approval' : 'Trading authorization';
+}
+
+const TONE = { success: 'ok', pending: 'info', submitted: 'info', awaiting: 'info', preparing: 'neutral', simulating: 'neutral', ready: 'neutral',
+  rejected: 'neutral', revert: 'bad', error: 'bad', unknown: 'warn', reorg: 'warn', replaced: 'warn', cancelled: 'warn' };
+const SIGN_LABEL = { erc20: 'Approve in wallet', permit2: 'Authorize in wallet', lp: 'Confirm in wallet' };
+const feeEth = wei => approx(wei, { decimals: 18, symbol: 'Sepolia ETH' }, 6);
+
+/** Pay and receive amounts of a reviewed trade, from the intent the wallet will sign (estimates are labelled). */
+function tradeWell(intent, details) {
+  const order = intent.order;
+  const recycle = order.kind === 'recycle';
+  const [from, to] = recycle ? [deployment.tokens.funded, deployment.tokens.counter] : [deployment.tokens.counter, deployment.tokens.funded];
+  const q = details?.intent ?? intent;
+  const pay = order.kind === 'sellA' ? order.counterIn : q.quotedInput;
+  const get = order.kind === 'sellB' ? order.fundedOut : q.quotedOutput;
+  const line = (label, raw, token) => `<div class="field-row"><span class="muted">${label}</span>
+    <span class="num" style="display:inline-flex;gap:8px;align-items:center;font-size:20px;font-weight:560">${units(raw, token.decimals)} ${tokenIcon(token.symbol, true)}<span class="sr">${token.symbol}</span></span></div>`;
+  return `<div class="well" style="padding:16px 18px;display:grid;gap:12px">
+    ${line(order.kind === 'sellB' ? 'You pay (estimate)' : 'You pay', pay, from)}${line(order.kind === 'sellB' ? 'You receive' : 'You receive (estimate)', get, to)}</div>`;
+}
+
+/**
+ * The review, progress and result of the current wallet request. A trade review shows the amounts and its protection
+ * first and keeps contracts and gas under "Technical details"; a confirmed trade shows the amounts read from its
+ * verified receipt on pink glass. `guided` adds the next actions that only make sense inside the swap dialog.
+ */
+function renderTransaction(state, { guided = false } = {}) {
   if (!state?.status || state.status === 'idle') return '';
   const preview = state.preview;
   const intent = preview?.intent ?? state.journal?.intent;
@@ -122,46 +157,79 @@ function renderTransaction(state) {
   const account = preview?.request.account ?? state.journal?.account;
   const receipt = state.receipt;
   const hash = state.journal?.replacement?.hash ?? state.journal?.hash;
-  return `<h3>${state.status === 'ready' && (trade || lp) ? (trade ? 'Review trade' : 'Review liquidity action') : statuses[state.status]}</h3>
-    ${state.message ? `<p class="note">${esc(state.message)}</p>` : ''}
-    ${tx ? `<dl class="kv">
+  const success = state.status === 'success';
+  const recycle = trade && intent.order.kind === 'recycle';
+  const result = trade && success ? { ...state.result, release: intentRelease(intent) } : null;
+  const heading = state.status === 'ready' && (trade || lp) ? (trade ? 'Review trade' : 'Review liquidity action') : statuses[state.status];
+  const hook = trade ? (intent.order.kind === 'sellB' || (recycle && intent.order.hook === 'B') ? 'B' : intent.order.hook ?? 'A') : null;
+  const strategyRow = trade ? row('Strategy', `${hookTag(details?.hook ?? result?.hook ?? hook)} <span class="faint">· ${recycle ? 'recycle' : intent.order.kind === 'sellA' ? 'exact input' : 'exact output'}</span>`) : '';
+  const bound = trade && !recycle && intent.order.kind === 'sellA'
+    ? row('Minimum received', `${tokenUnits(intent.order.minFundedOut, deployment.tokens.funded)}${details ? ` <span class="faint">(${units(details.intent.bps, 2)}% slippage)</span>` : ''}`)
+    : trade ? row('Maximum paid', tokenUnits(live02MaximumPayment(intent.order), recycle ? deployment.tokens.funded : deployment.tokens.counter)) : '';
+  const receiptHero = result ? (() => {
+    const [from, to] = recycle ? [deployment.tokens.funded, deployment.tokens.counter] : [deployment.tokens.counter, deployment.tokens.funded];
+    return `<div class="rose tx-receipt"><div class="tx-check">${icon.check}</div><h3>${recycle ? 'Recycle confirmed' : 'Swap confirmed'}</h3>
+      <p class="display num">${units(result.output, to.decimals)} <small>${to.symbol}</small></p>
+      <p class="muted" style="margin:4px 0 0">received for ${units(result.input, from.decimals)} ${from.symbol} · from the verified receipt</p></div>`;
+  })() : state.status === 'revert' ? `<div class="tx-receipt failed"><div class="tx-check">${icon.alert}</div><h3>The transaction reverted</h3>
+      <p class="muted" style="margin:4px 0 0">It was included but changed nothing except the network fee.</p></div>` : '';
+  // Guided panels explain a rejection themselves (with the original wording under Details); the wallet dialog does it here.
+  const rejected = state.status === 'rejected' && !guided ? banner('info', icon.info, 'You declined in your wallet', 'Nothing was sent. Your amounts and approvals are unchanged.') : '';
+  const fee = preview ? row(success ? 'Maximum fee reviewed' : 'Network fee', `Up to ${feeEth(preview.gas * preview.maxFee)} Sepolia ETH`) : '';
+  const deadlineRow = trade && !success && state.status === 'ready'
+    ? row('Quote valid for', `<span class="countdown" data-countdown="${intent.order.deadline}" data-tone="ok">${utc(intent.order.deadline).slice(11, 19)} UTC deadline</span>`) : '';
+  const summary = trade ? `${success ? '' : tradeWell(intent, details)}<dl class="kv plain" style="margin:16px 4px;font-size:13px">${strategyRow}
+      ${success ? row('Commitment', `Hook ${result.hook} · #${result.id} · ${result.status === 'recycled' ? 'Recycled' : 'Open · awaiting settlement'}`) : bound}
+      ${success ? row('Confirmed', `Block ${int(receipt.blockNumber)}`) : fee}${deadlineRow}
+      ${hash ? row('Transaction', `<a class="link" href="${explorer}/tx/${esc(hash)}" target="_blank" rel="noopener noreferrer">View on Etherscan ${icon.ext}</a>`) : ''}</dl>`
+    : tx ? `<dl class="kv" style="font-size:13px">
+      ${lp ? renderLpRows(intent, preview?.details, success ? state.result : null) : ''}
+      ${trade || lp ? '' : row('Token', `${tokenIcon(deployment.tokens[intent.token].symbol, true)} ${deployment.tokens[intent.token].symbol}`) +
+        row('Exact allowance', tokenUnits(intent.amount, deployment.tokens[intent.token])) +
+        row('Expiration', intent.kind === 'permit2' ? expiryTime(intent.expiration) : 'No on-chain ERC-20 expiry') +
+        row('Allowance for', intent.kind === 'erc20' ? 'Permit2' : 'Universal Router')}
+      ${fee}
+      ${hash ? row('Transaction', `<a class="link" href="${explorer}/tx/${esc(hash)}" target="_blank" rel="noopener noreferrer">View on Etherscan ${icon.ext}</a>`) : ''}
+    </dl>` : '';
+  const technical = tx ? `<details class="disclosure" style="margin-top:14px"><summary>${success ? 'Full receipt' : 'Technical details'}</summary><dl class="kv" style="font-size:13px">
       ${row('Network', 'Ethereum Sepolia · 11155111')}
       ${row('Wallet account', esc(`${account.slice(0, 6)}…${account.slice(-4)}`))}
-      ${!trade && !lp ? row('Allowance for', intent.kind === 'erc20' ? 'Permit2' : 'Universal Router') : ''}
-      ${lp ? renderLpRows(intent, preview?.details, state.status === 'success' ? state.result : null) : ''}
-      ${trade || lp ? '' : row('Exact allowance', tokenUnits(intent.amount, deployment.tokens[intent.token])) +
-        row('Expiration', intent.kind === 'permit2' ? expiryTime(intent.expiration) : 'No on-chain ERC-20 expiry')}
-      ${preview ? row('Estimated gas', int(preview.estimate)) +
-        row('Maximum estimated fee', eth(preview.gas * preview.maxFee)) : ''}
-      ${receipt ? row('Actual gas used', int(receipt.gasUsed)) +
-        row('Actual gas fee', eth(receipt.gasUsed * receipt.effectiveGasPrice)) : ''}
-    </dl>` : ''}
-    ${details && state.status !== 'success' ? renderTradeQuote({ ...details, release: intentRelease(intent),
-      intent: { ...details.intent, order: intent.order } }) : ''}
-    ${trade && state.status === 'ready' ? '<p class="note">The preflight passed at the displayed block. Execution can still fail if chain state changes before inclusion.</p>' : ''}
-    ${trade && state.status === 'success' ? renderTradeResult({ ...state.result, release: intentRelease(intent) }, receipt.blockNumber) : ''}
-    ${tx ? `<details class="disclosure"><summary>Transaction addresses</summary><dl class="kv">
+      ${preview ? row('Estimated gas', int(preview.estimate)) + row('Maximum estimated fee', eth(preview.gas * preview.maxFee)) + row('Checked at block', int(preview.blockNumber)) : ''}
+      ${receipt ? row('Actual gas used', int(receipt.gasUsed)) + row('Actual gas fee', eth(receipt.gasUsed * receipt.effectiveGasPrice)) : ''}
       ${row('Account', addressLink(account))}
       ${trade || lp ? '' : row('Token', `${deployment.tokens[intent.token].symbol} · ${addressLink(deployment.tokens[intent.token].address)}`) +
         row('Spender', `${intent.kind === 'erc20' ? 'Permit2' : 'Universal Router'} · ${addressLink(tx.spender)}`)}
       ${lp && tx.spender ? row('Spender', addressLink(tx.spender)) : ''}
       ${row('Transaction destination', addressLink(tx.to))}
-    </dl></details>` : ''}
-    ${hash ? `<p><a href="${explorer}/tx/${esc(hash)}" target="_blank" rel="noopener noreferrer">View ${state.journal.replacement ? 'replacement' : 'transaction'} on Sepolia</a></p>` : ''}
+    </dl>
+    ${details && !success ? renderTradeQuote({ ...details, release: intentRelease(intent), intent: { ...details.intent, order: intent.order } }) : ''}
+    ${result ? renderTradeResult(result, receipt.blockNumber) : ''}</details>` : '';
+  const recycleNext = guided && result && !recycle && result.status !== 'recycled'
+    ? `<button class="btn btn-secondary" data-recycle-after="${esc(`${result.release}/${result.hook}/${result.id}`)}">${icon.recycle}Recycle commitment</button>` : '';
+  const dismissLabel = success ? 'Done' : 'Back';
+  return `<p class="tx-status"><span class="chip ${TONE[state.status] ?? 'neutral'}">${esc(statuses[state.status])}</span></p>
+    <h3 class="sr">${heading}</h3>
+    ${receiptHero}${rejected}
+    ${state.message && state.status !== 'rejected' ? `<p class="note">${esc(state.message)}</p>` : ''}
+    ${summary}
+    ${trade && state.status === 'ready' ? '<p class="note">The preflight passed at the displayed block. Execution can still fail if chain state changes before inclusion.</p>' : ''}
+    ${technical}
     <div class="wallet-actions">
-      ${state.status === 'ready' ? '<button class="btn btn-primary" data-wallet-action="sign">Request wallet confirmation</button>' : ''}
-      ${state.canDismiss ? '<button class="btn btn-secondary" data-wallet-action="dismiss">Dismiss</button>' : ''}
-    </div>`;
+      ${state.status === 'ready' ? `<button class="btn btn-primary" data-wallet-action="sign">${icon.wallet}${trade ? (recycle ? 'Confirm recycle' : 'Confirm swap') : SIGN_LABEL[lp ? 'lp' : intent?.kind] ?? 'Confirm in wallet'}</button>` : ''}
+      ${success && state.canDismiss ? `<button class="btn btn-primary" data-wallet-action="dismiss">Done</button>${recycleNext}` : state.canDismiss ? `<button class="btn btn-secondary" data-wallet-action="dismiss">${dismissLabel}</button>` : ''}
+    </div>
+    ${state.status === 'ready' ? '<p class="wallet-hint">The quote and contracts are checked again before your wallet opens. Nothing is sent until you confirm there.</p>' : ''}
+    ${result && recycleNext ? '<p class="wallet-hint">Anyone can recycle an open commitment; it settles to the LPs who funded it. The trader does not own it.</p>' : ''}`;
 }
 
 export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market, onTradeChange, history, verifiedContext } = {}) {
   const entries = new Map();
-  let returnRoute;
   // Guided trading: which quote panel started the current wallet request, and which approval steps it completed.
   const guide = { owner: null, active: false, done: new Set(), clearOnIdle: false };
   let discovery;
   let unverified = [];
   let activityFilters = { type: 'all', hook: 'all', status: 'all', period: 'all' };
+  let activityLimit = 25;
   // The indexed history (history.js) is used when it is current; otherwise the SDK scans as before.
   const indexed = () => history?.state.view && history.state.status !== 'error' ? history : null;
   /**
@@ -176,7 +244,6 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   root.innerHTML = `<h1 id="wallet-title">Wallet</h1>
     <div id="wallet-connection" class="wallet-connection"></div>
     <p id="wallet-status" class="note" role="status"></p>
-    <article id="wallet-transaction" class="wallet-transaction" aria-live="polite" tabindex="-1" hidden></article>
     <details id="wallet-allowances" class="disclosure"><summary>Balances &amp; token approvals</summary>
     <div id="wallet-balances"></div>
     <form id="approval-form" class="wallet-form" hidden>
@@ -195,7 +262,18 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   const form = $('approval-form');
   const expiry = $('approval-expiry');
   const status = $('wallet-status');
-  const transaction = $('wallet-transaction');
+  // Requests that are not part of a guided panel (in-kind recovery and lapse, manual approvals, a request restored after a
+  // reload) are reviewed in one dialog attached to the page body, so they open over whichever page started them.
+  const walletDialog = document.createElement('dialog');
+  walletDialog.className = 'flow-dialog';
+  walletDialog.id = 'wallet-dialog';
+  walletDialog.setAttribute('aria-labelledby', 'wallet-dialog-title');
+  walletDialog.innerHTML = `${dialogHead('wallet-dialog-title', 'Review transaction')}
+    <article id="wallet-transaction" class="wallet-transaction" aria-live="polite" tabindex="-1" hidden></article>`;
+  document.body.append(walletDialog);
+  const walletModal = bindDialog(walletDialog);
+  const transaction = walletDialog.querySelector('#wallet-transaction');
+  let lastWalletStatus = 'idle';
   let wallets = [];
   let active = {};
   let snapshot;
@@ -305,7 +383,9 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   }
 
   function renderConnection() {
-    document.getElementById('wallet-link').textContent = active.account ? `${active.account.slice(0, 6)}…${active.account.slice(-4)}` : 'Connect wallet';
+    const link = document.getElementById('wallet-link');
+    link.textContent = active.account ? `${active.account.slice(0, 6)}…${active.account.slice(-4)}` : 'Connect wallet';
+    link.dataset.connected = String(!!active.account);
     if (active.account) {
       connection.innerHTML = `<div><strong>${esc(active.name)}</strong> ${addressLink(active.account)}
         <span class="tag ${active.chainId === BigInt(deployment.chainId) ? 'tag-ok' : 'tag-warn'}">
@@ -343,13 +423,26 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       transaction.innerHTML = renderedTx = html;
       transaction.hidden = !html;
     }
+    // Guided requests are shown in their own panel's dialog; only the others use the wallet dialog.
+    const unguided = !guide.active ? state?.status ?? 'idle' : 'idle';
+    walletDialog.querySelector('h2').textContent = walletTitle(state);
+    if (unguided !== lastWalletStatus && SHOW_ON.has(unguided)) walletModal.open();
+    lastWalletStatus = unguided;
+    if ((!html || guide.active) && walletModal.isOpen) walletModal.close();
+    walletModal.keepFocus();
     const pendingJob = ['submitted', 'pending'].includes(state?.status) && state.journal?.hash ? { hash: state.journal.hash,
       label: (state.journal.intent?.kind === 'trade' ? 'Trade' : 'Transaction'), type: state.journal.intent?.kind === 'trade' ? 'swap' : 'other' } : null;
     const activity = renderActivity(entries, correctChain ? active.account : null,
       { discovery: discovery?.account === active.account ? discovery : undefined, unverified,
         chain: correctChain && active.account ? history?.activity(active.account) : null, history: history?.state,
-        filters: activityFilters, pending: pendingJob });
-    if (activity !== activityHtml) document.getElementById('session-activity').innerHTML = activityHtml = activity;
+        filters: activityFilters, pending: pendingJob, limit: activityLimit });
+    if (activity !== activityHtml) {
+      // Rows the user expanded stay expanded across refreshes.
+      const feed = document.getElementById('session-activity');
+      const expanded = new Set([...feed.querySelectorAll('.feed-row details[open]')].map(d => d.closest('.feed-row').dataset.hash));
+      feed.innerHTML = activityHtml = activity;
+      for (const hash of expanded) feed.querySelector(`.feed-row[data-hash="${CSS.escape(hash)}"] details`)?.setAttribute('open', '');
+    }
     trades?.render();
     lpPanel?.render();
     start?.render();
@@ -467,22 +560,8 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
           .then(() => lpPanel?.confirmed(intent, result, receipt)).finally(() => manager.dismiss());
       }
       render();
-      if (!guide.active && before !== next.status && ['preparing', 'submitted', 'error', 'ready'].includes(next.status)) {
-        if (location.hash !== '#wallet') {
-          returnRoute = location.hash || '#overview';
-          location.hash = 'wallet';
-        }
-        transaction.focus({ preventScroll: true });
-      }
-      if (next.status === 'idle' && returnRoute) {
-        location.hash = returnRoute;
-        returnRoute = undefined;
-      }
       const kind = (next.preview?.intent ?? next.journal?.intent)?.kind;
-      if (before !== next.status && (kind === 'trade' || kind === 'lp')) {
-        if (next.status === 'ready' || next.status === 'error') transaction.scrollIntoView({ block: 'nearest' });
-        if (['success', 'reorg'].includes(next.status)) onTradeChange?.();
-      }
+      if (before !== next.status && (kind === 'trade' || kind === 'lp') && ['success', 'reorg'].includes(next.status)) onTradeChange?.();
       if (before !== next.status && kind === 'lp' && !(guidedLp && next.status === 'success') &&
           ['success', 'revert', 'reorg'].includes(next.status) && active.account) {
         refreshLp(active, true).then(render);
@@ -559,7 +638,7 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       guide: guided,
       wallet: panel => ({ session: active, state: state.status, balances: readError ? null : snapshot, readError,
         tx: state, guided: guide.active && guide.owner === panel, done: guide.owner === panel ? guide.done : new Set(),
-        txView: guide.active && guide.owner === panel ? renderTransaction(state) : '' }),
+        txView: guide.active && guide.owner === panel ? renderTransaction(state, { guided: true }) : '' }),
       prepare: intent => intent.kind === 'lp' ? prepareLp(intent) : manager.prepare(intent) });
   }
 
@@ -598,6 +677,14 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
     } catch (error) {
       formError = error.message;
       render();
+    }
+  });
+  walletDialog.addEventListener('click', async event => {
+    const action = event.target.closest('[data-wallet-action]')?.dataset.walletAction;
+    if (action === 'dismiss') manager.dismiss();
+    if (action === 'sign') {
+      await manager.submit();
+      await manager.poll();
     }
   });
   root.addEventListener('click', async event => {
@@ -639,6 +726,12 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
     const form = event.target.closest('#activity-filters');
     if (!form) return;
     activityFilters = Object.fromEntries(['type', 'hook', 'status', 'period'].map(name => [name, form.elements[name].value]));
+    activityLimit = 25;
+    render();
+  });
+  document.getElementById('session-activity').addEventListener('click', event => {
+    if (!event.target.closest('[data-feed-more]')) return;
+    activityLimit += 25;
     render();
   });
   let lastSync = 0;

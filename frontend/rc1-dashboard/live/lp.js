@@ -4,6 +4,8 @@ import { esc } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
 import { deployment, explorer, releaseLabel } from './deployments.js';
 import { renderMessage } from './messages.js';
+import { banner, coin, dayClock, hookTag, icon, tokenIcon, tokenPill } from './ui.js';
+import { bindDialog, dialogHead, SHOW_ON } from './dialogs.js';
 
 const { funded, counter } = deployment.tokens;
 const TOKENS = { funded, counter };
@@ -72,11 +74,11 @@ export function blockClock(portfolio, ...later) {
 
 // ------------------------------------------------------------------ capital allocation figure
 
-// Categorical slots 1-4 of the reference palette, dark steps, validated against the panel surface (all checks pass;
-// worst adjacent CVD ΔE 8.4, so every part is also named with its amount in the list beside the bar).
+// The UX-05 chart series (validated with the dataviz checker on #1A1116): unlocked rose, committed iris, queued exit amber,
+// leaver payment jade. Every part is also named with its amount in the list beside the bar.
 const PARTS = [
-  ['unlocked', 'Unlocked', '#3987e5'], ['queuedExit', 'Queued exit', '#d95926'],
-  ['committed', 'Committed to open trades', '#199e70'], ['owed', 'Leaver payment, unclaimed', '#c98500'],
+  ['unlocked', 'Unlocked', '#DD5E93'], ['queuedExit', 'Queued exit', '#BC7E12'],
+  ['committed', 'Committed to open trades', '#8473E0'], ['owed', 'Leaver payment, unclaimed', '#1E9E76'],
 ];
 
 const share = (part, total) => total > 0n ? Number(part * 10_000n / total) / 100 : 0;
@@ -88,26 +90,35 @@ const share = (part, total) => total > 0n ? Number(part * 10_000n / total) / 100
  */
 export function renderCapital(p) {
   const tokens = [['funded', p.capital.funded], ['counter', { ...p.capital.counter, committed: 0n }]];
-  return tokens.map(([key, parts]) => {
+  const bars = tokens.map(([key, parts]) => {
     const token = TOKENS[key];
     const total = parts.total;
     const present = PARTS.filter(([id]) => parts[id] > 0n);
     const label = present.map(([id, name]) => `${name} ${units(parts[id], token.decimals)} ${token.symbol} (${share(parts[id], total)}%)`).join(', ');
-    const held = p.withdrawal.maturityRestricted[key];
-    const now = p.withdrawal.instant?.[key] ?? 0n;
-    const overlay = held > 0n ? `<div class="cap-bar cap-overlay" role="img" aria-label="Of the unlocked ${token.symbol}: ${
-      units(now, token.decimals)} withdrawable now, ${units(held, token.decimals)} held by maturity">
-        <span class="cap-seg cap-now" style="width:${share(now, total)}%" title="Withdrawable now · ${esc(amount(now, token))}"></span>
-        <span class="cap-seg cap-held" style="width:${share(held, total)}%" title="Held by maturity · ${esc(amount(held, token))}"></span></div>
-      <ul class="cap-legend"><li><i class="swatch cap-now"></i>Withdrawable now <b>${amount(now, token)}</b></li>
-        <li><i class="swatch cap-held"></i>Held by maturity <b>${amount(held, token)}</b> <small>part of Unlocked, not added</small></li></ul>` : '';
-    return `<figure class="cap-token" data-token="${key}"><figcaption>${token.symbol} <b>${amount(total, token)}</b></figcaption>
+    return `<figure class="cap-token" data-token="${key}"><figcaption><span style="display:inline-flex;gap:8px;align-items:center">${tokenIcon(token.symbol, true)}${token.symbol} <b>${amount(total, token)}</b></span></figcaption>
       ${total > 0n ? `<div class="cap-bar" role="img" aria-label="${esc(`${token.symbol}: ${label}`)}">${present.map(([id, name, color]) =>
         `<span class="cap-seg" style="width:${share(parts[id], total)}%;background:${color}" title="${esc(`${name} · ${amount(parts[id], token)} · ${share(parts[id], total)}%`)}"></span>`).join('')}</div>
       <ul class="cap-legend">${present.map(([id, name, color]) => `<li><i class="swatch" style="background:${color}"></i>${name}
-        <b>${amount(parts[id], token)}</b> <small>${share(parts[id], total)}%</small></li>`).join('')}</ul>${overlay}`
+        <b>${amount(parts[id], token)}</b> <small>${share(parts[id], total)}%</small></li>`).join('')}</ul>`
         : `<p class="note">No ${token.symbol} in the reserve.</p>`}</figure>`;
   }).join('');
+  // The maturity hold is a portion of "Unlocked" (it overlaps), so it sits in its own well, hatched, on the same scale.
+  const holds = tokens.map(([key, parts]) => {
+    const token = TOKENS[key];
+    const held = p.withdrawal.maturityRestricted[key];
+    const now = p.withdrawal.instant?.[key] ?? 0n;
+    if (held <= 0n) return '';
+    return `<div class="hold-row" style="margin-top:10px"><div class="cap-bar cap-overlay" role="img" aria-label="Of the unlocked ${token.symbol}: ${
+      units(now, token.decimals)} withdrawable now, ${units(held, token.decimals)} held by maturity">
+        <span class="cap-seg cap-now" style="width:${share(now, parts.total)}%" title="Withdrawable now · ${esc(amount(now, token))}"></span>
+        <span class="cap-seg cap-held" style="width:${share(held, parts.total)}%" title="Held by maturity · ${esc(amount(held, token))}"></span></div>
+      <ul class="cap-legend"><li><i class="swatch cap-now"></i>Withdrawable now <b>${amount(now, token)}</b></li>
+        <li><i class="swatch cap-held"></i>Held by maturity <b>${amount(held, token)}</b> <small>part of Unlocked, not added</small></li></ul></div>`;
+  }).join('');
+  return `${bars}${holds ? `<div class="well hold-well"><div class="hold-title">${icon.lock}<h3 style="font-size:13.5px">Maturity hold</h3>
+      <span class="faint" style="font-size:12px">part of Unlocked · not added</span></div>${holds}
+      <p class="note">Each deposit keeps a value floor, measured at the fixed admission reference, until it is 24 hours old in block
+        time; the hold shrinks as deposits mature. The amounts are the simulated withdrawal at the snapshot block.</p></div>` : ''}`;
 }
 
 // ------------------------------------------------------------------ portfolio
@@ -130,21 +141,20 @@ function tile(label, value, sub = '', attrs = '') {
 function renderLots(p, at) {
   const lots = p.lots.lots;
   if (!lots.length) return '<p class="note">No deposits found for this account since the deployment.</p>';
-  const rows = [...lots].reverse().map(lot => {
+  const cards = [...lots].reverse().map((lot, i) => {
     const mature = at.timestamp >= lot.maturesAt;
     const left = mature ? 0n : lot.maturesAt - at.timestamp;
-    return `<tr data-lot="${esc(lot.transactionHash)}" data-mature="${mature}">
-      <td data-label="Deposit">${txLink(lot.transactionHash, `Block ${int(lot.blockNumber)}`)}</td>
-      <td data-label="Deposited">${utc(lot.depositedAt)}</td><td data-label="Matures">${utc(lot.maturesAt)}</td>
-      <td data-label="Remaining">${mature ? '<span class="tag tag-ok">Mature</span>' : esc(duration(left))}</td>
-      <td data-label="Progress"><progress aria-label="Maturity of the block ${lot.blockNumber} deposit" max="${LOT_TENURE}" value="${LOT_TENURE - left}"></progress></td>
-      <td data-label="Amount">${pair(lot.funded, lot.counter)}</td></tr>`;
+    return `<div class="lot" data-lot="${esc(lot.transactionHash)}" data-mature="${mature}">
+      <div class="lot-head"><div><h3>Deposit ${lots.length - i}</h3><div class="num" style="font-size:13.5px">${pair(lot.funded, lot.counter)}</div>
+        <small>Deposited ${dayClock(lot.depositedAt)} · ${txLink(lot.transactionHash, `block ${int(lot.blockNumber)}`)}</small></div>
+        ${mature ? '<span class="tag tag-ok">Mature</span>' : `<span class="tag tag-warn" data-label="Remaining">${esc(duration(left))} left</span>`}</div>
+      <div class="bar" role="progressbar" aria-label="Maturity of the block ${lot.blockNumber} deposit" aria-valuemin="0" aria-valuemax="${LOT_TENURE}"
+        aria-valuenow="${LOT_TENURE - left}" title="Matures ${utc(lot.maturesAt)}"><i style="width:${Number((LOT_TENURE - left) * 1000n / LOT_TENURE) / 10}%"></i></div></div>`;
   }).join('');
-  return `<p class="note">Countdowns as of block ${int(at.blockNumber)} (${utc(at.timestamp)}). Each deposit is held for 86,400 s of
+  return `${cards}
+    <p class="note" style="margin-top:14px">Countdowns as of block ${int(at.blockNumber)} (${utc(at.timestamp)}). Each deposit is held for 86,400 s of
     block time from its own block. ${p.lots.verified ? 'The unexpired lots reproduce the shard’s own floor at the snapshot block.'
     : '<strong>The lot list could not be cross-checked against the shard’s floor;</strong> treat it as indicative.'}</p>
-    <table class="lp-lots"><thead><tr><th>Deposit</th><th>Deposited</th><th>Matures</th><th>Remaining</th><th>Progress</th><th>Amount</th></tr></thead>
-    <tbody>${rows}</tbody></table>
     <p class="note">A matured deposit no longer holds a floor. That does not make it withdrawable: capital funding open trades stays in
       place until they settle, and settlement can return pETH in kind.</p>`;
 }
@@ -156,11 +166,11 @@ function renderExposures(p, at, ready) {
     const expired = at.timestamp > e.deadline;
     const action = e.state === 'filled' ? 'recover' : 'lapse';
     return `<li data-exposure="${esc(`${e.hookAddress.toLowerCase()}:${e.quoteId}`)}">
-      <div><strong>${e.release ? `${releaseLabel[e.release]} Hook ${e.hook}` : 'Unknown hook'} · #${e.quoteId}</strong>
+      <div><strong>${e.release ? `${hookTag(e.hook)} <span class="faint">${releaseLabel[e.release]}</span>` : 'Unknown hook'} · #${e.quoteId}</strong>
         <small>${e.state === 'filled' ? 'Filled' : 'Reserved'} · ${expired ? 'deadline passed' : `settles or expires in ${esc(duration(e.deadline - at.timestamp))}`}</small></div>
       <div>${amount(e.part, funded)} committed<small>${e.state === 'filled'
         ? `In kind now: ${amount(e.inKind.counter, counter)}` : `Returns ${amount(e.inKind.funded, funded)} if it lapses`}</small></div>
-      ${expired && e.release ? `<button class="btn btn-secondary" data-lp-settle="${action}" data-release="${e.release}" data-hook="${e.hook}"
+      ${expired && e.release ? `<button class="btn btn-secondary btn-sm" data-lp-settle="${action}" data-release="${e.release}" data-hook="${e.hook}"
         data-quote="${e.quoteId}" ${ready ? '' : 'disabled'}>${action === 'recover' ? 'Recover in kind' : 'Release reservation'}</button>` : ''}</li>`;
   }).join('');
   return `<ul class="activity-list exposure-list">${cards}</ul>
@@ -211,57 +221,77 @@ function renderEarnings(p) {
  * newest verified block seen, when it is newer than the snapshot. `ready` enables in-kind recovery of expired exposures.
  */
 export function renderLp(p, clock, { ready = false, stale = null } = {}) {
-  if (!p) return '<p class="note">Reading LP maturity and balances…</p>';
-  if (p.error) return `<p class="note">LP balances are unavailable. Retrying automatically. ${renderMessage(typeof p.error === 'string' ? p.error : '')}</p>`;
+  if (!p) return `<div aria-busy="true" aria-label="Reading LP maturity and balances"><p class="sr">Reading LP maturity and balances…</p><div class="row row-lp">
+    <section class="glass skeleton-card" style="min-height:290px"><div class="skel" style="width:40%;height:12px"></div><div class="skel" style="width:70%;height:44px;margin-top:18px"></div></section>
+    <section class="glass skeleton-card"><div class="skel" style="width:30%;height:12px"></div><div class="skel" style="height:120px;margin-top:18px;border-radius:12px"></div></section></div></div>
+    <p class="note">Reading LP maturity and balances…</p>`;
+  if (p.error) return banner('bad', icon.cloudoff, 'LP balances are unavailable', `Retrying automatically. ${renderMessage(typeof p.error === 'string' ? p.error : '')}`);
   const at = blockClock(p, clock);
   const { position } = p;
-  const staleNote = stale ? `<p class="note lp-stale">Showing the last verified snapshot, block ${int(p.block.number)}. The latest read failed: ${renderMessage(stale)}</p>` : '';
+  const staleNote = stale ? `<div class="lp-stale">${banner('warn', icon.clock, 'Showing the last verified snapshot', `Showing the last verified snapshot, block ${int(p.block.number)}. The latest read failed: ${renderMessage(stale)}`)}</div>` : '';
   if (position.index === 0n && p.capital.funded.total === 0n && p.capital.counter.total === 0n) {
-    return `${staleNote}<div class="empty-state" data-lp-state="new"><h3>No liquidity yet</h3>
+    return `${staleNote}<section class="empty-state" data-lp-state="new">${coin()}<h2>No liquidity yet</h2>
       <p>This account has no LP position in the shared reserve. Deposit at least 1,000 pUSD (or the equivalent in pETH at the fixed
-      admission reference) to start. Each deposit is held for 24 hours of block time.</p></div>
-      ${p.history.deposits.length ? `<h3>Earlier activity</h3>${renderEarnings(p)}` : ''}`;
+      admission reference) to fund trades on both hooks. Each deposit is held for 24 hours of block time.</p>
+      <button type="button" class="btn btn-primary" data-lp-open="deposit">${icon.deposit}Deposit liquidity</button>
+      <p class="note lp-snapshot">Checked at block <a href="${explorer}/block/${p.block.number}" target="_blank" rel="noopener noreferrer">${int(p.block.number)}</a> for this wallet.</p></section>
+      ${p.history.deposits.length ? `<section class="panel" style="margin-top:20px"><h2>Earlier activity</h2>${renderEarnings(p)}</section>` : ''}`;
   }
   const w = p.withdrawal;
   const [tag, label] = statusText[w.status] ?? ['tag', w.simulationError ? 'Withdrawal check failed' : 'Unknown'];
   const value = p.valuation.position;
   const next = p.lots.lots.filter(lot => lot.maturesAt > at.timestamp).reduce((min, lot) => min === null || lot.maturesAt < min ? lot.maturesAt : min, null);
   const last = p.lots.lots.reduce((max, lot) => lot.maturesAt > max ? lot.maturesAt : max, 0n);
+  const c = p.capital;
+  const free = [c.funded.unlocked + c.funded.queuedExit, c.counter.unlocked + c.counter.queuedExit];
+  const priced = p.valuation.status === 'priced';
   return `${staleNote}
-    <p class="note lp-snapshot">Verified snapshot: block <a href="${explorer}/block/${p.block.number}" target="_blank" rel="noopener noreferrer">${int(p.block.number)}</a>
-      · ${utc(p.block.timestamp)}. Every amount below is from this block.</p>
-    <div class="stat-grid">
-      ${tile('Position', `${compact(p.capital.funded.total, funded)}<br>${compact(p.capital.counter.total, counter)}`,
-        value === null ? 'Combined value unavailable' : `Worth ${compact(value, funded)} at the oracle reference`, 'data-tile="position"')}
-      ${tile('Withdrawable now', w.instant ? `${compact(w.instant.funded, funded)}<br>${compact(w.instant.counter, counter)}` : '—',
-        `<span class="tag ${tag}">${tileStatus[w.status] ?? label}</span>`, 'data-tile="withdrawable"')}
-      ${tile('Committed to open trades', compact(p.capital.funded.committed, funded),
-        `${p.exposures.items.length} open trade${p.exposures.items.length === 1 ? '' : 's'}`, 'data-tile="committed"')}
-      ${tile('Next maturity', next === null ? 'All matured' : esc(duration(next - at.timestamp)),
-        next === null ? (last ? `Last lot matured ${utc(last)}` : 'No deposits') : `at ${utc(next)} · block time`, 'data-tile="maturity"')}
+    <div class="row row-lp">
+      <section class="rose lp-hero" data-tile="position" aria-labelledby="lp-hero-title">${coin()}
+        <div><div class="hero-title"><h2 id="lp-hero-title">Your liquidity</h2><span class="chip">${priced ? 'Oracle mid · valid' : 'No valid oracle mid'}</span></div>
+          <p class="display">${value === null ? '<span aria-label="Combined value unavailable">—</span>' : compact(value, funded).replace(` ${funded.symbol}<`, '<')} <small>pUSD equiv.</small></p>
+          <p class="hero-caption">${value === null ? 'Combined value unavailable. ' : `Worth ${compact(value, funded)} at the oracle reference. `}Free ${compact(free[0], funded)} + ${compact(free[1], counter)} · Committed ${compact(c.funded.committed, funded)}</p></div>
+        <div class="rule hero-stats">
+          <div data-tile="withdrawable"><span class="label">Withdrawable now</span><b>${w.instant ? `${compact(w.instant.funded, funded)} · ${compact(w.instant.counter, counter)}` : '—'}</b>
+            <span class="label">${tileStatus[w.status] ?? label}</span></div>
+          <div data-tile="maturity"><span class="label">Next maturity</span><b>${next === null ? 'All matured' : `in ${esc(duration(next - at.timestamp))}`}</b>
+            <span class="label">${next === null ? (last ? `Last lot matured ${dayClock(last)}` : 'No deposits') : `at ${dayClock(next)} · block time`}</span></div>
+          <div class="hero-actions"><button type="button" class="btn btn-plum btn-sm" data-lp-open="deposit">${icon.deposit}Deposit</button>
+            <button type="button" class="btn btn-plum btn-sm" data-lp-open="withdraw">${icon.withdraw}Withdraw</button></div>
+        </div></section>
+      <section class="panel lp-alloc" aria-labelledby="lp-alloc-title"><div class="panel-head"><h2 id="lp-alloc-title">Capital allocation</h2>
+        <span class="tag ${tag}" data-tile="status">${label}</span></div>
+        <div class="cap-grid" style="margin-top:14px">${renderCapital(p)}</div></section>
     </div>
-    <p class="note">${valuationNote(p)} The fixed admission reference (1 pETH = 3,000 pUSD) is used only for deposit minimums and the
+    <p class="note lp-snapshot">Verified snapshot: block <a href="${explorer}/block/${p.block.number}" target="_blank" rel="noopener noreferrer">${int(p.block.number)}</a>
+      · ${utc(p.block.timestamp)}. Every amount on this page is from this block. ${valuationNote(p)} The fixed admission reference (1 pETH = 3,000 pUSD) is used only for deposit minimums and the
       maturity floor; it is not a market price.</p>
-    <h2>Capital allocation</h2>
-    <div class="cap-grid">${renderCapital(p)}</div>
-    <h2>LP maturity and withdrawal</h2>
-    <dl class="kv">
-      ${row('Status', `<span class="tag ${tag}">${label}</span>`)}
-      ${w.reasons?.length ? row('Limited by', esc(w.reasons.map(r => reasonText[r] ?? r).join('; '))) : ''}
-      ${w.instant ? row(`Instant redeem at block ${int(p.block.number)}`, pair(w.instant.funded, w.instant.counter)) +
-        row('Unlocked balance', pair(w.unlocked.funded, w.unlocked.counter)) : ''}
-      ${w.simulationError ? row('Withdrawal simulation', renderMessage(`Withdrawal simulation failed: ${w.simulationError}`)) : ''}
-      ${p.lots.floor > 0n ? row('Maturity floor', `${amount(p.lots.floor / 10n ** 18n, funded)} at the fixed admission reference`) : ''}
-      ${row('All lots mature', last <= at.timestamp ? 'Now' : `${utc(last)} · in ${esc(duration(last - at.timestamp))}`)}
-    </dl>
-    <details class="lp-why"><summary>Maturity and commitments are different limits</summary>
-      <p><strong>Maturity</strong> is a holding period. Each deposit keeps a value floor for 24 hours of block time so that an LP who can
-        predict trades cannot deposit just before them and leave at once. The floor ends on its own.</p>
-      <p><strong>Commitments</strong> are capital that funds a trader's open trade. It returns when the trade is recycled, recovered in kind
-        after its deadline, or lapses. It can return as pETH. Maturity does not release it.</p></details>
-    <h3>Deposit lots</h3>${renderLots(p, at)}
-    <h3>Open trades your capital funds</h3>${renderExposures(p, at, ready)}
-    <h2>Earnings</h2>${renderEarnings(p)}`;
+    <div class="row row-3">
+      <section class="panel" aria-labelledby="lots-title"><div class="panel-head"><h2 id="lots-title">Deposit maturity</h2><span class="faint" style="font-size:12px">By block time · 24 h per deposit</span></div>
+        ${renderLots(p, at)}</section>
+      <section class="panel" data-tile="committed" aria-labelledby="exposures-title"><div class="panel-head"><h2 id="exposures-title">Open trades you fund</h2>
+        <b class="num">${compact(c.funded.committed, funded)}</b></div>
+        <p class="sr">Committed to open trades: ${amount(c.funded.committed, funded)}, ${p.exposures.items.length} open trade${p.exposures.items.length === 1 ? '' : 's'}.</p>
+        ${renderExposures(p, at, ready)}</section>
+      <section class="panel" aria-labelledby="results-title"><h2 id="results-title">Results</h2>${renderEarnings(p)}
+        <p class="note">Per token, over the indexed blocks. Not a dollar profit and not an APY.</p></section>
+    </div>
+    <div class="page-details">
+      <details class="disclosure" id="lp-limits"><summary>LP maturity and withdrawal</summary>
+        <dl class="kv">
+          ${row('Status', `<span class="tag ${tag}">${label}</span>`)}
+          ${w.reasons?.length ? row('Limited by', esc(w.reasons.map(r => reasonText[r] ?? r).join('; '))) : ''}
+          ${w.instant ? row(`Instant redeem at block ${int(p.block.number)}`, pair(w.instant.funded, w.instant.counter)) +
+            row('Unlocked balance', pair(w.unlocked.funded, w.unlocked.counter)) : ''}
+          ${w.simulationError ? row('Withdrawal simulation', renderMessage(`Withdrawal simulation failed: ${w.simulationError}`)) : ''}
+          ${p.lots.floor > 0n ? row('Maturity floor', `${amount(p.lots.floor / 10n ** 18n, funded)} at the fixed admission reference`) : ''}
+          ${row('All lots mature', last <= at.timestamp ? 'Now' : `${utc(last)} · in ${esc(duration(last - at.timestamp))}`)}
+        </dl>
+        <div class="lp-why"><p><strong>Maturity</strong> is a holding period. Each deposit keeps a value floor for 24 hours of block time so that an LP who can
+          predict trades cannot deposit just before them and leave at once. The floor ends on its own.</p>
+          <p><strong>Commitments</strong> are capital that funds a trader's open trade. It returns when the trade is recycled, recovered in kind
+          after its deadline, or lapses. It can return as pETH. Maturity does not release it.</p></div></details>
+    </div>`;
 }
 
 // ------------------------------------------------------------------ guided deposit
@@ -306,6 +336,11 @@ export function depositProgress(plan, done = {}, deposited = null, verified = fa
 }
 
 const progressText = { done: 'Done', ready: 'Already in place', next: 'Next', pending: '' };
+
+/** The four-step bar of the deposit dialog: Amount, Approvals, Review, Confirmed (Design 08). */
+function depositBar(stage) {
+  return ['Amount', 'Approvals', 'Review', 'Confirmed'].map((label, i) => `<li data-state="${i < stage ? 'done' : i === stage ? 'current' : 'next'}">${i < stage ? '✓ ' : ''}${label}</li>`).join('');
+}
 
 // ------------------------------------------------------------------ withdrawal
 
@@ -377,50 +412,62 @@ export function saveDraft(storage, chainId, account, draft) {
  * or sent automatically; the next step appears only after the previous receipt was verified and balances re-read.
  */
 export function mountLp(root, { data, wallet, parseAmount, guide, preview, settle, refresh, storage = globalThis.localStorage }) {
-  root.innerHTML = `<h1 id="lp-title">Liquidity</h1>
-    <p>Your capital joins one shared reserve that funds trades on both hooks. Each deposit is held for 24 hours of block time.</p>
+  root.innerHTML = `<div class="page-head"><div><h1 id="lp-title">Liquidity</h1>
+      <p>Your share of the reserve that funds both hooks. Each deposit is held for 24 hours of block time.</p></div>
+      <div class="head-actions"><button type="button" class="btn btn-secondary btn-sm" data-lp-open="deposit" id="lp-resume" hidden>${icon.deposit}Resume deposit</button>
+        <button class="btn btn-secondary btn-sm" id="lp-refresh" type="button">${icon.refresh}Refresh balances</button></div></div>
     <p class="note" id="lp-status" role="status"></p>
-    <div class="lp-toolbar"><button class="btn btn-secondary" id="lp-refresh" type="button">Refresh balances</button></div>
     <div id="lp-position"></div>
-    <h2>Manage liquidity</h2>
-    <details class="disclosure lp-action" name="lp-operation" id="deposit-panel"><summary>Deposit</summary>
+    <div class="note lp-message" id="lp-message" role="status"></div>
+    <dialog class="flow-dialog lp-action" id="deposit-panel" aria-labelledby="deposit-title">${dialogHead('deposit-title', 'Deposit liquidity')}
+      <ol class="steps" id="lp-deposit-progress" aria-label="Deposit progress"></ol>
       <p class="lp-connect"><a href="#wallet">Connect a Sepolia wallet</a> to deposit.</p>
       <form id="lp-deposit" class="wallet-form" hidden>
-        <fieldset class="lp-assets"><legend>Assets</legend>
-          <label><input type="checkbox" name="use-funded" checked> pUSD</label>
-          <label><input type="checkbox" name="use-counter"> pETH</label></fieldset>
-        <label data-asset="funded">pUSD amount<input name="funded" inputmode="decimal" maxlength="40" value="0"></label>
-        <label data-asset="counter" hidden>pETH amount<input name="counter" inputmode="decimal" maxlength="40" value="0"></label>
+        <fieldset class="lp-assets"><legend class="sr">Assets</legend><span class="seg">
+          <label class="seg-check"><input type="checkbox" name="use-funded" checked> pUSD</label>
+          <label class="seg-check"><input type="checkbox" name="use-counter"> pETH</label></span></fieldset>
+        <div class="field lp-asset-field" data-asset="funded"><div class="field-row"><label class="label" for="lp-funded">pUSD amount</label><span class="label" data-wallet-balance="funded"></span></div>
+          <div class="field-row"><input id="lp-funded" class="amount" name="funded" inputmode="decimal" autocomplete="off" maxlength="40" value="0">${tokenPill('pUSD')}</div></div>
+        <div class="field lp-asset-field" data-asset="counter" hidden><div class="field-row"><label class="label" for="lp-counter">pETH amount</label><span class="label" data-wallet-balance="counter"></span></div>
+          <div class="field-row"><input id="lp-counter" class="amount" name="counter" inputmode="decimal" autocomplete="off" maxlength="40" value="0">${tokenPill('pETH')}</div></div>
+        <div id="lp-source"></div>
+        <div id="lp-claims-hint"></div>
         <p class="note lp-hint">At least 1,000 pUSD in total, valued at the fixed admission reference (1 pETH = 3,000 pUSD; not a market
           price). The app works out which steps your wallet still needs and asks for each one separately.</p>
-        <div id="lp-claims-hint"></div>
         <ol class="lp-steps guide-list" id="lp-steps"></ol>
+        <div id="lp-deposit-receipt"></div>
         <div id="lp-deposit-tx" class="guide-transaction"></div>
+        <p class="lp-disclosure">${icon.clock}<span>Each deposit is held for 24 hours of block time before it can be withdrawn. Capital that funds open
+          trades returns only when they settle.</span></p>
         <div class="wallet-actions"><button class="btn btn-primary" type="submit" id="lp-deposit-next">Continue</button>
           <button class="btn btn-secondary" type="button" id="lp-deposit-cancel" hidden>Forget this deposit plan</button></div>
-        <details class="disclosure"><summary>Advanced details</summary><div id="lp-deposit-advanced"></div></details>
+        <details class="disclosure"><summary>Steps and contracts</summary><div id="lp-deposit-advanced"></div></details>
       </form>
-    </details>
-    <details class="disclosure lp-action" name="lp-operation" id="withdraw-panel"><summary>Withdraw</summary>
+    </dialog>
+    <dialog class="flow-dialog lp-action" id="withdraw-panel" aria-labelledby="withdraw-title">${dialogHead('withdraw-title', 'Withdraw liquidity')}
       <p class="lp-connect"><a href="#wallet">Connect a Sepolia wallet</a> to withdraw.</p>
       <form id="lp-withdraw" class="wallet-form" hidden>
-        <div id="lp-withdraw-summary"></div>
+        <div id="lp-withdrawable"></div>
         <p class="note" id="lp-withdraw-why"></p>
         <div class="share-presets" role="group" aria-label="Share of the eligible amount">
-          ${[25, 50, 75, 100].map(n => `<button class="btn btn-secondary" type="button" data-lp-share="${n}">${n}%</button>`).join('')}</div>
-        <label>Share of what you can withdraw now (%)<input name="percent" inputmode="decimal" maxlength="9" value="100"></label>
-        <p class="note" id="lp-withdraw-preview" role="status"></p>
+          ${[25, 50, 75, 100].map(n => `<button class="btn btn-secondary btn-sm" type="button" data-lp-share="${n}" aria-pressed="${n === 100}">${n}%</button>`).join('')}
+          <label><span class="sr">Share of what you can withdraw now (%)</span><input name="percent" inputmode="decimal" maxlength="9" value="100" aria-describedby="lp-share-hint" placeholder="Custom %"></label></div>
+        <p class="note" id="lp-share-hint" style="margin:-6px 0 0">Share of what you can withdraw now, from 0.0001 to 100%.</p>
+        <div class="field"><div class="label">You receive (as claims)</div><p class="note" id="lp-withdraw-preview" role="status" style="font-size:14px;color:var(--text)"></p></div>
+        <div id="lp-withdraw-receipt"></div>
+        <div id="lp-withdraw-summary"></div>
         <div id="lp-withdraw-tx" class="guide-transaction"></div>
-        <button class="btn btn-primary" type="submit" id="lp-withdraw-review">Review withdrawal</button>
+        <button class="btn btn-primary btn-wide" type="submit" id="lp-withdraw-review">Review withdrawal</button>
       </form>
-    </details>
-    <details class="disclosure lp-action" name="lp-operation" id="claims-panel"><summary>Convert claims to tokens</summary>
+    </dialog>
+    <dialog class="flow-dialog lp-action" id="claims-panel" aria-labelledby="claims-title">${dialogHead('claims-title', 'Convert claims to tokens')}
       <p class="lp-connect"><a href="#wallet">Connect a Sepolia wallet</a> to convert claims.</p>
-      <p class="note">Withdrawals pay ERC-6909 claims held in the Uniswap PoolManager. Converting them returns the ERC-20 tokens to your
+      <p class="note" style="margin:0 0 12px">Withdrawals pay ERC-6909 claims held in the Uniswap PoolManager. Converting them returns the ERC-20 tokens to your
         wallet. You can convert claims at any time, without withdrawing again.</p>
       <div id="lp-claims"></div><div id="lp-claims-tx" class="guide-transaction"></div>
-    </details>
-    <div class="note lp-message" id="lp-message" role="status"></div>`;
+    </dialog>`;
+  const dialogs = Object.fromEntries(['deposit', 'withdraw', 'claims'].map(k => [k, bindDialog(root.querySelector(`#${k}-panel`))]));
+  const lastStatus = {};
   const $ = id => root.querySelector(`#${id}`);
   const deposit = $('lp-deposit');
   const withdraw = $('lp-withdraw');
@@ -466,7 +513,6 @@ export function mountLp(root, { data, wallet, parseAmount, guide, preview, settl
     deposit.elements['use-counter'].checked = !!draft && draft.counter !== '0';
     deposit.elements.funded.value = draft?.funded ?? '0';
     deposit.elements.counter.value = draft?.counter ?? '0';
-    if (draft) $('deposit-panel').open = true;
   }
   function persist() {
     if (draftAccount) saveDraft(storage, deployment.chainId, draftAccount, draft);
@@ -492,6 +538,15 @@ export function mountLp(root, { data, wallet, parseAmount, guide, preview, settl
     let disabled = busy;
     let advanced = '';
     let hint = '';
+    let source = '';
+    let receipt = '';
+    // Deposit stage for the step bar: 0 amount, 1 approvals, 2 review (the deposit itself is next), 4 confirmed.
+    let stage = 0;
+    if (d.wallet) for (const key of ['funded', 'counter']) {
+      const t = TOKENS[key];
+      deposit.querySelector(`[data-wallet-balance="${key}"]`).innerHTML = `Wallet ${units(d.wallet[key].balance, t.decimals)} ${t.symbol}${d.wallet[key].claims > 0n
+        ? ` · claims ${units(d.wallet[key].claims, t.decimals)}` : ''} · <button type="button" class="field-max" data-lp-max="${key}">Max</button>`;
+    }
     if (d.wallet) {
       const claims = ['funded', 'counter'].filter(k => d.wallet[k].claims > 0n);
       if (claims.length && !draft?.deposit) {
@@ -513,6 +568,9 @@ export function mountLp(root, { data, wallet, parseAmount, guide, preview, settl
           : `Deposit confirmed in block ${int(BigInt(s.deposited.block))}. Checking the new position… ${txLink(s.deposited.hash, 'Receipt')}`}</li>`;
         button = 'Done';
         disabled = busy || !s.verified;
+        stage = s.verified ? 4 : 3;
+        if (s.verified && lot) receipt = `<div class="rose tx-receipt"><div class="tx-check">${icon.check}</div><h3>Deposit confirmed</h3>
+          <p class="display num" style="font-size:28px;line-height:34px">${pair(lot.funded, lot.counter)}</p><p class="muted" style="margin:4px 0 0">added to the shared reserve · matures ${dayClock(lot.maturesAt)}</p></div>`;
       } else if (s.plan.status === 'empty') {
         steps = '<li>Enter an amount to see the steps your wallet needs.</li>';
         disabled = true;
@@ -529,6 +587,21 @@ export function mountLp(root, { data, wallet, parseAmount, guide, preview, settl
         } else {
           const next = s.progress.find(p => p.status === 'next');
           button = next ? `Continue: ${next.label}` : 'Continue';
+          stage = next?.action === 'deposit' ? 2 : 1;
+          // Where the deposit comes from, per token: claims already held are used first, then wallet tokens.
+          source = ['funded', 'counter'].map(key => {
+            const [a0, a1] = amounts();
+            const want = key === 'funded' ? a0 : a1;
+            if (want === 0n) return '';
+            const t = TOKENS[key];
+            const claims = d.wallet[key].claims < want ? d.wallet[key].claims : want;
+            const wallet = want - claims;
+            return `<div class="well" style="padding:14px 16px;margin-top:12px"><div class="label" style="margin-bottom:8px">Where the ${t.symbol} comes from</div>
+              <div class="cap-bar" role="img" aria-label="${esc(`${amount(claims, t)} from claims you hold, ${amount(wallet, t)} from your wallet`)}">
+                ${claims > 0n ? `<span class="cap-seg" style="width:${share(claims, want)}%;background:#8473E0"></span>` : ''}${wallet > 0n ? `<span class="cap-seg" style="width:${share(wallet, want)}%;background:#DD5E93"></span>` : ''}</div>
+              <ul class="cap-legend"><li><i class="swatch" style="background:#8473E0"></i>Claims you already hold <b>${amount(claims, t)}</b></li>
+                <li><i class="swatch" style="background:#DD5E93"></i>From wallet <b>${amount(wallet, t)}</b></li></ul></div>`;
+          }).join('');
         }
         advanced = `<dl class="kv">${s.progress.filter(p => p.key !== 'verify:').map(p => row(esc(p.label), esc(p.detail))).join('')}
           ${row('Claim converter (ClaimGateway)', `<span class="mono">${deployment.contracts.gateway.address}</span>`)}
@@ -546,6 +619,9 @@ export function mountLp(root, { data, wallet, parseAmount, guide, preview, settl
       disabled = true;
     }
     set('lp-claims-hint', hint);
+    set('lp-deposit-progress', depositBar(stage));
+    set('lp-source', source);
+    set('lp-deposit-receipt', receipt);
     set('lp-steps', steps);
     set('lp-deposit-advanced', advanced);
     set('lp-deposit-tx', tx('deposit'));
@@ -565,14 +641,21 @@ export function mountLp(root, { data, wallet, parseAmount, guide, preview, settl
     const p = data().portfolio;
     const ok = p && !p.error;
     set('lp-withdraw-summary', ok ? renderWithdrawSummary(p, at) : '<p class="note">Reading your position…</p>');
+    set('lp-withdrawable', ok && p.withdrawal.instant ? `<div class="well" style="padding:14px 16px;margin-bottom:4px"><div class="label">Withdrawable now · block ${int(p.block.number)}</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:18px;font-weight:580" class="num">
+        <span style="display:inline-flex;gap:8px;align-items:center">${tokenIcon('pUSD', true)}${compact(p.withdrawal.instant.funded, funded)}</span>
+        <span style="display:inline-flex;gap:8px;align-items:center">${tokenIcon('pETH', true)}${compact(p.withdrawal.instant.counter, counter)}</span></div></div>` : '');
+    for (const button of withdraw.querySelectorAll('[data-lp-share]')) button.setAttribute('aria-pressed', String(withdraw.elements.percent.value.trim() === button.dataset.lpShare));
     $('lp-withdraw-why').innerHTML = ok ? withdrawExplanation(p, at) : '';
     const eligible = ok && p.withdrawal.instant && (p.withdrawal.instant.funded > 0n || p.withdrawal.instant.counter > 0n);
     for (const button of withdraw.querySelectorAll('[data-lp-share]')) button.disabled = busy || !eligible;
     withdraw.elements.percent.disabled = busy || !eligible;
     $('lp-withdraw-review').disabled = busy || !eligible;
     const r = lastResult.withdraw;
-    const previewHtml = r ? `Withdrew ${pair(r.funded, r.counter)} as claims. ${txLink(r.hash, 'Receipt')} Convert them to tokens under
-        <a href="#claims-panel" data-open="claims-panel">Convert claims to tokens</a>.`
+    set('lp-withdraw-receipt', r ? `<div class="rose tx-receipt"><div class="tx-check">${icon.check}</div><h3>Withdrawal complete</h3>
+        <p class="num" style="font-size:22px;font-weight:560;margin:8px 0 0">${pair(r.funded, r.counter)}</p><p class="muted" style="margin:4px 0 12px">paid as claims · ${txLink(r.hash, 'receipt')}</p>
+        <button type="button" class="btn btn-plum btn-sm" data-lp-open="claims">${icon.convert}Convert claims to tokens</button></div>` : '');
+    const previewHtml = r ? `Withdrew ${pair(r.funded, r.counter)} as claims. ${txLink(r.hash, 'Receipt')} Convert them to tokens next.`
       : withdrawPreview?.error ? renderMessage(withdrawPreview.error)
       : withdrawPreview?.result ? `Estimated payout: <b>${pair(withdrawPreview.result.funded, withdrawPreview.result.counter)}</b> as claims
         (simulated at block ${int(withdrawPreview.result.blockNumber)}; the review simulates again).`
@@ -629,6 +712,14 @@ export function mountLp(root, { data, wallet, parseAmount, guide, preview, settl
     renderWithdraw(busy, tx, at ?? { timestamp: 0n });
     renderClaims(busy, tx);
     $('lp-message').innerHTML = renderMessage(message);
+    $('lp-resume').hidden = !draft || !!draft.deposit || dialogs.deposit.isOpen;
+    // A guided request brings its dialog forward when it starts or reaches a result, even after the user closed it.
+    for (const owner of ['deposit', 'withdraw', 'claims']) {
+      const status = w.guidedOwner === owner ? state : 'idle';
+      if (status !== (lastStatus[owner] ?? 'idle') && SHOW_ON.has(status)) dialogs[owner].open();
+      lastStatus[owner] = status;
+      dialogs[owner].keepFocus();
+    }
   }
 
   function run(owner, build) {
@@ -692,8 +783,23 @@ export function mountLp(root, { data, wallet, parseAmount, guide, preview, settl
       render();
       return;
     }
-    const open = event.target.closest('[data-open]');
-    if (open) { $(open.dataset.open).open = true; }
+    const opener = event.target.closest('[data-lp-open]');
+    if (opener) {
+      for (const [key, d] of Object.entries(dialogs)) if (key !== opener.dataset.lpOpen) d.close();
+      dialogs[opener.dataset.lpOpen].open(opener.closest('dialog') ? null : opener);
+      render();
+      return;
+    }
+    const max = event.target.closest('[data-lp-max]');
+    if (max) {
+      const key = max.dataset.lpMax;
+      const d = data();
+      if (d.wallet) {
+        deposit.elements[key].value = units(d.wallet[key].balance + d.wallet[key].claims, TOKENS[key].decimals).replaceAll(',', '');
+        deposit.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      return;
+    }
     const preset = event.target.closest('[data-lp-share]');
     if (preset && !preset.disabled) {
       withdraw.elements.percent.value = preset.dataset.lpShare;

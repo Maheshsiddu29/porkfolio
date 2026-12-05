@@ -2,6 +2,7 @@ import { LP_ACTION_LABEL } from '../../../sdk/src/live02-lp.ts';
 import { esc } from '../lib/render.js';
 import { int, units, utc } from '../lib/num.js';
 import { deployment, explorer, releaseLabel } from './deployments.js';
+import { clock, day, icon } from './ui.js';
 
 const MAX_SAVED = 200;
 const LP_TYPE = { 'approve-gateway': 'approval', 'approve-claims': 'approval', 'approve-claims-gateway': 'approval',
@@ -194,32 +195,50 @@ const signed = (a) => {
   return `${a.direction === 'in' ? '+' : a.direction === 'out' ? '−' : ''}${units(a.amount, t.decimals)} ${t.symbol}`;
 };
 
+const TYPE_ICON = { swap: icon.swap, recycle: icon.recycle, deposit: icon.deposit, withdrawal: icon.withdraw, payout: icon.withdraw,
+  approval: icon.key, conversion: icon.convert, recovery: icon.lock, other: icon.receipt };
+
 function row(r) {
-  const when = r.timestamp != null ? utc(BigInt(r.timestamp)) : Number.isFinite(r.blockNumber) ? `Block ${int(r.blockNumber)}` : 'Pending';
+  const when = r.timestamp != null ? clock(BigInt(r.timestamp)) : Number.isFinite(r.blockNumber) ? `Block ${int(r.blockNumber)}` : 'Pending';
   const state = r.status === 'pending' ? ['warn', 'Pending'] : r.status === 'reverted' ? ['bad', 'Reverted']
     : r.final === false && r.sources.includes('chain') ? ['ok', 'Confirmed · recent'] : ['ok', 'Confirmed'];
   const amounts = r.amounts.filter(a => a.direction !== 'allowance').map(a => `<span class="${a.direction}">${esc(signed(a))}</span>`)
     .concat(r.amounts.filter(a => a.direction === 'allowance').map(a => `<span>Allowance ${esc(signed(a))}</span>`));
+  const hook = r.hook ? `<span class="tag-hook" data-hook="${r.hook.strategy}"><i></i>${HOOK_NAME[r.hook.strategy]}</span>${r.hook.release ? ` · ${esc(releaseLabel[r.hook.release] ?? r.hook.release)}` : ''}${r.quoteId != null ? ` · #${r.quoteId}` : ''} · ` : '';
   return `<li class="feed-row" data-type="${r.type}" data-status="${r.status}" data-hash="${esc(r.hash)}" data-sources="${r.sources.join(' ')}">
-    <span class="feed-type">${TYPE_LABEL[r.type] ?? 'Other'}</span>
+    <span class="feed-ic" aria-hidden="true">${TYPE_ICON[r.type] ?? icon.receipt}</span>
     <div class="feed-main"><strong>${esc(r.title)}</strong>
-      <small>${r.hook ? `${HOOK_NAME[r.hook.strategy]}${r.hook.release ? ` · ${esc(releaseLabel[r.hook.release] ?? r.hook.release)}` : ''}${r.quoteId != null ? ` · #${r.quoteId}` : ''} · ` : ''}${esc(when)}
-        ${r.sources.map(s => `· <span class="source-tag">${SOURCE[s]}</span>`).join(' ')}</small>
-      ${r.details.length ? `<small class="feed-detail">${r.details.map(esc).join(' · ')}</small>` : ''}</div>
-    <div class="feed-amounts">${amounts.join('')}</div>
-    <div class="feed-end"><span class="tag tag-${state[0]}">${state[1]}</span>
-      ${Number.isFinite(r.blockNumber) || r.status === 'pending' ? txLink(r.hash, 'Explorer') : ''}</div></li>`;
+      <small><span class="feed-type">${TYPE_LABEL[r.type] ?? 'Other'}</span> · ${hook}${esc(when)}
+        ${r.sources.map(src => `· <span class="source-tag">${SOURCE[src]}</span>`).join(' ')}</small></div>
+    <div class="feed-amounts">${amounts.join('') || '<span class="faint">—</span>'}</div>
+    <div class="feed-end"><span class="tag tag-${state[0]}">${state[1]}</span></div>
+    ${Number.isFinite(r.blockNumber) || r.status === 'pending' ? `<a class="link feed-link" href="${explorer}/tx/${esc(r.hash)}" target="_blank" rel="noopener noreferrer">Explorer ${icon.ext}</a>` : '<span></span>'}
+    <details><summary>Details ${icon.chevd}</summary><div class="feed-detail-grid">
+      <div><span>Block</span>${Number.isFinite(r.blockNumber) ? int(r.blockNumber) : 'Not yet included'}</div>
+      ${r.timestamp != null ? `<div><span>Time</span>${esc(utc(BigInt(r.timestamp)))}</div>` : ''}
+      ${r.quoteId != null && r.hook ? `<div><span>Commitment</span>${HOOK_NAME[r.hook.strategy]} #${r.quoteId}</div>` : ''}
+      <div><span>Sources</span>${r.sources.map(src => SOURCE[src]).join(' · ')}</div>
+      <div><span>Transaction</span><span class="mono">${esc(r.hash.slice(0, 10))}…${esc(r.hash.slice(-6))}</span></div>
+      ${r.details.length ? `<div class="feed-detail" style="grid-column:1/-1"><span>Notes</span>${r.details.map(esc).join(' · ')}</div>` : ''}
+    </div></details></li>`;
 }
 
 function filterControls(f, rows) {
   const opt = (value, label, current) => `<option value="${value}"${value === current ? ' selected' : ''}>${label}</option>`;
   const types = ['all', ...Object.keys(TYPE_LABEL).filter(t => rows.some(r => r.type === t))];
   return `<form id="activity-filters" class="feed-filters" aria-label="Filter transactions">
-    <label>Type<select name="type">${types.map(t => opt(t, t === 'all' ? 'All types' : TYPE_LABEL[t], f.type)).join('')}</select></label>
-    <label>Hook<select name="hook">${[['all', 'All'], ['A', 'Hook A'], ['B', 'Hook B'], ['none', 'No hook']].map(([v, l]) => opt(v, l, f.hook)).join('')}</select></label>
-    <label>Status<select name="status">${[['all', 'All'], ['confirmed', 'Confirmed'], ['pending', 'Pending'], ['reverted', 'Reverted']].map(([v, l]) => opt(v, l, f.status)).join('')}</select></label>
-    <label>Date<select name="period">${[['all', 'All time'], ['24h', 'Last 24 hours'], ['7d', 'Last 7 days']].map(([v, l]) => opt(v, l, f.period)).join('')}</select></label>
+    <fieldset class="seg type-chips" style="margin:0"><legend class="sr">Type</legend>${types.map(t => `<label class="seg-check${t === f.type ? ' on' : ''}"><input type="radio" class="sr" name="type" value="${t}"${t === f.type ? ' checked' : ''}>${t === 'all' ? 'All' : TYPE_LABEL[t]}</label>`).join('')}</fieldset>
+    <label><span class="sr">Hook</span><select name="hook" aria-label="Hook">${[['all', 'All hooks'], ['A', 'Hook A'], ['B', 'Hook B'], ['none', 'No hook']].map(([v, l]) => opt(v, l, f.hook)).join('')}</select></label>
+    <label><span class="sr">Status</span><select name="status" aria-label="Status">${[['all', 'Any status'], ['confirmed', 'Confirmed'], ['pending', 'Pending'], ['reverted', 'Reverted']].map(([v, l]) => opt(v, l, f.status)).join('')}</select></label>
+    <label><span class="sr">Date</span><select name="period" aria-label="Date">${[['all', 'All time'], ['24h', 'Last 24 hours'], ['7d', 'Last 7 days']].map(([v, l]) => opt(v, l, f.period)).join('')}</select></label>
   </form>`;
+}
+
+/** Day headings in UTC ("Today", "Yesterday", "02 Dec 2026"); rows without a known time are grouped as not yet timed. */
+function dayLabel(timestamp, nowSeconds) {
+  if (timestamp == null) return 'Pending or time unknown';
+  const d = Math.floor(timestamp / 86_400), today = Math.floor(nowSeconds / 86_400);
+  return d === today ? 'Today' : d === today - 1 ? 'Yesterday' : day(BigInt(timestamp));
 }
 
 /** Scope and completeness of the indexed history behind the feed, in plain language. */
@@ -236,7 +255,7 @@ export function feedCoverage(chain, historyState) {
 }
 
 export function renderActivity(entries, account, { discovery, unverified = [], chain = null, history = null, filters = {}, pending = null,
-  nowSeconds = Math.floor(Date.now() / 1000) } = {}) {
+  nowSeconds = Math.floor(Date.now() / 1000), limit = 25 } = {}) {
   if (!account) return '<p class="empty-state"><a href="#wallet">Connect a wallet</a> to see its transactions.</p>';
   const all = mergeActivity(chain?.rows, entries, account, { indexedTo: chain?.head.tip.number ?? null, pending });
   const shown = filterActivity(all, filters, nowSeconds);
@@ -246,11 +265,21 @@ export function renderActivity(entries, account, { discovery, unverified = [], c
     ${skipped.length > 1 ? 'are' : 'is'} not shown.</p>` : '';
   // Saved records that could not be checked are not "no history": say nothing until they are verified or rejected.
   const empty = !all.length && skipped.length ? ''
-    : !all.length ? `<p class="empty-state">${chain ? 'No transactions from this wallet were found.' : 'No transactions from this browser for this wallet yet.'}</p>`
-    : !shown.length ? '<p class="empty-state">No transactions match these filters.</p>' : '';
-  return `<div class="feed-head"><h2>Transactions</h2>${filterControls(filters, all)}</div>
-    ${feedCoverage(chain, history)}
-    <ul class="feed" data-account="${esc(account.toLowerCase())}">${shown.map(row).join('')}</ul>${empty}${notice}
+    : !all.length ? `<p class="empty-state" style="box-shadow:none;border:0;background:none">${chain ? 'No transactions from this wallet were found.' : 'No transactions from this browser for this wallet yet.'}</p>`
+    : !shown.length ? '<p class="empty-state" style="box-shadow:none;border:0;background:none">No transactions match these filters.</p>' : '';
+  const visible = shown.slice(0, limit);
+  let lastDay = null;
+  const items = visible.map(r => {
+    const label = dayLabel(r.timestamp, nowSeconds);
+    const head = label !== lastDay ? `<li class="feed-day cap" aria-hidden="true">${esc(label)}</li>` : '';
+    lastDay = label;
+    return head + row(r);
+  }).join('');
+  return `<div class="feed-top">${filterControls(filters, all)}</div>
+    <section class="glass feed-panel" aria-label="Transactions">
+    <ul class="feed" data-account="${esc(account.toLowerCase())}">${items}</ul>${empty}
+    ${shown.length > limit ? `<div class="load-more"><button type="button" class="btn btn-secondary btn-sm" data-feed-more>Load more (${shown.length - limit} more)</button></div>` : ''}</section>
+    ${feedCoverage(chain, history)}${notice}
     <details class="disclosure" id="activity-scope"><summary>What this list can and cannot show</summary><ul class="note-list">
       <li><b>On-chain</b> rows come from the indexed logs: trades and recycles this wallet sent, its deposits, withdrawals,
         payouts, claim conversions and approvals. Logs exist only for successful transactions.</li>
@@ -260,7 +289,7 @@ export function renderActivity(entries, account, { discovery, unverified = [], c
         browser saw the receipt.</li>
       <li>A transaction confirmed in this browser that is also on-chain appears once, with both labels.</li>
     </ul></details>
-    <h2>Your commitments <small class="note">status read from the shard</small></h2>${renderDiscoveredActivity(discovery)}`;
+    <section class="panel" style="margin-top:20px"><h2>Your commitments <small class="note">status read from the shard</small></h2>${renderDiscoveredActivity(discovery)}</section>`;
 }
 
 const STATUS_TEXT = { open: 'Open', expired: 'Expired, recoverable', reserved: 'Reserved', 'reservation-expired': 'Reservation expired',

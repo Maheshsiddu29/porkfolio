@@ -4,6 +4,7 @@ import { esc } from '../lib/render.js';
 import { units, utc } from '../lib/num.js';
 import { deployment } from './deployments.js';
 import { renderMessage } from './messages.js';
+import { banner, dayClock, icon, tokenIcon } from './ui.js';
 
 export const GUIDE_STEPS = [['erc20', 'Approve token'], ['permit2', 'Authorize trading'], ['review', 'Review swap'], ['confirm', 'Confirm']];
 const APPROVAL_KINDS = ['erc20', 'permit2'];
@@ -70,11 +71,26 @@ function explain(step, token, need) {
 function capControl(plan, token, cap) {
   const t = deployment.tokens[token];
   const custom = cap?.mode === 'custom';
-  return `<fieldset class="cap-choice"><legend>Spending cap</legend>
-    <label><input type="radio" name="cap-mode" value="exact" ${custom ? '' : 'checked'}> Exact: ${units(plan.need, t.decimals)} ${t.symbol} (recommended)</label>
-    <label><input type="radio" name="cap-mode" value="custom" ${custom ? 'checked' : ''}> Custom cap, up to your balance, for later trades within 30 minutes</label>
-    ${custom ? `<label class="cap-amount">Cap in ${t.symbol}<input name="cap" inputmode="decimal" maxlength="40" value="${esc(cap.input ?? '')}"></label>` : ''}
+  return `<fieldset class="cap-choice"><legend>Spending choice</legend>
+    <label class="radio-card"><input type="radio" name="cap-mode" value="exact" ${custom ? '' : 'checked'}><span class="radio" aria-hidden="true"></span>
+      <span><b>Exact amount <span class="chip ok" style="height:20px;margin-left:6px">Recommended</span></b><small>Exact: ${units(plan.need, t.decimals)} ${t.symbol} · only this trade</small></span></label>
+    <label class="radio-card"><input type="radio" name="cap-mode" value="custom" ${custom ? 'checked' : ''}><span class="radio" aria-hidden="true"></span>
+      <span><b>Spending cap</b><small>Custom cap, up to your balance, for later trades within 30 minutes</small></span></label>
+    ${custom ? `<label class="cap-amount">Cap in ${t.symbol}<input name="cap" inputmode="decimal" maxlength="40" value="${esc(cap.input ?? '')}" ${plan.capError || cap.error ? 'aria-invalid="true"' : ''}></label>
+      <p class="note" style="margin:0">At least the ${units(plan.need, t.decimals)} ${t.symbol} this trade can spend; at most your balance.</p>` : ''}
     ${custom && (plan.capError || cap.error) ? `<p class="note lp-error">${esc(cap.error ?? plan.capError)}</p>` : ''}</fieldset>`;
+}
+
+/** What the wallet will be asked for, in plain terms, directly above the button (Design 03, request summary). */
+function requestSummary(step, token) {
+  const t = deployment.tokens[token];
+  return `<div class="well request-summary"><dl class="kv">
+    <div class="kv-row"><dt>Token</dt><dd><span style="display:inline-flex;gap:6px;align-items:center">${tokenIcon(t.symbol, true)}${t.symbol}</span></dd></div>
+    <div class="kv-row"><dt>${step.kind === 'erc20' ? 'Allowance' : 'Spending cap'}</dt><dd>${units(step.amount, t.decimals)} ${t.symbol}</dd></div>
+    <div class="kv-row"><dt>${step.kind === 'erc20' ? 'Expiry' : 'Authorization expires'}</dt><dd>${step.kind === 'permit2'
+      ? `${dayClock(step.expiration)} (30 min)` : 'None: an ERC-20 allowance does not expire'}</dd></div>
+    <div class="kv-row"><dt>Spender</dt><dd>${step.kind === 'erc20' ? 'Permit2' : 'Universal Router <span class="faint">via Permit2</span>'}</dd></div>
+  </dl></div>`;
 }
 
 /**
@@ -85,30 +101,32 @@ export function renderGuide({ quote, plan, connected, readError, tx, guided, don
   const progress = guideProgress(plan, guided ? tx : null, done);
   const list = `<ol class="guide-steps">${progress.map((s, i) => `<li data-step="${s.id}" data-state="${s.state}">
     <span class="guide-no" aria-hidden="true">${s.state === 'done' || s.state === 'skipped' ? '✓' : i + 1}</span>
-    <span>${s.label}${stateText[s.state] ? ` <small>${stateText[s.state]}</small>` : ''}</span></li>`).join('')}</ol>`;
+    <span>${s.state === 'done' || s.state === 'skipped' ? '✓ ' : ''}${s.label}${stateText[s.state] ? ` <small>${stateText[s.state]}</small>` : ''}</span></li>`).join('')}</ol>`;
   let body;
   const order = quote.intent.order;
   const token = order.kind === 'recycle' ? 'funded' : 'counter';
   const symbol = deployment.tokens[token].symbol;
   if (!connected) {
-    body = '<p><a href="#wallet">Connect a Sepolia wallet</a> to approve and confirm this trade.</p>';
+    body = `<p><a href="#wallet">Connect a Sepolia wallet</a> to approve and confirm this trade.</p>
+      <a class="btn btn-primary" href="#wallet">${icon.wallet}Connect wallet</a>`;
   } else if (guided && tx && tx.status !== 'idle') {
     body = `${tx.message ? `<p class="note">${renderMessage(tx.message)}</p>` : ''}<div class="guide-transaction">${txView}</div>`;
   } else if (now >= order.deadline) {
-    body = '<p class="note">This quote expired. Get a new quote to continue.</p>';
+    body = banner('warn', icon.clock, 'This quote expired', 'This quote expired. Get a new quote to continue: close this dialog and choose Refresh quote.');
   } else if (readError) {
     body = `<p class="note">${renderMessage('Wallet balances are unavailable because the RPC could not be reached.')}</p>`;
   } else if (!plan) {
     body = '<p class="note">Checking your balance and approvals…</p>';
   } else if (plan.status === 'insufficient-balance') {
-    body = `<p class="note">Your wallet does not hold enough ${symbol}. This trade can spend up to
-      ${units(plan.need, deployment.tokens[token].decimals)} ${symbol}.</p>`;
+    body = banner('warn', icon.alert, `Not enough ${symbol}`, `Your wallet does not hold enough ${symbol}. This trade can spend up to
+      ${units(plan.need, deployment.tokens[token].decimals)} ${symbol}.`);
   } else if (plan.status === 'approvals-needed') {
     const step = plan.steps[0];
     const blocked = cap?.mode === 'custom' && (plan.capError || cap.error);
     const spender = step.kind === 'erc20' ? deployment.permit2.address : deployment.universalRouter.address;
-    body = `${capControl(plan, token, cap)}${blocked ? '' : explain(step, token, plan.need)}
+    body = `${explain(step, token, plan.need)}${capControl(plan, token, cap)}${blocked ? '' : requestSummary(step, token)}
       <button class="btn btn-primary" data-guide-step="${step.kind}"${blocked ? ' disabled' : ''}>${step.kind === 'erc20' ? `Approve ${symbol}` : 'Authorize trading'}</button>
+      <p class="wallet-hint">${blocked ? 'Enter a valid cap to continue.' : 'The request is checked on-chain and shown for review first. Nothing is sent until you confirm in your wallet.'}</p>
       <details class="disclosure"><summary>Approval details</summary><dl class="kv">
         <div class="kv-row"><dt>${step.amount === plan.need ? 'Exact amount (raw)' : 'Spending cap (raw)'}</dt><dd>${step.amount}</dd></div>
         <div class="kv-row"><dt>Token</dt><dd>${symbol} · <span class="mono">${deployment.tokens[token].address}</span></dd></div>

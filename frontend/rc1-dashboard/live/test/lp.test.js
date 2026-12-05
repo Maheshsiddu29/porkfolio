@@ -41,7 +41,7 @@ test('countdown follows the latest block timestamp, not the device clock', () =>
   const lp = portfolio();
   const at = renderLp(lp, { blockNumber: 101n, timestamp: t0 + 86_399n });
   assert.match(at, /Countdowns as of block 101/);
-  assert.match(at, /<td data-label="Remaining">1 s<\/td>/);
+  assert.match(at, /data-label="Remaining">1 s left</);
   assert.match(at, /Partially withdrawable now/);
   assert.match(at, /deposits younger than 24 hours of block time hold a value floor/);
   assert.match(at, /Instant redeem at block 100/);
@@ -188,8 +188,8 @@ test('multiple deposits show their own maturities and progress; exposures add up
   const html = renderLp(p, null, { ready: true });
   assert.match(html, /data-lot="0x6{64}" data-mature="false"/);
   assert.match(html, /data-lot="0x5{64}" data-mature="true"/);
-  assert.match(html, /<td data-label="Remaining">4 h 36 min 40 s<\/td>/, '93,600 s lot at block time 77,000 s after t0');
-  assert.match(html, /Next maturity<\/span><span class="stat-value">4 h 36 min 40 s/);
+  assert.match(html, /data-label="Remaining">4 h 36 min 40 s left</, '93,600 s lot at block time 77,000 s after t0');
+  assert.match(html, /Next maturity<\/span><b>in 4 h 36 min 40 s<\/b>/);
   assert.match(html, /These parts add up to your committed 300 pUSD/);
   assert.match(html, /In kind now: 0\.1 pETH/);
   assert.doesNotMatch(html, /data-lp-settle/, 'not recoverable before its deadline');

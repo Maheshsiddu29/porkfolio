@@ -91,7 +91,8 @@ test('identical quote IDs on different hooks and releases render as separate car
   assert.match(html, /data-lookup="replacement\/B\/2"/);
   assert.match(html, /data-trade-settle="recover" data-release="legacy" data-hook="A"\s+data-quote="2"/);
   assert.match(html, /earlier release/);
-  assert.match(html, /Paid 0\.5 pETH for 771\.23234 pUSD/);
+  assert.match(html, /0\.5 pETH → 771\.23234 pUSD/);
+  assert.match(html, /aria-label="Paid 0\.5 pETH for 771\.23234 pUSD"/);
   assert.match(html, /About 5 min left/);
 });
 
