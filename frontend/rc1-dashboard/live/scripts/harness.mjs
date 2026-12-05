@@ -40,10 +40,12 @@ function blockOf(call) {
 }
 
 export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webPort = 18691, forkSource, forkBlock,
-  account, warmAccounts = [], rpcUrls, build = true, profile } = {}) {
+  account, warmAccounts = [], rpcUrls, build = true, profile, dist: distDir } = {}) {
   assert.ok(rpcUrls?.length, 'RPC URLs to intercept');
   mkdirSync(out, { recursive: true });
-  const dist = join(live, 'dist');
+  // `dist` serves another build output (for example a baseline build measured next to the current one); it is never built.
+  const dist = distDir ?? join(live, 'dist');
+  if (distDir) build = false;
   const anvilUrl = `http://127.0.0.1:${anvilPort}`;
   const results = { mode, steps: [], screenshots: [], blockedExternal: [], consoleErrors: [], overflow: {}, faults: [] };
   const children = [];

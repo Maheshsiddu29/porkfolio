@@ -11,6 +11,8 @@
 // fork mode answers the app's public RPC URLs from an anvil fork. MEASURE_PRUNE_BELOW=<block> makes the primary endpoint
 // answer "pruned history unavailable" below that block, as publicnode did on 2026-12-04 for the deployment's first
 // blocks. live mode reads the real public endpoints; the measurement wallet refuses to sign anything.
+// MEASURE_DIST=<dir> serves that build output instead of building (to measure a baseline build and the current one at the
+// same time, on the same fork block, with MEASURE_ANVIL_PORT / MEASURE_WEB_PORT set apart).
 import { join } from 'node:path';
 import { startHarness, root } from './harness.mjs';
 
@@ -23,7 +25,7 @@ const secondary = 'https://sepolia.gateway.tenderly.co';
 const out = join(root, process.env.MEASURE_OUT ?? `cache/ux04/measure/${label}-${mode}`);
 const h = await startHarness({ mode, out, account, rpcUrls: [primary, secondary],
   anvilPort: Number(process.env.MEASURE_ANVIL_PORT ?? 18694), webPort: Number(process.env.MEASURE_WEB_PORT ?? 18695),
-  forkSource: process.env.MEASURE_FORK_URL ?? secondary, forkBlock: process.env.MEASURE_FORK_BLOCK });
+  forkSource: process.env.MEASURE_FORK_URL ?? secondary, forkBlock: process.env.MEASURE_FORK_BLOCK, dist: process.env.MEASURE_DIST });
 const { cdp, waitFor, click, evaluate, setPhase, results, log, fault } = h;
 const timings = results.timings = {};
 const lpResolved = `/Trading settlement result/.test(document.querySelector('#lp-position')?.innerText ?? '')`;
