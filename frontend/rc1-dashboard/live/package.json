@@ -18,7 +18,8 @@
     "capture:ux05": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/capture-ux05.mjs",
     "compare:ux05": "node scripts/compare-ux05.mjs",
     "measure:glass": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/measure-glass.mjs",
-    "qualify:ux05b": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/qualify-ux05b.mjs"
+    "qualify:ux05b": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/qualify-ux05b.mjs",
+    "check:demo02": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/check-demo02.mjs"
   },
   "dependencies": { "viem": "2.57.13" },
   "devDependencies": { "vite": "7.3.6" }

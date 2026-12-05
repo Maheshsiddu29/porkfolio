@@ -40,7 +40,7 @@ function blockOf(call) {
 }
 
 export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webPort = 18691, forkSource, forkBlock,
-  account, warmAccounts = [], rpcUrls, build = true, profile, dist: distDir } = {}) {
+  account, warmAccounts = [], rpcUrls, build = true, profile, dist: distDir, allowOrigins = [] } = {}) {
   assert.ok(rpcUrls?.length, 'RPC URLs to intercept');
   mkdirSync(out, { recursive: true });
   // `dist` serves another build output (for example a baseline build measured next to the current one); it is never built.
@@ -247,7 +247,8 @@ export async function startHarness({ mode = 'fork', out, anvilPort = 18690, webP
     if (msg.method === 'Fetch.requestPaused') {
       const { requestId, request } = msg.params;
       try {
-        if (request.url.startsWith(origin)) return await cdp('Fetch.continueRequest', { requestId });
+        // `allowOrigins`: other local servers a script runs itself (for example a website build next to the dashboard).
+        if (request.url.startsWith(origin) || allowOrigins.some(o => request.url.startsWith(o))) return await cdp('Fetch.continueRequest', { requestId });
         const url = rpcUrls.find(u => request.url.startsWith(u));
         if (url) {
           if (request.method === 'OPTIONS') return await cdp('Fetch.fulfillRequest', { requestId, responseCode: 204, responseHeaders: cors });
