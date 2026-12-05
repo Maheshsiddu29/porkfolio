@@ -264,6 +264,9 @@ try {
     await load('liquidity');
     await connect(publicLp);
     await waitFor(`!!document.querySelector('#lp-position [data-tile="position"]')`, 'LP portfolio', 240_000);
+    // A request restored from an earlier page load may still bring its dialog forward when it settles; let it, then close it.
+    await sleep(3000);
+    await evaluate(`document.querySelectorAll('dialog[open]').forEach(d => d.close())`);
     await shot('07-liquidity');
     for (const route of ['liquidity', 'overview', 'trade', 'activity']) {
       await go(route);
