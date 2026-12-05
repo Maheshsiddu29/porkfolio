@@ -72,7 +72,9 @@ const pages = Array.from(document.querySelectorAll('[data-page]'));
 const aliases = { approvals: 'wallet', lp: 'liquidity', deposit: 'liquidity', start: 'research', why: 'research',
   receipts: 'activity', network: 'overview', lending: 'overview', hooks: 'overview', legacy: 'overview' };
 
-function selectSection() {
+// On a route change focus moves to the main region (so a screen reader starts at the new page). On the first load it stays
+// at the top of the document, so the first Tab reaches the skip link and the navigation.
+function selectSection({ initial = false } = {}) {
   const key = location.hash.slice(1);
   const selected = Object.hasOwn(aliases, key) ? aliases[key] :
     pages.some(el => el.dataset.page === key) ? key : 'overview';
@@ -98,11 +100,11 @@ function selectSection() {
   }
   if (key === 'receipts') activityTab('evidence');
   if (el && el.tagName === 'DETAILS') el.open = true;
-  document.getElementById('main').focus({ preventScroll: true });
+  if (!initial) document.getElementById('main').focus({ preventScroll: true });
   window.scrollTo(0, 0);
   if (el) el.scrollIntoView({ block: 'nearest' });
 }
-window.addEventListener('hashchange', selectSection);
+window.addEventListener('hashchange', () => selectSection());
 
 // Activity: the wallet's own transactions and the recorded deployment evidence are separate tabs, never one list.
 function activityTab(which) {
@@ -194,4 +196,4 @@ bindAnalytics(content, {
   rerender: () => render(),
 });
 refresh();
-selectSection();
+selectSection({ initial: true });

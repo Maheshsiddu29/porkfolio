@@ -165,11 +165,13 @@ function renderExposures(p, at, ready) {
   const cards = items.map(e => {
     const expired = at.timestamp > e.deadline;
     const action = e.state === 'filled' ? 'recover' : 'lapse';
+    // Label and amount on one line; state and in-kind detail on full-width lines below, so long 18-decimal amounts never
+    // squeeze the hook label into a narrow column.
     return `<li data-exposure="${esc(`${e.hookAddress.toLowerCase()}:${e.quoteId}`)}">
-      <div><strong>${e.release ? `${hookTag(e.hook)} <span class="faint">${releaseLabel[e.release]}</span>` : 'Unknown hook'} · #${e.quoteId}</strong>
-        <small>${e.state === 'filled' ? 'Filled' : 'Reserved'} · ${expired ? 'deadline passed' : `settles or expires in ${esc(duration(e.deadline - at.timestamp))}`}</small></div>
-      <div>${amount(e.part, funded)} committed<small>${e.state === 'filled'
-        ? `In kind now: ${amount(e.inKind.counter, counter)}` : `Returns ${amount(e.inKind.funded, funded)} if it lapses`}</small></div>
+      <div class="exposure-head"><strong>${e.release ? `${hookTag(e.hook)} <span class="faint">${releaseLabel[e.release]}</span>` : 'Unknown hook'} · #${e.quoteId}</strong>
+        <span class="exposure-part">${amount(e.part, funded)} committed</span></div>
+      <small>${e.state === 'filled' ? 'Filled' : 'Reserved'} · ${expired ? 'deadline passed' : `settles or expires in ${esc(duration(e.deadline - at.timestamp))}`}</small>
+      <small>${e.state === 'filled' ? `In kind now: ${amount(e.inKind.counter, counter)}` : `Returns ${amount(e.inKind.funded, funded)} if it lapses`}</small>
       ${expired && e.release ? `<button class="btn btn-secondary btn-sm" data-lp-settle="${action}" data-release="${e.release}" data-hook="${e.hook}"
         data-quote="${e.quoteId}" ${ready ? '' : 'disabled'}>${action === 'recover' ? 'Recover in kind' : 'Release reservation'}</button>` : ''}</li>`;
   }).join('');

@@ -214,6 +214,8 @@ h1, h2, h3, h4 { color: var(--text); }
 .field { display: block; padding: 16px 18px; border-radius: var(--r-field); background: var(--glass-well); border: 1px solid var(--line);
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35), inset 0 -1px 0 rgba(255, 255, 255, .03); }
 .field:focus-within { border-color: var(--line-2); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35), 0 0 0 2px rgba(244, 166, 196, .35); }
+/* Keyboard focus inside a well: a solid ring in the action colour (9.7:1 on the well); the soft ring above stays for pointer focus. */
+.field:has(:focus-visible) { box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35), 0 0 0 2px var(--action); }
 .field-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .field-row + .field-row { margin-top: 6px; }
 .field .amount, .field input.amount, .field output.amount { min-width: 0; flex: 1; width: 100%; padding: 0; background: none; border: 0; color: var(--text);
@@ -307,6 +309,8 @@ h1, h2, h3, h4 { color: var(--text); }
 .row-lp { grid-template-columns: 1.2fr 1fr; margin-top: 0; }
 .row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+/* Status tags inside panels wrap rather than overflow on the narrowest phones (320 px); short tags still fit on one line. */
+.panel .tag, .glass .tag { max-width: 100%; white-space: normal; }
 .panel-sub { margin: 4px 0 12px; font-size: 12px; line-height: 18px; color: var(--text-3); }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 
@@ -342,6 +346,9 @@ h1, h2, h3, h4 { color: var(--text); }
 .chart .grid { stroke: var(--grid); stroke-width: 1; }
 .chart .tick { fill: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; }
 .chart .mark:focus, .chart .hit:focus { outline: none; }
+/* SVG marks draw their keyboard focus indicator as a stroke (outlines do not render on SVG children). */
+.chart .hit:focus-visible { stroke: var(--text); stroke-width: 2; }
+.chart .mark:focus-visible > rect:first-child { stroke: var(--action); stroke-width: 1.5; }
 .chart .mark:hover rect, .chart .mark:focus rect { fill: rgba(255, 255, 255, .05); }
 .chart .hit:focus { stroke: var(--action); stroke-width: 2; }
 .chart-figure { margin: 0; min-width: 0; }
@@ -492,8 +499,6 @@ dialog.flow-dialog::backdrop { background: rgba(6, 3, 5, .62); backdrop-filter: 
 .lot .bar { margin-top: 9px; height: 6px; }
 .lot .bar i { background: var(--action); }
 .lot[data-mature="true"] .bar i { background: var(--confirmed); }
-.exposure-list li { align-items: center; }
-.exposure-list li > div:nth-child(2) { text-align: right; }
 .lp-manage { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
 .withdraw-summary { font-size: 13px; }
 .share-presets { display: grid; grid-template-columns: repeat(4, 1fr) 1.2fr; gap: 8px; margin: 14px 0; align-items: center; }
@@ -714,6 +719,16 @@ p.empty-state { color: var(--text-2); font-size: 13.5px; padding: 22px; }
 @media (max-width: 420px) {
   .hero-stats { grid-template-columns: minmax(0, 1fr); }
 }
+/* The narrowest phones (320 px): activity amounts and status go under the title, metrics stack in one column so long
+   numbers never break, and the hero coin shrinks so it does not sit under the status chip. */
+@media (max-width: 360px) {
+  .feed-row { grid-template-columns: 34px minmax(0, 1fr); row-gap: 6px; }
+  .feed-row .feed-amounts, .feed-row .feed-end { grid-column: 2; grid-row: auto; justify-self: start; justify-items: start; text-align: left; }
+  .metrics-strip { grid-template-columns: minmax(0, 1fr); }
+  .metrics-strip > div { border-left: 0 !important; }
+  .metrics-strip > div + div { border-top: 1px solid var(--line); }
+  .hero .coin, .lp-hero .coin { width: 92px; height: 92px; right: -20px; top: -18px; }
+}
 
 /* Browsers without backdrop-filter, and users who ask for less transparency, get near-opaque panels. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -758,10 +773,12 @@ details > summary::after, details[open] > summary::after { content: none; }
 .earnings dd { text-align: left; margin-top: 4px; }
 .earnings dd b { font-size: 15px; }
 .earnings dd small { text-align: left; margin-top: 4px; }
-.exposure-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: start; }
-.exposure-list li > div:nth-child(2) { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-.exposure-list li > div:nth-child(2) small { font-weight: 400; }
-.exposure-list li > button { grid-column: 1 / -1; justify-self: start; }
+.exposure-list li { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.exposure-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.exposure-head strong { white-space: nowrap; }
+.exposure-part { font-weight: 600; font-variant-numeric: tabular-nums; margin-left: auto; }
+.exposure-list li > small { display: block; font-size: 12px; color: var(--text-3); overflow-wrap: anywhere; }
+.exposure-list li > button { align-self: flex-start; margin-top: 6px; }
 .feed-row { row-gap: 0; }
 .feed-row details { margin-top: -4px; }
 .feed-row details > summary { font-size: 11.5px; min-height: 22px; color: var(--text-3); }
