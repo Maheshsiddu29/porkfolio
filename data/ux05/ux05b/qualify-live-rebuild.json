@@ -1,0 +1,67 @@
+{
+ "mode": "live",
+ "checks": {
+  "rebuild: the saved snapshot is back within 2 s of a reset (3 runs)": {
+   "ok": true,
+   "detail": [
+    {
+     "snapshotMs": 102,
+     "readyMs": 5885,
+     "complete": true
+    },
+    {
+     "snapshotMs": 103,
+     "readyMs": 5383,
+     "complete": true
+    },
+    {
+     "snapshotMs": 104,
+     "readyMs": 5604,
+     "complete": true
+    }
+   ]
+  },
+  "rebuild: history is ready and complete again after each reset": {
+   "ok": true,
+   "detail": [
+    {
+     "snapshotMs": 102,
+     "readyMs": 5885,
+     "complete": true
+    },
+    {
+     "snapshotMs": 103,
+     "readyMs": 5383,
+     "complete": true
+    },
+    {
+     "snapshotMs": 104,
+     "readyMs": 5604,
+     "complete": true
+    }
+   ]
+  }
+ },
+ "rebuild": [
+  {
+   "snapshotMs": 102,
+   "readyMs": 5885,
+   "complete": true
+  },
+  {
+   "snapshotMs": 103,
+   "readyMs": 5383,
+   "complete": true
+  },
+  {
+   "snapshotMs": 104,
+   "readyMs": 5604,
+   "complete": true
+  }
+ ],
+ "extraTabs": [],
+ "failures": [],
+ "passed": true,
+ "consoleErrors": [],
+ "blockedExternal": []
+}

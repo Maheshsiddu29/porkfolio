@@ -1,0 +1,27 @@
+✓ fork-only: fresh LP account funded by the impersonated trader {"newLp":"0x0000000000000000000000000000000000ab0003"}
+✓ existing public LP: mature lots, two open trades reconciled to the committed balance, verified net settlement {"publicLp":"0xac0a549a286bb3b1037e66a026847c35fc1d6e36"}
+✓ a new LP sees an empty portfolio with the minimum and holding period explained 
+✓ below-minimum deposit refused before any wallet request 
+✓ the guided deposit lists only the steps the wallet needs 
+✓ step 1 confirmed and verified: exact 1,500 pUSD gateway approval 
+✓ interrupted after step 1 (reload): the remaining steps are rebuilt from chain state 
+✓ interrupted after step 2 (wallet switch and back): only this wallet sees its plan, which resumes at the claim approval 
+✓ interrupted after step 3 (reload): only the deposit remains 
+✓ a rejected deposit sends nothing and keeps the claims; the step is offered again 
+✓ step 4 confirmed; after a reload the position and its 24 h maturity are verified from the chain {"lotBlock":12275275}
+✓ before maturity the withdrawal is not offered, and the panel says why and until when 
+✓ another account's trade commits part of the new LP's capital; the exposure reconciles to the committed balance {"committed":"Open trades you fund ≈16.4 pUSD Committed to open trades: 16.407549 pUSD, 1 open trade. Hook 
+✓ FORK-ONLY time advance of 7200 s: give the second deposit a later maturity than the first 
+✓ two deposits with different maturities are listed separately with block-time progress 
+✓ FORK-ONLY time advance of 79115 s: mature the first lot only 
+✓ first lot mature, second not: partially withdrawable; the stale price withholds combined values, quantities stay 
+✓ the expired trade is recovered in kind from the LP view; the settlement result is negative pUSD with pETH received {"settlement":"−16.407549 pUSD · +0.011820750219346576 pETH"}
+✓ 50% of the eligible amount: previewed by simulation, reviewed, confirmed and paid exactly as claims {"estimate":"373.237738 pUSD · 0.128762328877932553 pETH"}
+✓ claims converted to tokens: pUSD after an exact claim approval, pETH with an existing allowance and no extra request 
+✓ FORK-ONLY time advance of 7214 s: mature the second lot 
+✓ after both lots mature the whole eligible balance is withdrawn 
+✓ a deposit from claims already held skips the conversion steps {"steps":["approve-claims/funded:next","approve-claims/counter:pending","deposit:pending","verify:pending"]}
+✓ during an RPC outage the last verified snapshot stays, labelled with its block 
+✓ wrong network blocks LP actions with a plain instruction 
+✓ tablet (820 px) and mobile (390 px) layouts without horizontal overflow 
+UX-03 LP journey passed: 26 steps, 22 screenshots.

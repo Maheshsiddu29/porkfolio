@@ -1,0 +1,5 @@
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+Suite result: ok. 39 passed; 0 failed; 0 skipped; finished in 54.07s (214.24s CPU time)
+
+Ran 155 test suites in 60.24s (528.83s CPU time): 1134 tests passed, 0 failed, 177 skipped (1311 total tests)

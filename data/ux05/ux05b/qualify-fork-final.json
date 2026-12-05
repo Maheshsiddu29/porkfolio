@@ -1,0 +1,500 @@
+{
+ "mode": "fork",
+ "fork": {
+  "source": "sepolia.gateway.tenderly.co",
+  "block": 12275293,
+  "hash": "0x4a020bfbb365d136e4a2f05c901c1f572c07005cd5572d0799b678f919bab8f0"
+ },
+ "checks": {
+  "keyboard: first Tab reaches the skip link": {
+   "ok": true,
+   "detail": {
+    "tag": "A",
+    "id": null,
+    "cls": "skip",
+    "text": "Skip to content",
+    "visible": true,
+    "ring": true,
+    "focusVisible": true,
+    "inside": null
+   }
+  },
+  "keyboard: skip link moves focus to the main region": {
+   "ok": true,
+   "detail": "main"
+  },
+  "keyboard: 40 Tab stops on Overview are all visible": {
+   "ok": true,
+   "detail": []
+  },
+  "keyboard: every Tab stop shows a focus indicator": {
+   "ok": true,
+   "detail": []
+  },
+  "keyboard: Enter on a navigation link opens the page": {
+   "ok": true
+  },
+  "keyboard: Activity tabs follow the arrow keys": {
+   "ok": true,
+   "detail": {
+    "tab1": {
+     "sel": "evidence",
+     "focus": "evidence",
+     "evidence": true
+    },
+    "tab2": {
+     "sel": "wallet",
+     "focus": "wallet"
+    }
+   }
+  },
+  "keyboard: strategy cards change by arrow keys with a visible indicator": {
+   "ok": true,
+   "detail": {
+    "radios": [
+     "kind:sellA",
+     "kind:sellB"
+    ],
+    "before": "sellA",
+    "after": "sellB",
+    "ring": {
+     "tag": "INPUT",
+     "id": null,
+     "cls": null,
+     "text": "",
+     "visible": true,
+     "ring": true,
+     "focusVisible": true,
+     "inside": null
+    }
+   }
+  },
+  "keyboard: slippage settings open and close by Enter": {
+   "ok": true
+  },
+  "names deposit dialog": {
+   "ok": true,
+   "detail": {
+    "controls": 6,
+    "fields": 4,
+    "unnamed": [],
+    "unlabelled": [],
+    "duplicates": [],
+    "broken": []
+   }
+  },
+  "dialog deposit: focus moves in on open": {
+   "ok": true,
+   "detail": {
+    "tag": "DIALOG",
+    "id": "deposit-panel",
+    "cls": "flow-dialog",
+    "text": "Deposit liquidity AmountApprovalsReviewC",
+    "visible": true,
+    "ring": true,
+    "focusVisible": true,
+    "inside": true
+   }
+  },
+  "dialog deposit: Tab and Shift+Tab stay inside (29 presses)": {
+   "ok": true,
+   "detail": []
+  },
+  "dialog deposit: every focus stop shows a focus indicator": {
+   "ok": true,
+   "detail": []
+  },
+  "dialog deposit: Escape closes it": {
+   "ok": true
+  },
+  "dialog deposit: focus returns to the opener": {
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "id": null,
+    "cls": "btn",
+    "text": "Deposit",
+    "visible": true,
+    "ring": true,
+    "focusVisible": true,
+    "inside": null
+   }
+  },
+  "names withdraw dialog": {
+   "ok": true,
+   "detail": {
+    "controls": 7,
+    "fields": 1,
+    "unnamed": [],
+    "unlabelled": [],
+    "duplicates": [],
+    "broken": []
+   }
+  },
+  "dialog withdraw: focus moves in on open": {
+   "ok": true,
+   "detail": {
+    "tag": "DIALOG",
+    "id": "withdraw-panel",
+    "cls": "flow-dialog",
+    "text": "Withdraw liquidity Connect a Sepolia wal",
+    "visible": true,
+    "ring": true,
+    "focusVisible": true,
+    "inside": true
+   }
+  },
+  "dialog withdraw: Tab and Shift+Tab stay inside (29 presses)": {
+   "ok": true,
+   "detail": []
+  },
+  "dialog withdraw: every focus stop shows a focus indicator": {
+   "ok": true,
+   "detail": []
+  },
+  "dialog withdraw: close button (Enter) closes it": {
+   "ok": true
+  },
+  "dialog withdraw: focus returns to the opener": {
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "id": null,
+    "cls": "btn",
+    "text": "Withdraw",
+    "visible": true,
+    "ring": true,
+    "focusVisible": true,
+    "inside": null
+   }
+  },
+  "names swap review dialog": {
+   "ok": true,
+   "detail": {
+    "controls": 1,
+    "fields": 8,
+    "unnamed": [],
+    "unlabelled": [],
+    "duplicates": [],
+    "broken": []
+   }
+  },
+  "dialog swap review: focus moves in on open": {
+   "ok": true,
+   "detail": {
+    "tag": "DIALOG",
+    "id": "swap-dialog",
+    "cls": "flow-dialog",
+    "text": "Review swap \u2713 \u2713 Approve token Already ap",
+    "visible": true,
+    "ring": true,
+    "focusVisible": true,
+    "inside": true
+   }
+  },
+  "dialog swap review: Tab and Shift+Tab stay inside (29 presses)": {
+   "ok": true,
+   "detail": []
+  },
+  "dialog swap review: every focus stop shows a focus indicator": {
+   "ok": true,
+   "detail": []
+  },
+  "dialog swap review: Escape closes it": {
+   "ok": true
+  },
+  "dialog swap review: focus returns to the opener": {
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "id": "trade-continue",
+    "cls": "btn",
+    "text": "Review swap",
+    "visible": true,
+    "ring": true,
+    "focusVisible": true,
+    "inside": null
+   }
+  },
+  "names page overview": {
+   "ok": true,
+   "detail": {
+    "controls": 19,
+    "fields": 0,
+    "unnamed": [],
+    "unlabelled": [],
+    "duplicates": [],
+    "broken": []
+   }
+  },
+  "names page trade": {
+   "ok": true,
+   "detail": {
+    "controls": 17,
+    "fields": 8,
+    "unnamed": [],
+    "unlabelled": [],
+    "duplicates": [],
+    "broken": []
+   }
+  },
+  "names page liquidity": {
+   "ok": true,
+   "detail": {
+    "controls": 20,
+    "fields": 0,
+    "unnamed": [],
+    "unlabelled": [],
+    "duplicates": [],
+    "broken": []
+   }
+  },
+  "names page activity": {
+   "ok": true,
+   "detail": {
+    "controls": 25,
+    "fields": 7,
+    "unnamed": [],
+    "unlabelled": [],
+    "duplicates": [],
+    "broken": []
+   }
+  },
+  "names page wallet": {
+   "ok": true,
+   "detail": {
+    "controls": 15,
+    "fields": 3,
+    "unnamed": [],
+    "unlabelled": [],
+    "duplicates": [],
+    "broken": []
+   }
+  },
+  "names page research": {
+   "ok": true,
+   "detail": {
+    "controls": 13,
+    "fields": 0,
+    "unnamed": [],
+    "unlabelled": [],
+    "duplicates": [],
+    "broken": []
+   }
+  },
+  "rebuild: the saved snapshot is back within 2 s of a reset (3 runs)": {
+   "ok": true,
+   "detail": [
+    {
+     "snapshotMs": 114,
+     "readyMs": 4086,
+     "complete": true
+    },
+    {
+     "snapshotMs": 104,
+     "readyMs": 3866,
+     "complete": true
+    },
+    {
+     "snapshotMs": 105,
+     "readyMs": 4799,
+     "complete": true
+    }
+   ]
+  },
+  "rebuild: history is ready and complete again after each reset": {
+   "ok": true,
+   "detail": [
+    {
+     "snapshotMs": 114,
+     "readyMs": 4086,
+     "complete": true
+    },
+    {
+     "snapshotMs": 104,
+     "readyMs": 3866,
+     "complete": true
+    },
+    {
+     "snapshotMs": 105,
+     "readyMs": 4799,
+     "complete": true
+    }
+   ]
+  },
+  "width 1440 overview: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 1440 trade: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 1440 liquidity: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 1440 activity: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 1440 wallet: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 1440 research: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 1024 overview: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 1024 trade: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 1024 liquidity: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 1024 activity: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 1024 wallet: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 1024 research: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 820 overview: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 820 trade: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 820 liquidity: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 820 activity: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 820 wallet: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 820 research: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 390 overview: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 390 trade: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 390 liquidity: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 390 activity: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 390 wallet: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 390 research: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 320 overview: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 320 trade: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 320 liquidity: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 320 activity: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 320 wallet: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 320 research: no horizontal overflow, nothing outside its panel": {
+   "ok": true
+  },
+  "width 320 deposit sheet fits": {
+   "ok": true,
+   "detail": {
+    "width": 320,
+    "scroll": 320,
+    "client": 320,
+    "right": 320,
+    "sticking": []
+   }
+  },
+  "width 320 withdraw sheet fits": {
+   "ok": true,
+   "detail": {
+    "width": 320,
+    "scroll": 320,
+    "client": 320,
+    "right": 320,
+    "sticking": []
+   }
+  }
+ },
+ "rebuild": [
+  {
+   "snapshotMs": 114,
+   "readyMs": 4086,
+   "complete": true
+  },
+  {
+   "snapshotMs": 104,
+   "readyMs": 3866,
+   "complete": true
+  },
+  {
+   "snapshotMs": 105,
+   "readyMs": 4799,
+   "complete": true
+  }
+ ],
+ "overviewTabOrder": [
+  "BUTTON#refresh-live Refresh",
+  "A Trade",
+  "A Add liquidity",
+  "SPAN ",
+  "SPAN ",
+  "SPAN ",
+  "SPAN ",
+  "SPAN ",
+  "SPAN ",
+  "SUMMARY What these parts mean",
+  "BUTTON 24 h",
+  "BUTTON All",
+  "circle ",
+  "circle ",
+  "SUMMARY Table view and method",
+  "BUTTON 24 h",
+  "BUTTON All",
+  "SUMMARY Per-hook totals and table view",
+  "SUMMARY Reserve accounting",
+  "SUMMARY Contracts, pricing & network",
+  "A Docs",
+  "A Developers",
+  "A Website",
+  "A Research & demo",
+  "body",
+  "A Skip to content",
+  "A Porkfolio",
+  "A Overview",
+  "A Trade",
+  "A Liquidity",
+  "A Activity",
+  "A Docs",
+  "A#wallet-link Connect wallet",
+  "BUTTON#refresh-live Refresh",
+  "A Trade",
+  "A Add liquidity",
+  "SPAN ",
+  "SPAN ",
+  "SPAN ",
+  "SPAN "
+ ],
+ "extraTabs": [],
+ "failures": [],
+ "passed": true,
+ "consoleErrors": [],
+ "blockedExternal": []
+}

@@ -1,0 +1,6 @@
+fork exit=0 seconds=148 APP-05 fork browser test passed: 15 steps, 16 screenshots.
+guided exit=0 seconds=111 UX-02 guided journey passed: 15 steps, 11 screenshots.
+lp exit=0 seconds=242 UX-03 LP journey passed: 26 steps, 22 screenshots.
+ux04 exit=0 seconds=87 UX-04 journey passed: 11 steps, 16 screenshots.
+judge exit=0 seconds=250 DEMO-01 judge journey passed: 16 steps, 34 screenshots.
+DONE

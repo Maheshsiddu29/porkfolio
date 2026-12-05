@@ -1,0 +1,17 @@
+✓ website quickstart: six steps, token disclaimer, links into the live dashboard {"liveLp":"http://127.0.0.1:18671/live/#lp"}
+✓ read-only: live reserve, both quotes, six confirmed receipts; a quote above fundable capital is refused {"fundablePUSD":"112855951808","refusedPUSD":"112856"}
+✓ fresh judge: connected; wrong network flagged and LP actions hidden; restored 
+✓ no Sepolia ETH: the approval is refused before the wallet opens 
+✓ no test tokens: the guide refuses the Hook A sale before any approval {"ethWei":"50000000000000000"}
+✓ judge funded through fund_judge.py (preview, sign, re-checked broadcast, verified receipt): all six steps done {"transfers":["Verified 0x3a1e0de9a6ee7c608a577feae9f06d7cdf9a1e6f186fa8cab9474b2159e3b82c: block 12275280,
+✓ four exact approvals confirmed (pETH and pUSD to Permit2, Permit2 to the Universal Router, 7-day expiry) 
+✓ below-minimum deposit refused before any transaction; a wallet rejection is reported and nothing recorded 
+✓ 1,000 pUSD deposited in four verified steps; 24 h countdown shown; early withdrawal refused with its reason {"steps":["Approve the claim gateway","Mint ERC-6909 claims","Approve the shard for claims","Deposit to the sh
+✓ Hook A exact-input sale opened a commitment funded by the shared reserve, including the judge {"quoteId":"5","pUSDOut":"694786504","committedDelta":"694786504","fundableDelta":"-205213496"}
+✓ Hook A recycle settled commitment to its original funders; committed pUSD returned to its prior value {"quoteId":"5"}
+✓ Hook B exact-output buy from the same reserve, then recycled to its original funders {"quoteId":"5"}
+✓ stale oracle after 24 h of fork time: trading pauses with an explanation; receipts stay available 
+✓ matured withdrawal previewed and executed without the oracle; claims converted back to pUSD 
+✓ public RPC failure: the dashboard reports Unavailable and retries; receipts and guidance stay readable {"status":"Showing the snapshot saved in this browser: block 12,275,385, read 2026-12-05 10:19:03 UTC (2 s ago). It
+✓ mobile 390 x 844: dashboard and website without horizontal overflow 
+DEMO-01 judge journey passed: 16 steps, 34 screenshots.

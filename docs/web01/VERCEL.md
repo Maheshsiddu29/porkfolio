@@ -112,7 +112,8 @@ On the HTTPS preview, not on a file URL:
 - Dashboard `/live/`: **Start here** (button in the overview heading) shows six steps that follow the wallet's state; **What this demo shows** and **Confirmed receipts** (six Etherscan links) render without a wallet. Status becomes Live, Stale, or Unavailable. An RPC failure or a two-minute-old snapshot stays labelled and does not fall back to RC1 numbers. An expired or missing oracle shows "Pricing unavailable" while backing, capital, and lending stay visible. The hook cards show the replacement hooks (`0x2bA6…4888` and `0x1a89…c888`, registry IDs 3 and 4). The Legacy settlement panel shows the LIVE-02 hooks (`0xcac2…f4888` and `0x5867…0888`).
 - Wallet: MetaMask connects on HTTPS, shows Sepolia, and offers a switch when the wallet is on another chain. Rejecting the prompt leaves the page usable. No private RPC host appears in the network panel; reads go to `ethereum-sepolia-rpc.publicnode.com`.
 - View the built JavaScript. It must not contain a private key, keystore, mnemonic, or keyed RPC URL. `git ls-files` must not list `.env` other than the website example, `*.key`, or `keystore/`.
-- Desktop and phone widths: the live nav is a row at 1280px and a Menu button at 390px. The trade form stacks on a narrow screen. The RC1 tables become labelled rows.
+- Desktop and phone widths: the live nav is a row at 1280px and, since UX-05, a fixed tab bar at 390px. The trade form stacks on a narrow screen. The RC1 tables become labelled rows.
+- The full UX-05 preview checklist (widths, dialogs, MetaMask, RPC and oracle failures, promotion and rollback) is [docs/ux05/VERCEL_PREVIEW_CHECKLIST.md](../ux05/VERCEL_PREVIEW_CHECKLIST.md).
 
 ## Later checks (DEMO-01, RELEASE-02)
 
