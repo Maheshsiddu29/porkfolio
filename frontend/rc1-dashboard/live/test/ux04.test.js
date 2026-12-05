@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { keccak256, toHex } from 'viem';
 import { deployment, releases, router02 } from '../deployments.js';
-import { chosenPeriod, renderCapital, renderHookActivity, renderReserveHistory, reserveComposition, supportedPeriods } from '../analytics.js';
+import { chosenPeriod, renderCapital, renderHookActivity, renderMetrics, renderReserveHistory, reserveComposition, supportedPeriods } from '../analytics.js';
 import { filterActivity, mergeActivity, renderActivity } from '../activity.js';
 import { freshness, isConnectivityError, makeReader, oracleStatus, tradableSnapshot, verifyEndpoint } from '../read.js';
 import { renderLive } from '../view.js';
@@ -28,9 +28,11 @@ test('reserve composition: parts never overlap and add up to the physical balanc
   for (const t of [c.funded, c.counter]) assert.equal(t.unlocked + t.queuedExit + t.commitments + t.owed + t.unallocated, t.total);
   assert.equal(reserveComposition({ ...reserve, physical: [900_000_000n, 0n] }, capital), null, 'physical below backing + owed');
   assert.equal(reserveComposition(reserve, null), null, 'locks unknown: no guess');
+  // The metric strip carries the raw values; the allocation panel draws them on one scale.
+  const metrics = renderMetrics(snapshot);
+  assert.match(metrics, /data-metric="fundable" data-raw="500000000"/);
+  assert.match(metrics, /data-metric="committed" data-raw="300000000"/);
   const html = renderCapital(snapshot);
-  assert.match(html, /data-metric="fundable" data-raw="500000000"/);
-  assert.match(html, /data-metric="committed" data-raw="300000000"/);
   assert.match(html, /Fundable now <b>500 pUSD<\/b> <small>part of free pUSD, not added<\/small>/);
   assert.match(html, /26\.08% committed/, '300 / (300 + 850)');
 });

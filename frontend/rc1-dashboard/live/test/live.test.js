@@ -36,7 +36,8 @@ test('live values retain the exact 6 and 18 decimal amounts and render the share
   assert.match(html, /Testnet-equivalent value/);
   assert.match(html, new RegExp(deployment.pools.poolIdA));
   assert.match(html, new RegExp(deployment.pools.poolIdB));
-  assert.equal(html.match(/Funding path available/g).length, 2);
+  // Once per hook card and once in the network snapshot.
+  assert.equal(html.match(/Funding path available/g).length, 3);
   assert.deepEqual([...liveHeader().matchAll(/<a href="#(\w+)">/g)].map(m => m[1]),
     ['overview', 'trade', 'liquidity', 'activity']);
 });

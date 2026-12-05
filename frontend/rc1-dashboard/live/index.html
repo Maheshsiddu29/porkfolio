@@ -18,11 +18,15 @@
     <section data-page="trade" id="trade" class="task-page live-wallet" aria-labelledby="trade-title" hidden></section>
     <section data-page="liquidity" id="lp" class="task-page live-wallet" aria-labelledby="lp-title" hidden></section>
     <section data-page="activity" id="activity" class="task-page" hidden>
-      <h1>Activity</h1>
-      <div id="session-activity"></div>
-      <details id="recorded-evidence" class="disclosure"><summary>Recorded deployment evidence</summary>
+      <div class="page-head"><div><h1>Activity</h1><p id="activity-sub">Transactions of this wallet on Ethereum Sepolia.</p></div>
+        <div class="seg activity-tabs" role="tablist" aria-label="Activity source">
+          <button type="button" role="tab" id="tab-wallet" aria-controls="session-activity" aria-selected="true" aria-pressed="true" data-activity-tab="wallet">Your wallet</button>
+          <button type="button" role="tab" id="tab-evidence" aria-controls="recorded-evidence" aria-selected="false" aria-pressed="false" data-activity-tab="evidence" tabindex="-1">Deployment evidence</button></div></div>
+      <div id="session-activity" role="tabpanel" aria-labelledby="tab-wallet"></div>
+      <section id="recorded-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
+        <p class="note" style="margin:0 0 12px">Public Sepolia transactions recorded when the deployment was verified. Read-only evidence, never mixed with your wallet's activity.</p>
         <section id="receipts" aria-labelledby="receipts-title"></section>
-      </details>
+      </section>
     </section>
     <section data-page="wallet" id="wallet" class="task-page live-wallet" aria-labelledby="wallet-title" hidden></section>
     <section data-page="research" id="research" class="task-page" hidden>

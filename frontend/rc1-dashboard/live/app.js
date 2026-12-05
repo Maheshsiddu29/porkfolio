@@ -1,10 +1,11 @@
 import { freshness, isRateLimited, makeClient, makeReader, refreshDelay, savedSnapshot, tradableSnapshot } from './read.js';
-import { currentOracle, liveFooterLinks, liveHeader, renderLive } from './view.js';
+import { currentOracle, liveFooterLinks, liveHeader, networkLabel, renderLive } from './view.js';
 import { renderReceipts, renderWhy } from './guide.js';
 import { mountWallet } from './wallet.js';
 import { openHistoryStore } from './index-store.js';
 import { makeHistory, scope } from './history.js';
 import { bindAnalytics } from './analytics.js';
+import { closeAll } from './dialogs.js';
 
 document.getElementById('live-header').innerHTML = liveHeader();
 document.getElementById('site-links').innerHTML = liveFooterLinks();
@@ -52,6 +53,12 @@ function render(now = Date.now()) {
   }
   lastStatus = freshness(state, now);
   lastOracle = currentOracle(state.snapshot, lastStatus, now);
+  const net = document.getElementById('net-status');
+  if (net.dataset.status !== lastStatus) {
+    net.dataset.status = lastStatus;
+    net.setAttribute('aria-label', `Ethereum Sepolia: ${networkLabel(lastStatus).toLowerCase()}`);
+    net.title = `Ethereum Sepolia · ${networkLabel(lastStatus)}`;
+  }
   wallet?.render();
 }
 
@@ -74,12 +81,46 @@ function selectSection() {
     hooks: 'deployment-details', network: 'deployment-details', lending: 'deployment-details', legacy: 'deployment-details',
     deposit: 'deposit-panel' };
   const target = Object.hasOwn(disclosures, key) && disclosures[key];
-  if (target) document.getElementById(target).open = true;
+  // A route change closes the open transaction dialogs of the page being left; a request keeps running and its
+  // panel shows it again. A route to a dialog (#deposit) opens it over its page.
+  closeAll(document.getElementById('main'));
+  const el = target && document.getElementById(target);
+  if (el?.tagName === 'DIALOG') {
+    window.scrollTo(0, 0);
+    if (!el.open) el.showModal();
+    return;
+  }
+  if (key === 'receipts') activityTab('evidence');
+  if (el && el.tagName === 'DETAILS') el.open = true;
   document.getElementById('main').focus({ preventScroll: true });
   window.scrollTo(0, 0);
-  if (target) document.getElementById(target).scrollIntoView({ block: 'nearest' });
+  if (el) el.scrollIntoView({ block: 'nearest' });
 }
 window.addEventListener('hashchange', selectSection);
+
+// Activity: the wallet's own transactions and the recorded deployment evidence are separate tabs, never one list.
+function activityTab(which) {
+  for (const tab of document.querySelectorAll('[data-activity-tab]')) {
+    const on = tab.dataset.activityTab === which;
+    tab.setAttribute('aria-selected', String(on));
+    tab.setAttribute('aria-pressed', String(on));
+    tab.tabIndex = on ? 0 : -1;
+  }
+  document.getElementById('session-activity').hidden = which !== 'wallet';
+  document.getElementById('recorded-evidence').hidden = which !== 'evidence';
+  document.getElementById('activity-sub').textContent = which === 'wallet'
+    ? 'Transactions of this wallet on Ethereum Sepolia.' : 'Recorded public transactions of the deployment, read-only.';
+}
+document.querySelector('.activity-tabs').addEventListener('click', event => {
+  const tab = event.target.closest('[data-activity-tab]');
+  if (tab) activityTab(tab.dataset.activityTab);
+});
+document.querySelector('.activity-tabs').addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  const next = document.querySelector('[data-activity-tab][aria-selected="false"]');
+  activityTab(next.dataset.activityTab);
+  next.focus();
+});
 document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
   document.getElementById('main').focus();
@@ -120,7 +161,7 @@ async function refresh() {
 }
 
 content.addEventListener('click', (event) => {
-  if (event.target.closest('#refresh-live') && !state.busy && (!failures || Date.now() >= nextRefresh)) refresh();
+  if (event.target.closest('#refresh-live, [data-refresh]') && !state.busy && (!failures || Date.now() >= nextRefresh)) refresh();
 });
 document.addEventListener('visibilitychange', () => {
   render();
