@@ -115,3 +115,12 @@ test('pages contain no machine paths, secrets or live-value claims', () => {
   assert.match(bySlug.evidence.html, /not live/);
   assert.match(bySlug.overview.html, /disabled on Sepolia/);
 });
+
+test('Using the app explains how to request test tokens; the SDK guide points to it', async () => {
+  const { tokenRequestUrl, TOKEN_REQUEST_TERMS } = await import('../../rc1-dashboard/live/token-request.js');
+  const app = bySlug.app.html;
+  assert.ok(ids(app).has('test-tokens'));
+  assert.ok(app.includes(`href="${esc(tokenRequestUrl())}" target="_blank" rel="noopener noreferrer">Request demo tokens`));
+  for (const term of TOKEN_REQUEST_TERMS) assert.ok(app.includes(esc(term)), term);
+  assert.match(bySlug.sdk.html, /href="\/docs\/app\/#test-tokens"/);
+});

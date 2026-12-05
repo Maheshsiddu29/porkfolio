@@ -58,3 +58,16 @@ test('the judge quickstart links into the live dashboard and labels the test tok
   assert.match(html, /disabled on Sepolia/);
   assert.doesNotMatch(html, /The site and dashboard are read-only/);
 });
+
+test('the quickstart offers a public GitHub issue for demo tokens, with its conditions, on the project repository', async () => {
+  const { TOKEN_REQUEST_REPOSITORY, TOKEN_REQUEST_TERMS, tokenRequestUrl } = await import('../../rc1-dashboard/live/token-request.js');
+  const { REPOSITORY } = await import('../build/docs-data.js');
+  assert.equal(TOKEN_REQUEST_REPOSITORY, REPOSITORY, 'requests go to the repository the docs link to');
+  const html = renderPage(readRecording(), 'https://dash.example/');
+  const card = html.slice(html.indexOf('id="request-tokens"'), html.indexOf('</article>', html.indexOf('id="request-tokens"')));
+  assert.ok(card.includes(`href="${tokenRequestUrl().replaceAll('&', '&amp;')}" target="_blank" rel="noopener noreferrer">Request demo tokens`));
+  assert.match(card, /opens a public GitHub issue in a new tab/);
+  for (const term of TOKEN_REQUEST_TERMS) assert.ok(card.includes(term), term);
+  assert.ok(card.includes(liveLink('https://dash.example/', 'wallet')));
+  assert.match(html, /Request Porkfolio test tokens/);
+});

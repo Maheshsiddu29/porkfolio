@@ -62,7 +62,8 @@ npm pack ./sdk                       # writes porkfolio-sdk-0.3.0-rc2.tgz
 
 cd ../your-app
 npm install ../porkfolio/porkfolio-sdk-0.3.0-rc2.tgz viem@2.57.13`, { title: 'shell', lang: 'sh' })}
-        <p>The package is ESM. It exports TypeScript declarations, the generated ABIs (<code>live02Abis</code>, <code>router02Abis</code>) and the pinned deployment manifests.</p>` },
+        <p>The package is ESM. It exports TypeScript declarations, the generated ABIs (<code>live02Abis</code>, <code>router02Abis</code>) and the pinned deployment manifests.</p>
+        ${callout('note', '<strong>Test tokens for Sepolia.</strong> The read and quote examples need no tokens. To send transactions from your own account on Sepolia, request 3,000 pUSD and 1 pETH with a public GitHub issue (<a href="/docs/app/#test-tokens">Request test tokens</a>); distribution is manual, and Sepolia ETH for gas comes from a public faucet. The fork examples fund their own accounts.')}` },
       { id: 'concepts', title: 'Concepts', html: `
         <ul>
           <li><strong>Two releases share one shard.</strong> <code>replacement</code> (hooks 3 and 4, the eligibility-aware router) is the default for new trades. <code>legacy</code> (hooks 1 and 2) is used only to settle its own commitments.</li>

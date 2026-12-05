@@ -179,6 +179,12 @@ footer .mascot { width: clamp(4rem, 8vw, 6rem); }
 .quick-steps p, .path li, .fallback, .token-note { color: var(--secondary); }
 .step-no { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--pink); color: #160810; font-weight: 700; }
 .token-note { margin-top: 1.5rem; padding: 1rem 1.2rem; border: 1px solid #ff007a66; border-radius: 1rem; }
+.token-request { margin-top: 1rem; padding: 1.4rem 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.2rem 2rem; align-items: center; }
+.token-request h3 { margin: .2rem 0 .6rem; font-size: 1.35rem; font-weight: 560; }
+.token-request ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; color: var(--secondary); }
+.token-request li:first-child { color: var(--ink); }
+.token-request-actions { display: grid; gap: .7rem; justify-items: center; text-align: center; }
+@media (max-width: 900px) { .token-request { grid-template-columns: minmax(0, 1fr); } .token-request-actions { justify-items: stretch; } .token-request-actions .button { justify-content: center; } }
 .token-note strong { color: var(--ink); }
 .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .path { padding: 1.4rem; display: grid; align-content: start; gap: .5rem; }
@@ -187,3 +193,6 @@ footer .mascot { width: clamp(4rem, 8vw, 6rem); }
 .path .button { justify-self: start; }
 .fallback { margin-top: 1.5rem; max-width: 52em; }
 @media (max-width: 900px) { .quick-steps, .paths { grid-template-columns: minmax(0, 1fr); } }
+
+/* Visually hidden text for screen readers. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,4 +1,5 @@
 import { dashboardLink, liveLink } from '../build/links.js';
+import { TOKEN_REQUEST_TERMS, tokenRequestUrl } from '../../rc1-dashboard/live/token-request.js';
 
 const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -41,14 +42,27 @@ const steps = [
   ['Connect a wallet', 'Use MetaMask or another browser wallet. The dashboard signs only from a direct account and asks you to review every transaction.'],
   ['Switch to Ethereum Sepolia', 'Chain ID 11155111. The dashboard offers the switch and never sends on another network.'],
   ['Get Sepolia ETH for gas', 'Use a public Sepolia faucet. The whole journey needs an estimated 6.3 million gas; 0.05 Sepolia ETH leaves ample room.'],
-  ['Get Porkfolio test tokens', 'Send your address to the Porkfolio team. After review, the team transfers 3,000 pUSD and 1 pETH with ordinary ERC-20 transfers. There is no faucet.'],
+  ['Request Porkfolio test tokens', 'Open a public GitHub issue with your Sepolia address. After review, the team transfers 3,000 pUSD and 1 pETH with ordinary ERC-20 transfers. There is no faucet.'],
   ['Choose your path', 'Provide liquidity, trade through both hooks, or explore read-only.'],
 ];
+/**
+ * Demo-token request: a prefilled public GitHub issue (no address here; the live app's Wallet page fills in the connected
+ * address and offers a copy button). Nothing is sent automatically.
+ */
+function tokenRequest(dashboard) {
+  return `<article id="request-tokens" class="glass token-request" aria-labelledby="request-tokens-title">
+    <div><p class="kicker">Demo tokens</p><h3 id="request-tokens-title">Request 3,000 pUSD and 1 pETH.</h3>
+      <ul>${TOKEN_REQUEST_TERMS.map(t => `<li>${escape(t)}</li>`).join('')}</ul></div>
+    <div class="token-request-actions"><a class="button pink" href="${escape(tokenRequestUrl())}" target="_blank" rel="noopener noreferrer">Request demo tokens<span class="sr"> (opens a public GitHub issue in a new tab)</span></a>
+      <a class="quiet-link" href="${escape(liveLink(dashboard, 'wallet'))}">Fill in your address from the app’s Wallet page</a></div>
+  </article>`;
+}
 function judges(dashboard) {
   return `<section id="judges" class="shell section"><div class="section-title"><div><p class="kicker">Judge quickstart</p>
     <h2>Try it on Sepolia.</h2></div><p class="sub">Ethereum Sepolia · Test tokens with no value</p></div>
     <ol class="quick-steps">${steps.map(([title, body], i) => `<li class="glass"><span class="step-no" aria-hidden="true">${i + 1}</span>
       <strong>${title}</strong><p>${body}</p></li>`).join('')}</ol>
+    ${tokenRequest(dashboard)}
     <p class="token-note"><strong>pUSD and pETH are Porkfolio test tokens.</strong> They have a fixed supply and no value, and they cannot be
       redeemed for USDC, ETH or anything else. This is an unaudited testnet demonstration.</p>
     <div class="paths">

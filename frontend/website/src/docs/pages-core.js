@@ -1,6 +1,7 @@
 import { liveLink } from '../../build/links.js';
 import { source } from '../../build/docs-data.js';
-import { badge, callout, ext, figure, table } from './layout.js';
+import { badge, callout, esc, ext, figure, table } from './layout.js';
+import { TOKEN_REQUEST_TERMS, tokenRequestUrl } from '../../../rc1-dashboard/live/token-request.js';
 
 const P = '/docs/figures/protocol/';
 const R = '/docs/figures/research/';
@@ -74,10 +75,14 @@ export function app({ live02, router02 }, dashboard) {
       { id: 'before-you-start', title: 'Before you start', html: `
         <ul>
           <li>Use a browser wallet with a directly controlled account on Ethereum Sepolia (chain ID 11155111), and some Sepolia ETH for gas.</li>
-          <li>pUSD (6 decimals) and pETH (18 decimals) have a fixed supply. There is no mint function and no faucet. The team distributes test tokens by ordinary transfers. The <a href="/#judges">quickstart on the website</a> explains how to ask.</li>
+          <li>pUSD (6 decimals) and pETH (18 decimals) have a fixed supply. There is no mint function and no faucet. The team distributes test tokens by ordinary transfers after a request (see <a href="#test-tokens">Request test tokens</a>).</li>
           <li>Every transaction is reviewed before your wallet signs it, and a quote can expire before it is included in a block.</li>
         </ul>
         <p>The app has four views: ${a('overview', 'Overview')}, ${a('trade', 'Trade')}, ${a('liquidity', 'Liquidity')} and ${a('activity', 'Activity')}. Activity lists transactions confirmed during the current page session only.</p>` },
+      { id: 'test-tokens', title: 'Request test tokens', html: `
+        <p>To trade or provide liquidity you need 3,000 pUSD and 1 pETH on Ethereum Sepolia. Request them with a prefilled GitHub issue. The app's ${a('wallet', 'Wallet')} page fills in your connected address and has a copy button; the button below opens the same issue with a placeholder for the address.</p>
+        <p><a class="button pink" href="${esc(tokenRequestUrl())}" target="_blank" rel="noopener noreferrer">Request demo tokens<span class="sr"> (opens a public GitHub issue in a new tab)</span></a></p>
+        ${callout('warning', `<ul>${TOKEN_REQUEST_TERMS.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`)}` },
       { id: 'liquidity', title: 'Providing liquidity', html: `
         <p>A pUSD deposit takes four reviewed transactions:</p>
         <ol class="steps"><li>Approve the ClaimGateway for the exact amount.</li><li>Convert the amount to PoolManager ERC-6909 claims.</li>

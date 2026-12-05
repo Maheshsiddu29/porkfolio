@@ -4,6 +4,7 @@ import { int, units } from '../lib/num.js';
 import { deployment, explorer, releaseLabel, router02 } from './deployments.js';
 import { LPS, RECEIPTS } from './evidence.js';
 import { accountType } from './transaction.js';
+import { tokenRequestShort } from './demo-tokens.js';
 
 const { funded, counter } = deployment.tokens;
 /** Per-judge test-token allocation sent by the owner on request (script/demo01/fund_judge.py ALLOCATION). */
@@ -53,8 +54,9 @@ export function renderStart({ wallets = 0, session = {}, snapshot, readError = f
   const tokensState = u === null ? 'todo' : lpReady && traderReady ? 'done' : (u > 0n || w > 0n) ? 'warn' : 'todo';
   const tokensStep = step(5, tokensState, 'Get Porkfolio test tokens', `<p>${u === null ? 'Your pUSD and pETH balances appear after connecting.'
     : `You hold ${tokenAmount(u, funded)} and ${tokenAmount(w, counter)}.`}
-    Send your address to the Porkfolio team. After review, the team transfers
-    ${tokenAmount(JUDGE_ALLOCATION.funded, funded)} and ${tokenAmount(JUDGE_ALLOCATION.counter, counter)} to it with ordinary ERC-20 transfers. There is no faucet.</p>
+    Request them with a public GitHub issue. After review, the team transfers
+    ${tokenAmount(JUDGE_ALLOCATION.funded, funded)} and ${tokenAmount(JUDGE_ALLOCATION.counter, counter)} to your address with ordinary ERC-20 transfers. There is no faucet.</p>
+    ${tokensState === 'done' ? '' : tokenRequestShort(onSepolia ? session.account : null)}
     <p class="note start-disclaimer"><strong>pUSD and pETH are test tokens.</strong> They have a fixed supply, no value, and cannot be
       redeemed for USDC, ETH or anything else.</p>
     <dl class="kv start-tokens"><div class="kv-row"><dt>pUSD</dt><dd>${link(`${explorer}/token/${funded.address}`, funded.address, 'mono live-address')}</dd></div>

@@ -20,6 +20,7 @@ import { mountTrades, renderTradeQuote, renderTradeResult } from './trade.js';
 import { renderMessage } from './messages.js';
 import { approx, banner, hookTag, icon, tokenIcon } from './ui.js';
 import { bindDialog, dialogHead, SHOW_ON } from './dialogs.js';
+import { bindTokenRequest, renderTokenRequest } from './demo-tokens.js';
 
 const statuses = {
   preparing: 'Preparing', simulating: 'Simulating', ready: 'Ready to confirm',
@@ -244,6 +245,7 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   root.innerHTML = `<h1 id="wallet-title">Wallet</h1>
     <div id="wallet-connection" class="wallet-connection"></div>
     <p id="wallet-status" class="note" role="status"></p>
+    <div id="token-request-slot"></div>
     <details id="wallet-allowances" class="disclosure"><summary>Balances &amp; token approvals</summary>
     <div id="wallet-balances"></div>
     <form id="approval-form" class="wallet-form" hidden>
@@ -262,6 +264,10 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
   const form = $('approval-form');
   const expiry = $('approval-expiry');
   const status = $('wallet-status');
+  // Demo-token request panel: re-rendered only when the account or network changes, so focus and the copy label survive.
+  const tokenSlot = $('token-request-slot');
+  let tokenHtml = '';
+  bindTokenRequest(tokenSlot);
   // Requests that are not part of a guided panel (in-kind recovery and lapse, manual approvals, a request restored after a
   // reload) are reviewed in one dialog attached to the page body, so they open over whichever page started them.
   const walletDialog = document.createElement('dialog');
@@ -440,6 +446,8 @@ export function mountWallet(root, client, { tradeRoot, lpRoot, startRoot, market
       : readError ? 'Wallet balances are unavailable. Retrying automatically.'
       : active.account && !snapshot ? 'Loading balances and allowances…' : '');
     form.hidden = !active.account || !correctChain || !snapshot || !!stale || !!smart || state?.status !== 'idle';
+    const tokens = renderTokenRequest(active);
+    if (tokens !== tokenHtml) tokenSlot.innerHTML = tokenHtml = tokens;
     const html = renderTransaction(state);
     if (renderedTx !== html) {
       transaction.innerHTML = renderedTx = html;
